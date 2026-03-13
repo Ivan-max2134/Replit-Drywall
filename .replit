@@ -27,8 +27,6 @@ timeoutMs = 20000
 [userenv]
 
 [userenv.shared]
-API_KEY = "227ba94e1d8ab1b29f97db21b2d4547a7684c366f4676e6de4f1e7cc9cf0c2d3"
-VITE_API_KEY = "227ba94e1d8ab1b29f97db21b2d4547a7684c366f4676e6de4f1e7cc9cf0c2d3"
 
 [nix]
 channel = "stable-25_05"
