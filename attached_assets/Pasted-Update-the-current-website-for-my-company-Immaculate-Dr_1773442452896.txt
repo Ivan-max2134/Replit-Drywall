@@ -1,0 +1,288 @@
+Update the current website for my company, Immaculate Drywall Repair.
+
+IMPORTANT:
+Keep this exact homepage messaging and do not rewrite it:
+
+Flawless Walls. Done Right. Professional drywall repair, texture matching, and interior painting. Same-day repair and paint completion available for most projects.
+
+Build around that messaging and improve the website so it feels more premium, more trustworthy, and more conversion-focused for local homeowners searching for drywall repair.
+
+The overall brand should feel:
+- clean
+- professional
+- honest
+- trustworthy
+- modern
+- minimal
+- high-end contractor quality
+
+Use this brand style:
+- Deep Navy: #0B1F3A
+- White: #FFFFFF
+- Platinum Gray: #C9CED6
+- Slate Gray: #3E4C59
+- Accent Blue: #1E6FD9
+
+Typography:
+- Headlines: Montserrat
+- Body: Inter
+
+The website should be optimized for lead generation first, not just appearance.
+
+GOALS:
+1. Make it clear what we do
+2. Build trust fast
+3. Show proof of quality
+4. Make it easy to request a quote
+5. Improve local SEO
+6. Make the mobile experience excellent
+
+HOMEPAGE IMPROVEMENTS TO IMPLEMENT:
+
+1. HERO SECTION
+Keep the existing core text exactly as written:
+“Flawless Walls. Done Right. Professional drywall repair, texture matching, and interior painting. Same-day repair and paint completion available for most projects.”
+
+Improve the hero layout so it feels more polished and high-converting.
+
+Hero should include:
+- strong headline area using the exact message above
+- supporting location-based text for SEO and trust
+- 2 primary call-to-action buttons:
+  - Get Free Estimate
+  - Text Us a Photo
+- a clear visual area on the right side for drywall repair imagery or before/after slider
+- trust badges below or inside the hero
+
+Add a small supporting line mentioning service area naturally, such as:
+Serving Lehi, Utah County, Salt Lake County, and surrounding areas.
+
+2. TRUST BAR
+Add a trust bar directly under the hero with icons and short phrases:
+- Professional Drywall Repair
+- Clean Job Sites
+- Honest Pricing
+- Same-Day Availability on Most Projects
+- Texture Matching Specialists
+
+3. COMMON PROBLEMS WE FIX SECTION
+Add a section focused on what customers actually search for.
+
+Section title:
+Common Drywall Problems We Fix
+
+Include cards or clean list items for:
+- Hole in wall repair
+- Ceiling water damage repair
+- Stress cracks and settling cracks
+- Nail pops
+- Bad previous patches
+- Texture mismatch
+- Drywall dents and gouges
+- Interior paint touch-up after repair
+
+This section should help both SEO and conversion.
+
+4. SERVICES SECTION
+Upgrade the services section and make it feel premium.
+
+Include service cards for:
+- Drywall Hole Repair
+- Ceiling Repair
+- Water Damage Repair
+- Texture Matching
+- Interior Painting
+- Drywall Patch Repair
+
+Each card should include:
+- icon
+- title
+- short professional description
+- learn more button or anchor link
+
+5. BEFORE & AFTER GALLERY
+Create a strong before-and-after section because this is one of the biggest trust builders.
+
+Section title:
+Real Repairs. Real Results.
+
+Use a clean grid layout with image cards for:
+- hole patch repair
+- ceiling repair
+- texture match
+- wall patch and repaint
+
+If real images are not yet available, use polished placeholders with structure designed so I can replace them later easily.
+
+6. FAST QUOTE / PHOTO UPLOAD SECTION
+Add a high-converting lead capture section.
+
+Section title:
+Get a Fast Drywall Repair Quote
+
+Subtext:
+Upload a photo of the damage and tell us a little about the project. We’ll review it and get back to you quickly.
+
+Form fields:
+- Name
+- Phone
+- Email
+- Project Description
+- Upload Photo
+
+Make this section feel important and easy to use.
+
+7. WHY CHOOSE US SECTION
+Add a section with 4 strong value points:
+- Precision Craftsmanship
+- Clean Work
+- Honest Communication
+- Professional Results
+
+Each should have a short explanation beneath it.
+
+8. PROCESS SECTION
+Add a simple 4-step process section.
+
+Section title:
+How It Works
+
+Steps:
+1. Request Estimate
+2. Send Photos or Schedule Review
+3. We Repair and Match Texture/Paint
+4. Enjoy Flawless Walls
+
+Use clean icons and a professional visual flow.
+
+9. SERVICE AREA SECTION
+Add a local SEO section.
+
+Section title:
+Proudly Serving Homeowners Across Utah County & Salt Lake County
+
+Include areas such as:
+- Lehi
+- American Fork
+- Saratoga Springs
+- Draper
+- Bluffdale
+- Riverton
+- South Jordan
+- Herriman
+- Salt Lake City
+
+Make this section clean and helpful, not spammy.
+
+10. PRICING / EXPECTATIONS SECTION
+Add a trust-building section with general pricing guidance.
+
+Section title:
+Typical Drywall Repair Pricing
+
+Include ranges like:
+- Small hole repair: starting at $150+
+- Medium patch repair: varies by size and finish
+- Ceiling repair: custom quote
+- Texture matching and paint blending: based on scope
+
+Do not make it look like fixed pricing if that could be misleading. Keep it transparent but professional.
+
+11. OWNER / COMPANY INTRO SECTION
+Add a short personal trust section.
+
+Section title:
+Why Homeowners Choose Immaculate Drywall Repair
+
+Include a short owner-focused or company-focused paragraph that feels personal, trustworthy, and skilled. Keep it concise and professional. The tone should feel local, honest, and detail-oriented.
+
+12. REVIEWS SECTION
+Improve the reviews/testimonials section so it feels stronger and more believable.
+
+Use:
+- star ratings
+- clean testimonial cards
+- strong spacing
+- room for 3 to 6 testimonials
+
+If needed, use placeholders that can easily be updated later.
+
+13. CTA SECTIONS
+Add strong calls to action throughout the page, not just once.
+
+Use CTA buttons like:
+- Get Free Estimate
+- Text Us a Photo
+- Call Now
+
+There should be a strong CTA near:
+- hero
+- after gallery
+- after pricing/process
+- footer
+
+14. FOOTER IMPROVEMENTS
+Improve the footer with:
+- company name
+- short service summary
+- phone placeholder
+- email placeholder
+- city/service area references
+- navigation links
+- social icons
+- clean navy background with white text
+
+15. MOBILE OPTIMIZATION
+Make the site feel excellent on mobile:
+- strong button spacing
+- easy-to-tap CTAs
+- clean stacked sections
+- readable font sizes
+- photo upload form easy to use on phone
+- sticky mobile CTA bar if it looks good
+
+16. DESIGN QUALITY
+Make the design more premium by:
+- increasing white space
+- improving typography hierarchy
+- using subtle hover states
+- adding light animations only where helpful
+- making cards and sections feel clean and modern
+- keeping the site minimal and uncluttered
+
+17. SEO IMPROVEMENTS
+Optimize the homepage for keywords naturally, including:
+- drywall repair
+- drywall repair near me
+- drywall hole repair
+- ceiling drywall repair
+- texture matching
+- interior painting
+- drywall repair Lehi
+- drywall repair Utah County
+- drywall repair Salt Lake County
+
+Also improve:
+- page title
+- meta description
+- heading structure
+- image alt text
+- local SEO copy
+
+18. TECHNICAL NOTES
+Use clean modern code and preserve the existing site if possible while upgrading structure and styling.
+
+Preferred stack:
+- React / Next.js if already in use
+- TailwindCSS
+- modern responsive components
+- smooth scrolling
+- subtle Framer Motion animation if it improves quality
+
+19. FINAL RESULT
+The final result should feel like a high-end local contractor website that earns trust quickly and gets homeowners to contact us.
+
+It should look polished enough to compete with top home service brands, while still feeling local, approachable, and honest.
+
+Again, do not change this message:
+Flawless Walls. Done Right. Professional drywall repair, texture matching, and interior painting. Same-day repair and paint completion available for most projects.
