@@ -164,34 +164,29 @@ function HeroSection() {
 
 function TrustBar() {
   const items = [
-    { icon: Wrench, text: "Professional Drywall Repair" },
+    { icon: Shield, text: "Licensed & Insured" },
+    { icon: Clock, text: "Same Day Completion" },
     { icon: Sparkles, text: "Clean Job Sites" },
     { icon: CircleDollarSign, text: "Honest Pricing" },
-    { icon: Clock, text: "Same-Day Availability" },
-    { icon: Grid3X3, text: "Texture Matching Specialists" },
   ];
 
   return (
-    <div className="bg-primary py-8 relative overflow-hidden">
-      <div className="absolute inset-0 opacity-[0.04] bg-[linear-gradient(135deg,_#ffffff_25%,_transparent_25%,_transparent_50%,_#ffffff_50%,_#ffffff_75%,_transparent_75%,_transparent)] bg-[length:4px_4px]" />
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 relative z-10">
-        <div className="flex flex-wrap justify-center gap-x-10 gap-y-5">
+    <div className="bg-primary py-10 relative overflow-hidden">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-4 text-center">
           {items.map((item, idx) => (
             <motion.div
               key={idx}
-              initial={{ opacity: 0, y: 12 }}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: idx * 0.08 }}
-              className="flex items-center gap-3 text-white"
+              transition={{ delay: idx * 0.1 }}
+              className="flex flex-col items-center justify-center space-y-4"
             >
-              <div className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center shrink-0">
-                <item.icon className="w-4 h-4 text-accent" />
+              <div className="w-14 h-14 rounded-2xl bg-white/10 flex items-center justify-center text-accent">
+                <item.icon className="w-7 h-7" />
               </div>
-              <span className="font-semibold text-sm whitespace-nowrap">{item.text}</span>
-              {idx < items.length - 1 && (
-                <span className="hidden md:block text-white/20 ml-2">·</span>
-              )}
+              <span className="font-semibold text-sm md:text-base text-white">{item.text}</span>
             </motion.div>
           ))}
         </div>
