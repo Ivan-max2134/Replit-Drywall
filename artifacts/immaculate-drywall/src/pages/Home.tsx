@@ -1,161 +1,111 @@
-import { motion, type Variants } from "framer-motion";
+import { motion } from "framer-motion";
 import { Link } from "wouter";
-import {
-  Shield, Sparkles, CircleDollarSign, CheckCircle2, Star,
-  ArrowRight, Clock, Paintbrush, Wrench, MapPin, Phone,
-  MessageSquare, Camera, Hammer, Droplets, Grid3X3,
-  SquareDashed, Maximize, ChevronRight, Award, Users,
-  Eye, FileText,
-} from "lucide-react";
+import { Shield, Hammer, Sparkles, CircleDollarSign, SquareDashed, Droplets, Grid3X3, Maximize, CheckCircle2, Star, ArrowRight, Clock, Paintbrush, Wrench, MapPin, ExternalLink, Phone } from "lucide-react";
 import { BeforeAfterSlider } from "@/components/ui/BeforeAfterSlider";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { SeoHead } from "@/components/SeoHead";
 import { LocalBusinessSchema, FaqSchema } from "@/components/LocalBusinessSchema";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import * as z from "zod";
-import { useSubmitContact } from "@/hooks/use-contact";
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 24 },
-  visible: (i = 0) => ({ opacity: 1, y: 0, transition: { duration: 0.5, delay: i * 0.08, ease: "easeOut" } }),
-} as unknown as Variants;
 
 const faqData = [
   {
     question: "How much does drywall repair cost in Utah?",
-    answer: "Our minimum service call is $100, and most jobs are priced per project based on the scope of work. We provide free estimates — in person, by phone, or by photo — so you know exactly what to expect before we start."
+    answer: "Our minimum service call is $100, and most jobs are priced per project based on the scope of the repair. We provide free estimates — in person, by phone, or by photo — so you know exactly what to expect before we start. Time & materials pricing is also available on request for certain projects."
   },
   {
     question: "Can drywall repair be done the same day?",
-    answer: "Yes — in many cases we complete the repair and paint touch-up in a single visit. Our efficient systems let us deliver same-day completion for most patch and repair jobs, reducing the need for repeat trips."
+    answer: "Yes — in many cases, we can complete the drywall repair and paint touch-up in the same visit. Our efficient repair systems and advanced techniques allow us to deliver same-day completion for most common patch and repair jobs, reducing the need for repeat visits."
   },
   {
     question: "What areas do you serve in Utah?",
-    answer: "We serve homeowners throughout Utah County and Salt Lake County, including Lehi, American Fork, Saratoga Springs, Eagle Mountain, Pleasant Grove, Orem, Provo, Draper, Sandy, South Jordan, Riverton, Herriman, Bluffdale, West Jordan, and Salt Lake City. If you don't see your city, give us a call — we likely cover your area."
+    answer: "We serve homeowners throughout Utah County and Salt Lake County, including Lehi, American Fork, Saratoga Springs, Eagle Mountain, Pleasant Grove, Orem, Provo, Draper, Sandy, South Jordan, Riverton, West Jordan, and Salt Lake City. If you don't see your city listed, give us a call — we likely cover your area."
   },
   {
     question: "How do you match existing wall texture?",
-    answer: "We use professional-grade techniques and advanced tools to blend repairs with your existing texture — whether it's orange peel, knockdown, smooth, or another finish. Our goal is a result so seamless you can't find the repair."
+    answer: "We use advanced sanding techniques and professional-grade repair systems to match your existing texture — whether it's orange peel, knockdown, smooth, or another finish. Our goal is to make the repair blend so seamlessly that it becomes completely invisible."
   },
   {
-    question: "Do you offer free estimates?",
-    answer: "Yes — free, no-obligation estimates for all drywall repair projects. In person at your home, over the phone, or by sending us photos through our contact form."
+    question: "Do you offer free estimates for drywall repair?",
+    answer: "Absolutely. We provide free, no-obligation estimates for all drywall repair projects. You can get an estimate in person at your home, over the phone, or by sending us photos of the damage through our contact form."
   },
   {
-    question: "Are you licensed and insured?",
-    answer: "Yes. Immaculate Drywall Repair LLC is fully licensed and insured. Your home is protected throughout the entire repair process."
+    question: "Are you licensed and insured in Utah?",
+    answer: "Yes. Immaculate Drywall Repair LLC is fully licensed and insured. Your home is protected throughout the entire repair process, and we carry full liability coverage for your peace of mind."
   },
   {
-    question: "What types of damage do you repair?",
-    answer: "We handle holes and dents, water damage, cracks, sagging ceilings, nail pops, damaged corners, and texture mismatches. Our services include demolition, insulation replacement, drywall hanging, taping, finishing, texture matching, and interior painting."
+    question: "What types of drywall damage do you repair?",
+    answer: "We handle all types of drywall damage including holes and dents, water damage, cracks, sagging ceilings, nail pops, and damaged corners. Our services include demolition, insulation replacement, drywall hanging, taping and finishing, texture matching, trim repair, and interior painting to blend the repair."
   },
   {
     question: "Can you repair the drywall and paint it in the same visit?",
-    answer: "Yes — that's one of our specialties. We often complete the full cycle in one visit: patch, tape, sand, texture match, and paint. This saves you time compared to contractors who require multiple return trips."
+    answer: "Yes — that's one of our specialties. We often complete the full repair cycle in a single visit: patch, tape, sand, texture match, and paint. This saves you time and gets your walls looking perfect faster than most contractors who require multiple return trips."
   }
 ];
 
 function HeroSection() {
   return (
-    <section className="relative min-h-[90vh] flex items-center pt-10 pb-20 md:pt-16 md:pb-28 overflow-hidden">
-      <div className="absolute inset-0 -z-10">
-        <div className="absolute top-0 right-0 w-[70vw] h-[70vw] max-w-[900px] max-h-[900px] bg-accent/6 rounded-full blur-[120px] translate-x-1/3 -translate-y-1/4" />
-        <div className="absolute bottom-0 left-0 w-[40vw] h-[40vw] max-w-[500px] max-h-[500px] bg-primary/5 rounded-full blur-[80px] -translate-x-1/3 translate-y-1/4" />
-      </div>
-
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 w-full">
-        <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
-          <motion.div
-            initial="hidden"
-            animate="visible"
-            variants={{ visible: { transition: { staggerChildren: 0.1 } } }}
+    <section className="relative pt-12 pb-20 md:pt-20 md:pb-32 overflow-hidden">
+      <div className="absolute top-0 right-0 -translate-y-1/4 translate-x-1/4 w-[800px] h-[800px] bg-accent/5 rounded-full blur-[100px] -z-10"></div>
+      
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid lg:grid-cols-2 gap-12 lg:gap-8 items-center">
+          <motion.div 
+            initial={{ opacity: 0, x: -30 }} 
+            animate={{ opacity: 1, x: 0 }} 
+            transition={{ duration: 0.6 }}
+            className="max-w-2xl"
           >
-            <motion.div variants={fadeUp} className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent/10 text-accent font-semibold text-sm mb-8 border border-accent/20 tracking-wide">
-              <Shield className="w-4 h-4" /> Licensed & Insured · Utah's Drywall Specialists
-            </motion.div>
-
-            <motion.h1 variants={fadeUp} className="font-display font-extrabold tracking-tight leading-[1.05] text-primary mb-6">
-              <span className="block text-4xl sm:text-5xl lg:text-6xl">Flawless Walls.</span>
-              <span className="block text-4xl sm:text-5xl lg:text-6xl text-accent">Done Right.</span>
-            </motion.h1>
-
-            <motion.p variants={fadeUp} className="text-lg md:text-xl text-foreground/75 leading-relaxed mb-3 max-w-xl">
-              Professional drywall repair, texture matching, and interior painting. Same-day repair and paint completion available for most projects.
-            </motion.p>
-
-            <motion.p variants={fadeUp} className="text-sm font-medium text-foreground/50 mb-10 flex items-center gap-1.5">
-              <MapPin className="w-3.5 h-3.5 text-accent" />
-              Serving Lehi, Utah County, Salt Lake County, and surrounding areas
-            </motion.p>
-
-            <motion.div variants={fadeUp} className="flex flex-col sm:flex-row gap-3 mb-12">
-              <Link
-                href="/contact"
-                className="inline-flex justify-center items-center gap-2 px-7 py-4 rounded-xl font-bold bg-accent text-white shadow-lg shadow-accent/30 hover:shadow-xl hover:shadow-accent/40 hover:-translate-y-0.5 transition-all duration-200 text-base"
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-accent/10 text-accent font-semibold text-sm mb-6 border border-accent/20">
+              <Sparkles className="w-4 h-4" /> Utah's Drywall Repair Specialists
+            </div>
+            <h1 className="font-display tracking-tight text-5xl md:text-6xl lg:text-7xl font-extrabold text-primary leading-[1.1] mb-4">
+              IMMACULATE <br />
+              <span className="text-accent">DRYWALL REPAIR</span>
+            </h1>
+            <p className="text-base md:text-lg text-muted-foreground font-medium mb-4">
+              Drywall Repair in Lehi, Utah County & Salt Lake County
+            </p>
+            <p className="text-lg md:text-xl text-muted-foreground leading-relaxed mb-8">
+              Flawless Walls. Done Right. Professional drywall repair, texture matching, and interior painting. Same-day repair and paint completion available for most projects.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4">
+              <Link 
+                href="/contact" 
+                className="inline-flex justify-center items-center px-8 py-4 rounded-xl font-bold bg-accent text-accent-foreground shadow-lg shadow-accent/25 hover:shadow-xl hover:shadow-accent/40 hover:-translate-y-0.5 transition-all duration-200 text-lg"
               >
-                Get Free Estimate <ArrowRight className="w-4 h-4" />
+                Get a Fast Quote Today
               </Link>
-              <a
-                href="sms:+17208852838"
-                className="inline-flex justify-center items-center gap-2 px-7 py-4 rounded-xl font-bold border-2 border-primary/20 text-primary hover:border-accent hover:text-accent hover:bg-accent/5 transition-all duration-200 text-base"
+              <a 
+                href="tel:+17208852838" 
+                className="inline-flex justify-center items-center px-8 py-4 rounded-xl font-bold bg-white border-2 border-border text-primary hover:border-primary hover:bg-muted/50 transition-all duration-200 text-lg"
               >
-                <MessageSquare className="w-4 h-4" /> Text Us a Photo
+                Call (720) 885-2838
               </a>
-            </motion.div>
-
-            <motion.div variants={fadeUp} className="grid grid-cols-3 gap-4 pt-6 border-t border-border/60">
-              {[
-                { icon: Clock, label: "Same-Day", sub: "Completion" },
-                { icon: Award, label: "10+ Years", sub: "Experience" },
-                { icon: CheckCircle2, label: "Free", sub: "Estimates" },
-              ].map(({ icon: Icon, label, sub }, i) => (
-                <div key={i} className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-lg bg-accent/10 flex items-center justify-center shrink-0">
-                    <Icon className="w-5 h-5 text-accent" />
+            </div>
+            
+            <div className="mt-10 flex items-center gap-4 text-sm font-medium text-muted-foreground">
+              <div className="flex -space-x-2">
+                {[1,2,3,4].map((i) => (
+                  <div key={i} className="w-8 h-8 rounded-full border-2 border-background bg-muted flex items-center justify-center overflow-hidden">
+                    <img src={`https://i.pravatar.cc/100?img=${i+10}`} alt={`Utah homeowner review avatar ${i}`} />
                   </div>
-                  <div>
-                    <p className="font-bold text-primary text-sm leading-none">{label}</p>
-                    <p className="text-xs text-muted-foreground mt-0.5">{sub}</p>
-                  </div>
-                </div>
-              ))}
-            </motion.div>
+                ))}
+              </div>
+              <p>Trusted by Utah homeowners</p>
+            </div>
           </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, scale: 0.96, y: 12 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.2, ease: "easeOut" }}
-            className="relative hidden lg:block"
+          
+          <motion.div 
+            initial={{ opacity: 0, scale: 0.95 }} 
+            animate={{ opacity: 1, scale: 1 }} 
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="w-full relative"
           >
-            <div className="absolute inset-6 bg-accent/10 rounded-3xl blur-3xl -z-10" />
-            <div className="rounded-2xl overflow-hidden shadow-2xl ring-1 ring-black/10">
-              <BeforeAfterSlider
-                before={`${import.meta.env.BASE_URL}images/hero-before.png`}
-                after={`${import.meta.env.BASE_URL}images/hero-after.png`}
-              />
-            </div>
-            <div className="absolute -bottom-5 -right-5 bg-white rounded-2xl shadow-xl border border-border p-4 flex items-center gap-3">
-              <div className="w-12 h-12 bg-accent rounded-xl flex items-center justify-center shrink-0">
-                <Star className="w-6 h-6 text-white fill-white" />
-              </div>
-              <div>
-                <div className="flex gap-0.5 mb-0.5">
-                  {[1,2,3,4,5].map(s => <Star key={s} className="w-3.5 h-3.5 fill-accent text-accent" />)}
-                </div>
-                <p className="text-xs font-bold text-primary leading-none">5-Star Rated</p>
-                <p className="text-[11px] text-muted-foreground">Utah Homeowners</p>
-              </div>
-            </div>
-          </motion.div>
-
-          <div className="lg:hidden rounded-2xl overflow-hidden shadow-xl ring-1 ring-black/10">
-            <BeforeAfterSlider
+            <div className="absolute inset-0 bg-primary/5 rounded-3xl blur-2xl transform translate-y-4 translate-x-4"></div>
+            <BeforeAfterSlider 
               before={`${import.meta.env.BASE_URL}images/hero-before.png`}
               after={`${import.meta.env.BASE_URL}images/hero-after.png`}
             />
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>
@@ -164,34 +114,31 @@ function HeroSection() {
 
 function TrustBar() {
   const items = [
-    { icon: Wrench, text: "Professional Drywall Repair" },
+    { icon: Shield, text: "Licensed & Insured" },
+    { icon: Clock, text: "Same Day Completion" },
     { icon: Sparkles, text: "Clean Job Sites" },
     { icon: CircleDollarSign, text: "Honest Pricing" },
-    { icon: Clock, text: "Same-Day Availability" },
-    { icon: Grid3X3, text: "Texture Matching Specialists" },
   ];
 
   return (
-    <div className="bg-primary py-8 relative overflow-hidden">
-      <div className="absolute inset-0 opacity-[0.04] bg-[linear-gradient(135deg,_#ffffff_25%,_transparent_25%,_transparent_50%,_#ffffff_50%,_#ffffff_75%,_transparent_75%,_transparent)] bg-[length:4px_4px]" />
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 relative z-10">
-        <div className="flex flex-wrap justify-center gap-x-10 gap-y-5">
+    <div className="bg-primary py-10 relative overflow-hidden">
+      <div className="absolute inset-0 opacity-[0.03] mix-blend-overlay bg-[url('https://pixabay.com/get/g16deca935c88f25624305b36b85f2abc671e0cfa6720db3d6e9e2a1b0902478d79499b93eb4f8667a971289504108ab2616f73f118fe1708dbcf7ea8d51647af_1280.jpg')] bg-cover"></div>
+      
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-4 text-center">
           {items.map((item, idx) => (
-            <motion.div
-              key={idx}
-              initial={{ opacity: 0, y: 12 }}
+            <motion.div 
+              key={idx} 
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: idx * 0.08 }}
-              className="flex items-center gap-3 text-white"
+              transition={{ delay: idx * 0.1 }}
+              className="flex flex-col items-center justify-center space-y-4"
             >
-              <div className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center shrink-0">
-                <item.icon className="w-4 h-4 text-accent" />
+              <div className="w-14 h-14 rounded-2xl bg-white/10 flex items-center justify-center text-accent">
+                <item.icon className="w-7 h-7" />
               </div>
-              <span className="font-semibold text-sm whitespace-nowrap">{item.text}</span>
-              {idx < items.length - 1 && (
-                <span className="hidden md:block text-white/20 ml-2">·</span>
-              )}
+              <span className="font-semibold text-sm md:text-base text-white">{item.text}</span>
             </motion.div>
           ))}
         </div>
@@ -200,334 +147,139 @@ function TrustBar() {
   );
 }
 
-function CommonProblemsSection() {
-  const problems = [
-    { icon: SquareDashed, title: "Holes in Walls", desc: "From doorknob dings to large punch-throughs — any size, perfectly patched." },
-    { icon: Droplets, title: "Ceiling Water Damage", desc: "Water stains, soft spots, and sagging from leaks restored to like-new." },
-    { icon: Wrench, title: "Stress & Settling Cracks", desc: "Cracks from foundation settling, temperature changes, or normal wear." },
-    { icon: Hammer, title: "Nail Pops", desc: "Popped nail heads and fasteners repaired and refinished flush." },
-    { icon: Eye, title: "Bad Previous Patches", desc: "Failed DIY patches or rough contractor work redone correctly." },
-    { icon: Grid3X3, title: "Texture Mismatch", desc: "Repairs that don't match surrounding texture — blended invisibly." },
-    { icon: Maximize, title: "Dents & Gouges", desc: "Surface damage from furniture, moving, or everyday life." },
-    { icon: Paintbrush, title: "Paint Touch-Up After Repair", desc: "Color-matched paint blended so the repair disappears completely." },
-  ];
-
-  return (
-    <section className="py-24 bg-muted/30">
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
-        <div className="text-center max-w-2xl mx-auto mb-14">
-          <motion.p variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} className="text-accent font-bold uppercase tracking-widest text-xs mb-3">Common Repairs</motion.p>
-          <motion.h2 variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={1} className="font-display text-3xl md:text-4xl lg:text-5xl font-extrabold text-primary mb-5">Common Drywall Problems We Fix</motion.h2>
-          <motion.p variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={2} className="text-muted-foreground text-lg">Whatever the damage, we've seen it — and fixed it. Here's what our Utah homeowner clients most commonly call us for.</motion.p>
-        </div>
-
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {problems.map((p, idx) => (
-            <motion.div
-              key={idx}
-              custom={idx}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-              variants={fadeUp}
-              className="bg-white rounded-2xl border border-border p-6 hover:border-accent/40 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 group"
-            >
-              <div className="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center mb-4 group-hover:bg-accent group-hover:text-white transition-all duration-300">
-                <p.icon className="w-5 h-5 text-accent group-hover:text-white transition-colors" />
-              </div>
-              <h3 className="font-bold text-primary mb-2 text-base">{p.title}</h3>
-              <p className="text-sm text-muted-foreground leading-relaxed">{p.desc}</p>
-            </motion.div>
-          ))}
-        </div>
-
-        <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={5} className="mt-12 text-center">
-          <Link href="/contact" className="inline-flex items-center gap-2 text-accent font-bold hover:text-primary transition-colors text-base">
-            Not sure if we can fix yours? Send us a photo <ChevronRight className="w-4 h-4" />
-          </Link>
-        </motion.div>
-      </div>
-    </section>
-  );
-}
-
 function ServicesSection() {
   const services = [
     {
-      title: "Drywall Hole Repair",
-      desc: "From small nail holes to large sections of damage — every repair patched, finished, and painted seamlessly.",
-      icon: SquareDashed,
-    },
-    {
-      title: "Ceiling Repair",
-      desc: "Sagging, cracked, or water-stained ceilings restored to perfect condition with matching texture and paint.",
-      icon: Maximize,
+      title: "Drywall Repair",
+      desc: "From small nail holes to large damaged sections, we repair all drywall damage seamlessly. Same-day repair and paint completion available.",
+      icon: SquareDashed
     },
     {
       title: "Water Damage Repair",
-      desc: "Damaged material safely removed, insulation replaced, and walls rebuilt to look and feel brand new.",
-      icon: Droplets,
+      desc: "We assess and repair water-damaged drywall, removing compromised materials, replacing insulation, and restoring your walls.",
+      icon: Droplets
     },
     {
       title: "Texture Matching",
-      desc: "Expert texture matching in orange peel, knockdown, smooth, and custom finishes — invisibly blended.",
-      icon: Grid3X3,
+      desc: "Expert texture matching using advanced techniques to blend repairs invisibly with your existing walls. Orange peel, knockdown, or smooth finish.",
+      icon: Grid3X3
+    },
+    {
+      title: "Ceiling Repair",
+      desc: "Sagging, cracked, or water-stained ceilings restored to perfect condition. Includes taping, finishing, and texture matching.",
+      icon: Maximize
     },
     {
       title: "Interior Painting",
-      desc: "Color-matched paint applied to repair areas so the finish blends perfectly with the rest of your wall.",
-      icon: Paintbrush,
+      desc: "We paint repaired areas to blend seamlessly with the rest of your wall, so the repair becomes completely invisible.",
+      icon: Paintbrush
     },
     {
-      title: "Drywall Patch Repair",
-      desc: "Professional patching, taping, and finishing for all patch repairs, including demolition and full replacement.",
-      icon: Wrench,
+      title: "Drywall Hanging & Finishing",
+      desc: "Professional drywall hanging, taping, and finishing for repair projects. Includes demolition and insulation replacement when needed.",
+      icon: Wrench
     },
+    {
+      title: "Trim Repair",
+      desc: "Damaged baseboards, crown molding, or door trim repaired or replaced to complement your drywall repair.",
+      icon: Hammer
+    },
+    {
+      title: "Drywall Demolition",
+      desc: "When repairs require removing damaged sections, we handle safe demolition and proper disposal of old drywall materials.",
+      icon: Maximize
+    }
   ];
 
   return (
-    <section id="services" className="py-24 bg-white">
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
-        <div className="text-center max-w-2xl mx-auto mb-14">
-          <motion.p variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} className="text-accent font-bold uppercase tracking-widest text-xs mb-3">Our Services</motion.p>
-          <motion.h2 variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={1} className="font-display text-3xl md:text-4xl lg:text-5xl font-extrabold text-primary mb-5">Drywall Repair Services in Utah County</motion.h2>
-          <motion.p variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={2} className="text-muted-foreground text-lg">Dedicated drywall specialists — not handymen. We make repairs that are completely invisible.</motion.p>
+    <section id="services" className="py-24 bg-muted/30">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center max-w-2xl mx-auto mb-16">
+          <h2 className="text-accent font-bold uppercase tracking-wider text-sm mb-2">What We Do</h2>
+          <h3 className="font-display text-4xl md:text-5xl font-bold text-primary mb-6">Drywall Repair Services in Utah County</h3>
+          <p className="text-muted-foreground text-lg">We specialize in seamless drywall repair and texture matching throughout Utah County and Salt Lake County. Our specialty is making your walls look like they were never damaged.</p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
           {services.map((svc, idx) => (
-            <motion.div
+            <motion.div 
               key={idx}
-              custom={idx}
-              initial="hidden"
-              whileInView="visible"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              variants={fadeUp}
-              className="bg-muted/30 rounded-2xl border border-border p-8 hover:bg-white hover:border-accent/30 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group flex flex-col"
+              transition={{ delay: idx * 0.05 }}
+              className="bg-card p-8 rounded-2xl border border-border shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group"
             >
-              <div className="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center mb-6 group-hover:bg-accent transition-all duration-300">
-                <svc.icon className="w-6 h-6 text-accent group-hover:text-white transition-colors" />
+              <div className="w-14 h-14 rounded-xl bg-accent/10 flex items-center justify-center text-accent mb-6 group-hover:scale-110 group-hover:bg-accent group-hover:text-white transition-all duration-300">
+                <svc.icon className="w-7 h-7" />
               </div>
-              <h3 className="font-display font-bold text-xl text-primary mb-3">{svc.title}</h3>
-              <p className="text-muted-foreground leading-relaxed mb-6 flex-grow text-sm">{svc.desc}</p>
-              <Link href="/contact" className="inline-flex items-center text-accent font-semibold hover:gap-3 gap-2 transition-all text-sm">
-                Get Estimate <ArrowRight className="w-4 h-4" />
+              <h4 className="font-display font-bold text-xl text-primary mb-3">{svc.title}</h4>
+              <p className="text-muted-foreground leading-relaxed mb-6 flex-grow">{svc.desc}</p>
+              <Link href="/contact" className="inline-flex items-center text-accent font-semibold hover:text-primary transition-colors">
+                Get Estimate <ArrowRight className="ml-2 w-4 h-4" />
               </Link>
             </motion.div>
           ))}
         </div>
 
-        <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={4} className="mt-12 text-center">
-          <Link href="/contact" className="inline-flex justify-center items-center gap-2 px-8 py-4 rounded-xl font-bold bg-primary text-white shadow-lg hover:bg-primary/90 hover:-translate-y-0.5 transition-all duration-200 text-base">
-            Send Photos for a Fast Estimate <ArrowRight className="w-4 h-4" />
+        <div className="mt-12 text-center">
+          <Link href="/contact" className="inline-flex justify-center items-center px-8 py-4 rounded-xl font-bold bg-accent text-accent-foreground shadow-lg shadow-accent/25 hover:shadow-xl hover:-translate-y-0.5 transition-all duration-200 text-lg">
+            Send Photos for a Quick Estimate <ArrowRight className="ml-2 w-5 h-5" />
           </Link>
-        </motion.div>
+        </div>
       </div>
     </section>
   );
 }
 
 function GallerySection() {
-  const items = [
+  const galleryItems = [
     {
       before: `${import.meta.env.BASE_URL}images/gallery-1-before.png`,
       after: `${import.meta.env.BASE_URL}images/gallery-1-after.png`,
-      label: "Ceiling Water Damage",
-      location: "Lehi, UT",
+      title: "Ceiling Water Damage Repair"
     },
     {
       before: `${import.meta.env.BASE_URL}images/gallery-2-before.png`,
       after: `${import.meta.env.BASE_URL}images/gallery-2-after.png`,
-      label: "Stress Crack Repair",
-      location: "Draper, UT",
+      title: "Structural Crack Repair"
     },
     {
       before: `${import.meta.env.BASE_URL}images/gallery-3-before.png`,
       after: `${import.meta.env.BASE_URL}images/gallery-3-after.png`,
-      label: "Texture Matching",
-      location: "South Jordan, UT",
-    },
+      title: "Expert Texture Matching"
+    }
   ];
 
   return (
-    <section id="gallery" className="py-24 bg-primary relative overflow-hidden">
-      <div className="absolute inset-0 opacity-[0.03] bg-[radial-gradient(circle_at_30%_20%,_#ffffff_0%,_transparent_50%)]" />
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 relative z-10">
-        <div className="text-center max-w-2xl mx-auto mb-14">
-          <motion.p variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} className="text-accent font-bold uppercase tracking-widest text-xs mb-3">Before & After</motion.p>
-          <motion.h2 variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={1} className="font-display text-3xl md:text-4xl lg:text-5xl font-extrabold text-white mb-5">Real Repairs. Real Results.</motion.h2>
-          <motion.p variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={2} className="text-white/60 text-lg">Slide to reveal the transformation on actual Utah homeowner repairs.</motion.p>
+    <section id="gallery" className="py-24 bg-background">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center max-w-2xl mx-auto mb-16">
+          <h2 className="text-accent font-bold uppercase tracking-wider text-sm mb-2">Our Work</h2>
+          <h3 className="font-display text-4xl md:text-5xl font-bold text-primary mb-6">Before & After Drywall Repair Results</h3>
+          <p className="text-muted-foreground text-lg">See the difference our professional drywall repairs make for Utah homeowners. Slide to reveal the transformation.</p>
         </div>
 
-        <div className="grid lg:grid-cols-3 gap-6">
-          {items.map((item, idx) => (
-            <motion.div
+        <div className="grid lg:grid-cols-3 gap-8">
+          {galleryItems.map((item, idx) => (
+            <motion.div 
               key={idx}
-              custom={idx}
-              initial="hidden"
-              whileInView="visible"
+              initial={{ opacity: 0, scale: 0.95 }}
+              whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
-              variants={fadeUp}
-              className="group"
+              transition={{ delay: idx * 0.15 }}
+              className="flex flex-col gap-4"
             >
-              <div className="rounded-2xl overflow-hidden shadow-2xl ring-1 ring-white/10 mb-4">
-                <BeforeAfterSlider before={item.before} after={item.after} aspectRatio="4/3" />
-              </div>
-              <div className="flex items-center justify-between px-1">
-                <h3 className="font-bold text-white text-base">{item.label}</h3>
-                <span className="text-xs text-white/40 flex items-center gap-1">
-                  <MapPin className="w-3 h-3" /> {item.location}
-                </span>
-              </div>
+              <BeforeAfterSlider before={item.before} after={item.after} aspectRatio="4/3" />
+              <h4 className="font-display font-bold text-lg text-center text-primary">{item.title}</h4>
             </motion.div>
           ))}
         </div>
-
-        <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={4} className="mt-14 text-center">
-          <Link href="/contact" className="inline-flex justify-center items-center gap-2 px-8 py-4 rounded-xl font-bold bg-white text-primary hover:bg-white/90 shadow-xl hover:-translate-y-0.5 transition-all duration-200 text-base">
-            Get Your Walls Fixed Today <ArrowRight className="w-4 h-4" />
-          </Link>
-        </motion.div>
-      </div>
-    </section>
-  );
-}
-
-const quickQuoteSchema = z.object({
-  name: z.string().min(2, "Name is required"),
-  phone: z.string().min(7, "Phone number is required"),
-  email: z.string().email("Valid email is required"),
-  description: z.string().min(10, "Please describe the damage"),
-});
-
-type QuickQuoteInput = z.infer<typeof quickQuoteSchema>;
-
-function QuickQuoteSection() {
-  const { mutate, isPending, isSuccess } = useSubmitContact();
-  const {
-    register,
-    handleSubmit,
-    formState: { errors },
-    reset,
-  } = useForm<QuickQuoteInput>({
-    resolver: zodResolver(quickQuoteSchema),
-  });
-
-  function onSubmit(data: QuickQuoteInput) {
-    mutate(data, { onSuccess: () => reset() });
-  }
-
-  return (
-    <section className="py-24 bg-muted/30 relative">
-      <div className="absolute right-0 top-0 h-full w-1/2 bg-accent/3 -z-10 hidden lg:block" />
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
-          <div>
-            <motion.p variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} className="text-accent font-bold uppercase tracking-widest text-xs mb-3">Fast Quote</motion.p>
-            <motion.h2 variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={1} className="font-display text-3xl md:text-4xl lg:text-5xl font-extrabold text-primary mb-5">Get a Fast Drywall Repair Quote</motion.h2>
-            <motion.p variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={2} className="text-muted-foreground text-lg leading-relaxed mb-8">
-              Tell us about your project and we'll get back to you quickly. For the fastest quote, text us a photo of the damage directly.
-            </motion.p>
-            <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={3} className="space-y-5">
-              {[
-                { icon: Camera, title: "Text Us a Photo", desc: "Fastest option — text a photo to (720) 885-2838 and get an estimate quickly.", link: "sms:+17208852838", linkLabel: "Text Now" },
-                { icon: Phone, title: "Call for an Estimate", desc: "Speak directly with Ivan for an immediate quote on your repair.", link: "tel:+17208852838", linkLabel: "Call (720) 885-2838" },
-                { icon: FileText, title: "Fill Out the Form", desc: "Submit your info below and we'll reach out within a few hours.", link: null, linkLabel: null },
-              ].map(({ icon: Icon, title, desc, link, linkLabel }, i) => (
-                <div key={i} className="flex gap-4">
-                  <div className="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center shrink-0 mt-0.5">
-                    <Icon className="w-5 h-5 text-accent" />
-                  </div>
-                  <div>
-                    <p className="font-bold text-primary text-sm mb-0.5">{title}</p>
-                    <p className="text-sm text-muted-foreground">{desc}</p>
-                    {link && (
-                      <a href={link} className="inline-flex items-center gap-1 text-accent font-semibold text-sm mt-1 hover:text-primary transition-colors">
-                        {linkLabel} <ChevronRight className="w-3.5 h-3.5" />
-                      </a>
-                    )}
-                  </div>
-                </div>
-              ))}
-            </motion.div>
-          </div>
-
-          <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={2}>
-            {isSuccess ? (
-              <div className="bg-white rounded-2xl border border-border shadow-xl p-10 text-center">
-                <div className="w-16 h-16 bg-green-50 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <CheckCircle2 className="w-8 h-8 text-green-500" />
-                </div>
-                <h3 className="font-display font-bold text-xl text-primary mb-2">Request Received</h3>
-                <p className="text-muted-foreground text-sm">We'll be in touch within a few hours. For the fastest response, text us a photo at <a href="sms:+17208852838" className="text-accent font-semibold">(720) 885-2838</a>.</p>
-              </div>
-            ) : (
-              <form onSubmit={handleSubmit(onSubmit)} className="bg-white rounded-2xl border border-border shadow-xl p-8 space-y-5">
-                <div>
-                  <label htmlFor="qq-name" className="block text-sm font-semibold text-primary mb-1.5">Your Name *</label>
-                  <input
-                    id="qq-name"
-                    {...register("name")}
-                    placeholder="John Smith"
-                    className="w-full px-4 py-3 rounded-xl border border-border bg-muted/30 text-sm focus:outline-none focus:ring-2 focus:ring-accent/40 focus:border-accent transition-all"
-                  />
-                  {errors.name && <p className="text-red-500 text-xs mt-1">{errors.name.message}</p>}
-                </div>
-                <div className="grid grid-cols-2 gap-4">
-                  <div>
-                    <label htmlFor="qq-phone" className="block text-sm font-semibold text-primary mb-1.5">Phone *</label>
-                    <input
-                      id="qq-phone"
-                      {...register("phone")}
-                      placeholder="(801) 555-0100"
-                      type="tel"
-                      className="w-full px-4 py-3 rounded-xl border border-border bg-muted/30 text-sm focus:outline-none focus:ring-2 focus:ring-accent/40 focus:border-accent transition-all"
-                    />
-                    {errors.phone && <p className="text-red-500 text-xs mt-1">{errors.phone.message}</p>}
-                  </div>
-                  <div>
-                    <label htmlFor="qq-email" className="block text-sm font-semibold text-primary mb-1.5">Email *</label>
-                    <input
-                      id="qq-email"
-                      {...register("email")}
-                      placeholder="you@email.com"
-                      type="email"
-                      className="w-full px-4 py-3 rounded-xl border border-border bg-muted/30 text-sm focus:outline-none focus:ring-2 focus:ring-accent/40 focus:border-accent transition-all"
-                    />
-                    {errors.email && <p className="text-red-500 text-xs mt-1">{errors.email.message}</p>}
-                  </div>
-                </div>
-                <div>
-                  <label htmlFor="qq-description" className="block text-sm font-semibold text-primary mb-1.5">Describe the Damage *</label>
-                  <textarea
-                    id="qq-description"
-                    {...register("description")}
-                    placeholder="E.g. 6-inch hole in living room wall, ceiling water stain from old leak, texture mismatch after renovation..."
-                    rows={4}
-                    className="w-full px-4 py-3 rounded-xl border border-border bg-muted/30 text-sm focus:outline-none focus:ring-2 focus:ring-accent/40 focus:border-accent transition-all resize-none"
-                  />
-                  {errors.description && <p className="text-red-500 text-xs mt-1">{errors.description.message}</p>}
-                </div>
-                <div className="bg-accent/5 rounded-xl px-4 py-3 flex items-start gap-2.5 border border-accent/10">
-                  <Camera className="w-4 h-4 text-accent shrink-0 mt-0.5" />
-                  <p className="text-xs text-muted-foreground leading-relaxed">
-                    <span className="font-semibold text-primary">Pro tip:</span> After submitting, text us a photo at{" "}
-                    <a href="sms:+17208852838" className="text-accent font-semibold">(720) 885-2838</a> for the fastest estimate.
-                  </p>
-                </div>
-                <button
-                  type="submit"
-                  disabled={isPending}
-                  className="w-full py-4 px-6 bg-accent text-white font-bold rounded-xl shadow-lg shadow-accent/25 hover:shadow-xl hover:shadow-accent/35 hover:-translate-y-0.5 transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed text-base"
-                >
-                  {isPending ? "Sending..." : "Request My Free Estimate →"}
-                </button>
-                <p className="text-center text-xs text-muted-foreground">
-                  We respond to most inquiries within a few hours.
-                </p>
-              </form>
-            )}
-          </motion.div>
+        
+        <div className="mt-16 text-center">
+           <Link href="/contact" className="inline-flex justify-center items-center px-8 py-4 rounded-xl font-bold bg-primary text-primary-foreground hover:bg-primary/90 shadow-lg transition-all duration-200">
+             Get Your Wall or Ceiling Fixed Fast
+           </Link>
         </div>
       </div>
     </section>
@@ -536,86 +288,57 @@ function QuickQuoteSection() {
 
 function WhyChooseUsSection() {
   const reasons = [
-    {
-      icon: Award,
-      title: "Precision Craftsmanship",
-      desc: "Three generations of drywall expertise. Every repair is finished to a standard that makes the damage disappear — not just covered up."
-    },
-    {
-      icon: Sparkles,
-      title: "Clean Work",
-      desc: "We use dustless sanders and tent off work areas to protect your home. You won't be cleaning up after us."
-    },
-    {
-      icon: Users,
-      title: "Honest Communication",
-      desc: "Transparent per-project quotes with no hidden fees. You'll know the full price before we start — always."
-    },
-    {
-      icon: CheckCircle2,
-      title: "Professional Results",
-      desc: "We aren't handymen who do drywall on the side. Drywall is our specialty — and it shows in every repair we deliver."
-    },
+    { title: "Same-Day Service", desc: "Most drywall repair companies require multiple visits. We specialize in same-day repair and paint completion." },
+    { title: "Generational Expertise", desc: "Drywall is a family trade passed down through three generations — grandfather to father to Ivan." },
+    { title: "Dustless Sanding Techniques", desc: "Advanced repair techniques minimize or eliminate sanding dust — using dustless sanders and tenting off work areas when needed to keep your home clean." },
+    { title: "Honest Pricing", desc: "Transparent per-project quotes with no hidden fees. $100 minimum service call." }
   ];
 
   return (
-    <section className="py-24 bg-white">
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+    <section id="about" className="py-24 bg-muted/50 border-y border-border/50">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
           <div>
-            <motion.p variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} className="text-accent font-bold uppercase tracking-widest text-xs mb-3">Why Choose Us</motion.p>
-            <motion.h2 variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={1} className="font-display text-3xl md:text-4xl lg:text-5xl font-extrabold text-primary mb-5">Why Homeowners Choose Immaculate Drywall Repair</motion.h2>
-            <motion.p variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={2} className="text-muted-foreground text-lg mb-10 leading-relaxed">
-              Ivan Johnson started Immaculate Drywall Repair to bring a higher standard of craftsmanship to Utah homeowners. With 10+ years of experience and a family trade passed through three generations, we treat your home with the care and attention it deserves.
-            </motion.p>
-            <div className="grid sm:grid-cols-2 gap-8">
-              {reasons.map((r, idx) => (
-                <motion.div
-                  key={idx}
-                  custom={idx}
-                  variants={fadeUp}
-                  initial="hidden"
-                  whileInView="visible"
-                  viewport={{ once: true }}
-                  className="flex gap-4"
-                >
-                  <div className="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center shrink-0 mt-0.5">
-                    <r.icon className="w-5 h-5 text-accent" />
-                  </div>
+            <h2 className="text-accent font-bold uppercase tracking-wider text-sm mb-2">Your Local Utah Drywall Specialist</h2>
+            <h3 className="font-display text-4xl md:text-5xl font-bold text-primary mb-6">Why Choose Immaculate Drywall?</h3>
+            <p className="text-muted-foreground text-lg mb-8 leading-relaxed">
+              We aren't handymen who do drywall on the side. Immaculate Drywall Repair is a dedicated drywall specialist with 10 years of hands-on experience and a family tradition of craftsmanship. Our efficient repair systems reduce repeat visits and get your walls looking perfect fast.
+            </p>
+            <div className="grid sm:grid-cols-2 gap-x-6 gap-y-8">
+              {reasons.map((reason, idx) => (
+                <div key={idx} className="flex gap-4">
+                  <CheckCircle2 className="w-6 h-6 text-accent shrink-0 mt-0.5" />
                   <div>
-                    <h3 className="font-bold text-primary mb-1 text-base">{r.title}</h3>
-                    <p className="text-sm text-muted-foreground leading-relaxed">{r.desc}</p>
+                    <h4 className="font-bold text-primary mb-1">{reason.title}</h4>
+                    <p className="text-sm text-muted-foreground">{reason.desc}</p>
                   </div>
-                </motion.div>
+                </div>
               ))}
             </div>
-            <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={5} className="mt-10 flex flex-col sm:flex-row gap-3">
-              <Link href="/contact" className="inline-flex justify-center items-center gap-2 px-7 py-3.5 rounded-xl font-bold bg-accent text-white shadow-lg shadow-accent/25 hover:shadow-xl hover:-translate-y-0.5 transition-all text-sm">
-                Get Free Estimate
+            <div className="mt-8">
+              <Link href="/about" className="inline-flex items-center text-accent font-semibold hover:text-primary transition-colors text-lg">
+                Read Our Full Story <ArrowRight className="ml-2 w-5 h-5" />
               </Link>
-              <Link href="/about" className="inline-flex justify-center items-center gap-2 px-7 py-3.5 rounded-xl font-bold border-2 border-border text-primary hover:border-accent hover:text-accent transition-all text-sm">
-                Our Full Story <ChevronRight className="w-4 h-4" />
-              </Link>
-            </motion.div>
-          </div>
-
-          <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={2} className="relative">
-            <div className="absolute inset-4 bg-accent/8 rounded-3xl blur-2xl -z-10" />
-            <img
-              src="https://images.unsplash.com/photo-1541123437800-1bb1317badc2?q=80&w=1400"
-              alt="Professional drywall repair craftsman finishing a wall in a Utah home"
-              className="w-full rounded-2xl shadow-2xl object-cover aspect-[4/5]"
-            />
-            <div className="absolute -bottom-6 -left-6 bg-white rounded-2xl shadow-xl border border-border p-5 hidden md:flex items-center gap-4">
-              <div className="w-14 h-14 bg-accent rounded-xl flex items-center justify-center shrink-0">
-                <span className="font-display font-extrabold text-white text-lg">10+</span>
-              </div>
-              <div>
-                <p className="font-bold text-primary text-sm leading-none">Years of</p>
-                <p className="text-xs text-muted-foreground mt-0.5">Expert Experience</p>
-              </div>
             </div>
-          </motion.div>
+          </div>
+          <div className="relative">
+            <img 
+              src="https://images.unsplash.com/photo-1513694203232-719a280e022f?q=80&w=1400" 
+              alt="Professional drywall repair craftsmanship in a Utah home interior" 
+              className="rounded-2xl shadow-2xl object-cover aspect-[4/5] w-full"
+            />
+            <div className="absolute -bottom-8 -left-8 bg-card p-6 rounded-2xl shadow-xl border border-border hidden md:block">
+               <div className="flex items-center gap-4">
+                 <div className="w-16 h-16 bg-accent rounded-full flex items-center justify-center text-white font-display font-bold text-2xl">
+                   10+
+                 </div>
+                 <div>
+                   <p className="font-bold text-primary">Years of</p>
+                   <p className="text-muted-foreground">Experience</p>
+                 </div>
+               </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -624,103 +347,40 @@ function WhyChooseUsSection() {
 
 function ProcessSection() {
   const steps = [
-    { num: "01", title: "Request Estimate", desc: "Call, text, or fill out the form. We respond quickly and offer free quotes in person, by phone, or by photo." },
-    { num: "02", title: "Send Photos or Schedule Review", desc: "Text us a photo for a fast estimate, or we'll visit your home for an on-site assessment." },
-    { num: "03", title: "We Repair & Match Texture / Paint", desc: "Expert repair completed efficiently — often in a single visit — with seamless texture and paint matching." },
-    { num: "04", title: "Enjoy Flawless Walls", desc: "Your walls look perfect. You can't see where the damage was. That's the Immaculate standard." },
+    { num: "01", title: "Request Estimate", desc: "Contact us for a free assessment — in person, by phone, or send us photos of the damage." },
+    { num: "02", title: "On-Site Evaluation", desc: "We visit your home and carefully assess the damage to provide an accurate quote." },
+    { num: "03", title: "Professional Repair", desc: "Expert drywall repair completed efficiently, often in a single visit with same-day completion." },
+    { num: "04", title: "Perfect Finish", desc: "Texture matched, painted, and blended so the repair is completely invisible." }
   ];
 
   return (
-    <section className="py-24 bg-muted/30">
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+    <section className="py-24 bg-background">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-16">
-          <motion.p variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} className="text-accent font-bold uppercase tracking-widest text-xs mb-3">The Process</motion.p>
-          <motion.h2 variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={1} className="font-display text-3xl md:text-4xl lg:text-5xl font-extrabold text-primary mb-5">How It Works</motion.h2>
-          <motion.p variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={2} className="text-muted-foreground text-lg">Simple, transparent, and efficient from the first contact to flawless walls.</motion.p>
+          <h3 className="font-display text-4xl md:text-5xl font-bold text-primary mb-6">How It Works</h3>
+          <p className="text-muted-foreground text-lg">A simple, transparent process to get your walls looking perfect again.</p>
         </div>
 
-        <div className="grid md:grid-cols-4 gap-6 relative">
-          <div className="hidden md:block absolute top-8 left-[12.5%] right-[12.5%] h-px bg-gradient-to-r from-transparent via-border to-transparent z-0" />
+        <div className="grid md:grid-cols-4 gap-8 relative">
+          <div className="hidden md:block absolute top-8 left-12 right-12 h-0.5 bg-border z-0"></div>
+          
           {steps.map((step, idx) => (
-            <motion.div
+            <motion.div 
               key={idx}
-              custom={idx}
-              variants={fadeUp}
-              initial="hidden"
-              whileInView="visible"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
+              transition={{ delay: idx * 0.15 }}
               className="relative z-10 flex flex-col items-center text-center"
             >
-              <div className="w-16 h-16 rounded-2xl bg-white border-2 border-accent/30 flex items-center justify-center font-display font-extrabold text-accent text-lg mb-5 shadow-md shadow-accent/10">
+              <div className="w-16 h-16 rounded-full bg-background border-4 border-accent text-primary flex items-center justify-center font-display font-bold text-xl mb-6 shadow-md">
                 {step.num}
               </div>
-              <h3 className="font-bold text-primary mb-2 text-base">{step.title}</h3>
-              <p className="text-sm text-muted-foreground leading-relaxed">{step.desc}</p>
+              <h4 className="font-bold text-xl text-primary mb-3">{step.title}</h4>
+              <p className="text-muted-foreground text-sm">{step.desc}</p>
             </motion.div>
           ))}
         </div>
-
-        <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={5} className="mt-14 text-center">
-          <Link href="/contact" className="inline-flex justify-center items-center gap-2 px-8 py-4 rounded-xl font-bold bg-accent text-white shadow-lg shadow-accent/25 hover:shadow-xl hover:-translate-y-0.5 transition-all text-base">
-            Start Step 1 — Get a Free Estimate <ArrowRight className="w-4 h-4" />
-          </Link>
-        </motion.div>
-      </div>
-    </section>
-  );
-}
-
-function PricingSection() {
-  const ranges = [
-    { label: "Small Hole Repair", range: "Starting at $150+", note: "Nail holes, minor dents, small patches", icon: SquareDashed },
-    { label: "Medium Patch Repair", range: "Varies by scope", note: "Larger patches, multiple areas, finishing included", icon: Wrench },
-    { label: "Ceiling Repair", range: "Custom quote", note: "Water damage, cracks, sagging — priced per project", icon: Maximize },
-    { label: "Texture Match & Paint", range: "Based on scope", note: "Blending repair into surrounding finish", icon: Grid3X3 },
-  ];
-
-  return (
-    <section className="py-24 bg-white">
-      <div className="max-w-5xl mx-auto px-5 sm:px-8 lg:px-10">
-        <div className="text-center mb-14">
-          <motion.p variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} className="text-accent font-bold uppercase tracking-widest text-xs mb-3">Pricing Guide</motion.p>
-          <motion.h2 variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={1} className="font-display text-3xl md:text-4xl font-extrabold text-primary mb-5">Typical Drywall Repair Pricing</motion.h2>
-          <motion.p variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={2} className="text-muted-foreground text-lg max-w-2xl mx-auto">We believe in transparency. Here's a general guide to help set expectations — every project is unique, and your actual quote will be based on the specific scope of work.</motion.p>
-        </div>
-
-        <div className="grid sm:grid-cols-2 gap-5 mb-10">
-          {ranges.map((r, idx) => (
-            <motion.div
-              key={idx}
-              custom={idx}
-              variants={fadeUp}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-              className="flex items-start gap-5 bg-muted/30 rounded-2xl border border-border p-6 hover:border-accent/30 hover:bg-white hover:shadow-md transition-all duration-300"
-            >
-              <div className="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center shrink-0">
-                <r.icon className="w-6 h-6 text-accent" />
-              </div>
-              <div>
-                <h3 className="font-bold text-primary text-base mb-0.5">{r.label}</h3>
-                <p className="text-accent font-bold text-lg mb-1">{r.range}</p>
-                <p className="text-xs text-muted-foreground">{r.note}</p>
-              </div>
-            </motion.div>
-          ))}
-        </div>
-
-        <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={5} className="bg-primary rounded-2xl p-8 text-center">
-          <p className="text-white/80 text-base mb-4 max-w-xl mx-auto">Every project is different. The best way to get an accurate price is a free estimate — in person, by phone, or by photo.</p>
-          <div className="flex flex-col sm:flex-row gap-3 justify-center">
-            <Link href="/contact" className="inline-flex justify-center items-center gap-2 px-7 py-3.5 rounded-xl font-bold bg-accent text-white hover:-translate-y-0.5 transition-all text-sm">
-              Get My Free Estimate
-            </Link>
-            <a href="sms:+17208852838" className="inline-flex justify-center items-center gap-2 px-7 py-3.5 rounded-xl font-bold border-2 border-white/20 text-white hover:bg-white/10 transition-all text-sm">
-              <MessageSquare className="w-4 h-4" /> Text a Photo First
-            </a>
-          </div>
-        </motion.div>
       </div>
     </section>
   );
@@ -729,147 +389,149 @@ function PricingSection() {
 function ReviewsSection() {
   const reviews = [
     {
-      text: "Ivan did an amazing job repairing our drywall. You can't even tell where the hole was. He was punctual, clean, and extremely professional. Same-day completion — incredible service.",
+      text: "Ivan did an amazing job repairing our drywall. You can't even tell where the hole was. He was punctual, clean, and extremely professional. Same-day completion!",
       author: "Sarah M.",
-      location: "Lehi, UT",
+      location: "Lehi, UT"
     },
     {
-      text: "Fast, clean, and professional. The texture matching was absolutely perfect on our knockdown ceilings. Highly recommend to anyone in Utah County.",
+      text: "Fast, clean, and professional. The texture matching was absolutely perfect on our knockdown ceilings. Highly recommend their services to anyone in Utah County.",
       author: "Mike R.",
-      location: "Provo, UT",
+      location: "Provo, UT"
     },
     {
-      text: "Best drywall contractor I've ever hired. Transparent pricing, immaculate work. Completed the repair and painting all in one visit. Will call again for sure.",
+      text: "Best drywall contractor I've ever hired. Transparent pricing and impeccable work. Completed the repair and painting all in one visit. Will definitely call again.",
       author: "Jennifer L.",
-      location: "Salt Lake City, UT",
-    },
-    {
-      text: "Had water damage on our ceiling after a leak. Ivan came out quickly, repaired everything perfectly, and the texture match was spot on. Couldn't be happier.",
-      author: "David K.",
-      location: "South Jordan, UT",
-    },
-    {
-      text: "Super impressed. We had a large hole from a plumbing repair that three other contractors couldn't match the texture on. Immaculate Drywall nailed it first try.",
-      author: "Amanda P.",
-      location: "Draper, UT",
-    },
-    {
-      text: "Very clean work — he covered everything and left the room spotless. The repair is completely invisible. Fair price, no surprises. Will refer all my neighbors.",
-      author: "Tom W.",
-      location: "American Fork, UT",
-    },
+      location: "Salt Lake City, UT"
+    }
   ];
 
   return (
-    <section className="py-24 bg-muted/30">
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
-        <div className="text-center max-w-2xl mx-auto mb-14">
-          <motion.p variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} className="text-accent font-bold uppercase tracking-widest text-xs mb-3">Testimonials</motion.p>
-          <motion.h2 variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={1} className="font-display text-3xl md:text-4xl lg:text-5xl font-extrabold text-primary mb-5">What Utah Homeowners Say</motion.h2>
-          <motion.p variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={2} className="text-muted-foreground text-lg">Real reviews from homeowners across Utah County and Salt Lake County.</motion.p>
+    <section className="py-24 bg-primary text-primary-foreground relative overflow-hidden">
+      <div className="absolute inset-0 opacity-[0.03] mix-blend-overlay bg-[url('https://pixabay.com/get/g3fdee96f2f305febe71985fcf04b06af131394337ec63daac38652ca50cf9f27785096cf2e10c1a3d1a21e16bb7d867c22a15745a3d45a7d24aadc98320f4c30_1280.jpg')] bg-cover"></div>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="text-center max-w-2xl mx-auto mb-16">
+          <h2 className="text-accent font-bold uppercase tracking-wider text-sm mb-2">Testimonials</h2>
+          <h3 className="font-display text-4xl md:text-5xl font-bold mb-4">What Our Customers Say</h3>
+          <p className="text-white/70 text-lg">Serving homeowners across Utah County and Salt Lake County</p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div className="grid md:grid-cols-3 gap-6">
           {reviews.map((review, idx) => (
-            <motion.div
+            <motion.div 
               key={idx}
-              custom={idx}
-              variants={fadeUp}
-              initial="hidden"
-              whileInView="visible"
+              initial={{ opacity: 0, scale: 0.95 }}
+              whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
-              className="bg-white rounded-2xl border border-border p-7 hover:border-accent/30 hover:shadow-lg transition-all duration-300 flex flex-col"
+              transition={{ delay: idx * 0.1 }}
+              className="bg-white/5 backdrop-blur-sm border border-white/10 p-8 rounded-2xl"
             >
-              <div className="flex gap-1 mb-4">
-                {[1,2,3,4,5].map(s => <Star key={s} className="w-4 h-4 fill-accent text-accent" />)}
+              <div className="flex gap-1 mb-6 text-accent">
+                {[1,2,3,4,5].map(star => <Star key={star} className="w-5 h-5 fill-current" />)}
               </div>
-              <p className="text-foreground/80 text-sm leading-relaxed mb-6 flex-grow">"{review.text}"</p>
-              <div className="flex items-center gap-3 pt-4 border-t border-border/60">
-                <div className="w-9 h-9 rounded-full bg-accent/10 flex items-center justify-center shrink-0">
-                  <span className="text-accent font-bold text-sm">{review.author[0]}</span>
-                </div>
-                <div>
-                  <p className="font-bold text-primary text-sm leading-none">{review.author}</p>
-                  <p className="text-xs text-muted-foreground mt-0.5 flex items-center gap-1"><MapPin className="w-3 h-3" />{review.location}</p>
-                </div>
+              <p className="text-white/90 text-lg leading-relaxed mb-8 italic">"{review.text}"</p>
+              <div>
+                <p className="font-bold text-white">{review.author}</p>
+                <p className="text-sm text-white/50">{review.location}</p>
               </div>
             </motion.div>
           ))}
         </div>
 
-        <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={5} className="mt-12 text-center">
+        <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-6">
           <a
             href="https://www.google.com/search?q=Immaculate+Drywall+Repair+Lehi+Utah+reviews"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-bold bg-primary text-white hover:bg-primary/90 hover:-translate-y-0.5 transition-all shadow-lg text-sm"
+            className="inline-flex items-center gap-2 px-6 py-3 bg-accent text-white font-bold rounded-xl hover:bg-accent/90 transition-colors shadow-lg"
           >
-            <Star className="w-4 h-4 fill-white" /> Leave Us a Google Review
+            <Star className="w-5 h-5 fill-current" /> Leave a Google Review <ExternalLink className="w-4 h-4" />
           </a>
-        </motion.div>
+          <a
+            href="https://www.google.com/search?q=Immaculate+Drywall+Repair+Lehi+Utah+reviews"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 text-white/70 hover:text-white font-medium transition-colors"
+          >
+            See All Reviews <ArrowRight className="w-4 h-4" />
+          </a>
+        </div>
+
+        <div className="mt-10 flex flex-wrap items-center justify-center gap-6 text-sm text-white/50">
+          <span className="flex items-center gap-2"><Shield className="w-4 h-4 text-accent" /> Licensed & Insured</span>
+          <span className="text-white/20">·</span>
+          <span className="flex items-center gap-2"><Clock className="w-4 h-4 text-accent" /> 10+ Years Experience</span>
+          <span className="text-white/20">·</span>
+          <span className="flex items-center gap-2"><Hammer className="w-4 h-4 text-accent" /> 3rd Generation Family Trade</span>
+        </div>
       </div>
     </section>
   );
 }
 
 function AreasWeServeSection() {
-  const cities = [
-    { name: "Lehi", badge: "Home Base" },
-    { name: "American Fork" },
-    { name: "Saratoga Springs" },
-    { name: "Eagle Mountain" },
-    { name: "Pleasant Grove" },
-    { name: "Orem" },
-    { name: "Provo" },
-    { name: "Draper" },
-    { name: "Bluffdale" },
-    { name: "Riverton" },
-    { name: "South Jordan" },
-    { name: "Herriman" },
-    { name: "West Jordan" },
-    { name: "Sandy" },
-    { name: "Salt Lake City" },
+  const utahCountyCities = [
+    { name: "Lehi", label: "Home Base" },
+    { name: "American Fork", label: "Utah County" },
+    { name: "Saratoga Springs", label: "Utah County" },
+    { name: "Eagle Mountain", label: "Utah County" },
+    { name: "Pleasant Grove", label: "Utah County" },
+    { name: "Orem", label: "Utah County" },
+    { name: "Provo", label: "Utah County" },
   ];
 
-  return (
-    <section id="service-areas" className="py-24 bg-white">
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
-        <div className="grid lg:grid-cols-2 gap-14 items-start">
-          <div>
-            <motion.p variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} className="text-accent font-bold uppercase tracking-widest text-xs mb-3">Service Areas</motion.p>
-            <motion.h2 variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={1} className="font-display text-3xl md:text-4xl lg:text-5xl font-extrabold text-primary mb-5">Proudly Serving Homeowners Across Utah County & Salt Lake County</motion.h2>
-            <motion.p variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={2} className="text-muted-foreground text-lg leading-relaxed mb-8">
-              Based in Lehi, we're centrally located to serve homeowners throughout the valley quickly. If you don't see your city below, give us a call — we likely cover your area.
-            </motion.p>
-            <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={3} className="flex flex-col sm:flex-row gap-3">
-              <Link href="/contact" className="inline-flex justify-center items-center gap-2 px-7 py-3.5 rounded-xl font-bold bg-accent text-white shadow-lg shadow-accent/25 hover:-translate-y-0.5 transition-all text-sm">
-                Request an Estimate
-              </Link>
-              <a href="tel:+17208852838" className="inline-flex justify-center items-center gap-2 px-7 py-3.5 rounded-xl font-bold border-2 border-border text-primary hover:border-accent hover:text-accent transition-all text-sm">
-                <Phone className="w-4 h-4" /> Call Now
-              </a>
-            </motion.div>
-          </div>
+  const slCountyCities = [
+    { name: "Draper", label: "Salt Lake County" },
+    { name: "Sandy", label: "Salt Lake County" },
+    { name: "South Jordan", label: "Salt Lake County" },
+    { name: "Riverton", label: "Salt Lake County" },
+    { name: "West Jordan", label: "Salt Lake County" },
+    { name: "Salt Lake City", label: "Salt Lake County" },
+  ];
 
-          <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={2}>
-            <div className="flex flex-wrap gap-3">
-              {cities.map((city, idx) => (
-                <motion.div
-                  key={idx}
-                  custom={idx}
-                  variants={fadeUp}
-                  initial="hidden"
-                  whileInView="visible"
-                  viewport={{ once: true }}
-                >
-                  <span className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-semibold border transition-all ${city.badge ? "bg-accent text-white border-accent" : "bg-muted/50 text-primary border-border hover:border-accent hover:text-accent"}`}>
-                    <MapPin className="w-3.5 h-3.5" /> {city.name}
-                    {city.badge && <span className="text-[10px] font-bold bg-white/20 rounded-full px-1.5 py-0.5 ml-0.5">{city.badge}</span>}
-                  </span>
-                </motion.div>
-              ))}
-            </div>
-          </motion.div>
+  const allCities = [...utahCountyCities, ...slCountyCities];
+
+  return (
+    <section id="service-areas" className="py-24 bg-muted/30 border-y border-border/50">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center max-w-3xl mx-auto mb-16">
+          <h2 className="text-accent font-bold uppercase tracking-wider text-sm mb-2">Service Areas</h2>
+          <h3 className="font-display text-4xl md:text-5xl font-bold text-primary mb-6">Areas We Serve in Utah</h3>
+          <p className="text-muted-foreground text-lg">We provide professional drywall repair and texture matching throughout the greater Salt Lake and Utah Valley areas. Based in Lehi, we're never far from your door.</p>
+        </div>
+
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
+          {allCities.map((city, idx) => (
+            <motion.div
+              key={idx}
+              initial={{ opacity: 0, y: 10 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: idx * 0.03 }}
+              className={`bg-card p-5 rounded-xl border shadow-sm text-center group hover:shadow-md hover:-translate-y-0.5 transition-all ${city.label === "Home Base" ? "border-accent/50 bg-accent/5" : "border-border"}`}
+            >
+              <MapPin className={`w-5 h-5 mx-auto mb-2 ${city.label === "Home Base" ? "text-accent" : "text-muted-foreground"}`} />
+              <p className="font-bold text-primary text-sm">{city.name}</p>
+              <p className="text-xs text-muted-foreground mt-1">{city.label}</p>
+            </motion.div>
+          ))}
+        </div>
+
+        <div className="mt-12 text-center">
+          <p className="text-muted-foreground mb-6">Don't see your city listed? Give us a call — we likely serve your area.</p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Link
+              href="/contact"
+              className="inline-flex justify-center items-center px-8 py-4 rounded-xl font-bold bg-accent text-accent-foreground shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all text-lg"
+            >
+              Request a Fast Quote
+            </Link>
+            <a
+              href="tel:+17208852838"
+              className="inline-flex justify-center items-center px-8 py-4 rounded-xl font-bold border-2 border-primary text-primary hover:bg-primary hover:text-white transition-all text-lg"
+            >
+              <Phone className="w-5 h-5 mr-2" /> Call Now for Drywall Repair
+            </a>
+          </div>
         </div>
       </div>
     </section>
@@ -878,37 +540,36 @@ function AreasWeServeSection() {
 
 function FAQSection() {
   return (
-    <section className="py-24 bg-muted/30">
-      <div className="max-w-3xl mx-auto px-5 sm:px-8 lg:px-10">
-        <div className="text-center mb-14">
-          <motion.p variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} className="text-accent font-bold uppercase tracking-widest text-xs mb-3">FAQ</motion.p>
-          <motion.h2 variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={1} className="font-display text-3xl md:text-4xl font-extrabold text-primary mb-5">Common Questions</motion.h2>
-          <motion.p variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={2} className="text-muted-foreground text-lg">Everything homeowners want to know before booking a drywall repair.</motion.p>
+    <section className="py-24 bg-background">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center max-w-2xl mx-auto mb-16">
+          <h2 className="text-accent font-bold uppercase tracking-wider text-sm mb-2">Common Questions</h2>
+          <h3 className="font-display text-4xl md:text-5xl font-bold text-primary mb-6">Drywall Repair FAQ</h3>
+          <p className="text-muted-foreground text-lg">Answers to common questions about our drywall repair services in Utah County and Salt Lake County.</p>
         </div>
 
-        <Accordion type="single" collapsible className="space-y-2.5">
+        <Accordion type="single" collapsible className="space-y-3">
           {faqData.map((faq, idx) => (
-            <AccordionItem
-              key={idx}
-              value={`faq-${idx}`}
-              className="bg-white border border-border rounded-xl px-6 overflow-hidden hover:border-accent/30 transition-colors"
-            >
-              <AccordionTrigger className="text-base font-semibold text-primary hover:no-underline py-5 text-left">
+            <AccordionItem key={idx} value={`faq-${idx}`} className="bg-card border border-border rounded-xl px-6 overflow-hidden">
+              <AccordionTrigger className="text-base font-semibold text-primary hover:no-underline py-5">
                 {faq.question}
               </AccordionTrigger>
-              <AccordionContent className="text-muted-foreground leading-relaxed text-sm pb-5">
+              <AccordionContent className="text-muted-foreground leading-relaxed text-base pb-5">
                 {faq.answer}
               </AccordionContent>
             </AccordionItem>
           ))}
         </Accordion>
 
-        <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={3} className="mt-10 text-center">
-          <p className="text-muted-foreground text-sm mb-4">Still have questions? We're happy to help.</p>
-          <a href="tel:+17208852838" className="inline-flex items-center gap-2 text-accent font-bold hover:text-primary transition-colors">
-            <Phone className="w-4 h-4" /> Call (720) 885-2838
+        <div className="mt-12 text-center">
+          <p className="text-muted-foreground mb-4">Have another question about drywall repair?</p>
+          <a
+            href="tel:+17208852838"
+            className="inline-flex items-center gap-2 text-accent font-bold text-lg hover:text-primary transition-colors"
+          >
+            <Phone className="w-5 h-5" /> Call (720) 885-2838
           </a>
-        </motion.div>
+        </div>
       </div>
       <FaqSchema faqs={faqData} />
     </section>
@@ -918,37 +579,26 @@ function FAQSection() {
 function CTASection() {
   return (
     <section className="py-24 bg-accent relative overflow-hidden">
-      <div className="absolute top-0 right-0 w-[600px] h-[600px] border-[60px] border-white/8 rounded-full translate-x-1/3 -translate-y-1/3 -z-0" />
-      <div className="absolute bottom-0 left-0 w-[400px] h-[400px] border-[30px] border-white/8 rounded-full -translate-x-1/3 translate-y-1/3 -z-0" />
-
-      <div className="max-w-4xl mx-auto px-5 text-center relative z-10">
-        <motion.p variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} className="text-white/60 font-bold uppercase tracking-widest text-xs mb-4">Get Started Today</motion.p>
-        <motion.h2 variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={1} className="font-display text-3xl md:text-5xl font-extrabold text-white mb-5 leading-tight">
-          Ready to fix those walls?
-        </motion.h2>
-        <motion.p variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={2} className="text-xl text-white/80 mb-10 max-w-xl mx-auto leading-relaxed">
-          Free estimates — in person, by phone, or by photo. Most jobs completed same-day.
-        </motion.p>
-        <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={3} className="flex flex-col sm:flex-row gap-4 justify-center">
-          <Link
-            href="/contact"
-            className="inline-flex justify-center items-center gap-2 px-8 py-4 rounded-xl font-bold bg-white text-accent hover:bg-white/95 shadow-2xl hover:-translate-y-1 transition-all duration-300 text-base"
+      <div className="absolute top-0 right-0 -translate-y-1/2 translate-x-1/3 w-[600px] h-[600px] border-[40px] border-white/10 rounded-full"></div>
+      <div className="absolute bottom-0 left-0 translate-y-1/2 -translate-x-1/3 w-[400px] h-[400px] border-[20px] border-white/10 rounded-full"></div>
+      
+      <div className="max-w-4xl mx-auto px-4 text-center relative z-10">
+        <h2 className="font-display text-4xl md:text-5xl font-bold text-white mb-6">Ready to fix those walls?</h2>
+        <p className="text-xl text-white/90 mb-10 max-w-2xl mx-auto">Get your free, no-obligation estimate today. In-person, over the phone, or send us photos of the damage for a fast quote.</p>
+        <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <Link 
+            href="/contact" 
+            className="inline-flex justify-center items-center px-8 py-4 rounded-xl font-bold bg-white text-accent hover:bg-white/90 shadow-xl hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 text-lg"
           >
-            Get Free Estimate <ArrowRight className="w-4 h-4" />
+            Get a Fast Quote Today
           </Link>
-          <a
-            href="sms:+17208852838"
-            className="inline-flex justify-center items-center gap-2 px-8 py-4 rounded-xl font-bold border-2 border-white/30 text-white hover:bg-white/10 transition-all duration-300 text-base"
+          <a 
+            href="tel:+17208852838" 
+            className="inline-flex justify-center items-center px-8 py-4 rounded-xl font-bold border-2 border-white text-white hover:bg-white/10 transition-all duration-300 text-lg"
           >
-            <MessageSquare className="w-4 h-4" /> Text Us a Photo
+            Call (720) 885-2838
           </a>
-          <a
-            href="tel:+17208852838"
-            className="inline-flex justify-center items-center gap-2 px-8 py-4 rounded-xl font-bold border-2 border-white/30 text-white hover:bg-white/10 transition-all duration-300 text-base"
-          >
-            <Phone className="w-4 h-4" /> Call Now
-          </a>
-        </motion.div>
+        </div>
       </div>
     </section>
   );
@@ -959,18 +609,15 @@ export default function Home() {
     <div className="w-full">
       <SeoHead
         title="Drywall Repair Near Me | Lehi, Utah County & Salt Lake County | Immaculate Drywall Repair"
-        description="Expert drywall repair in Lehi, Utah County & Salt Lake County. Hole repair, ceiling repair, texture matching, interior painting. Same-day service available. Licensed & insured. Free estimates — call or text (720) 885-2838."
+        description="Professional drywall repair in Lehi, Utah County & Salt Lake County. Same-day service, texture matching, ceiling repair, and interior painting. Licensed & insured. Call (720) 885-2838 for a free estimate."
       />
       <LocalBusinessSchema />
       <HeroSection />
       <TrustBar />
-      <CommonProblemsSection />
       <ServicesSection />
       <GallerySection />
-      <QuickQuoteSection />
       <WhyChooseUsSection />
       <ProcessSection />
-      <PricingSection />
       <ReviewsSection />
       <AreasWeServeSection />
       <FAQSection />
