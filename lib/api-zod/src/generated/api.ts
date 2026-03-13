@@ -14,3 +14,34 @@ import * as zod from "zod";
 export const HealthCheckResponse = zod.object({
   status: zod.string(),
 });
+
+/**
+ * Submits a contact form. Requires a valid API key header and is rate-limited.
+ * @summary Submit a contact/estimate request
+ */
+export const submitContactBodyNameMin = 2;
+export const submitContactBodyNameMax = 100;
+
+export const submitContactBodyPhoneMin = 7;
+export const submitContactBodyPhoneMax = 20;
+
+export const submitContactBodyEmailMax = 254;
+
+export const submitContactBodyDescriptionMin = 10;
+export const submitContactBodyDescriptionMax = 2000;
+
+export const SubmitContactBody = zod.object({
+  name: zod
+    .string()
+    .min(submitContactBodyNameMin)
+    .max(submitContactBodyNameMax),
+  phone: zod
+    .string()
+    .min(submitContactBodyPhoneMin)
+    .max(submitContactBodyPhoneMax),
+  email: zod.string().email().max(submitContactBodyEmailMax),
+  description: zod
+    .string()
+    .min(submitContactBodyDescriptionMin)
+    .max(submitContactBodyDescriptionMax),
+});

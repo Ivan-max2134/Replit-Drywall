@@ -3,6 +3,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { useSubmitContact, type ContactFormInput } from "@/hooks/use-contact";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
+// FormLabel is used in form fields; plain <label> is used for non-field elements
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
@@ -182,7 +183,7 @@ export default function Contact() {
                   />
 
                   <div className="space-y-3">
-                    <FormLabel className="text-foreground font-semibold">Attach Photos (Optional)</FormLabel>
+                    <label className="text-sm font-semibold text-foreground">Attach Photos (Optional)</label>
                     <div className="border-2 border-dashed border-border rounded-xl p-8 flex flex-col items-center justify-center text-center bg-muted/30 hover:bg-muted/50 transition-colors cursor-pointer group">
                       <div className="w-12 h-12 bg-primary/5 rounded-full flex items-center justify-center text-primary mb-4 group-hover:scale-110 transition-transform">
                         <UploadCloud className="w-6 h-6" />

@@ -4,6 +4,31 @@
 
 pnpm workspace monorepo using TypeScript. Each package manages its own dependencies.
 
+## Artifacts
+
+- **Immaculate Drywall Repair** (`artifacts/immaculate-drywall`) — Contractor marketing website with React + Vite, TailwindCSS, Framer Motion
+- **API Server** (`artifacts/api-server`) — Express 5 backend serving `/api/*`
+
+## Security Architecture
+
+### API Server
+- **Helmet.js** — Sets CSP, HSTS, X-Frame-Options, X-Content-Type-Options, Referrer-Policy
+- **CORS** — Restricted to same origin in production (REPLIT_DOMAINS); open in development
+- **Global rate limiter** — 100 req / 15 min / IP across all `/api` routes
+- **Contact rate limiter** — 5 req / 15 min / IP on `POST /api/contact`
+- **API Key auth** — `X-Api-Key` header validated via `API_KEY` env var; stored in `VITE_API_KEY` for frontend
+- **Zod validation** — All contact inputs validated server-side with field-level error reporting
+- **Request size limit** — JSON body capped at 50 KB
+
+### Database
+- `contacts` table — stores name, phone, email, description, IP address, timestamp
+- IP address logged for abuse tracking
+
+### Frontend
+- Sends `X-Api-Key` header with every contact form submission
+- Handles 429 (rate limit) and 401 (unauthorized) distinctly with user-friendly messages
+- Client-side Zod validation as first line of defense before API call
+
 ## Stack
 
 - **Monorepo tool**: pnpm workspaces
