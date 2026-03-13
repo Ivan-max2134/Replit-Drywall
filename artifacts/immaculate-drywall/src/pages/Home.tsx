@@ -464,8 +464,9 @@ function QuickQuoteSection() {
             ) : (
               <form onSubmit={handleSubmit(onSubmit)} className="bg-white rounded-2xl border border-border shadow-xl p-8 space-y-5">
                 <div>
-                  <label className="block text-sm font-semibold text-primary mb-1.5">Your Name *</label>
+                  <label htmlFor="qq-name" className="block text-sm font-semibold text-primary mb-1.5">Your Name *</label>
                   <input
+                    id="qq-name"
                     {...register("name")}
                     placeholder="John Smith"
                     className="w-full px-4 py-3 rounded-xl border border-border bg-muted/30 text-sm focus:outline-none focus:ring-2 focus:ring-accent/40 focus:border-accent transition-all"
@@ -474,8 +475,9 @@ function QuickQuoteSection() {
                 </div>
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-sm font-semibold text-primary mb-1.5">Phone *</label>
+                    <label htmlFor="qq-phone" className="block text-sm font-semibold text-primary mb-1.5">Phone *</label>
                     <input
+                      id="qq-phone"
                       {...register("phone")}
                       placeholder="(801) 555-0100"
                       type="tel"
@@ -484,8 +486,9 @@ function QuickQuoteSection() {
                     {errors.phone && <p className="text-red-500 text-xs mt-1">{errors.phone.message}</p>}
                   </div>
                   <div>
-                    <label className="block text-sm font-semibold text-primary mb-1.5">Email *</label>
+                    <label htmlFor="qq-email" className="block text-sm font-semibold text-primary mb-1.5">Email *</label>
                     <input
+                      id="qq-email"
                       {...register("email")}
                       placeholder="you@email.com"
                       type="email"
@@ -495,8 +498,9 @@ function QuickQuoteSection() {
                   </div>
                 </div>
                 <div>
-                  <label className="block text-sm font-semibold text-primary mb-1.5">Describe the Damage *</label>
+                  <label htmlFor="qq-description" className="block text-sm font-semibold text-primary mb-1.5">Describe the Damage *</label>
                   <textarea
+                    id="qq-description"
                     {...register("description")}
                     placeholder="E.g. 6-inch hole in living room wall, ceiling water stain from old leak, texture mismatch after renovation..."
                     rows={4}
