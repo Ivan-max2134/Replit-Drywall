@@ -117,7 +117,7 @@ export default function About() {
               {
                 icon: CheckCircle2,
                 title: "Honest, Transparent Pricing",
-                desc: "Most jobs are priced per project with no hidden fees. $150 minimum service call. Time & materials pricing available on request."
+                desc: "Most jobs are priced per project with no hidden fees. $100 minimum service call. Time & materials pricing available on request."
               }
             ].map((item, idx) => (
               <motion.div

@@ -1,4 +1,4 @@
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { useSubmitContact } from "@/hooks/use-contact";
@@ -48,16 +48,43 @@ const timelines = [
   "Flexible / No Rush",
 ];
 
+const referralSources = [
+  "Google Search",
+  "Google Maps",
+  "Referral",
+  "Yard Sign / Truck",
+  "Facebook / Instagram",
+  "Other",
+];
+
 const contactSchema = z.object({
   name: z.string().min(2, "Please enter your name"),
   phone: z.string().min(10, "Please enter a valid phone number"),
   email: z.string().email("Please enter a valid email address"),
   address: z.string().optional(),
-  city: z.string().optional(),
-  repairType: z.string().optional(),
+  city: z.string().min(1, "Please select a city"),
+  cityOther: z.string().optional(),
+  repairType: z.string().min(1, "Please select a type of repair"),
+  repairTypeOther: z.string().optional(),
   contactMethod: z.string().optional(),
   timeline: z.string().optional(),
+  referralSource: z.string().optional(),
   description: z.string().min(10, "Please provide more details about your project"),
+}).superRefine((data, ctx) => {
+  if (data.city === "Other" && (!data.cityOther || data.cityOther.trim().length === 0)) {
+    ctx.addIssue({
+      code: z.ZodIssueCode.custom,
+      message: "Please enter your city",
+      path: ["cityOther"],
+    });
+  }
+  if (data.repairType === "Other" && (!data.repairTypeOther || data.repairTypeOther.trim().length === 0)) {
+    ctx.addIssue({
+      code: z.ZodIssueCode.custom,
+      message: "Please describe the repair needed",
+      path: ["repairTypeOther"],
+    });
+  }
 });
 
 type ContactFormValues = z.infer<typeof contactSchema>;
@@ -66,10 +93,17 @@ function serializeToDescription(data: ContactFormValues): string {
   const parts: string[] = [];
 
   if (data.address) parts.push(`Address: ${data.address}`);
-  if (data.city) parts.push(`City: ${data.city}`);
-  if (data.repairType) parts.push(`Repair Type: ${data.repairType}`);
+  if (data.city) {
+    const cityValue = data.city === "Other" && data.cityOther ? data.cityOther : data.city;
+    parts.push(`City: ${cityValue}`);
+  }
+  if (data.repairType) {
+    const repairValue = data.repairType === "Other" && data.repairTypeOther ? data.repairTypeOther : data.repairType;
+    parts.push(`Repair Type: ${repairValue}`);
+  }
   if (data.contactMethod) parts.push(`Preferred Contact: ${data.contactMethod}`);
   if (data.timeline) parts.push(`Timeline: ${data.timeline}`);
+  if (data.referralSource) parts.push(`Found Us Via: ${data.referralSource}`);
 
   if (parts.length > 0) {
     return `${parts.join(" | ")}\n\n${data.description}`;
@@ -86,12 +120,18 @@ export default function Contact() {
       email: "",
       address: "",
       city: "",
+      cityOther: "",
       repairType: "",
+      repairTypeOther: "",
       contactMethod: "Phone Call",
       timeline: "",
+      referralSource: "",
       description: ""
     }
   });
+
+  const cityValue = useWatch({ control: form.control, name: "city" });
+  const repairTypeValue = useWatch({ control: form.control, name: "repairType" });
 
   const mutation = useSubmitContact();
 
@@ -118,7 +158,6 @@ export default function Contact() {
         description="Request a free drywall repair estimate in Utah County and Salt Lake County. Same-day service available. Call (720) 885-2838 or fill out our quick quote form."
       />
 
-      {/* Page Header */}
       <div className="bg-primary py-16 md:py-24 border-b border-border/50 relative overflow-hidden">
         <div className="absolute inset-0 opacity-[0.03] mix-blend-overlay bg-[url('https://pixabay.com/get/g62ee173caa7fcde5644aa14a246cee81ac547abbd77a2c285e9b0c94cd4bc466a801f8484ebb4ee96247357873eb688bce90953164dddac9ae411dd79625c9d3_1280.jpg')] bg-cover"></div>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
@@ -132,7 +171,6 @@ export default function Contact() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 md:mt-16">
         <div className="grid lg:grid-cols-3 gap-12">
           
-          {/* Contact Information */}
           <motion.div 
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
@@ -182,7 +220,7 @@ export default function Contact() {
                 <div className="flex items-start gap-3">
                   <CircleDollarSign className="w-5 h-5 text-accent shrink-0 mt-0.5" />
                   <div>
-                    <p className="font-semibold text-foreground">$150 Minimum Service Call</p>
+                    <p className="font-semibold text-foreground">$100 Minimum Service Call</p>
                     <p className="text-sm text-muted-foreground">Most jobs priced per project</p>
                   </div>
                 </div>
@@ -219,7 +257,6 @@ export default function Contact() {
             </div>
           </motion.div>
 
-          {/* Contact Form */}
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -228,7 +265,7 @@ export default function Contact() {
           >
             <div className="bg-card border border-border p-8 md:p-10 rounded-2xl shadow-sm">
               <h2 className="font-display text-3xl font-bold text-primary mb-2">Request a Fast Quote — Same-Day Service Available</h2>
-              <p className="text-muted-foreground mb-8">Fill out the form below and we'll get back to you within 24 hours. Same-day service available for many repairs.</p>
+              <p className="text-muted-foreground mb-8">Fill out the form below and we'll get back to you quickly. Same-day service available for many repairs.</p>
 
               <Form {...form}>
                 <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
@@ -289,53 +326,85 @@ export default function Contact() {
                         </FormItem>
                       )}
                     />
-                    <FormField
-                      control={form.control}
-                      name="city"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel className="text-foreground font-semibold">City</FormLabel>
-                          <Select onValueChange={field.onChange} value={field.value}>
-                            <FormControl>
-                              <SelectTrigger className="h-12 bg-muted/50 border-border">
-                                <SelectValue placeholder="Select your city" />
-                              </SelectTrigger>
-                            </FormControl>
-                            <SelectContent>
-                              {serviceAreas.map((city) => (
-                                <SelectItem key={city} value={city}>{city}</SelectItem>
-                              ))}
-                            </SelectContent>
-                          </Select>
-                          <FormMessage />
-                        </FormItem>
+                    <div className="space-y-3">
+                      <FormField
+                        control={form.control}
+                        name="city"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel className="text-foreground font-semibold">City *</FormLabel>
+                            <Select onValueChange={field.onChange} value={field.value}>
+                              <FormControl>
+                                <SelectTrigger className="h-12 bg-muted/50 border-border">
+                                  <SelectValue placeholder="Select your city" />
+                                </SelectTrigger>
+                              </FormControl>
+                              <SelectContent>
+                                {serviceAreas.map((city) => (
+                                  <SelectItem key={city} value={city}>{city}</SelectItem>
+                                ))}
+                              </SelectContent>
+                            </Select>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                      {cityValue === "Other" && (
+                        <FormField
+                          control={form.control}
+                          name="cityOther"
+                          render={({ field }) => (
+                            <FormItem>
+                              <FormControl>
+                                <Input placeholder="Enter your city" className="h-12 bg-muted/50 border-border" {...field} />
+                              </FormControl>
+                              <FormMessage />
+                            </FormItem>
+                          )}
+                        />
                       )}
-                    />
+                    </div>
                   </div>
 
                   <div className="grid md:grid-cols-2 gap-6">
-                    <FormField
-                      control={form.control}
-                      name="repairType"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel className="text-foreground font-semibold">Type of Repair</FormLabel>
-                          <Select onValueChange={field.onChange} value={field.value}>
-                            <FormControl>
-                              <SelectTrigger className="h-12 bg-muted/50 border-border">
-                                <SelectValue placeholder="What do you need?" />
-                              </SelectTrigger>
-                            </FormControl>
-                            <SelectContent>
-                              {repairTypes.map((type) => (
-                                <SelectItem key={type} value={type}>{type}</SelectItem>
-                              ))}
-                            </SelectContent>
-                          </Select>
-                          <FormMessage />
-                        </FormItem>
+                    <div className="space-y-3">
+                      <FormField
+                        control={form.control}
+                        name="repairType"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel className="text-foreground font-semibold">Type of Repair *</FormLabel>
+                            <Select onValueChange={field.onChange} value={field.value}>
+                              <FormControl>
+                                <SelectTrigger className="h-12 bg-muted/50 border-border">
+                                  <SelectValue placeholder="What do you need?" />
+                                </SelectTrigger>
+                              </FormControl>
+                              <SelectContent>
+                                {repairTypes.map((type) => (
+                                  <SelectItem key={type} value={type}>{type}</SelectItem>
+                                ))}
+                              </SelectContent>
+                            </Select>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                      {repairTypeValue === "Other" && (
+                        <FormField
+                          control={form.control}
+                          name="repairTypeOther"
+                          render={({ field }) => (
+                            <FormItem>
+                              <FormControl>
+                                <Input placeholder="Describe the repair needed" className="h-12 bg-muted/50 border-border" {...field} />
+                              </FormControl>
+                              <FormMessage />
+                            </FormItem>
+                          )}
+                        />
                       )}
-                    />
+                    </div>
                     <FormField
                       control={form.control}
                       name="timeline"
@@ -387,6 +456,29 @@ export default function Contact() {
 
                   <FormField
                     control={form.control}
+                    name="referralSource"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="text-foreground font-semibold">How Did You Hear About Us?</FormLabel>
+                        <Select onValueChange={field.onChange} value={field.value}>
+                          <FormControl>
+                            <SelectTrigger className="h-12 bg-muted/50 border-border">
+                              <SelectValue placeholder="Select an option" />
+                            </SelectTrigger>
+                          </FormControl>
+                          <SelectContent>
+                            {referralSources.map((source) => (
+                              <SelectItem key={source} value={source}>{source}</SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+
+                  <FormField
+                    control={form.control}
                     name="description"
                     render={({ field }) => (
                       <FormItem>
@@ -422,10 +514,13 @@ export default function Contact() {
                     {mutation.isPending ? (
                       <><Loader2 className="mr-2 h-5 w-5 animate-spin" /> Sending Request...</>
                     ) : (
-                      <>Send Request <ArrowRight className="ml-2 w-5 h-5" /></>
+                      <>Get Free Estimate <ArrowRight className="ml-2 w-5 h-5" /></>
                     )}
                   </Button>
-                  <p className="text-center text-xs text-muted-foreground mt-4">
+                  <p className="text-center text-xs text-muted-foreground mt-2">
+                    We typically respond within 2 hours during business hours.
+                  </p>
+                  <p className="text-center text-xs text-muted-foreground">
                     Your information is secure and will never be shared with third parties.
                   </p>
                 </form>

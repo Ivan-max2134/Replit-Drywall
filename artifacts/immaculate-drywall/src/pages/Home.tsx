@@ -9,7 +9,7 @@ import { LocalBusinessSchema, FaqSchema } from "@/components/LocalBusinessSchema
 const faqData = [
   {
     question: "How much does drywall repair cost in Utah?",
-    answer: "Our minimum service call is $150, and most jobs are priced per project based on the scope of the repair. We provide free estimates — in person, by phone, or by photo — so you know exactly what to expect before we start. Time & materials pricing is also available on request for certain projects."
+    answer: "Our minimum service call is $100, and most jobs are priced per project based on the scope of the repair. We provide free estimates — in person, by phone, or by photo — so you know exactly what to expect before we start. Time & materials pricing is also available on request for certain projects."
   },
   {
     question: "Can drywall repair be done the same day?",
@@ -291,7 +291,7 @@ function WhyChooseUsSection() {
     { title: "Same-Day Service", desc: "Most drywall repair companies require multiple visits. We specialize in same-day repair and paint completion." },
     { title: "Generational Expertise", desc: "Drywall is a family trade passed down through three generations — grandfather to father to Ivan." },
     { title: "Dustless Sanding Techniques", desc: "Advanced repair techniques minimize or eliminate sanding dust — using dustless sanders and tenting off work areas when needed to keep your home clean." },
-    { title: "Honest Pricing", desc: "Transparent per-project quotes with no hidden fees. $150 minimum service call." }
+    { title: "Honest Pricing", desc: "Transparent per-project quotes with no hidden fees. $100 minimum service call." }
   ];
 
   return (
