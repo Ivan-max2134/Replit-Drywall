@@ -122,7 +122,7 @@ export default function Contact() {
       <div className="bg-primary py-16 md:py-24 border-b border-border/50 relative overflow-hidden">
         <div className="absolute inset-0 opacity-[0.03] mix-blend-overlay bg-[url('https://pixabay.com/get/g62ee173caa7fcde5644aa14a246cee81ac547abbd77a2c285e9b0c94cd4bc466a801f8484ebb4ee96247357873eb688bce90953164dddac9ae411dd79625c9d3_1280.jpg')] bg-cover"></div>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-          <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-extrabold text-white mb-6 tracking-tight">Get a Free Drywall Repair Estimate</h1>
+          <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-extrabold text-white mb-6 tracking-tight">Get a Free Drywall Repair Estimate in Utah County</h1>
           <p className="text-lg md:text-xl text-white/80 max-w-2xl mx-auto">
             Request a fast quote for your drywall repair project. Same-day service available throughout Utah County and Salt Lake County.
           </p>
@@ -227,7 +227,7 @@ export default function Contact() {
             className="lg:col-span-2"
           >
             <div className="bg-card border border-border p-8 md:p-10 rounded-2xl shadow-sm">
-              <h2 className="font-display text-3xl font-bold text-primary mb-2">Request a Fast Quote</h2>
+              <h2 className="font-display text-3xl font-bold text-primary mb-2">Request a Fast Quote — Same-Day Service Available</h2>
               <p className="text-muted-foreground mb-8">Fill out the form below and we'll get back to you within 24 hours. Same-day service available for many repairs.</p>
 
               <Form {...form}>
