@@ -115,7 +115,7 @@ function HeroSection() {
 function TrustBar() {
   const items = [
     { icon: Shield, text: "Licensed & Insured" },
-    { icon: Clock, text: "Same-Day Service" },
+    { icon: Clock, text: "Same Day Completion" },
     { icon: Sparkles, text: "Clean Job Sites" },
     { icon: CircleDollarSign, text: "Honest Pricing" },
   ];
