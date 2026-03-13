@@ -1,0 +1,262 @@
+Build a modern, high-converting contractor website for a company called **Immaculate Drywall Repair**.
+
+This website must feel extremely clean, professional, and trustworthy. The brand identity should communicate **precision craftsmanship, clean work, and reliable service**.
+
+The design style should feel similar to Apple-level minimalism combined with professional contractor websites.
+
+Do NOT make the design cluttered. It should be spacious, modern, and easy to navigate.
+
+---
+
+### Brand Identity
+
+Company Name:
+Immaculate Drywall Repair
+
+Tagline:
+Flawless Walls. Done Right.
+
+Primary Brand Colors:
+Deep Navy: #0B1F3A
+White: #FFFFFF
+
+Secondary Colors:
+Platinum Gray: #C9CED6
+Slate Gray: #3E4C59
+
+Accent Color for buttons:
+Construction Blue: #1E6FD9
+
+Fonts:
+Headlines: Montserrat
+Body Text: Inter
+
+The entire design should feel clean, modern, and premium.
+
+---
+
+### Website Pages to Build
+
+Home
+Services
+Gallery
+About
+Contact
+
+---
+
+### Homepage Layout
+
+The homepage should include the following sections in this order.
+
+---
+
+Hero Section
+
+Large headline:
+
+IMMACULATE DRYWALL REPAIR
+
+Subheadline:
+
+Flawless Walls. Done Right.
+
+Description text:
+
+Professional drywall repair, hole patching, ceiling repair, and texture matching. We make damaged walls look brand new again.
+
+Include two large call-to-action buttons:
+
+Get Free Estimate
+Call Now
+
+On the right side include a **before and after drywall repair image slider**.
+
+---
+
+Trust Bar
+
+Directly below the hero section include a horizontal trust bar with icons.
+
+Items:
+
+Professional Drywall Repair
+Clean Job Sites
+Honest Pricing
+Licensed & Insured
+
+---
+
+Services Section
+
+Create service cards for:
+
+Drywall Hole Repair
+Water Damage Repair
+Texture Matching
+Ceiling Repair
+
+Each card should include:
+
+icon
+title
+short description
+learn more button
+
+---
+
+Before & After Gallery
+
+Create a gallery section showing drywall repair transformations.
+
+Display images in a grid layout.
+
+Each pair should show:
+
+Before repair
+After repair
+
+This is important for building trust with homeowners.
+
+---
+
+Why Choose Us Section
+
+Create four columns with icons.
+
+Precision Craftsmanship
+Clean Work
+Honest Pricing
+Professional Service
+
+Short explanations under each.
+
+---
+
+Our Process Section
+
+Show a simple 4-step process.
+
+1 — Request Estimate
+2 — On-Site Evaluation
+3 — Professional Repair
+4 — Perfect Finish
+
+Use clean icons and minimal design.
+
+---
+
+Customer Reviews
+
+Add testimonial cards with star ratings.
+
+Example:
+
+★★★★★
+"Ivan did an amazing job repairing our drywall. You can't even tell where the hole was."
+
+Make the section visually trustworthy.
+
+---
+
+Call to Action Section
+
+Large section encouraging users to request service.
+
+Headline:
+
+Need Drywall Repair?
+
+Subtext:
+
+Get a free estimate today.
+
+Buttons:
+
+Request Estimate
+Call Now
+
+Background color should be navy.
+
+---
+
+Footer
+
+Footer should include:
+
+Company name
+Phone number placeholder
+Service areas placeholder
+Quick navigation links
+Social media icons
+
+Background color navy with white text.
+
+---
+
+### Additional Features
+
+Make the site responsive for mobile.
+
+Add a sticky navigation bar.
+
+Include smooth scrolling.
+
+Add subtle hover effects on buttons and service cards.
+
+Include a contact form with:
+
+Name
+Phone
+Email
+Project Description
+Upload Photo option
+
+Photo uploads are important because customers often want to show drywall damage.
+
+---
+
+### SEO Optimization
+
+Optimize the website for keywords such as:
+
+drywall repair
+drywall repair near me
+hole in wall repair
+ceiling drywall repair
+texture matching drywall
+
+Use these naturally in headings and content.
+
+---
+
+### Image Style
+
+Images should be:
+
+bright
+clean
+well-lit
+focused on drywall repair
+
+Avoid messy construction photos.
+
+The brand should visually communicate **clean, flawless walls**.
+
+---
+
+### Technical Requirements
+
+Use modern web standards.
+
+Recommended stack:
+
+Next.js or React
+TailwindCSS for styling
+Framer Motion for subtle animations
+
+Ensure fast loading and clean code structure.
+
+---
+
+The final result should look like a **professional contractor website capable of converting visitors into leads**.

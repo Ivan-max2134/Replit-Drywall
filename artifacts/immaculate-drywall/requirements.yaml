@@ -1,0 +1,36 @@
+packages:
+  "framer-motion": "For premium smooth reveal animations and scroll interactions"
+  "react-hook-form": "For form state management in the contact page"
+  "@hookform/resolvers": "For Zod validation integration with the contact form"
+  "clsx": "For merging Tailwind utility classes conditionally"
+  "tailwind-merge": "For resolving Tailwind class conflicts"
+
+images:
+  - path: "artifacts/immaculate-drywall/public/images/hero-before.png"
+    description: "A close-up of a damaged residential interior drywall with a large unpatched jagged hole, exposing the dark wall cavity, raw construction context, highly realistic"
+    aspect_ratio: "16:9"
+  - path: "artifacts/immaculate-drywall/public/images/hero-after.png"
+    description: "The exact same interior wall but perfectly repaired, smooth surface, seamlessly painted clean white, flawless modern home interior, highly realistic"
+    aspect_ratio: "16:9"
+  - path: "artifacts/immaculate-drywall/public/images/gallery-1-before.png"
+    description: "A residential ceiling with severe brown water damage stains and peeling paint, realistic damage"
+    aspect_ratio: "4:3"
+  - path: "artifacts/immaculate-drywall/public/images/gallery-1-after.png"
+    description: "A pristine, freshly painted white residential ceiling, perfectly smooth with no stains, realistic"
+    aspect_ratio: "4:3"
+  - path: "artifacts/immaculate-drywall/public/images/gallery-2-before.png"
+    description: "A large jagged crack running down a painted living room wall, showing structural settling damage"
+    aspect_ratio: "4:3"
+  - path: "artifacts/immaculate-drywall/public/images/gallery-2-after.png"
+    description: "The same living room wall seamlessly repaired, no cracks visible, perfectly smooth and painted"
+    aspect_ratio: "4:3"
+  - path: "artifacts/immaculate-drywall/public/images/gallery-3-before.png"
+    description: "A section of wall where textured drywall has been scraped off or damaged, revealing uneven gray layers beneath"
+    aspect_ratio: "4:3"
+  - path: "artifacts/immaculate-drywall/public/images/gallery-3-after.png"
+    description: "The same wall section with perfectly matched orange peel texture, painted clean white, flawless repair"
+    aspect_ratio: "4:3"
+
+notes:
+  - Frontend-only site. Implemented simulated API latency for the contact form using React Query.
+  - Using a custom BeforeAfterSlider component built entirely with React state and standard HTML elements to ensure mobile touch support.

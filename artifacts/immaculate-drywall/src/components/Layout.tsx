@@ -1,0 +1,186 @@
+import { Link, useLocation } from "wouter";
+import { Phone, Mail, MapPin, Instagram, Facebook, Menu, X } from "lucide-react";
+import { useState, useEffect } from "react";
+
+const NavAnchor = ({ href, children, onClick }: { href: string, children: React.ReactNode, onClick?: () => void }) => {
+  const [location] = useLocation();
+  
+  return (
+    <a 
+      href={href} 
+      className="text-sm font-semibold text-foreground/80 hover:text-accent transition-colors"
+      onClick={(e) => {
+        if (location === '/' && href.startsWith('/#')) {
+          e.preventDefault();
+          const id = href.substring(2);
+          document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        if (onClick) onClick();
+      }}
+    >
+      {children}
+    </a>
+  );
+};
+
+export function Layout({ children }: { children: React.ReactNode }) {
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 20);
+    };
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  return (
+    <div className="min-h-screen flex flex-col font-sans">
+      {/* Top Utility Bar */}
+      <div className="bg-primary text-primary-foreground py-2.5 px-4 text-xs font-medium hidden md:block">
+        <div className="max-w-7xl mx-auto flex justify-between items-center">
+          <div className="flex gap-8">
+            <a href="tel:+15551234567" className="flex items-center gap-2 hover:text-accent-foreground/80 transition-colors">
+              <Phone className="w-3.5 h-3.5"/> (555) 123-4567
+            </a>
+            <a href="mailto:hello@immaculatedrywall.com" className="flex items-center gap-2 hover:text-accent-foreground/80 transition-colors">
+              <Mail className="w-3.5 h-3.5"/> hello@immaculatedrywall.com
+            </a>
+          </div>
+          <div className="flex items-center gap-2">
+            <MapPin className="w-3.5 h-3.5"/> Serving Los Angeles & Orange County
+          </div>
+        </div>
+      </div>
+      
+      {/* Main Navbar */}
+      <nav className={`sticky top-0 z-50 transition-all duration-300 ${isScrolled ? 'bg-background/95 backdrop-blur-lg shadow-md py-3' : 'bg-background py-5 border-b border-border/50'}`}>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+          <Link href="/" className="flex flex-col">
+            <span className="font-display font-extrabold text-xl md:text-2xl text-primary tracking-tight leading-none">
+              IMMACULATE
+            </span>
+            <span className="text-[0.65rem] md:text-xs font-bold text-accent tracking-[0.2em] uppercase mt-0.5">
+              Drywall Repair
+            </span>
+          </Link>
+
+          {/* Desktop Navigation */}
+          <div className="hidden md:flex items-center space-x-8">
+            <NavAnchor href="/#services">Services</NavAnchor>
+            <NavAnchor href="/#gallery">Gallery</NavAnchor>
+            <NavAnchor href="/#about">About Us</NavAnchor>
+            <Link href="/contact" className="text-sm font-semibold text-foreground/80 hover:text-accent transition-colors">
+              Contact
+            </Link>
+            <Link 
+              href="/contact" 
+              className="px-6 py-2.5 bg-accent text-accent-foreground font-bold rounded-lg shadow-lg shadow-accent/20 hover:shadow-xl hover:shadow-accent/30 hover:-translate-y-0.5 transition-all"
+            >
+              Get Free Estimate
+            </Link>
+          </div>
+
+          {/* Mobile Menu Toggle */}
+          <button 
+            className="md:hidden p-2 text-foreground"
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+          >
+            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          </button>
+        </div>
+
+        {/* Mobile Navigation Dropdown */}
+        {mobileMenuOpen && (
+          <div className="absolute top-full left-0 right-0 bg-background border-b border-border shadow-xl p-6 flex flex-col gap-6 md:hidden animate-in slide-in-from-top-2">
+            <NavAnchor href="/#services" onClick={() => setMobileMenuOpen(false)}>Services</NavAnchor>
+            <NavAnchor href="/#gallery" onClick={() => setMobileMenuOpen(false)}>Gallery</NavAnchor>
+            <NavAnchor href="/#about" onClick={() => setMobileMenuOpen(false)}>About Us</NavAnchor>
+            <Link href="/contact" onClick={() => setMobileMenuOpen(false)} className="text-sm font-semibold text-foreground/80">
+              Contact
+            </Link>
+            <div className="h-px bg-border my-2"></div>
+            <Link 
+              href="/contact" 
+              onClick={() => setMobileMenuOpen(false)}
+              className="px-6 py-3 bg-accent text-accent-foreground text-center font-bold rounded-lg shadow-md"
+            >
+              Get Free Estimate
+            </Link>
+          </div>
+        )}
+      </nav>
+
+      {/* Main Content */}
+      <main className="flex-1 flex flex-col">
+        {children}
+      </main>
+
+      {/* Footer */}
+      <footer className="bg-primary text-primary-foreground pt-16 pb-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+            <div className="col-span-1 md:col-span-2">
+              <Link href="/" className="flex flex-col mb-6 inline-block">
+                <span className="font-display font-extrabold text-2xl text-white tracking-tight leading-none">
+                  IMMACULATE
+                </span>
+                <span className="text-xs font-bold text-accent tracking-[0.2em] uppercase mt-1">
+                  Drywall Repair
+                </span>
+              </Link>
+              <p className="text-white/70 max-w-sm mb-6 leading-relaxed">
+                Flawless Walls. Done Right. Professional drywall repair, hole patching, ceiling repair, and texture matching. We make damaged walls look brand new again.
+              </p>
+              <div className="flex gap-4">
+                <a href="#" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-accent transition-colors">
+                  <Instagram className="w-5 h-5 text-white" />
+                </a>
+                <a href="#" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-accent transition-colors">
+                  <Facebook className="w-5 h-5 text-white" />
+                </a>
+              </div>
+            </div>
+            
+            <div>
+              <h3 className="font-display font-bold text-lg mb-6">Quick Links</h3>
+              <ul className="space-y-4 text-white/80">
+                <li><NavAnchor href="/#services">Our Services</NavAnchor></li>
+                <li><NavAnchor href="/#gallery">Before & After Gallery</NavAnchor></li>
+                <li><NavAnchor href="/#about">Why Choose Us</NavAnchor></li>
+                <li><Link href="/contact" className="hover:text-white transition-colors">Request an Estimate</Link></li>
+              </ul>
+            </div>
+            
+            <div>
+              <h3 className="font-display font-bold text-lg mb-6">Contact Info</h3>
+              <ul className="space-y-4 text-white/80">
+                <li className="flex items-start gap-3">
+                  <Phone className="w-5 h-5 text-accent shrink-0 mt-0.5" />
+                  <span>(555) 123-4567<br/>Mon-Sat: 8am - 6pm</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <Mail className="w-5 h-5 text-accent shrink-0 mt-0.5" />
+                  <span>hello@immaculatedrywall.com</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <MapPin className="w-5 h-5 text-accent shrink-0 mt-0.5" />
+                  <span>Serving Los Angeles,<br/>Orange County, and<br/>San Fernando Valley</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+          
+          <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-white/50">
+            <p>&copy; {new Date().getFullYear()} Immaculate Drywall Repair. All rights reserved.</p>
+            <div className="flex gap-6 mt-4 md:mt-0">
+              <a href="#" className="hover:text-white transition-colors">Privacy Policy</a>
+              <a href="#" className="hover:text-white transition-colors">Terms of Service</a>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
