@@ -290,7 +290,7 @@ function WhyChooseUsSection() {
   const reasons = [
     { title: "Same-Day Service", desc: "Most drywall repair companies require multiple visits. We specialize in same-day repair and paint completion." },
     { title: "Generational Expertise", desc: "Drywall is a family trade passed down through three generations — grandfather to father to Ivan." },
-    { title: "Seamless Results", desc: "Advanced sanding techniques and professional repair systems make patches blend invisibly with existing walls." },
+    { title: "Dustless Sanding Techniques", desc: "Advanced repair techniques minimize or eliminate sanding dust — using dustless sanders and tenting off work areas when needed to keep your home clean." },
     { title: "Honest Pricing", desc: "Transparent per-project quotes with no hidden fees. $150 minimum service call." }
   ];
 
