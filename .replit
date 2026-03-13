@@ -10,6 +10,9 @@ id = "artifacts/mockup-sandbox"
 router = "application"
 deploymentTarget = "autoscale"
 
+[deployment.build]
+args = ["sh", "-c", "pnpm install --frozen-lockfile && pnpm run build"]
+
 [deployment.postBuild]
 args = ["sh", "-c", "CI=true pnpm prune --prod && pnpm store prune"]
 
