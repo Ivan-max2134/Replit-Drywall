@@ -1,12 +1,11 @@
 import { motion } from "framer-motion";
 import { Link } from "wouter";
-import { Shield, Hammer, Sparkles, CircleDollarSign, SquareDashed, Droplets, Grid3X3, Maximize, CheckCircle2, Star, ArrowRight } from "lucide-react";
+import { Shield, Hammer, Sparkles, CircleDollarSign, SquareDashed, Droplets, Grid3X3, Maximize, CheckCircle2, Star, ArrowRight, Clock, Paintbrush, Wrench } from "lucide-react";
 import { BeforeAfterSlider } from "@/components/ui/BeforeAfterSlider";
 
 function HeroSection() {
   return (
     <section className="relative pt-12 pb-20 md:pt-20 md:pb-32 overflow-hidden">
-      {/* Background Decorative Blob */}
       <div className="absolute top-0 right-0 -translate-y-1/4 translate-x-1/4 w-[800px] h-[800px] bg-accent/5 rounded-full blur-[100px] -z-10"></div>
       
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -18,14 +17,14 @@ function HeroSection() {
             className="max-w-2xl"
           >
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-accent/10 text-accent font-semibold text-sm mb-6 border border-accent/20">
-              <Sparkles className="w-4 h-4" /> Top-Rated Drywall Experts
+              <Sparkles className="w-4 h-4" /> Utah's Drywall Repair Specialists
             </div>
             <h1 className="font-display tracking-tight text-5xl md:text-6xl lg:text-7xl font-extrabold text-primary leading-[1.1] mb-6">
               IMMACULATE <br />
               <span className="text-accent">DRYWALL REPAIR</span>
             </h1>
             <p className="text-lg md:text-xl text-muted-foreground leading-relaxed mb-8">
-              Flawless Walls. Done Right. Professional drywall repair, hole patching, ceiling repair, and texture matching. We make damaged walls look brand new again.
+              Flawless Walls. Done Right. Professional drywall repair, texture matching, and interior painting across Utah County and Salt Lake County. Same-day service available.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
               <Link 
@@ -35,10 +34,10 @@ function HeroSection() {
                 Get Free Estimate
               </Link>
               <a 
-                href="tel:+15551234567" 
+                href="tel:+17208852838" 
                 className="inline-flex justify-center items-center px-8 py-4 rounded-xl font-bold bg-white border-2 border-border text-primary hover:border-primary hover:bg-muted/50 transition-all duration-200 text-lg"
               >
-                Call Now
+                Call (720) 885-2838
               </a>
             </div>
             
@@ -50,7 +49,7 @@ function HeroSection() {
                   </div>
                 ))}
               </div>
-              <p>Trusted by 500+ homeowners</p>
+              <p>Trusted by Utah homeowners</p>
             </div>
           </motion.div>
           
@@ -60,7 +59,6 @@ function HeroSection() {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="w-full relative"
           >
-            {/* Soft backdrop shadow behind slider */}
             <div className="absolute inset-0 bg-primary/5 rounded-3xl blur-2xl transform translate-y-4 translate-x-4"></div>
             <BeforeAfterSlider 
               before={`${import.meta.env.BASE_URL}images/hero-before.png`}
@@ -76,14 +74,13 @@ function HeroSection() {
 function TrustBar() {
   const items = [
     { icon: Shield, text: "Licensed & Insured" },
-    { icon: Hammer, text: "Professional Craftsmen" },
+    { icon: Clock, text: "Same-Day Service" },
     { icon: Sparkles, text: "Clean Job Sites" },
     { icon: CircleDollarSign, text: "Honest Pricing" },
   ];
 
   return (
     <div className="bg-primary py-10 relative overflow-hidden">
-      {/* Subtle texture overlay */}
       <div className="absolute inset-0 opacity-[0.03] mix-blend-overlay bg-[url('https://pixabay.com/get/g16deca935c88f25624305b36b85f2abc671e0cfa6720db3d6e9e2a1b0902478d79499b93eb4f8667a971289504108ab2616f73f118fe1708dbcf7ea8d51647af_1280.jpg')] bg-cover"></div>
       
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -112,23 +109,43 @@ function TrustBar() {
 function ServicesSection() {
   const services = [
     {
-      title: "Drywall Hole Repair",
-      desc: "From small nail holes to large damaged sections, we repair all drywall damage seamlessly so it looks like it never happened.",
+      title: "Drywall Repair",
+      desc: "From small nail holes to large damaged sections, we repair all drywall damage seamlessly. Same-day repair and paint completion available.",
       icon: SquareDashed
     },
     {
       title: "Water Damage Repair",
-      desc: "We assess and repair water-damaged drywall, removing compromised materials, preventing mold, and restoring your walls.",
+      desc: "We assess and repair water-damaged drywall, removing compromised materials, replacing insulation, and restoring your walls.",
       icon: Droplets
     },
     {
       title: "Texture Matching",
-      desc: "Expert texture matching to blend repairs invisibly with your existing wall texture. Orange peel, knockdown, or smooth finish.",
+      desc: "Expert texture matching using advanced techniques to blend repairs invisibly with your existing walls. Orange peel, knockdown, or smooth finish.",
       icon: Grid3X3
     },
     {
       title: "Ceiling Repair",
-      desc: "Sagging, cracked, or water-stained ceilings restored to perfect condition safely with minimal disruption to your home.",
+      desc: "Sagging, cracked, or water-stained ceilings restored to perfect condition. Includes taping, finishing, and texture matching.",
+      icon: Maximize
+    },
+    {
+      title: "Interior Painting",
+      desc: "We paint repaired areas to blend seamlessly with the rest of your wall, so the repair becomes completely invisible.",
+      icon: Paintbrush
+    },
+    {
+      title: "Drywall Hanging & Finishing",
+      desc: "Professional drywall hanging, taping, and finishing for repair projects. Includes demolition and insulation replacement when needed.",
+      icon: Wrench
+    },
+    {
+      title: "Trim Repair",
+      desc: "Damaged baseboards, crown molding, or door trim repaired or replaced to complement your drywall repair.",
+      icon: Hammer
+    },
+    {
+      title: "Drywall Demolition",
+      desc: "When repairs require removing damaged sections, we handle safe demolition and proper disposal of old drywall materials.",
       icon: Maximize
     }
   ];
@@ -139,7 +156,7 @@ function ServicesSection() {
         <div className="text-center max-w-2xl mx-auto mb-16">
           <h2 className="text-accent font-bold uppercase tracking-wider text-sm mb-2">What We Do</h2>
           <h3 className="font-display text-4xl md:text-5xl font-bold text-primary mb-6">Our Services</h3>
-          <p className="text-muted-foreground text-lg">We specialize in making your walls perfect again. No job is too small for our dedicated team of professionals.</p>
+          <p className="text-muted-foreground text-lg">We specialize in seamless drywall repair and texture matching so the repair becomes invisible. Our specialty is making your walls look like they were never damaged.</p>
         </div>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -149,7 +166,7 @@ function ServicesSection() {
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: idx * 0.1 }}
+              transition={{ delay: idx * 0.05 }}
               className="bg-card p-8 rounded-2xl border border-border shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group"
             >
               <div className="w-14 h-14 rounded-xl bg-accent/10 flex items-center justify-center text-accent mb-6 group-hover:scale-110 group-hover:bg-accent group-hover:text-white transition-all duration-300">
@@ -157,9 +174,9 @@ function ServicesSection() {
               </div>
               <h4 className="font-display font-bold text-xl text-primary mb-3">{svc.title}</h4>
               <p className="text-muted-foreground leading-relaxed mb-6 flex-grow">{svc.desc}</p>
-              <a href="/contact" className="inline-flex items-center text-accent font-semibold hover:text-primary transition-colors">
-                Learn More <ArrowRight className="ml-2 w-4 h-4" />
-              </a>
+              <Link href="/contact" className="inline-flex items-center text-accent font-semibold hover:text-primary transition-colors">
+                Get Estimate <ArrowRight className="ml-2 w-4 h-4" />
+              </Link>
             </motion.div>
           ))}
         </div>
@@ -224,10 +241,10 @@ function GallerySection() {
 
 function WhyChooseUsSection() {
   const reasons = [
-    { title: "Precision Craftsmanship", desc: "Every repair is done with meticulous attention to detail." },
-    { title: "Clean Work", desc: "We keep your home clean and tidy throughout the repair process." },
-    { title: "Honest Pricing", desc: "Transparent quotes with no hidden fees or late surprises." },
-    { title: "Professional Service", desc: "Reliable, punctual, and respectful of your home space." }
+    { title: "Same-Day Service", desc: "Most drywall repair companies require multiple visits. We specialize in same-day repair and paint completion." },
+    { title: "Generational Expertise", desc: "Drywall is a family trade passed down through three generations — grandfather to father to Ivan." },
+    { title: "Seamless Results", desc: "Advanced sanding techniques and professional repair systems make patches blend invisibly with existing walls." },
+    { title: "Honest Pricing", desc: "Transparent per-project quotes with no hidden fees. $150 minimum service call." }
   ];
 
   return (
@@ -238,7 +255,7 @@ function WhyChooseUsSection() {
             <h2 className="text-accent font-bold uppercase tracking-wider text-sm mb-2">About Us</h2>
             <h3 className="font-display text-4xl md:text-5xl font-bold text-primary mb-6">Why Choose Immaculate Drywall?</h3>
             <p className="text-muted-foreground text-lg mb-8 leading-relaxed">
-              We aren't just handymen who do drywall on the side. We are dedicated drywall specialists who focus entirely on making wall and ceiling damage disappear. Our commitment to perfection is in our name.
+              We aren't handymen who do drywall on the side. Immaculate Drywall Repair is a dedicated drywall specialist with 10 years of hands-on experience and a family tradition of craftsmanship. Our efficiency and extreme attention to detail set us apart.
             </p>
             <div className="grid sm:grid-cols-2 gap-x-6 gap-y-8">
               {reasons.map((reason, idx) => (
@@ -251,9 +268,13 @@ function WhyChooseUsSection() {
                 </div>
               ))}
             </div>
+            <div className="mt-8">
+              <Link href="/about" className="inline-flex items-center text-accent font-semibold hover:text-primary transition-colors text-lg">
+                Read Our Full Story <ArrowRight className="ml-2 w-5 h-5" />
+              </Link>
+            </div>
           </div>
           <div className="relative">
-            {/* landing page hero scenic mountain landscape - using a subtle abstract architectural texture via unsplash */}
             <img 
               src="https://images.unsplash.com/photo-1513694203232-719a280e022f?q=80&w=1400" 
               alt="Clean interior architecture" 
@@ -262,7 +283,7 @@ function WhyChooseUsSection() {
             <div className="absolute -bottom-8 -left-8 bg-card p-6 rounded-2xl shadow-xl border border-border hidden md:block">
                <div className="flex items-center gap-4">
                  <div className="w-16 h-16 bg-accent rounded-full flex items-center justify-center text-white font-display font-bold text-2xl">
-                   15+
+                   10+
                  </div>
                  <div>
                    <p className="font-bold text-primary">Years of</p>
@@ -279,10 +300,10 @@ function WhyChooseUsSection() {
 
 function ProcessSection() {
   const steps = [
-    { num: "01", title: "Request Estimate", desc: "Contact us for a free, no-obligation assessment of your project." },
-    { num: "02", title: "On-Site Evaluation", desc: "We visit and carefully assess the damage to provide an accurate quote." },
-    { num: "03", title: "Professional Repair", desc: "Expert drywall repair completed efficiently with premium materials." },
-    { num: "04", title: "Perfect Finish", desc: "Texture matched, ready for paint, delivering a flawless final result." }
+    { num: "01", title: "Request Estimate", desc: "Contact us for a free assessment — in person, by phone, or send us photos." },
+    { num: "02", title: "On-Site Evaluation", desc: "We visit your home and carefully assess the damage to provide an accurate quote." },
+    { num: "03", title: "Professional Repair", desc: "Expert drywall repair completed efficiently, often in a single visit." },
+    { num: "04", title: "Perfect Finish", desc: "Texture matched, painted, and blended so the repair is completely invisible." }
   ];
 
   return (
@@ -294,7 +315,6 @@ function ProcessSection() {
         </div>
 
         <div className="grid md:grid-cols-4 gap-8 relative">
-          {/* Connecting line for desktop */}
           <div className="hidden md:block absolute top-8 left-12 right-12 h-0.5 bg-border z-0"></div>
           
           {steps.map((step, idx) => (
@@ -322,19 +342,19 @@ function ProcessSection() {
 function ReviewsSection() {
   const reviews = [
     {
-      text: "Ivan did an amazing job repairing our drywall. You can't even tell where the hole was. He was punctual, clean, and extremely professional.",
+      text: "Ivan did an amazing job repairing our drywall. You can't even tell where the hole was. He was punctual, clean, and extremely professional. Same-day completion!",
       author: "Sarah M.",
-      location: "Los Angeles, CA"
+      location: "Lehi, UT"
     },
     {
-      text: "Fast, clean, and professional. The texture matching was absolutely perfect on our knockdown ceilings. Highly recommend their services.",
+      text: "Fast, clean, and professional. The texture matching was absolutely perfect on our knockdown ceilings. Highly recommend their services to anyone in Utah County.",
       author: "Mike R.",
-      location: "Orange County, CA"
+      location: "Provo, UT"
     },
     {
-      text: "Best drywall contractor I've ever hired. Transparent pricing and impeccable work. Will definitely call them again for future projects.",
+      text: "Best drywall contractor I've ever hired. Transparent pricing and impeccable work. Completed the repair and painting all in one visit. Will definitely call again.",
       author: "Jennifer L.",
-      location: "San Fernando Valley, CA"
+      location: "Salt Lake City, UT"
     }
   ];
 
@@ -376,13 +396,12 @@ function ReviewsSection() {
 function CTASection() {
   return (
     <section className="py-24 bg-accent relative overflow-hidden">
-      {/* decorative circles */}
       <div className="absolute top-0 right-0 -translate-y-1/2 translate-x-1/3 w-[600px] h-[600px] border-[40px] border-white/10 rounded-full"></div>
       <div className="absolute bottom-0 left-0 translate-y-1/2 -translate-x-1/3 w-[400px] h-[400px] border-[20px] border-white/10 rounded-full"></div>
       
       <div className="max-w-4xl mx-auto px-4 text-center relative z-10">
         <h2 className="font-display text-4xl md:text-5xl font-bold text-white mb-6">Ready to fix those walls?</h2>
-        <p className="text-xl text-white/90 mb-10 max-w-2xl mx-auto">Get your free, no-obligation estimate today. Our team is standing by to bring your home back to its pristine condition.</p>
+        <p className="text-xl text-white/90 mb-10 max-w-2xl mx-auto">Get your free, no-obligation estimate today. In-person, over the phone, or send us photos of the damage.</p>
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
           <Link 
             href="/contact" 
@@ -391,10 +410,10 @@ function CTASection() {
             Request Estimate
           </Link>
           <a 
-            href="tel:+15551234567" 
+            href="tel:+17208852838" 
             className="inline-flex justify-center items-center px-8 py-4 rounded-xl font-bold border-2 border-white text-white hover:bg-white/10 transition-all duration-300 text-lg"
           >
-            Call (555) 123-4567
+            Call (720) 885-2838
           </a>
         </div>
       </div>

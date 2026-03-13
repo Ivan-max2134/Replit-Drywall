@@ -6,7 +6,7 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 
 ## Artifacts
 
-- **Immaculate Drywall Repair** (`artifacts/immaculate-drywall`) — Contractor marketing website with React + Vite, TailwindCSS, Framer Motion
+- **Immaculate Drywall Repair** (`artifacts/immaculate-drywall`) — Contractor marketing website with React + Vite, TailwindCSS, Framer Motion. Pages: Home (`/`), About (`/about`), Contact (`/contact`). Owner: Ivan Johnson, Phone: (720) 885-2838, Email: immaculate.drywall.llc@gmail.com, Location: Lehi, UT, Service areas: Utah County & Salt Lake County.
 - **API Server** (`artifacts/api-server`) — Express 5 backend serving `/api/*`
 
 ## Security Architecture

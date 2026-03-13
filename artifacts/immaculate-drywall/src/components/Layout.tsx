@@ -41,15 +41,15 @@ export function Layout({ children }: { children: React.ReactNode }) {
       <div className="bg-primary text-primary-foreground py-2.5 px-4 text-xs font-medium hidden md:block">
         <div className="max-w-7xl mx-auto flex justify-between items-center">
           <div className="flex gap-8">
-            <a href="tel:+15551234567" className="flex items-center gap-2 hover:text-accent-foreground/80 transition-colors">
-              <Phone className="w-3.5 h-3.5"/> (555) 123-4567
+            <a href="tel:+17208852838" className="flex items-center gap-2 hover:text-accent-foreground/80 transition-colors">
+              <Phone className="w-3.5 h-3.5"/> (720) 885-2838
             </a>
-            <a href="mailto:hello@immaculatedrywall.com" className="flex items-center gap-2 hover:text-accent-foreground/80 transition-colors">
-              <Mail className="w-3.5 h-3.5"/> hello@immaculatedrywall.com
+            <a href="mailto:immaculate.drywall.llc@gmail.com" className="flex items-center gap-2 hover:text-accent-foreground/80 transition-colors">
+              <Mail className="w-3.5 h-3.5"/> immaculate.drywall.llc@gmail.com
             </a>
           </div>
           <div className="flex items-center gap-2">
-            <MapPin className="w-3.5 h-3.5"/> Serving Los Angeles & Orange County
+            <MapPin className="w-3.5 h-3.5"/> Serving Utah County & Salt Lake County
           </div>
         </div>
       </div>
@@ -70,7 +70,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
           <div className="hidden md:flex items-center space-x-8">
             <NavAnchor href="/#services">Services</NavAnchor>
             <NavAnchor href="/#gallery">Gallery</NavAnchor>
-            <NavAnchor href="/#about">About Us</NavAnchor>
+            <Link href="/about" className="text-sm font-semibold text-foreground/80 hover:text-accent transition-colors">
+              About Us
+            </Link>
             <Link href="/contact" className="text-sm font-semibold text-foreground/80 hover:text-accent transition-colors">
               Contact
             </Link>
@@ -96,7 +98,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
           <div className="absolute top-full left-0 right-0 bg-background border-b border-border shadow-xl p-6 flex flex-col gap-6 md:hidden animate-in slide-in-from-top-2">
             <NavAnchor href="/#services" onClick={() => setMobileMenuOpen(false)}>Services</NavAnchor>
             <NavAnchor href="/#gallery" onClick={() => setMobileMenuOpen(false)}>Gallery</NavAnchor>
-            <NavAnchor href="/#about" onClick={() => setMobileMenuOpen(false)}>About Us</NavAnchor>
+            <Link href="/about" onClick={() => setMobileMenuOpen(false)} className="text-sm font-semibold text-foreground/80">
+              About Us
+            </Link>
             <Link href="/contact" onClick={() => setMobileMenuOpen(false)} className="text-sm font-semibold text-foreground/80">
               Contact
             </Link>
@@ -131,7 +135,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 </span>
               </Link>
               <p className="text-white/70 max-w-sm mb-6 leading-relaxed">
-                Flawless Walls. Done Right. Professional drywall repair, hole patching, ceiling repair, and texture matching. We make damaged walls look brand new again.
+                Flawless Walls. Done Right. Professional drywall repair, texture matching, and interior painting. Serving homeowners across Utah County and Salt Lake County.
               </p>
               <div className="flex gap-4">
                 <a href="#" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-accent transition-colors">
@@ -148,7 +152,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
               <ul className="space-y-4 text-white/80">
                 <li><NavAnchor href="/#services">Our Services</NavAnchor></li>
                 <li><NavAnchor href="/#gallery">Before & After Gallery</NavAnchor></li>
-                <li><NavAnchor href="/#about">Why Choose Us</NavAnchor></li>
+                <li><Link href="/about" className="hover:text-white transition-colors">About Us</Link></li>
                 <li><Link href="/contact" className="hover:text-white transition-colors">Request an Estimate</Link></li>
               </ul>
             </div>
@@ -158,22 +162,22 @@ export function Layout({ children }: { children: React.ReactNode }) {
               <ul className="space-y-4 text-white/80">
                 <li className="flex items-start gap-3">
                   <Phone className="w-5 h-5 text-accent shrink-0 mt-0.5" />
-                  <span>(555) 123-4567<br/>Mon-Sat: 8am - 6pm</span>
+                  <span>(720) 885-2838<br/>Mon-Sat: 8am - 6pm</span>
                 </li>
                 <li className="flex items-start gap-3">
                   <Mail className="w-5 h-5 text-accent shrink-0 mt-0.5" />
-                  <span>hello@immaculatedrywall.com</span>
+                  <span>immaculate.drywall.llc@gmail.com</span>
                 </li>
                 <li className="flex items-start gap-3">
                   <MapPin className="w-5 h-5 text-accent shrink-0 mt-0.5" />
-                  <span>Serving Los Angeles,<br/>Orange County, and<br/>San Fernando Valley</span>
+                  <span>Lehi, Utah<br/>Serving Utah County<br/>& Salt Lake County</span>
                 </li>
               </ul>
             </div>
           </div>
           
           <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-white/50">
-            <p>&copy; {new Date().getFullYear()} Immaculate Drywall Repair. All rights reserved.</p>
+            <p>&copy; {new Date().getFullYear()} Immaculate Drywall Repair LLC. All rights reserved.</p>
             <div className="flex gap-6 mt-4 md:mt-0">
               <a href="#" className="hover:text-white transition-colors">Privacy Policy</a>
               <a href="#" className="hover:text-white transition-colors">Terms of Service</a>

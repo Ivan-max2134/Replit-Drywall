@@ -1,0 +1,299 @@
+What I want you to do
+
+First, audit the existing site page by page and section by section. Keep whatever is already strong. Improve weak areas. Add missing features. Tighten messaging, SEO, and conversion flow. The website should feel polished, modern, trustworthy, local, and built to generate leads.
+
+1) Improve SEO for “Drywall Repair Near Me”
+
+Review all existing pages and optimize them for local search intent.
+
+Add or improve:
+
+Page titles
+
+Meta descriptions
+
+H1, H2, and H3 structure
+
+Internal linking
+
+Alt text for images
+
+Service-based keyword placement
+
+Local keyword placement
+
+URL structure if needed
+
+Local business schema markup
+
+FAQ schema if relevant
+
+Naturally optimize for keyword targets like:
+
+drywall repair near me
+
+drywall repair Lehi Utah
+
+drywall repair Utah County
+
+drywall repair Salt Lake County
+
+ceiling repair near me
+
+wall patch repair near me
+
+drywall contractor Lehi Utah
+
+texture matching Utah
+
+Do not keyword stuff. Make the copy sound natural, local, and professional.
+
+2) Add or improve an Instant Quote Form
+
+If an estimate form already exists, improve it for better conversion. If it does not exist, add one.
+
+The form should be easy to find and mobile-friendly. It should collect:
+
+Name
+
+Phone
+
+Email
+
+Property address
+
+City
+
+Type of repair
+
+Short job description
+
+Preferred contact method
+
+Photo upload
+
+Desired timeline
+
+Place quote opportunities in key locations:
+
+homepage hero or near hero
+
+contact page
+
+service pages
+
+final CTA sections
+
+Use headings like:
+
+Get a Free Drywall Repair Estimate
+
+Request a Fast Quote
+
+Send Photos for a Quick Estimate
+
+Make the form feel fast, simple, and trustworthy.
+
+3) Strengthen Same-Day Repair Messaging
+
+If same-day repair messaging already exists, improve the wording and placement. If it is missing, add it strategically.
+
+Do not guarantee same-day service on every project, but strongly communicate that many repairs can be completed the same day.
+
+Work messaging like this into the site:
+
+Same-day drywall repair available for many projects
+
+In many cases, drywall repair and paint can be completed the same day
+
+Fast turnaround for common patch and repair work
+
+Efficient repair systems that reduce repeat visits
+
+Add or improve this messaging in:
+
+hero section
+
+trust/value proposition section
+
+service pages
+
+about section
+
+FAQ
+
+CTA banners
+
+4) Improve Local Utah Search Optimization
+
+Review the site for local relevance and add stronger Utah location targeting.
+
+Make sure the site clearly supports ranking in:
+
+Lehi
+
+American Fork
+
+Saratoga Springs
+
+Eagle Mountain
+
+Pleasant Grove
+
+Orem
+
+Provo
+
+Draper
+
+Sandy
+
+South Jordan
+
+Riverton
+
+West Jordan
+
+Salt Lake City
+
+Add or improve:
+
+an Areas We Serve section
+
+city and county references written naturally
+
+service area content blocks
+
+Google Map embed or placeholder
+
+footer location references
+
+structure for future city-specific landing pages
+
+Do not just stuff city names. Write localized content that sounds useful and real.
+
+5) Add or improve Google Review Integration
+
+If a reviews/testimonials section exists, upgrade it. If it does not, add one.
+
+Include:
+
+featured review cards
+
+star rating display
+
+trust-focused layout
+
+buttons for Read More Reviews and Leave a Review
+
+easy structure for plugging in real Google reviews
+
+Place reviews where they support conversions best, especially:
+
+homepage
+
+near quote forms
+
+near trust sections
+
+near final CTA
+
+Also reinforce trust with nearby supporting points like:
+
+licensed and insured
+
+10 years of experience
+
+generational drywall background
+
+detailed texture matching
+
+fast response
+
+6) Improve the Lead Capture System
+
+Review the whole site and improve its lead generation performance.
+
+Add or improve:
+
+sticky mobile call button
+
+click-to-call phone number in header
+
+strong CTA buttons throughout site
+
+quote request buttons throughout site
+
+homepage contact form
+
+contact forms on service pages
+
+CTA banners between major sections
+
+footer contact section
+
+optional scroll or exit-intent popup if appropriate
+
+Use strong CTA language like:
+
+Get a Fast Quote Today
+
+Send Photos for a Free Estimate
+
+Call Now for Drywall Repair
+
+Get Your Wall or Ceiling Fixed Fast
+
+Every major page and major section should have a clear next step.
+
+7) Improve messaging and conversion copy
+
+Review existing copy and make it stronger, clearer, and more local.
+
+The tone should feel:
+
+clean
+
+professional
+
+honest
+
+trustworthy
+
+skilled
+
+efficient
+
+detail-oriented
+
+Avoid generic contractor wording. The business should sound like a highly skilled local drywall repair specialist with strong craftsmanship and fast turnaround.
+
+8) Preserve the site, but upgrade it intelligently
+
+Important:
+
+Keep the existing website foundation where it already works
+
+Do not unnecessarily remove good design sections
+
+Improve rather than replace whenever possible
+
+Add missing sections only where needed
+
+Tighten spacing, hierarchy, headings, and CTA placement if needed
+
+Make the site feel more polished and conversion-focused
+
+9) Deliverables
+
+After auditing and improving the website, provide:
+
+A summary of what was improved
+
+A list of what was added
+
+A list of any recommended future upgrades
+
+Updated code and content integrated into the current site structure
+
+The final result should make the current website perform like a stronger local service business website built to rank locally, earn trust fast, and convert visitors into leads.

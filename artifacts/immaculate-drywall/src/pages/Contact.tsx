@@ -3,11 +3,10 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { useSubmitContact, type ContactFormInput } from "@/hooks/use-contact";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
-// FormLabel is used in form fields; plain <label> is used for non-field elements
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
-import { Phone, Mail, MapPin, UploadCloud, Loader2 } from "lucide-react";
+import { Phone, Mail, MapPin, UploadCloud, Loader2, CircleDollarSign, Camera, Clock } from "lucide-react";
 import { motion } from "framer-motion";
 
 const contactSchema = z.object({
@@ -70,8 +69,8 @@ export default function Contact() {
                   </div>
                   <div>
                     <h4 className="font-bold text-foreground">Phone</h4>
-                    <p className="text-muted-foreground mt-1 mb-2">(555) 123-4567</p>
-                    <a href="tel:+15551234567" className="text-accent font-medium text-sm hover:underline">Call us now</a>
+                    <p className="text-muted-foreground mt-1 mb-2">(720) 885-2838</p>
+                    <a href="tel:+17208852838" className="text-accent font-medium text-sm hover:underline">Call us now</a>
                   </div>
                 </div>
                 
@@ -81,8 +80,8 @@ export default function Contact() {
                   </div>
                   <div>
                     <h4 className="font-bold text-foreground">Email</h4>
-                    <p className="text-muted-foreground mt-1 mb-2">hello@immaculatedrywall.com</p>
-                    <a href="mailto:hello@immaculatedrywall.com" className="text-accent font-medium text-sm hover:underline">Send an email</a>
+                    <p className="text-muted-foreground mt-1 mb-2">immaculate.drywall.llc@gmail.com</p>
+                    <a href="mailto:immaculate.drywall.llc@gmail.com" className="text-accent font-medium text-sm hover:underline">Send an email</a>
                   </div>
                 </div>
                 
@@ -92,7 +91,34 @@ export default function Contact() {
                   </div>
                   <div>
                     <h4 className="font-bold text-foreground">Service Areas</h4>
-                    <p className="text-muted-foreground mt-1">Los Angeles<br/>Orange County<br/>San Fernando Valley</p>
+                    <p className="text-muted-foreground mt-1">Based in Lehi, Utah<br/>Serving Utah County<br/>& Salt Lake County</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="bg-card border border-border p-8 rounded-2xl shadow-sm">
+              <h3 className="font-display font-bold text-xl text-primary mb-4">Pricing</h3>
+              <div className="space-y-4">
+                <div className="flex items-start gap-3">
+                  <CircleDollarSign className="w-5 h-5 text-accent shrink-0 mt-0.5" />
+                  <div>
+                    <p className="font-semibold text-foreground">$150 Minimum Service Call</p>
+                    <p className="text-sm text-muted-foreground">Most jobs priced per project</p>
+                  </div>
+                </div>
+                <div className="flex items-start gap-3">
+                  <Clock className="w-5 h-5 text-accent shrink-0 mt-0.5" />
+                  <div>
+                    <p className="font-semibold text-foreground">Time & Materials</p>
+                    <p className="text-sm text-muted-foreground">Available on request for certain projects</p>
+                  </div>
+                </div>
+                <div className="flex items-start gap-3">
+                  <Camera className="w-5 h-5 text-accent shrink-0 mt-0.5" />
+                  <div>
+                    <p className="font-semibold text-foreground">Free Estimates</p>
+                    <p className="text-sm text-muted-foreground">In-person, by phone, or via photos</p>
                   </div>
                 </div>
               </div>
@@ -117,7 +143,7 @@ export default function Contact() {
           >
             <div className="bg-card border border-border p-8 md:p-10 rounded-2xl shadow-sm">
               <h2 className="font-display text-3xl font-bold text-primary mb-2">Request a Free Estimate</h2>
-              <p className="text-muted-foreground mb-8">Fill out the form below and we'll get back to you within 24 hours.</p>
+              <p className="text-muted-foreground mb-8">Fill out the form below and we'll get back to you within 24 hours. You can also call us directly at (720) 885-2838.</p>
 
               <Form {...form}>
                 <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
@@ -142,7 +168,7 @@ export default function Contact() {
                         <FormItem>
                           <FormLabel className="text-foreground font-semibold">Phone Number *</FormLabel>
                           <FormControl>
-                            <Input placeholder="(555) 123-4567" className="h-12 bg-muted/50 border-border" {...field} />
+                            <Input placeholder="(720) 885-2838" className="h-12 bg-muted/50 border-border" {...field} />
                           </FormControl>
                           <FormMessage />
                         </FormItem>
