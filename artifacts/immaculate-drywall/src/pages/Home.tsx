@@ -247,66 +247,60 @@ function CommonProblemsSection() {
 }
 
 function GallerySection() {
-  const items = [
+  const galleryItems = [
     {
       before: `${import.meta.env.BASE_URL}images/gallery-1-before.png`,
       after: `${import.meta.env.BASE_URL}images/gallery-1-after.png`,
-      label: "Ceiling Water Damage",
+      title: "Ceiling Water Damage Repair",
       location: "Lehi, UT",
     },
     {
       before: `${import.meta.env.BASE_URL}images/gallery-2-before.png`,
       after: `${import.meta.env.BASE_URL}images/gallery-2-after.png`,
-      label: "Stress Crack Repair",
+      title: "Structural Crack Repair",
       location: "Draper, UT",
     },
     {
       before: `${import.meta.env.BASE_URL}images/gallery-3-before.png`,
       after: `${import.meta.env.BASE_URL}images/gallery-3-after.png`,
-      label: "Texture Matching",
+      title: "Expert Texture Matching",
       location: "South Jordan, UT",
     },
   ];
 
   return (
-    <section id="gallery" className="py-24 bg-primary relative overflow-hidden">
-      <div className="absolute inset-0 opacity-[0.03] bg-[radial-gradient(circle_at_30%_20%,_#ffffff_0%,_transparent_50%)]" />
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 relative z-10">
-        <div className="text-center max-w-2xl mx-auto mb-14">
-          <motion.p variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} className="text-accent font-bold uppercase tracking-widest text-xs mb-3">Before & After</motion.p>
-          <motion.h2 variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={1} className="font-display text-3xl md:text-4xl lg:text-5xl font-extrabold text-white mb-5">Real Repairs. Real Results.</motion.h2>
-          <motion.p variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={2} className="text-white/60 text-lg">Slide to reveal the transformation on actual Utah homeowner repairs.</motion.p>
+    <section id="gallery" className="py-24 bg-background">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center max-w-2xl mx-auto mb-16">
+          <h2 className="text-accent font-bold uppercase tracking-wider text-sm mb-2">Our Work</h2>
+          <h3 className="font-display text-4xl md:text-5xl font-bold text-primary mb-6">Real Repairs. Real Results.</h3>
+          <p className="text-muted-foreground text-lg">See the difference our professional drywall repairs make for Utah homeowners. Slide to reveal the transformation.</p>
         </div>
 
-        <div className="grid lg:grid-cols-3 gap-6">
-          {items.map((item, idx) => (
+        <div className="grid lg:grid-cols-3 gap-8">
+          {galleryItems.map((item, idx) => (
             <motion.div
               key={idx}
-              custom={idx}
-              initial="hidden"
-              whileInView="visible"
+              initial={{ opacity: 0, scale: 0.95 }}
+              whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
-              variants={fadeUp}
-              className="group"
+              transition={{ delay: idx * 0.15 }}
+              className="flex flex-col gap-4"
             >
-              <div className="rounded-2xl overflow-hidden shadow-2xl ring-1 ring-white/10 mb-4">
-                <BeforeAfterSlider before={item.before} after={item.after} aspectRatio="4/3" />
-              </div>
-              <div className="flex items-center justify-between px-1">
-                <h3 className="font-bold text-white text-base">{item.label}</h3>
-                <span className="text-xs text-white/40 flex items-center gap-1">
-                  <MapPin className="w-3 h-3" /> {item.location}
-                </span>
-              </div>
+              <BeforeAfterSlider before={item.before} after={item.after} aspectRatio="4/3" />
+              <h4 className="font-display font-bold text-lg text-center text-primary">{item.title}</h4>
+              <span className="text-xs text-muted-foreground flex items-center justify-center gap-1">
+                <MapPin className="w-3 h-3" /> {item.location}
+              </span>
             </motion.div>
           ))}
         </div>
 
-        <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={4} className="mt-14 text-center">
-          <Link href="/contact" className="inline-flex justify-center items-center gap-2 px-8 py-4 rounded-xl font-bold bg-white text-primary hover:bg-white/90 shadow-xl hover:-translate-y-0.5 transition-all duration-200 text-base">
-            Get Your Walls Fixed Today <ArrowRight className="w-4 h-4" />
+        <div className="mt-16 text-center">
+          <Link href="/contact" className="inline-flex justify-center items-center px-8 py-4 rounded-xl font-bold bg-primary text-primary-foreground hover:bg-primary/90 shadow-lg transition-all duration-200">
+            Get Your Walls Fixed Today
           </Link>
-        </motion.div>
+        </div>
       </div>
     </section>
   );
