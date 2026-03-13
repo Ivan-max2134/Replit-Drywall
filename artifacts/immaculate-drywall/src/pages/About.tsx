@@ -1,15 +1,21 @@
 import { motion } from "framer-motion";
 import { Link } from "wouter";
-import { Shield, CheckCircle2, Clock, Star, Award, Users, Hammer, ArrowRight } from "lucide-react";
+import { Shield, CheckCircle2, Clock, Star, Award, Users, Hammer, ArrowRight, Phone } from "lucide-react";
+import { SeoHead } from "@/components/SeoHead";
 
 export default function About() {
   return (
     <div className="min-h-screen bg-background">
+      <SeoHead
+        title="About Us | 10 Years Experience | Immaculate Drywall Repair LLC – Lehi, UT"
+        description="Meet Ivan Johnson, owner of Immaculate Drywall Repair. 3rd generation drywaller with 10+ years experience based in Lehi, Utah. Licensed & insured. Same-day drywall repair available."
+      />
+
       {/* Page Header */}
       <div className="bg-primary py-16 md:py-24 border-b border-border/50 relative overflow-hidden">
         <div className="absolute inset-0 opacity-[0.03] mix-blend-overlay bg-[url('https://pixabay.com/get/g62ee173caa7fcde5644aa14a246cee81ac547abbd77a2c285e9b0c94cd4bc466a801f8484ebb4ee96247357873eb688bce90953164dddac9ae411dd79625c9d3_1280.jpg')] bg-cover"></div>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-          <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-extrabold text-white mb-6 tracking-tight">About Us</h1>
+          <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-extrabold text-white mb-6 tracking-tight">About Immaculate Drywall Repair</h1>
           <p className="text-lg md:text-xl text-white/80 max-w-2xl mx-auto">
             Three generations of drywall craftsmanship. One commitment to perfection.
           </p>
@@ -37,7 +43,7 @@ export default function About() {
                   After 10 years of hands-on experience, I founded Immaculate Drywall Repair with a simple mission: deliver flawless results that make damage disappear completely. Every repair we complete reflects the same pride and attention to detail that's been passed down through three generations.
                 </p>
                 <p>
-                  Based in Lehi, Utah, we serve homeowners throughout Utah County and Salt Lake County — bringing professional-grade drywall repair directly to your door.
+                  Based in Lehi, Utah, we serve homeowners throughout Utah County and Salt Lake County — bringing professional-grade drywall repair directly to your door. In many cases, we can complete the drywall repair and paint in a single same-day visit.
                 </p>
               </div>
               <div className="mt-8 flex items-center gap-6">
@@ -59,7 +65,7 @@ export default function About() {
             >
               <img 
                 src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=1400" 
-                alt="Professional craftsmanship" 
+                alt="Professional drywall repair craftsmanship by Immaculate Drywall Repair in Lehi Utah" 
                 className="rounded-2xl shadow-2xl object-cover aspect-[4/5] w-full"
               />
               <div className="absolute -bottom-6 -right-6 bg-card p-6 rounded-2xl shadow-xl border border-border hidden md:flex items-center gap-4">
@@ -101,7 +107,7 @@ export default function About() {
               {
                 icon: Shield,
                 title: "Licensed & Insured",
-                desc: "Immaculate Drywall Repair is a fully licensed and insured drywall contractor. Your home is protected throughout the entire repair process."
+                desc: "Immaculate Drywall Repair is a fully licensed and insured drywall contractor serving Utah. Your home is protected throughout the entire repair process."
               },
               {
                 icon: Hammer,
@@ -202,7 +208,7 @@ export default function About() {
                     href="tel:+17208852838"
                     className="inline-flex justify-center items-center px-8 py-4 rounded-xl font-bold border-2 border-white/30 text-white hover:bg-white/10 transition-all text-lg"
                   >
-                    Call (720) 885-2838
+                    <Phone className="w-5 h-5 mr-2" /> Call (720) 885-2838
                   </a>
                 </div>
               </div>

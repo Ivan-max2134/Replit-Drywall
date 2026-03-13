@@ -67,7 +67,7 @@ export function useSubmitContact() {
       toast({
         variant: "destructive",
         title: "Submission Failed",
-        description: "There was a problem sending your request. Please try calling us directly at (555) 123-4567.",
+        description: "There was a problem sending your request. Please try calling us directly at (720) 885-2838.",
       });
     },
   });

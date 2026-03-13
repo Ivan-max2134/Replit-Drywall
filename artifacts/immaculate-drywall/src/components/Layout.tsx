@@ -23,6 +23,20 @@ const NavAnchor = ({ href, children, onClick }: { href: string, children: React.
   );
 };
 
+function MobileCallBar() {
+  return (
+    <div className="fixed bottom-0 left-0 right-0 z-50 md:hidden">
+      <a
+        href="tel:+17208852838"
+        className="flex items-center justify-center gap-3 bg-accent text-white font-bold py-4 px-6 shadow-[0_-4px_20px_rgba(0,0,0,0.15)] active:bg-accent/90 transition-colors"
+      >
+        <Phone className="w-5 h-5" />
+        <span>(720) 885-2838 — Tap to Call</span>
+      </a>
+    </div>
+  );
+}
+
 export function Layout({ children }: { children: React.ReactNode }) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -70,6 +84,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
           <div className="hidden md:flex items-center space-x-8">
             <NavAnchor href="/#services">Services</NavAnchor>
             <NavAnchor href="/#gallery">Gallery</NavAnchor>
+            <NavAnchor href="/#service-areas">Areas</NavAnchor>
             <Link href="/about" className="text-sm font-semibold text-foreground/80 hover:text-accent transition-colors">
               About Us
             </Link>
@@ -98,6 +113,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
           <div className="absolute top-full left-0 right-0 bg-background border-b border-border shadow-xl p-6 flex flex-col gap-6 md:hidden animate-in slide-in-from-top-2">
             <NavAnchor href="/#services" onClick={() => setMobileMenuOpen(false)}>Services</NavAnchor>
             <NavAnchor href="/#gallery" onClick={() => setMobileMenuOpen(false)}>Gallery</NavAnchor>
+            <NavAnchor href="/#service-areas" onClick={() => setMobileMenuOpen(false)}>Areas We Serve</NavAnchor>
             <Link href="/about" onClick={() => setMobileMenuOpen(false)} className="text-sm font-semibold text-foreground/80">
               About Us
             </Link>
@@ -117,12 +133,12 @@ export function Layout({ children }: { children: React.ReactNode }) {
       </nav>
 
       {/* Main Content */}
-      <main className="flex-1 flex flex-col">
+      <main className="flex-1 flex flex-col pb-16 md:pb-0">
         {children}
       </main>
 
       {/* Footer */}
-      <footer className="bg-primary text-primary-foreground pt-16 pb-8">
+      <footer className="bg-primary text-primary-foreground pt-16 pb-24 md:pb-8">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
             <div className="col-span-1 md:col-span-2">
@@ -135,7 +151,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 </span>
               </Link>
               <p className="text-white/70 max-w-sm mb-6 leading-relaxed">
-                Flawless Walls. Done Right. Professional drywall repair, texture matching, and interior painting. Serving homeowners across Utah County and Salt Lake County.
+                Flawless Walls. Done Right. Professional drywall repair, texture matching, and interior painting. Serving homeowners across Utah County and Salt Lake County from our base in Lehi, Utah.
               </p>
               <div className="flex gap-4">
                 <a href="#" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-accent transition-colors">
@@ -152,6 +168,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
               <ul className="space-y-4 text-white/80">
                 <li><NavAnchor href="/#services">Our Services</NavAnchor></li>
                 <li><NavAnchor href="/#gallery">Before & After Gallery</NavAnchor></li>
+                <li><NavAnchor href="/#service-areas">Areas We Serve</NavAnchor></li>
                 <li><Link href="/about" className="hover:text-white transition-colors">About Us</Link></li>
                 <li><Link href="/contact" className="hover:text-white transition-colors">Request an Estimate</Link></li>
               </ul>
@@ -185,6 +202,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
           </div>
         </div>
       </footer>
+
+      <MobileCallBar />
     </div>
   );
 }
