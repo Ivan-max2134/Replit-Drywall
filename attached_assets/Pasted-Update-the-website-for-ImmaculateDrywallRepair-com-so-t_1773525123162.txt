@@ -1,0 +1,119 @@
+Update the website for ImmaculateDrywallRepair.com so that the existing quote/contact form keeps its current email notification behavior, but also sends every submitted lead into my CRM project called FormanAI.
+
+IMPORTANT:
+- Do not remove or break the current email notification system.
+- Keep the current user-facing form experience the same unless a small improvement is needed.
+- The existing behavior of emailing me the submitted form data is working and should remain intact.
+- Add a second workflow that sends the same lead data into FormanAI.
+
+MAIN GOAL:
+When someone submits the lead / request-a-quote form on ImmaculateDrywallRepair.com, the system should do both of these things:
+1. Send me the email exactly like it does now
+2. Send the lead data into my CRM called FormanAI so the AI inside FormanAI can receive and use that information
+
+INTEGRATION GOAL:
+Import all form submission data into FormanAI in a structured way.
+The submission should be delivered to the AI / intake system that runs FormanAI.
+
+FORM DATA TO SEND:
+Capture and send every field currently on the quote/contact form, including any that exist now such as:
+- full name
+- phone
+- email
+- address if present
+- project type if present
+- project description / message
+- uploaded images or file references if present
+- submission timestamp
+- page URL/source if available
+- any hidden metadata fields if useful
+- user agent or device info only if already available and useful
+- lead source as "Immaculate Drywall Repair Website"
+
+IF THE FORM INCLUDES PHOTO UPLOADS:
+- preserve the current upload behavior
+- include image URLs, file URLs, or stored asset references in the CRM payload
+- if direct binary transfer is not ideal, store the uploaded files appropriately and send references into FormanAI
+
+FORMANAI INTEGRATION REQUIREMENTS:
+- inspect the FormanAI project structure and identify the best way to send data into it
+- if FormanAI already has an API, webhook endpoint, database schema, lead intake route, or job creation route, use that existing pattern
+- if no intake endpoint exists yet, create a clean, secure endpoint in FormanAI for receiving website leads
+- use a structured JSON payload
+- include authentication if needed between the two Replit apps
+- do not hardcode insecure secrets in the frontend
+
+WORKFLOW:
+On form submission:
+1. validate the form
+2. keep the current email notification working
+3. send the lead payload to FormanAI
+4. confirm success/failure safely
+5. log errors without breaking the user submission experience
+6. if CRM submission fails but email succeeds, still preserve the lead and report the CRM error in logs
+
+DO NOT:
+- do not break the current form
+- do not remove the existing email flow
+- do not change the design of the website unnecessarily
+- do not create duplicate submissions from a single user action
+- do not expose API keys or secrets client-side
+
+BACKEND / ARCHITECTURE PREFERENCE:
+Use a secure server-side integration.
+Do not send CRM secrets directly from the browser.
+Use environment variables for secrets, API keys, webhook URLs, tokens, and internal service credentials.
+
+LEAD PAYLOAD STRUCTURE:
+Send a clean object to FormanAI that includes fields like:
+- source: "ImmaculateDrywallRepair.com"
+- leadType: "Website Quote Request"
+- submittedAt
+- contact: { name, phone, email, address }
+- project: { type, description }
+- attachments: [ ... ]
+- rawFormData
+- notes: "New website lead submitted from Immaculate Drywall Repair website"
+
+FORMANAI BEHAVIOR:
+Do not automatically invent too many downstream automations.
+For now, the main requirement is:
+- import the lead into FormanAI
+- make it available to the AI that runs FormanAI
+- preserve all useful intake details
+- create the lead in the most logical place inside FormanAI
+
+OPTIONAL IF HELPFUL:
+If FormanAI has a concept of:
+- lead
+- contact
+- project
+- job
+- intake record
+- AI inbox
+then map the submission into the most logical intake object first
+
+IMPLEMENTATION DETAILS:
+- inspect both projects and wire them together properly
+- if the projects need a shared internal API contract, create one
+- if CORS or cross-origin issues exist, solve them correctly
+- if the best architecture is webhook-based, implement that
+- if the best architecture is internal API route based, implement that
+- if retry handling is needed for reliability, add it
+- if deduplication is needed, add a simple submission ID or idempotency key
+
+SUCCESS CRITERIA:
+After implementation, a single quote form submission should:
+- still send the notification email
+- also appear inside FormanAI
+- include all submitted customer details
+- be available to the AI system in FormanAI
+- not require manual copy/paste from me
+
+AFTER COMPLETION:
+Provide a short summary of:
+- how the integration works
+- which endpoint or route was created/used
+- what payload is sent
+- where the lead appears inside FormanAI
+- what environment variables or secrets I need to set
