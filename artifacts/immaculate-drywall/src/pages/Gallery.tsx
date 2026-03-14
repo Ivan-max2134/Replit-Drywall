@@ -79,19 +79,25 @@ function GalleryCard({ item }: { item: GalleryDisplayItem }) {
 }
 
 function FinishedProjectCard({ item, onClick }: { item: GalleryDisplayItem; onClick: () => void }) {
+  const [imgLoaded, setImgLoaded] = useState(false);
   return (
     <button
       onClick={onClick}
       aria-label={`View full photo: ${item.title}`}
       className="group relative overflow-hidden rounded-2xl border border-border/50 shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 cursor-pointer text-left w-full"
     >
-      <div className="aspect-[4/3] overflow-hidden">
+      <div className="aspect-[4/3] overflow-hidden relative">
+        {!imgLoaded && (
+          <div className="absolute inset-0 skeleton z-10" aria-hidden="true" />
+        )}
         <img
           src={item.after}
           alt={`${item.title} — finished result`}
           loading="lazy"
+          decoding="async"
           width={600}
           height={450}
+          onLoad={() => setImgLoaded(true)}
           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
         />
       </div>

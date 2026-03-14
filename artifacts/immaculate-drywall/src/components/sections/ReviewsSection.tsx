@@ -120,21 +120,22 @@ export function ReviewsSection() {
 
         {loading ? (
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {[0,1,2].map((idx) => (
-              <div key={idx} className="bg-white rounded-2xl border border-border p-7 animate-pulse">
+            {[0,1,2,3,4,5].map((idx) => (
+              <div key={idx} className={`bg-white rounded-2xl border border-border p-7 flex flex-col${idx >= 3 ? " hidden md:flex" : ""}`} aria-hidden="true">
                 <div className="flex gap-1 mb-4">
-                  {[1,2,3,4,5].map(s => <div key={s} className="w-4 h-4 bg-muted rounded" />)}
+                  {[1,2,3,4,5].map(s => <div key={s} className="skeleton w-4 h-4 rounded-sm" />)}
                 </div>
-                <div className="space-y-2 mb-6">
-                  <div className="h-3 bg-muted rounded w-full" />
-                  <div className="h-3 bg-muted rounded w-5/6" />
-                  <div className="h-3 bg-muted rounded w-4/6" />
+                <div className="flex-grow space-y-2 mb-6">
+                  <div className="skeleton h-3 rounded w-full" />
+                  <div className="skeleton h-3 rounded w-full" />
+                  <div className="skeleton h-3 rounded w-5/6" />
+                  <div className="skeleton h-3 rounded w-4/6" />
                 </div>
                 <div className="flex items-center gap-3 pt-4 border-t border-border/60">
-                  <div className="w-9 h-9 rounded-full bg-muted" />
-                  <div className="space-y-1.5">
-                    <div className="h-3 bg-muted rounded w-20" />
-                    <div className="h-2 bg-muted rounded w-16" />
+                  <div className="skeleton w-9 h-9 rounded-full shrink-0" />
+                  <div className="space-y-1.5 flex-grow">
+                    <div className="skeleton h-3 rounded w-24" />
+                    <div className="skeleton h-2.5 rounded w-16" />
                   </div>
                 </div>
               </div>

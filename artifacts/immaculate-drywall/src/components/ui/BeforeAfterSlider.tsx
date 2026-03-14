@@ -16,6 +16,7 @@ interface BeforeAfterSliderProps {
 export function BeforeAfterSlider({ before, after, beforeAlt = "Before repair", afterAlt = "After repair", aspectRatio = "16/9", priority = false, beforeSrcSet, afterSrcSet, imageSizes }: BeforeAfterSliderProps) {
   const [sliderPos, setSliderPos] = useState(50);
   const [isDragging, setIsDragging] = useState(false);
+  const [loaded, setLoaded] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
   const handleMove = (clientX: number) => {
@@ -67,6 +68,13 @@ export function BeforeAfterSlider({ before, after, beforeAlt = "Before repair", 
         }
       }}
     >
+      {!loaded && (
+        <div
+          className="absolute inset-0 skeleton z-20 transition-opacity duration-300"
+          aria-hidden="true"
+        />
+      )}
+
       <img 
         src={after} 
         srcSet={afterSrcSet}
@@ -76,6 +84,7 @@ export function BeforeAfterSlider({ before, after, beforeAlt = "Before repair", 
         fetchPriority={imgFetchPriority}
         width={800}
         height={aspectRatio === "16/9" ? 450 : 600}
+        onLoad={() => setLoaded(true)}
         className="absolute inset-0 w-full h-full object-cover pointer-events-none" 
       />
       

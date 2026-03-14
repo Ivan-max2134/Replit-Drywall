@@ -1,3 +1,4 @@
+import { useState, useEffect } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { Link } from "wouter";
 import {
@@ -6,9 +7,28 @@ import {
 } from "lucide-react";
 import { fadeUp, getReducedVariants } from "@/lib/animations";
 
+function ServiceCardSkeleton() {
+  return (
+    <div className="bg-white rounded-2xl border border-border p-6 h-full" aria-hidden="true">
+      <div className="skeleton w-10 h-10 rounded-xl mb-4" />
+      <div className="skeleton h-4 rounded w-3/4 mb-3" />
+      <div className="space-y-1.5 mb-4">
+        <div className="skeleton h-3 rounded w-full" />
+        <div className="skeleton h-3 rounded w-5/6" />
+      </div>
+      <div className="flex justify-end">
+        <div className="skeleton w-4 h-4 rounded" />
+      </div>
+    </div>
+  );
+}
+
 export function CommonProblemsSection() {
   const prefersReducedMotion = useReducedMotion();
   const variants = getReducedVariants(prefersReducedMotion);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => { setMounted(true); }, []);
 
   const problems = [
     { icon: SquareDashed, title: "Hole in Wall Repair", desc: "From doorknob dings to large punch-throughs — we patch any size hole and make it disappear.", href: "/drywall-hole-repair" },
@@ -30,7 +50,15 @@ export function CommonProblemsSection() {
           <motion.p variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={2} className="text-muted-foreground text-lg">Whatever the damage, we've seen it — and fixed it. Here's what our Utah homeowner clients most commonly call us for.</motion.p>
         </div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {!mounted && (
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {Array.from({ length: 8 }).map((_, i) => (
+              <ServiceCardSkeleton key={i} />
+            ))}
+          </div>
+        )}
+
+        <div className={`grid sm:grid-cols-2 lg:grid-cols-4 gap-4${!mounted ? " hidden" : ""}`}>
           {problems.map((p, idx) => (
             <motion.div
               key={idx}
