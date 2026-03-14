@@ -1,0 +1,385 @@
+Add a fully SEO-optimized blog system to the existing website.
+
+The goal is to publish an article called:
+
+Cost to Repair Drywall in Utah
+
+This blog system should be designed cleanly, professionally, and in a way that supports future SEO growth.
+
+==================================================
+PRIMARY GOAL
+==================================================
+
+Create a blog/articles section on the website that is:
+
+- SEO-friendly
+- scalable for future blog posts
+- easy to maintain
+- cleanly integrated into the current site
+- optimized for internal linking
+- optimized for search engine crawling and indexing
+
+This should not be added to the main navigation bar.
+
+Instead:
+
+- add a "Blog" link in the footer only
+- the footer Blog link should go to the main blog index page
+
+==================================================
+REQUIRED STRUCTURE
+==================================================
+
+Create the following pages and structure:
+
+1. Blog index page
+- URL: /blog
+- Purpose: display blog/article listings in a clean layout
+- This page should be scalable so more articles can be added later
+
+2. Individual blog article page
+- URL: /blog/cost-to-repair-drywall-in-utah
+- This page should contain the full article content
+- The slug should be clean, readable, and keyword-focused
+
+If the site is using a component-based or content-driven structure, set this up in a way that makes future blog articles easy to add.
+
+==================================================
+SEO REQUIREMENTS
+==================================================
+
+Set this up using strong technical SEO best practices.
+
+For the article page, include:
+
+- unique title tag
+- unique meta description
+- Open Graph metadata
+- Twitter/X social metadata if appropriate
+- canonical URL
+- proper H1, H2, and H3 structure
+- crawlable page structure
+- semantic HTML
+- article schema markup
+- breadcrumb schema if appropriate
+- internal linking support
+- image alt text support
+- clean URL structure
+
+For the /blog index page, include:
+
+- unique SEO title
+- unique meta description
+- clean heading structure
+- indexable structure
+- links to each article
+
+Make sure the article page is fully indexable and not blocked by robots directives.
+
+==================================================
+BLOG PAGE LAYOUT REQUIREMENTS
+==================================================
+
+The blog index page at /blog should include:
+
+- page title
+- short intro paragraph
+- article cards or list layout
+- featured image area if appropriate
+- article title
+- article excerpt
+- read more link
+- clean mobile-friendly responsive layout
+
+The individual article page should include:
+
+- article title
+- introduction paragraph
+- table of contents near the top if possible
+- clear section headings
+- FAQ section
+- final call to action
+- internal links to relevant service/contact pages
+- easy-to-read blog content layout
+- good spacing and typography for long-form reading
+
+==================================================
+FOOTER REQUIREMENT
+==================================================
+
+Update the website footer to include a Blog link.
+
+Important:
+- Do NOT add Blog to the main navigation
+- Only place Blog in the footer
+- The footer Blog link should point to /blog
+
+==================================================
+INTERNAL LINKING REQUIREMENTS
+==================================================
+
+Within the article, add internal links where appropriate to existing or planned pages such as:
+
+- drywall repair service page
+- request a quote/contact page
+- ceiling repair page if it exists
+- water damage drywall repair page if it exists
+
+Use natural anchor text.
+
+==================================================
+ARTICLE CONTENT IMPLEMENTATION
+==================================================
+
+Create the article page using this exact SEO direction:
+
+Article title:
+Cost to Repair Drywall in Utah (2026 Homeowner Guide)
+
+Suggested meta title:
+Cost to Repair Drywall in Utah | 2026 Homeowner Guide
+
+Suggested meta description:
+Learn how much drywall repair costs in Utah, what affects pricing, and when to repair holes, cracks, ceilings, or water-damaged drywall.
+
+Use this article structure:
+
+- H1 title
+- introductory paragraph
+- section on average cost to repair drywall in Utah
+- section on what affects drywall repair cost
+- section on common drywall repairs Utah homeowners need
+- section on why professional drywall repair looks better
+- section on how to get an accurate drywall repair quote
+- FAQ section
+- final CTA section
+
+Use the following article copy on the page:
+
+--------------------------------------------------
+Cost to Repair Drywall in Utah (2026 Homeowner Guide)
+
+If you're trying to figure out the cost to repair drywall in Utah, you're not alone. Damaged drywall is one of the most common home repair issues homeowners face, whether it's from accidental holes, water leaks, settling cracks, or ceiling damage.
+
+The cost to repair drywall can vary depending on several factors, including the size of the damage, the location of the repair, and whether the repair requires texture matching or painting. In this guide, we'll explain what affects drywall repair costs in Utah, what homeowners typically pay, and when it makes sense to hire a professional.
+
+Average Cost to Repair Drywall in Utah
+
+In Utah, drywall repair jobs typically fall into three general categories depending on the size and complexity of the damage.
+
+Small drywall repairs
+
+Small repairs usually include nail holes, minor dents, anchor holes, or small accidental damage.
+
+These repairs are usually the quickest to fix, but most drywall contractors have a minimum service charge because travel time, materials, and setup are still involved.
+
+Typical range:
+$100 – $300
+
+Medium drywall repairs
+
+Medium drywall repairs usually involve larger holes, drywall patches, or areas where drywall must be cut out and replaced.
+
+These repairs require multiple steps:
+
+- cutting out damaged drywall
+- installing backing
+- attaching a patch
+- taping and mudding
+- sanding
+- matching the surrounding finish
+
+Typical range:
+$250 – $700
+
+Large drywall repairs or replacement
+
+Larger repairs often happen when drywall is damaged by water, plumbing work, electrical access cuts, or significant impact damage.
+
+These repairs may involve replacing sections of drywall and blending the finish across a larger area.
+
+Typical range:
+$500 – $1,500+
+
+What Affects Drywall Repair Costs?
+
+Several factors influence how much drywall repair costs in Utah.
+
+Size of the damaged area
+
+This is the biggest factor. A small nail hole takes minutes to fix, while a large damaged section may require cutting out drywall and rebuilding part of the wall.
+
+Ceiling vs wall repairs
+
+Ceiling drywall repairs are usually more expensive than wall repairs because they are harder to access and require more careful finishing to blend properly.
+
+Texture matching
+
+Many Utah homes use drywall textures such as:
+- orange peel
+- knockdown
+- hand texture
+
+Matching an existing texture takes skill and time, which can affect pricing.
+
+Water damage
+
+If drywall was damaged by a leak, the contractor may need to remove the damaged drywall instead of patching it.
+
+Water-damaged drywall can weaken and crumble over time, so replacing sections is often the safer option.
+
+Multiple repair areas
+
+Several small holes across different rooms may take more time than one larger repair in a single location.
+
+Contractors often price based on total labor time, not just hole size.
+
+Common Drywall Repairs Utah Homeowners Need
+
+Most drywall repair jobs fall into one of these categories.
+
+Drywall hole repair
+
+This includes damage from doorknobs, furniture impacts, or accidental holes from moving items.
+
+Drywall crack repair
+
+Cracks often appear:
+- above doors
+- near windows
+- along drywall seams
+- on ceilings
+
+Some cracks are cosmetic, while others indicate movement or previous poor taping work.
+
+Ceiling drywall repair
+
+Ceiling damage often occurs due to:
+- roof leaks
+- plumbing leaks
+- attic moisture
+- structural movement
+
+Ceiling repairs require careful blending so the repair does not stand out.
+
+Water-damaged drywall repair
+
+Water damage is common after plumbing leaks, roof issues, or appliance failures.
+
+If drywall becomes soft or swollen, the damaged section usually needs to be removed and replaced.
+
+Why Professional Drywall Repair Looks Better
+
+Many homeowners try to repair drywall themselves, which can work for very small cosmetic holes. However, the most difficult part of drywall repair is blending the finish so the repair disappears.
+
+Professional drywall repair contractors have the tools and experience to:
+- cut clean patch areas
+- apply proper taping techniques
+- feather drywall compound smoothly
+- match existing texture
+- prepare surfaces for paint
+
+This is especially important for repairs in visible areas such as living rooms, kitchens, or ceilings.
+
+How to Get an Accurate Drywall Repair Quote
+
+If you want a realistic estimate, it's helpful to provide the following information:
+- clear photos of the damage
+- a wider photo showing the surrounding wall or ceiling
+- measurements of the damaged area
+- whether the damage is on a wall or ceiling
+- whether there was water damage
+- whether texture matching is required
+
+Photos often allow contractors to give faster estimates without needing an in-person visit.
+
+FAQ: Drywall Repair Costs in Utah
+
+How much does drywall repair usually cost in Utah?
+Most drywall repair jobs in Utah fall between $100 and $700, depending on the size of the damage and the type of repair required.
+
+Are ceiling drywall repairs more expensive?
+Yes. Ceiling repairs usually cost more because they require additional labor and are more difficult to blend.
+
+Can water-damaged drywall be repaired?
+Sometimes. However, if the drywall is soft or swollen, the damaged section usually needs to be removed and replaced.
+
+Does drywall repair include painting?
+Not always. Some contractors repair the drywall only, while others offer paint-ready finishes or painting services.
+
+When to Call a Drywall Repair Professional
+
+It usually makes sense to hire a drywall professional when:
+- the damage is larger than a few inches
+- the repair is on the ceiling
+- the repair is highly visible
+- texture needs to match existing walls
+- drywall was damaged by water
+- multiple areas need repair
+
+Professional repairs are more likely to blend with the surrounding wall and avoid visible patch marks.
+
+Need Drywall Repair in Utah?
+
+If you have damaged drywall, cracks, or ceiling damage, the best way to determine the cost is to get a quote based on the actual repair.
+
+A drywall repair professional can review photos of the damage and give you a realistic estimate for the work required.
+
+If you’re located in Utah and need drywall repair, add a strong final call to action that encourages users to request a quote and send photos of the damage for a faster estimate.
+--------------------------------------------------
+
+==================================================
+CONTENT OPTIMIZATION REQUIREMENTS
+==================================================
+
+While implementing the article, improve the formatting for SEO and readability by:
+
+- turning major sections into clear H2 headings
+- using H3 headings where helpful
+- keeping paragraphs readable
+- using bullet points where useful
+- making the FAQ easy to skim
+- making the article feel helpful and trustworthy
+- keeping it people-first, not spammy
+
+Do not keyword stuff.
+Use natural phrasing and strong readability.
+
+==================================================
+DESIGN REQUIREMENTS
+==================================================
+
+Make the blog pages visually consistent with the existing site.
+
+Ensure:
+
+- clean spacing
+- strong typography
+- easy readability
+- responsive design
+- polished article layout
+- clean card/list layout for blog index page
+
+The blog/article system should feel like a natural part of the website, not bolted on.
+
+==================================================
+SCALABILITY REQUIREMENTS
+==================================================
+
+Set the blog up in a way that makes it easy to add future articles later.
+
+If possible, use a reusable article/post data structure and reusable blog card/article components.
+
+==================================================
+FINAL INSTRUCTION
+==================================================
+
+Implement the blog system now.
+
+At the end, summarize:
+
+1. what pages were added
+2. what footer change was made
+3. what SEO metadata/schema was added
+4. how the blog is structured for future scalability
+5. what internal links were added
