@@ -40,6 +40,8 @@ export function WhyChooseUsSection() {
             <img
               src="https://images.unsplash.com/photo-1513694203232-719a280e022f?q=80&w=1400"
               alt="Professional drywall repair craftsmanship in a Utah home interior"
+              loading="lazy"
+              decoding="async"
               width={700}
               height={875}
               className="rounded-2xl shadow-2xl object-cover aspect-[4/5] w-full"

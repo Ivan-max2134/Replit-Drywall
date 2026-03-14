@@ -68,6 +68,8 @@ export default function About() {
               <img 
                 src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=1400" 
                 alt="Professional drywall repair craftsmanship by Immaculate Drywall Repair in Lehi Utah" 
+                loading="lazy"
+                decoding="async"
                 width={700}
                 height={875}
                 className="rounded-2xl shadow-2xl object-cover aspect-[4/5] w-full"

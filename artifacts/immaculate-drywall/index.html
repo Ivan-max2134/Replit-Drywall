@@ -18,10 +18,17 @@
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
+    <link rel="preconnect" href="https://lh3.googleusercontent.com" crossorigin>
     <link rel="preload" as="font" type="font/woff2" href="/fonts/inter-latin.woff2" crossorigin>
     <link rel="preload" as="font" type="font/woff2" href="/fonts/montserrat-latin.woff2" crossorigin>
-    <link rel="preload" as="image" type="image/webp" href="/images/hero-before.webp">
-    <link rel="preload" as="image" type="image/webp" href="/images/hero-after.webp">
+    <link rel="preload" as="image" type="image/webp"
+      imagesrcset="/images/hero-after-480.webp 480w, /images/hero-after.webp 950w"
+      imagesizes="(max-width: 640px) 480px, 800px"
+      href="/images/hero-after.webp">
+    <link rel="preload" as="image" type="image/webp"
+      imagesrcset="/images/hero-before-480.webp 480w, /images/hero-before.webp 660w"
+      imagesizes="(max-width: 640px) 480px, 800px"
+      href="/images/hero-before.webp">
   </head>
   <body>
     <div id="root"></div>

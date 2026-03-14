@@ -130,6 +130,8 @@ function LightboxDialog({ item, onClose }: { item: GalleryDisplayItem | null; on
         <img
           src={item.after}
           alt={`${item.title} — finished result`}
+          loading="lazy"
+          decoding="async"
           width={1200}
           height={900}
           className="w-full max-h-[75vh] object-contain rounded-xl"

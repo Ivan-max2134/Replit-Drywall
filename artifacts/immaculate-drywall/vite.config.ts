@@ -8,12 +8,37 @@ const rawPort = process.env.PORT;
 const port = rawPort && !Number.isNaN(Number(rawPort)) ? Number(rawPort) : 3000;
 const basePath = process.env.BASE_PATH || "/";
 
+function cssPreloadFirst(): import("vite").Plugin {
+  return {
+    name: "css-preload-first",
+    transformIndexHtml: {
+      order: "post",
+      handler(html: string): string {
+        const cssLinks: string[] = [];
+        const stripped = html.replace(/<link rel="stylesheet"[^\n]*\n?/g, (m) => {
+          cssLinks.push(m.trimEnd());
+          return "";
+        });
+        if (!cssLinks.length) return html;
+        const preloads = cssLinks.map((l) =>
+          l.replace('rel="stylesheet"', 'rel="preload" as="style"')
+        );
+        return stripped.replace(
+          /(\s*)(<script type="module")/,
+          `$1${preloads.join("\n    ")}\n    ${cssLinks.join("\n    ")}\n    $2`
+        ).replace(/[ \t]+<\/head>/, "  </head>");
+      },
+    },
+  };
+}
+
 export default defineConfig({
   base: basePath,
   plugins: [
     react(),
     tailwindcss(),
     runtimeErrorOverlay(),
+    cssPreloadFirst(),
     ...(process.env.NODE_ENV !== "production" &&
     process.env.REPL_ID !== undefined
       ? [
