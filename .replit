@@ -31,6 +31,7 @@ timeoutMs = 20000
 [userenv]
 
 [userenv.shared]
+GOOGLE_PLACE_ID = "ChIJY1lEhr2Qs6kRNJNdvzVF1wI"
 
 [nix]
 channel = "stable-25_05"

@@ -718,7 +718,7 @@ function ReviewsSection() {
 
         <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={5} className="mt-12 text-center">
           <a
-            href="https://www.google.com/search?q=Immaculate+Drywall+Repair+Lehi+Utah+reviews"
+            href="https://search.google.com/local/writereview?placeid=ChIJY1lEhr2Qs6kRNJNdvzVF1wI"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-bold bg-primary text-white hover:bg-primary/90 hover:-translate-y-0.5 transition-all shadow-lg text-sm"

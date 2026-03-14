@@ -5,6 +5,8 @@ import { rateLimit } from "express-rate-limit";
 
 const app: Express = express();
 
+app.set("trust proxy", 1);
+
 // ── Security Headers (Helmet) ───────────────────────────────────────────────
 // Sets X-Content-Type-Options, X-Frame-Options, X-XSS-Protection,
 // Strict-Transport-Security, Referrer-Policy, and more.
