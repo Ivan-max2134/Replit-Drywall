@@ -172,7 +172,7 @@ router.get("/gallery", async (req: Request, res: Response) => {
 
 router.post("/gallery/:id/hero", requireApiKey, async (req: Request, res: Response) => {
   try {
-    const id = parseInt(req.params.id, 10);
+    const id = parseInt(String(req.params.id), 10);
     if (isNaN(id)) {
       res.status(400).json({ error: "VALIDATION_ERROR", message: "Invalid ID." });
       return;
@@ -211,7 +211,7 @@ router.post("/gallery/:id/hero", requireApiKey, async (req: Request, res: Respon
 
 router.delete("/gallery/:id", requireApiKey, async (req: Request, res: Response) => {
   try {
-    const id = parseInt(req.params.id, 10);
+    const id = parseInt(String(req.params.id), 10);
     if (isNaN(id)) {
       res.status(400).json({ error: "VALIDATION_ERROR", message: "Invalid ID." });
       return;
