@@ -35,7 +35,7 @@ const allowedOrigins = process.env["NODE_ENV"] === "production"
 app.use(
   cors({
     origin: allowedOrigins,
-    methods: ["GET", "POST", "OPTIONS"],
+    methods: ["GET", "POST", "DELETE", "OPTIONS"],
     allowedHeaders: ["Content-Type", "X-Api-Key"],
     credentials: false,
   })

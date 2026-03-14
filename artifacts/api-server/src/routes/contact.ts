@@ -15,8 +15,8 @@ const contactLimiter = rateLimit({
   max: 5,
   standardHeaders: "draft-7",
   legacyHeaders: false,
+  validate: false,
   keyGenerator: (req) => {
-    // Prefer real IP from proxy headers over socket address
     return (
       (req.headers["x-forwarded-for"] as string | undefined)?.split(",")[0]?.trim() ??
       req.ip ??

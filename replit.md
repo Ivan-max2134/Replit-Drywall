@@ -22,7 +22,14 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 
 ### Database
 - `contacts` table — stores name, phone, email, description, IP address, timestamp
+- `gallery_photos` table — stores before/after image pairs with title, location, hero flag, sort order
 - IP address logged for abuse tracking
+
+### Object Storage
+- App Storage bucket provisioned for gallery images
+- Images processed server-side: multer (memory, 15MB limit) → sharp (resize max 1400px, WebP 85%) → GCS upload
+- Served via proxy route `GET /api/storage/objects/...` streaming from GCS with proper Content-Type and cache headers
+- Env vars: `DEFAULT_OBJECT_STORAGE_BUCKET_ID`, `PUBLIC_OBJECT_SEARCH_PATHS`, `PRIVATE_OBJECT_DIR`
 
 ### Frontend
 - Sends `X-Api-Key` header with every contact form submission
@@ -82,6 +89,8 @@ Express 5 API server. Routes live in `src/routes/` and use `@workspace/api-zod` 
 - Entry: `src/index.ts` — reads `PORT`, starts Express
 - App setup: `src/app.ts` — mounts CORS, JSON/urlencoded parsing, routes at `/api`
 - Routes: `src/routes/index.ts` mounts sub-routers; `src/routes/health.ts` exposes `GET /health` (full path: `/api/health`)
+- Gallery routes: `POST /api/gallery` (upload, auth), `GET /api/gallery[?hero=true]` (list, public), `POST /api/gallery/:id/hero` (auth), `DELETE /api/gallery/:id` (auth)
+- Storage route: `GET /api/storage/objects/{*path}` — proxy-serves objects from GCS
 - Depends on: `@workspace/db`, `@workspace/api-zod`
 - `pnpm --filter @workspace/api-server run dev` — run the dev server
 - `pnpm --filter @workspace/api-server run build` — production esbuild bundle (`dist/index.cjs`)
