@@ -91,6 +91,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
             <Link href="/contact" className="text-sm font-semibold text-foreground/80 hover:text-accent transition-colors">
               Contact
             </Link>
+            <Link href="/faq" className="text-sm font-semibold text-foreground/80 hover:text-accent transition-colors">
+              FAQ
+            </Link>
             <Link 
               href="/contact" 
               className="px-6 py-2.5 bg-accent text-accent-foreground font-bold rounded-lg shadow-lg shadow-accent/20 hover:shadow-xl hover:shadow-accent/30 hover:-translate-y-0.5 transition-all"
@@ -121,6 +124,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
             </Link>
             <Link href="/contact" onClick={() => setMobileMenuOpen(false)} className="text-sm font-semibold text-foreground/80">
               Contact
+            </Link>
+            <Link href="/faq" onClick={() => setMobileMenuOpen(false)} className="text-sm font-semibold text-foreground/80">
+              FAQ
             </Link>
             <div className="h-px bg-border my-2"></div>
             <Link 
@@ -172,6 +178,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 <li><NavAnchor href="/#gallery">Before & After Gallery</NavAnchor></li>
                 <li><NavAnchor href="/#service-areas">Areas We Serve</NavAnchor></li>
                 <li><Link href="/about" className="hover:text-white transition-colors">About Us</Link></li>
+                <li><Link href="/faq" className="hover:text-white transition-colors">FAQ</Link></li>
                 <li><Link href="/contact" className="hover:text-white transition-colors">Request an Estimate</Link></li>
               </ul>
             </div>
