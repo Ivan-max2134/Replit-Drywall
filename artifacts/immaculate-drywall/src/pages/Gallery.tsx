@@ -82,6 +82,7 @@ function FinishedProjectCard({ item, onClick }: { item: GalleryDisplayItem; onCl
   return (
     <button
       onClick={onClick}
+      aria-label={`View full photo: ${item.title}`}
       className="group relative overflow-hidden rounded-2xl border border-border/50 shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 cursor-pointer text-left w-full"
     >
       <div className="aspect-[4/3] overflow-hidden">
@@ -217,11 +218,12 @@ export default function Gallery() {
         </div>
       </div>
 
-      <div className="flex flex-wrap justify-center gap-2 py-6 px-4 bg-background border-b border-border/30 sticky top-0 z-20">
+      <div className="flex flex-wrap justify-center gap-2 py-6 px-4 bg-background border-b border-border/30 sticky top-0 z-20" role="group" aria-label="Filter gallery by category">
         {CATEGORY_FILTERS.map((f) => (
           <button
             key={f.key}
             onClick={() => setActiveFilter(f.key)}
+            aria-pressed={activeFilter === f.key}
             className={`px-4 py-2 rounded-full text-sm font-semibold transition-all duration-200 ${
               activeFilter === f.key
                 ? "bg-accent text-white shadow-md"

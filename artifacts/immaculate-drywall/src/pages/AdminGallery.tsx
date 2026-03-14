@@ -94,7 +94,9 @@ function LoginGate({ onLogin }: { onLogin: () => void }) {
         )}
 
         <form onSubmit={handleSubmit}>
+          <label htmlFor="admin-password" className="sr-only">Admin password</label>
           <input
+            id="admin-password"
             type="password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
@@ -313,8 +315,9 @@ export default function AdminGallery() {
 
           <div className="grid sm:grid-cols-2 gap-4 mb-4">
             <div>
-              <label className="block text-sm font-medium text-foreground mb-1.5">Title</label>
+              <label htmlFor="gallery-title" className="block text-sm font-medium text-foreground mb-1.5">Title</label>
               <input
+                id="gallery-title"
                 type="text"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
@@ -324,8 +327,9 @@ export default function AdminGallery() {
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-foreground mb-1.5">Location</label>
+              <label htmlFor="gallery-location" className="block text-sm font-medium text-foreground mb-1.5">Location</label>
               <input
+                id="gallery-location"
                 type="text"
                 value={location}
                 onChange={(e) => setLocation(e.target.value)}
@@ -338,8 +342,9 @@ export default function AdminGallery() {
 
           <div className="grid sm:grid-cols-2 gap-4 mb-4">
             <div>
-              <label className="block text-sm font-medium text-foreground mb-1.5">Category</label>
+              <label htmlFor="gallery-category" className="block text-sm font-medium text-foreground mb-1.5">Category</label>
               <select
+                id="gallery-category"
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
                 className="w-full px-4 py-2.5 rounded-xl border border-border bg-background text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-accent/40 focus:border-accent"
@@ -352,8 +357,9 @@ export default function AdminGallery() {
               </select>
             </div>
             <div>
-              <label className="block text-sm font-medium text-foreground mb-1.5">Completion Time</label>
+              <label htmlFor="gallery-completion-time" className="block text-sm font-medium text-foreground mb-1.5">Completion Time</label>
               <input
+                id="gallery-completion-time"
                 type="text"
                 value={completionTime}
                 onChange={(e) => setCompletionTime(e.target.value)}
@@ -366,8 +372,9 @@ export default function AdminGallery() {
 
           <div className="grid sm:grid-cols-2 gap-4 mb-4">
             <div>
-              <label className="block text-sm font-medium text-foreground mb-1.5">Damage Description</label>
+              <label htmlFor="gallery-damage-desc" className="block text-sm font-medium text-foreground mb-1.5">Damage Description</label>
               <input
+                id="gallery-damage-desc"
                 type="text"
                 value={damageDesc}
                 onChange={(e) => setDamageDesc(e.target.value)}
@@ -377,8 +384,9 @@ export default function AdminGallery() {
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-foreground mb-1.5">Repair Description</label>
+              <label htmlFor="gallery-repair-desc" className="block text-sm font-medium text-foreground mb-1.5">Repair Description</label>
               <input
+                id="gallery-repair-desc"
                 type="text"
                 value={repairDesc}
                 onChange={(e) => setRepairDesc(e.target.value)}
@@ -391,8 +399,9 @@ export default function AdminGallery() {
 
           <div className="grid sm:grid-cols-2 gap-4 mb-6">
             <div>
-              <label className="block text-sm font-medium text-foreground mb-1.5">Before Image</label>
+              <label htmlFor="gallery-before-image" className="block text-sm font-medium text-foreground mb-1.5">Before Image</label>
               <input
+                id="gallery-before-image"
                 ref={beforeInputRef}
                 type="file"
                 accept="image/*"
@@ -401,8 +410,9 @@ export default function AdminGallery() {
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-foreground mb-1.5">After Image</label>
+              <label htmlFor="gallery-after-image" className="block text-sm font-medium text-foreground mb-1.5">After Image</label>
               <input
+                id="gallery-after-image"
                 ref={afterInputRef}
                 type="file"
                 accept="image/*"

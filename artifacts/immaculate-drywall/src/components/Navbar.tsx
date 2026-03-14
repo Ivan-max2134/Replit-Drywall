@@ -1,12 +1,14 @@
 import { Link, useLocation } from "wouter";
 import { Phone, Mail, MapPin, Menu, X, ChevronDown } from "lucide-react";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import { tier1Cities } from "@/data/cityData";
 
 export function Navbar() {
   const [location] = useLocation();
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const mobileMenuRef = useRef<HTMLDivElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -18,6 +20,44 @@ export function Navbar() {
     };
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  const handleMenuKeyDown = useCallback((e: KeyboardEvent) => {
+    if (e.key === "Escape") {
+      setMobileMenuOpen(false);
+      menuButtonRef.current?.focus();
+      return;
+    }
+    if (e.key !== "Tab" || !mobileMenuRef.current) return;
+    const focusable = mobileMenuRef.current.querySelectorAll<HTMLElement>(
+      'a[href], button, [tabindex]:not([tabindex="-1"])'
+    );
+    if (focusable.length === 0) return;
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  }, []);
+
+  useEffect(() => {
+    if (mobileMenuOpen) {
+      document.addEventListener("keydown", handleMenuKeyDown);
+      const firstLink = mobileMenuRef.current?.querySelector<HTMLElement>("a[href]");
+      firstLink?.focus();
+    } else {
+      document.removeEventListener("keydown", handleMenuKeyDown);
+    }
+    return () => document.removeEventListener("keydown", handleMenuKeyDown);
+  }, [mobileMenuOpen, handleMenuKeyDown]);
+
+  const closeMobileMenu = useCallback(() => {
+    setMobileMenuOpen(false);
+    menuButtonRef.current?.focus();
   }, []);
 
   return (
@@ -40,7 +80,7 @@ export function Navbar() {
 
       <nav aria-label="Main navigation" className={`sticky top-0 z-50 transition-all duration-300 ${isScrolled ? 'bg-background/95 backdrop-blur-lg shadow-md py-3' : 'bg-background py-5 border-b border-border/50'}`}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
-          <Link href="/" className="flex flex-col">
+          <Link href="/" className="flex flex-col" aria-label="Immaculate Drywall Repair — Home">
             <span className="font-display font-extrabold text-xl md:text-2xl text-primary tracking-tight leading-none">
               IMMACULATE
             </span>
@@ -55,7 +95,7 @@ export function Navbar() {
             <div className="relative group">
               <Link href="/service-areas" className="text-sm font-semibold text-foreground/80 hover:text-accent transition-colors flex items-center gap-1">
                 Service Areas
-                <ChevronDown className="w-3.5 h-3.5" />
+                <ChevronDown className="w-3.5 h-3.5" aria-hidden="true" />
               </Link>
               <div className="hidden group-hover:block absolute top-full left-1/2 -translate-x-1/2 pt-2 w-56 z-50">
                 <div className="bg-white rounded-xl shadow-xl border border-border/50 py-2">
@@ -94,26 +134,28 @@ export function Navbar() {
           </div>
 
           <button 
+            ref={menuButtonRef}
             className="md:hidden p-2 text-foreground"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-nav-menu"
           >
             {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
         </div>
 
         {mobileMenuOpen && (
-          <div className="absolute top-full left-0 right-0 bg-background border-b border-border shadow-xl p-6 flex flex-col gap-6 md:hidden animate-in slide-in-from-top-2">
-            <Link href="/drywall-repair" onClick={() => setMobileMenuOpen(false)} className="text-sm font-semibold text-foreground/80">Drywall Repair</Link>
-            <Link href="/gallery" onClick={() => setMobileMenuOpen(false)} className="text-sm font-semibold text-foreground/80">Gallery</Link>
-            <Link href="/service-areas" onClick={() => setMobileMenuOpen(false)} className="text-sm font-semibold text-foreground/80">Service Areas</Link>
+          <div ref={mobileMenuRef} id="mobile-nav-menu" role="navigation" aria-label="Mobile navigation" className="absolute top-full left-0 right-0 bg-background border-b border-border shadow-xl p-6 flex flex-col gap-6 md:hidden animate-in slide-in-from-top-2">
+            <Link href="/drywall-repair" onClick={closeMobileMenu} className="text-sm font-semibold text-foreground/80">Drywall Repair</Link>
+            <Link href="/gallery" onClick={closeMobileMenu} className="text-sm font-semibold text-foreground/80">Gallery</Link>
+            <Link href="/service-areas" onClick={closeMobileMenu} className="text-sm font-semibold text-foreground/80">Service Areas</Link>
             <div className="pl-4 flex flex-col gap-3">
               {tier1Cities.map((city) => (
                 <Link
                   key={city.slug}
                   href={`/service-areas/${city.slug}`}
-                  onClick={() => setMobileMenuOpen(false)}
+                  onClick={closeMobileMenu}
                   className="text-xs font-medium text-foreground/60 hover:text-accent transition-colors"
                 >
                   {city.name}
@@ -121,22 +163,22 @@ export function Navbar() {
               ))}
               <Link
                 href="/service-areas"
-                onClick={() => setMobileMenuOpen(false)}
+                onClick={closeMobileMenu}
                 className="text-xs font-semibold text-accent hover:text-primary transition-colors"
               >
                 View All Service Areas →
               </Link>
             </div>
-            <Link href="/about" onClick={() => setMobileMenuOpen(false)} className="text-sm font-semibold text-foreground/80">
+            <Link href="/about" onClick={closeMobileMenu} className="text-sm font-semibold text-foreground/80">
               About Us
             </Link>
-            <Link href="/contact" onClick={() => setMobileMenuOpen(false)} className="text-sm font-semibold text-foreground/80">
+            <Link href="/contact" onClick={closeMobileMenu} className="text-sm font-semibold text-foreground/80">
               Contact
             </Link>
             <div className="h-px bg-border my-2"></div>
             <Link 
               href="/contact" 
-              onClick={() => setMobileMenuOpen(false)}
+              onClick={closeMobileMenu}
               className="px-6 py-3 bg-accent text-accent-foreground text-center font-bold rounded-lg shadow-md"
             >
               Get Free Estimate

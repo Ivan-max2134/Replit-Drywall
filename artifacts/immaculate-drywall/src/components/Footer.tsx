@@ -8,7 +8,7 @@ export function Footer() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-5 gap-12 mb-12">
           <div className="col-span-1 md:col-span-2">
-            <Link href="/" className="flex flex-col mb-6 inline-block">
+            <Link href="/" className="flex flex-col mb-6 inline-block" aria-label="Immaculate Drywall Repair — Home">
               <span className="font-display font-extrabold text-2xl text-white tracking-tight leading-none">
                 IMMACULATE
               </span>
