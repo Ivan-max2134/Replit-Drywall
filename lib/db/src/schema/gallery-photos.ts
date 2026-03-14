@@ -8,6 +8,10 @@ export const galleryPhotosTable = pgTable("gallery_photos", {
   afterObjectPath: text("after_object_path").notNull(),
   isHero: boolean("is_hero").default(false).notNull(),
   sortOrder: integer("sort_order").default(0).notNull(),
+  category: text("category"),
+  damageDescription: text("damage_description"),
+  repairDescription: text("repair_description"),
+  completionTime: text("completion_time"),
   createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
 });
 

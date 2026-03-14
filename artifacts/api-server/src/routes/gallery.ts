@@ -108,6 +108,11 @@ router.post(
         return;
       }
 
+      const category = (req.body?.category as string)?.trim() || null;
+      const damageDescription = (req.body?.damageDescription as string)?.trim() || null;
+      const repairDescription = (req.body?.repairDescription as string)?.trim() || null;
+      const completionTime = (req.body?.completionTime as string)?.trim() || null;
+
       const [beforePath, afterPath] = await Promise.all([
         processAndUpload(beforeFile.buffer, "before"),
         processAndUpload(afterFile.buffer, "after"),
@@ -120,6 +125,10 @@ router.post(
           location,
           beforeObjectPath: beforePath,
           afterObjectPath: afterPath,
+          category,
+          damageDescription,
+          repairDescription,
+          completionTime,
         })
         .returning();
 

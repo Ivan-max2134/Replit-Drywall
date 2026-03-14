@@ -10,6 +10,10 @@ interface GalleryItem {
   isHero: boolean;
   beforeUrl: string;
   afterUrl: string;
+  category: string | null;
+  damageDescription: string | null;
+  repairDescription: string | null;
+  completionTime: string | null;
   createdAt: string;
 }
 
@@ -22,6 +26,10 @@ export default function AdminGallery() {
 
   const [title, setTitle] = useState("");
   const [location, setLocation] = useState("");
+  const [category, setCategory] = useState("");
+  const [damageDesc, setDamageDesc] = useState("");
+  const [repairDesc, setRepairDesc] = useState("");
+  const [completionTime, setCompletionTime] = useState("");
   const [beforeFile, setBeforeFile] = useState<File | null>(null);
   const [afterFile, setAfterFile] = useState<File | null>(null);
   const beforeInputRef = useRef<HTMLInputElement>(null);
@@ -61,6 +69,10 @@ export default function AdminGallery() {
       formData.append("afterImage", afterFile);
       formData.append("title", title.trim());
       formData.append("location", location.trim());
+      if (category) formData.append("category", category);
+      if (damageDesc.trim()) formData.append("damageDescription", damageDesc.trim());
+      if (repairDesc.trim()) formData.append("repairDescription", repairDesc.trim());
+      if (completionTime.trim()) formData.append("completionTime", completionTime.trim());
 
       const res = await fetch("/api/gallery", {
         method: "POST",
@@ -76,6 +88,10 @@ export default function AdminGallery() {
       setSuccess("Photos uploaded successfully!");
       setTitle("");
       setLocation("");
+      setCategory("");
+      setDamageDesc("");
+      setRepairDesc("");
+      setCompletionTime("");
       setBeforeFile(null);
       setAfterFile(null);
       if (beforeInputRef.current) beforeInputRef.current.value = "";
@@ -163,6 +179,56 @@ export default function AdminGallery() {
                 value={location}
                 onChange={(e) => setLocation(e.target.value)}
                 placeholder="e.g. Lehi, UT"
+                className="w-full px-4 py-2.5 rounded-xl border border-border bg-background text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-accent/40 focus:border-accent"
+              />
+            </div>
+          </div>
+
+          <div className="grid sm:grid-cols-2 gap-4 mb-4">
+            <div>
+              <label className="block text-sm font-medium text-foreground mb-1.5">Category</label>
+              <select
+                value={category}
+                onChange={(e) => setCategory(e.target.value)}
+                className="w-full px-4 py-2.5 rounded-xl border border-border bg-background text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-accent/40 focus:border-accent"
+              >
+                <option value="">— None —</option>
+                <option value="hole">Hole Repair</option>
+                <option value="crack">Crack Repair</option>
+                <option value="ceiling">Ceiling Repair</option>
+                <option value="water-damage">Water Damage</option>
+              </select>
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-foreground mb-1.5">Completion Time</label>
+              <input
+                type="text"
+                value={completionTime}
+                onChange={(e) => setCompletionTime(e.target.value)}
+                placeholder="e.g. 2 hours"
+                className="w-full px-4 py-2.5 rounded-xl border border-border bg-background text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-accent/40 focus:border-accent"
+              />
+            </div>
+          </div>
+
+          <div className="grid sm:grid-cols-2 gap-4 mb-4">
+            <div>
+              <label className="block text-sm font-medium text-foreground mb-1.5">Damage Description</label>
+              <input
+                type="text"
+                value={damageDesc}
+                onChange={(e) => setDamageDesc(e.target.value)}
+                placeholder="e.g. 6-inch hole from doorknob impact"
+                className="w-full px-4 py-2.5 rounded-xl border border-border bg-background text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-accent/40 focus:border-accent"
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-foreground mb-1.5">Repair Description</label>
+              <input
+                type="text"
+                value={repairDesc}
+                onChange={(e) => setRepairDesc(e.target.value)}
+                placeholder="e.g. Patched, taped, textured & painted"
                 className="w-full px-4 py-2.5 rounded-xl border border-border bg-background text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-accent/40 focus:border-accent"
               />
             </div>
