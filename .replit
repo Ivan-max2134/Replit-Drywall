@@ -38,5 +38,5 @@ modules = ["nodejs-24", "postgresql-16"]
   channel = "stable-25_05"
 
   [objectStorage]
-  defaultBucketID = "replit-objstore-1b754a37-6984-417f-a713-9000c3481372"
+defaultBucketID = "replit-objstore-1b754a37-6984-417f-a713-9000c3481372"
   
