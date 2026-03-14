@@ -24,7 +24,7 @@ export default function TermsOfService() {
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
         <div className="bg-card border border-border rounded-2xl p-8 md:p-12 shadow-sm prose prose-slate max-w-none">
           <p className="text-muted-foreground leading-relaxed">
-            Welcome to the Immaculate Drywall LLC, doing business as Immaculate Drywall Repair ("we," "us," or "our"), website. By accessing or using this website, you agree to be bound by these Terms of Service. If you do not agree, please do not use this website.
+            Immaculate Drywall LLC, doing business as Immaculate Drywall Repair ("we," "us," or "our"), operates this website. By accessing or using this website, you agree to be bound by these Terms of Service. If you do not agree, please do not use this website.
           </p>
 
           <h2 className="font-display text-xl font-bold text-primary mt-10 mb-4">Use of This Website</h2>
