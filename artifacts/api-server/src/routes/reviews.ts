@@ -97,22 +97,31 @@ async function fetchGoogleReviews(): Promise<CachedReviewsData | null> {
   const data = await response.json();
   const googleReviews = data.reviews || [];
 
+  const injectedReview = {
+    author: "Dan Jimenez",
+    rating: 5,
+    text: "Ivan was awesome! He helped me out same-day with a bit of an emergency and really saved my bacon. Will definitely use him again.",
+    relativeTime: "9 months ago",
+  };
+
+  const liveReviews = googleReviews.slice(0, 5).map((r: {
+    authorAttribution: { displayName: string; photoUri?: string };
+    rating: number;
+    text?: { text: string };
+    publishTime?: string;
+    relativePublishTimeDescription?: string;
+  }) => ({
+    author: r.authorAttribution?.displayName ?? "Google Reviewer",
+    rating: r.rating,
+    text: r.text?.text ?? "",
+    relativeTime: r.relativePublishTimeDescription ?? formatRelativeTime(r.publishTime ?? ""),
+    photoUrl: r.authorAttribution?.photoUri,
+  }));
+
   const mapped: CachedReviewsData = {
     rating: data.rating || 0,
     totalReviews: data.userRatingCount || 0,
-    reviews: googleReviews.slice(0, 5).map((r: {
-      authorAttribution: { displayName: string; photoUri?: string };
-      rating: number;
-      text?: { text: string };
-      publishTime?: string;
-      relativePublishTimeDescription?: string;
-    }) => ({
-      author: r.authorAttribution?.displayName ?? "Google Reviewer",
-      rating: r.rating,
-      text: r.text?.text ?? "",
-      relativeTime: r.relativePublishTimeDescription ?? formatRelativeTime(r.publishTime ?? ""),
-      photoUrl: r.authorAttribution?.photoUri,
-    })),
+    reviews: [...liveReviews, injectedReview],
     fetchedAt: Date.now(),
   };
 
