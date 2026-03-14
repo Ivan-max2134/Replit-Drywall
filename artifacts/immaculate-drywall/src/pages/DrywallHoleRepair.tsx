@@ -1,7 +1,15 @@
 import { motion, type Variants } from "framer-motion";
 import { Link } from "wouter";
 import { Phone, ArrowRight, CheckCircle2 } from "lucide-react";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { SeoHead } from "@/components/SeoHead";
+import { FaqSchema } from "@/components/LocalBusinessSchema";
+
+const pageFaqs = [
+  { question: "How much does it cost to fix a hole in drywall?", answer: "Small holes start at our $100 minimum service call. Larger repairs are priced per project. We provide free estimates — in person, by phone, or by sending us a photo of the damage." },
+  { question: "Can a large hole in drywall be repaired?", answer: "Yes — we repair holes of any size, from small doorknob dings to full-sheet replacements. Larger holes get proper backing, new drywall, taped seams, and multiple coats of compound before texture and paint." },
+  { question: "Will the repaired area match the rest of my wall?", answer: "That's our specialty. Every hole repair includes precision texture matching and color-matched paint so the patch blends seamlessly with the surrounding wall. Most people can't find where the repair was done." },
+];
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
@@ -15,6 +23,7 @@ export default function DrywallHoleRepair() {
         title="Drywall Hole Repair | Fix Holes in Walls Professionally"
         description="Professional drywall hole repair for small and large wall damage. Seamless patching and texture matching that restores your walls perfectly."
       />
+      <FaqSchema faqs={pageFaqs} />
 
       <div className="bg-primary py-16 md:py-24 border-b border-border/50 relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
@@ -114,6 +123,27 @@ export default function DrywallHoleRepair() {
               ))}
             </div>
           </motion.div>
+        </div>
+      </section>
+
+      <section className="py-20 bg-background">
+        <div className="max-w-3xl mx-auto px-5 sm:px-8 lg:px-10">
+          <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} className="text-center mb-10">
+            <h2 className="font-display text-3xl md:text-4xl font-extrabold text-primary mb-4">Hole Repair FAQs</h2>
+          </motion.div>
+          <Accordion type="single" collapsible className="space-y-2.5">
+            {pageFaqs.map((faq, idx) => (
+              <AccordionItem key={idx} value={`faq-${idx}`} className="bg-white border border-border rounded-xl px-6 overflow-hidden hover:border-accent/30 transition-colors">
+                <AccordionTrigger className="text-base font-semibold text-primary hover:no-underline py-5 text-left">{faq.question}</AccordionTrigger>
+                <AccordionContent className="text-muted-foreground leading-relaxed text-sm pb-5">{faq.answer}</AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
+          <div className="mt-6 text-center">
+            <Link href="/faq" className="inline-flex items-center gap-2 text-accent font-bold hover:text-primary transition-colors text-sm">
+              View all FAQs <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
         </div>
       </section>
 

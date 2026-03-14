@@ -1,7 +1,16 @@
 import { motion, type Variants } from "framer-motion";
 import { Link } from "wouter";
 import { Phone, ArrowRight, CheckCircle2, MapPin, Shield, Clock, Sparkles, CircleDollarSign } from "lucide-react";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { SeoHead } from "@/components/SeoHead";
+import { FaqSchema } from "@/components/LocalBusinessSchema";
+
+const pageFaqs = [
+  { question: "What drywall repair services do you offer?", answer: "We offer drywall hole repair, ceiling repair, crack repair, water damage restoration, texture matching, and same-day repair. Every service includes texture matching and paint so the repair disappears completely." },
+  { question: "How much does drywall repair cost in Utah?", answer: "Our minimum service call is $100. Most jobs are priced per project based on the scope of work. We provide free estimates — in person, by phone, or by photo — so you know exactly what to expect." },
+  { question: "Can you complete drywall repair in one day?", answer: "Yes — most standard repairs are completed same-day, including texture matching and paint. Our efficient workflow and fast-setting compounds allow us to finish in a single visit." },
+  { question: "Do you match existing wall texture?", answer: "Absolutely. We match all common Utah textures — orange peel, knockdown, smooth, skip trowel, and more — using professional techniques so the repair blends seamlessly with your existing walls." },
+];
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
@@ -62,6 +71,7 @@ export default function DrywallRepair() {
         title="Drywall Repair Near Me | Professional Wall & Ceiling Repair"
         description="Expert drywall repair including holes, cracks, ceilings, and water damage. Fast, professional drywall repair with seamless texture matching."
       />
+      <FaqSchema faqs={pageFaqs} />
 
       <div className="bg-primary py-16 md:py-24 border-b border-border/50 relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
@@ -209,6 +219,28 @@ export default function DrywallRepair() {
           <div className="text-center">
             <Link href="/service-areas" className="inline-flex items-center gap-2 text-accent font-bold hover:text-primary transition-colors">
               View all service areas <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="py-20 bg-background">
+        <div className="max-w-3xl mx-auto px-5 sm:px-8 lg:px-10">
+          <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} className="text-center mb-10">
+            <h2 className="font-display text-3xl md:text-4xl font-extrabold text-primary mb-4">Common Questions About Drywall Repair</h2>
+            <p className="text-muted-foreground text-lg">Quick answers for Utah homeowners.</p>
+          </motion.div>
+          <Accordion type="single" collapsible className="space-y-2.5">
+            {pageFaqs.map((faq, idx) => (
+              <AccordionItem key={idx} value={`faq-${idx}`} className="bg-white border border-border rounded-xl px-6 overflow-hidden hover:border-accent/30 transition-colors">
+                <AccordionTrigger className="text-base font-semibold text-primary hover:no-underline py-5 text-left">{faq.question}</AccordionTrigger>
+                <AccordionContent className="text-muted-foreground leading-relaxed text-sm pb-5">{faq.answer}</AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
+          <div className="mt-6 text-center">
+            <Link href="/faq" className="inline-flex items-center gap-2 text-accent font-bold hover:text-primary transition-colors text-sm">
+              View all FAQs <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
         </div>

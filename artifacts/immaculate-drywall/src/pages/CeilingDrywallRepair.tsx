@@ -1,7 +1,15 @@
 import { motion, type Variants } from "framer-motion";
 import { Link } from "wouter";
 import { Phone, ArrowRight, CheckCircle2 } from "lucide-react";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { SeoHead } from "@/components/SeoHead";
+import { FaqSchema } from "@/components/LocalBusinessSchema";
+
+const pageFaqs = [
+  { question: "Can water-stained ceilings be repaired?", answer: "Yes. We remove the stained and compromised drywall, install new material if needed, apply stain-blocking primer, match the ceiling texture, and paint. We always verify the water source has been stopped first." },
+  { question: "Do you repair popcorn ceilings?", answer: "Yes — we patch and blend popcorn (acoustic) texture to match the surrounding ceiling. We also handle knockdown, orange peel, smooth, and skip trowel ceiling textures." },
+  { question: "Why is ceiling drywall repair more difficult?", answer: "Ceiling work requires specialized overhead technique. Gravity works against compound adhesion, texture must be applied at difficult angles, and imperfections are visible from every angle in the room. That's why a dedicated specialist gets better results." },
+];
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
@@ -15,6 +23,7 @@ export default function CeilingDrywallRepair() {
         title="Ceiling Drywall Repair | Fix Ceiling Holes and Damage"
         description="Expert ceiling drywall repair for cracks, holes, and water damage. Professional repairs that blend perfectly with your ceiling texture."
       />
+      <FaqSchema faqs={pageFaqs} />
 
       <div className="bg-primary py-16 md:py-24 border-b border-border/50 relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
@@ -114,6 +123,27 @@ export default function CeilingDrywallRepair() {
               ))}
             </div>
           </motion.div>
+        </div>
+      </section>
+
+      <section className="py-20 bg-background">
+        <div className="max-w-3xl mx-auto px-5 sm:px-8 lg:px-10">
+          <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} className="text-center mb-10">
+            <h2 className="font-display text-3xl md:text-4xl font-extrabold text-primary mb-4">Ceiling Repair FAQs</h2>
+          </motion.div>
+          <Accordion type="single" collapsible className="space-y-2.5">
+            {pageFaqs.map((faq, idx) => (
+              <AccordionItem key={idx} value={`faq-${idx}`} className="bg-white border border-border rounded-xl px-6 overflow-hidden hover:border-accent/30 transition-colors">
+                <AccordionTrigger className="text-base font-semibold text-primary hover:no-underline py-5 text-left">{faq.question}</AccordionTrigger>
+                <AccordionContent className="text-muted-foreground leading-relaxed text-sm pb-5">{faq.answer}</AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
+          <div className="mt-6 text-center">
+            <Link href="/faq" className="inline-flex items-center gap-2 text-accent font-bold hover:text-primary transition-colors text-sm">
+              View all FAQs <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
         </div>
       </section>
 

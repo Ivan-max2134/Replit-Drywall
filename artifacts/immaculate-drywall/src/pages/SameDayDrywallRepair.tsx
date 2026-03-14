@@ -1,7 +1,15 @@
 import { motion, type Variants } from "framer-motion";
 import { Link } from "wouter";
 import { Phone, ArrowRight, CheckCircle2, Clock } from "lucide-react";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { SeoHead } from "@/components/SeoHead";
+import { FaqSchema } from "@/components/LocalBusinessSchema";
+
+const pageFaqs = [
+  { question: "How can you finish drywall repair in one day?", answer: "We use fast-setting compounds, efficient sanding techniques, and spray-applied texture matching. Ivan Johnson's 10+ years of experience means multiple coats can be applied and dried in the time most contractors finish one. The full process — patch, texture, paint — is completed before we leave." },
+  { question: "What types of repairs can be done same-day?", answer: "Most standard repairs qualify: holes of any size, crack repairs, nail pops, water stain restoration (once the source is stopped), ceiling patches, and texture matching. Larger full-room restorations may require a planned timeline." },
+  { question: "Is same-day repair available on weekends?", answer: "Same-day service is available Monday through Saturday. Call or text us at (720) 885-2838 to check availability for your preferred day." },
+];
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
@@ -15,6 +23,7 @@ export default function SameDayDrywallRepair() {
         title="Same Day Drywall Repair | Fast Wall Repair Service"
         description="Need drywall repair today? Fast same-day drywall repair services for holes, cracks, and damaged walls."
       />
+      <FaqSchema faqs={pageFaqs} />
 
       <div className="bg-primary py-16 md:py-24 border-b border-border/50 relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
@@ -125,6 +134,27 @@ export default function SameDayDrywallRepair() {
               ))}
             </div>
           </motion.div>
+        </div>
+      </section>
+
+      <section className="py-20 bg-background">
+        <div className="max-w-3xl mx-auto px-5 sm:px-8 lg:px-10">
+          <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} className="text-center mb-10">
+            <h2 className="font-display text-3xl md:text-4xl font-extrabold text-primary mb-4">Same-Day Repair FAQs</h2>
+          </motion.div>
+          <Accordion type="single" collapsible className="space-y-2.5">
+            {pageFaqs.map((faq, idx) => (
+              <AccordionItem key={idx} value={`faq-${idx}`} className="bg-white border border-border rounded-xl px-6 overflow-hidden hover:border-accent/30 transition-colors">
+                <AccordionTrigger className="text-base font-semibold text-primary hover:no-underline py-5 text-left">{faq.question}</AccordionTrigger>
+                <AccordionContent className="text-muted-foreground leading-relaxed text-sm pb-5">{faq.answer}</AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
+          <div className="mt-6 text-center">
+            <Link href="/faq" className="inline-flex items-center gap-2 text-accent font-bold hover:text-primary transition-colors text-sm">
+              View all FAQs <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
         </div>
       </section>
 

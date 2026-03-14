@@ -1,7 +1,15 @@
 import { motion, type Variants } from "framer-motion";
 import { Link } from "wouter";
 import { Phone, ArrowRight, CheckCircle2 } from "lucide-react";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { SeoHead } from "@/components/SeoHead";
+import { FaqSchema } from "@/components/LocalBusinessSchema";
+
+const pageFaqs = [
+  { question: "Why do drywall cracks keep coming back?", answer: "Recurring cracks usually mean the original repair didn't address the underlying cause — such as settling, truss uplift, or tape failure — or used rigid compound in an area that continues to move. We diagnose the cause first and use flexible compounds where needed to prevent recurrence." },
+  { question: "Are drywall cracks a sign of structural damage?", answer: "Not always. Most drywall cracks are caused by normal house settling, temperature changes, or tape failure — not structural issues. However, wide diagonal cracks near windows and doors can indicate foundation movement. We assess every crack before recommending a repair approach." },
+  { question: "How do you repair cracks differently from DIY methods?", answer: "DIY crack fixes usually just skim over the surface with spackle, which cracks again quickly. We cut out failed tape, re-tape with fiberglass mesh or paper tape, use flexible compounds for movement-prone areas, then texture match and paint for an invisible, long-lasting result." },
+];
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
@@ -15,6 +23,7 @@ export default function DrywallCrackRepair() {
         title="Drywall Crack Repair | Wall Crack Repair Experts"
         description="Professional drywall crack repair for settling cracks, stress cracks, and damaged walls. Clean repairs that restore your wall's appearance."
       />
+      <FaqSchema faqs={pageFaqs} />
 
       <div className="bg-primary py-16 md:py-24 border-b border-border/50 relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
@@ -113,6 +122,27 @@ export default function DrywallCrackRepair() {
               ))}
             </div>
           </motion.div>
+        </div>
+      </section>
+
+      <section className="py-20 bg-background">
+        <div className="max-w-3xl mx-auto px-5 sm:px-8 lg:px-10">
+          <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} className="text-center mb-10">
+            <h2 className="font-display text-3xl md:text-4xl font-extrabold text-primary mb-4">Crack Repair FAQs</h2>
+          </motion.div>
+          <Accordion type="single" collapsible className="space-y-2.5">
+            {pageFaqs.map((faq, idx) => (
+              <AccordionItem key={idx} value={`faq-${idx}`} className="bg-white border border-border rounded-xl px-6 overflow-hidden hover:border-accent/30 transition-colors">
+                <AccordionTrigger className="text-base font-semibold text-primary hover:no-underline py-5 text-left">{faq.question}</AccordionTrigger>
+                <AccordionContent className="text-muted-foreground leading-relaxed text-sm pb-5">{faq.answer}</AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
+          <div className="mt-6 text-center">
+            <Link href="/faq" className="inline-flex items-center gap-2 text-accent font-bold hover:text-primary transition-colors text-sm">
+              View all FAQs <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
         </div>
       </section>
 
