@@ -58,7 +58,7 @@ router.post(
 
     if (website && website.trim().length > 0) {
       console.log(`[Contact] Honeypot triggered from ${req.ip}`);
-      res.status(201).json({
+      res.status(200).json({
         success: true,
         message: "Your request has been received. We will contact you shortly.",
         id: 0,

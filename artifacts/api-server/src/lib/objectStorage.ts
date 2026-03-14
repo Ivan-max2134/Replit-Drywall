@@ -1,6 +1,7 @@
 import { Storage, File } from "@google-cloud/storage";
 import { Readable } from "stream";
 import { randomUUID } from "crypto";
+import { posix } from "path";
 import {
   ObjectAclPolicy,
   ObjectPermission,
@@ -138,7 +139,11 @@ export class ObjectStorageService {
       throw new ObjectNotFoundError();
     }
 
-    const entityId = parts.slice(1).join("/");
+    const entityId = posix.normalize(parts.slice(1).join("/"));
+    if (entityId.includes("..") || entityId.startsWith("/")) {
+      throw new ObjectNotFoundError();
+    }
+
     let entityDir = this.getPrivateObjectDir();
     if (!entityDir.endsWith("/")) {
       entityDir = `${entityDir}/`;

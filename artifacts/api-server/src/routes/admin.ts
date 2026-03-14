@@ -1,6 +1,6 @@
 import { Router, type IRouter, type Request, type Response } from "express";
 import { rateLimit } from "express-rate-limit";
-import { validateAdminPassword, createAdminToken } from "../middlewares/adminAuth.js";
+import { validateAdminPassword, createAdminToken, requireAdminToken } from "../middlewares/adminAuth.js";
 
 const router: IRouter = Router();
 
@@ -39,6 +39,10 @@ router.post("/admin/auth", authLimiter, (req: Request, res: Response) => {
 
   console.log(`[Admin] Successful login from ${req.ip}`);
   res.json({ success: true, token });
+});
+
+router.get("/admin/verify", requireAdminToken, (_req: Request, res: Response) => {
+  res.json({ valid: true });
 });
 
 export default router;

@@ -6,8 +6,8 @@ const storageService = new ObjectStorageService();
 
 router.get("/storage/objects/{*objectPath}", async (req: Request, res: Response) => {
   try {
-    const rawPath = (req.params as any).objectPath;
-    const pathStr = Array.isArray(rawPath) ? rawPath.join("/") : rawPath;
+    const rawPath = (req.params as Record<string, string | string[]>)["objectPath"];
+    const pathStr = Array.isArray(rawPath) ? rawPath.join("/") : (rawPath ?? "");
 
     const { posix } = await import("path");
     const normalized = posix.normalize(pathStr);

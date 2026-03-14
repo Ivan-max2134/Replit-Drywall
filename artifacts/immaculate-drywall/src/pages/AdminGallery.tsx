@@ -117,7 +117,8 @@ function LoginGate({ onLogin }: { onLogin: () => void }) {
 }
 
 export default function AdminGallery() {
-  const [authenticated, setAuthenticated] = useState(!!getToken());
+  const [authenticated, setAuthenticated] = useState(false);
+  const [verifying, setVerifying] = useState(!!getToken());
   const [items, setItems] = useState<GalleryItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [uploading, setUploading] = useState(false);
@@ -149,8 +150,27 @@ export default function AdminGallery() {
   }, []);
 
   useEffect(() => {
+    if (!verifying && !authenticated) return;
+    if (verifying) {
+      const token = getToken();
+      if (!token) {
+        setVerifying(false);
+        return;
+      }
+      fetch("/api/admin/verify", { headers: { Authorization: `Bearer ${token}` } })
+        .then((res) => {
+          if (res.ok) {
+            setAuthenticated(true);
+          } else {
+            clearToken();
+          }
+        })
+        .catch(() => { clearToken(); })
+        .finally(() => setVerifying(false));
+      return;
+    }
     if (authenticated) fetchItems();
-  }, [fetchItems, authenticated]);
+  }, [fetchItems, authenticated, verifying]);
 
   function handleAuthError() {
     clearToken();
@@ -245,6 +265,14 @@ export default function AdminGallery() {
       setError(err instanceof Error ? err.message : "Failed to delete");
     }
   };
+
+  if (verifying) {
+    return (
+      <div className="min-h-screen bg-muted/30 flex items-center justify-center">
+        <Loader2 className="w-8 h-8 animate-spin text-accent" />
+      </div>
+    );
+  }
 
   if (!authenticated) {
     return <LoginGate onLogin={() => { setAuthenticated(true); setLoading(true); }} />;
