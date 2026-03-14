@@ -10,7 +10,7 @@ function CityCard({ city }: { city: CityData }) {
   return (
     <Link
       href={`/service-areas/${city.slug}`}
-      className="block bg-white rounded-2xl border border-border p-6 hover:border-accent/40 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 h-full group"
+      className="block bg-white rounded-2xl border border-border p-6 hover:border-accent/40 hover:shadow-lg hover:-translate-y-1 transition-transform duration-300 h-full group"
     >
       <div className="flex items-center gap-3 mb-3">
         <div className="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center group-hover:bg-accent transition-colors">
@@ -109,10 +109,10 @@ export default function ServiceAreas() {
             We serve homeowners throughout the valley. If your city isn't listed, give us a call — we likely cover your area. Free estimates for all drywall repair projects.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href="/contact" className="inline-flex justify-center items-center gap-2 px-8 py-4 rounded-xl font-bold bg-white text-accent shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all">
+            <Link href="/contact" className="inline-flex justify-center items-center gap-2 px-8 py-4 rounded-xl font-bold bg-white text-accent shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-transform">
               Get Free Estimate <ArrowRight className="w-4 h-4" />
             </Link>
-            <a href="tel:+17208852838" className="inline-flex justify-center items-center gap-2 px-8 py-4 rounded-xl font-bold border-2 border-white text-white hover:bg-white/10 transition-all">
+            <a href="tel:+17208852838" className="inline-flex justify-center items-center gap-2 px-8 py-4 rounded-xl font-bold border-2 border-white text-white hover:bg-white/10 transition-colors">
               <Phone className="w-4 h-4" /> (720) 885-2838
             </a>
           </div>

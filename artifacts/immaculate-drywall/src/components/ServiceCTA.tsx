@@ -14,10 +14,10 @@ export function ServiceCTA({ title, description, showServiceAreasLink = true }: 
         <h2 className="font-display text-3xl md:text-4xl font-bold text-white mb-4">{title}</h2>
         <p className="text-white/80 text-lg mb-8 max-w-2xl mx-auto">{description}</p>
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
-          <Link href="/contact" className="inline-flex justify-center items-center gap-2 px-8 py-4 rounded-xl font-bold bg-white text-accent shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all">
+          <Link href="/contact" className="inline-flex justify-center items-center gap-2 px-8 py-4 rounded-xl font-bold bg-white text-accent shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-transform">
             Get Free Estimate <ArrowRight className="w-4 h-4" />
           </Link>
-          <a href="tel:+17208852838" className="inline-flex justify-center items-center gap-2 px-8 py-4 rounded-xl font-bold border-2 border-white text-white hover:bg-white/10 transition-all">
+          <a href="tel:+17208852838" className="inline-flex justify-center items-center gap-2 px-8 py-4 rounded-xl font-bold border-2 border-white text-white hover:bg-white/10 transition-colors">
             <Phone className="w-4 h-4" /> (720) 885-2838
           </a>
         </div>

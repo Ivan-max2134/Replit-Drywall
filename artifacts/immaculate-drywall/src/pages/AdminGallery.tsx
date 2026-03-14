@@ -107,7 +107,7 @@ function LoginGate({ onLogin }: { onLogin: () => void }) {
           <button
             type="submit"
             disabled={loading || !password}
-            className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-primary text-white font-bold shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
+            className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-primary text-white font-bold shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-transform disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
           >
             {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Lock className="w-4 h-4" />}
             {loading ? "Logging in…" : "Login"}
@@ -425,7 +425,7 @@ export default function AdminGallery() {
           <button
             type="submit"
             disabled={uploading || !beforeFile || !afterFile || !title.trim() || !location.trim()}
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-accent text-white font-bold shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-accent text-white font-bold shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-transform disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
           >
             {uploading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Upload className="w-4 h-4" />}
             {uploading ? "Uploading…" : "Upload Pair"}

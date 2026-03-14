@@ -63,7 +63,7 @@ export default function DrywallRepairLocation() {
                 </a>
                 <Link
                   href="/contact"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-bold border-2 border-primary/20 text-primary hover:border-accent hover:text-accent transition-all"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-bold border-2 border-primary/20 text-primary hover:border-accent hover:text-accent transition-colors"
                 >
                   Get Free Estimate <ArrowRight className="w-4 h-4" />
                 </Link>
@@ -107,7 +107,7 @@ export default function DrywallRepairLocation() {
               <m.div key={svc.href} custom={idx} variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }}>
                 <Link
                   href={svc.href}
-                  className="block bg-white rounded-2xl border border-border p-6 hover:border-accent/40 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 h-full"
+                  className="block bg-white rounded-2xl border border-border p-6 hover:border-accent/40 hover:shadow-lg hover:-translate-y-1 transition-transform duration-300 h-full"
                 >
                   <h3 className="font-bold text-primary mb-2">{svc.title}</h3>
                   <p className="text-sm text-muted-foreground leading-relaxed mb-3">{svc.desc}</p>
@@ -139,13 +139,13 @@ export default function DrywallRepairLocation() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a
               href="sms:+17208852838"
-              className="inline-flex justify-center items-center gap-2 px-8 py-4 rounded-xl font-bold bg-white text-accent shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all"
+              className="inline-flex justify-center items-center gap-2 px-8 py-4 rounded-xl font-bold bg-white text-accent shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-transform"
             >
               <MessageSquare className="w-4 h-4" /> Text Us a Photo
             </a>
             <a
               href="tel:+17208852838"
-              className="inline-flex justify-center items-center gap-2 px-8 py-4 rounded-xl font-bold border-2 border-white text-white hover:bg-white/10 transition-all"
+              className="inline-flex justify-center items-center gap-2 px-8 py-4 rounded-xl font-bold border-2 border-white text-white hover:bg-white/10 transition-colors"
             >
               Call (720) 885-2838
             </a>

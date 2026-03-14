@@ -208,7 +208,7 @@ export default function DrywallRepair() {
               <Link
                 key={city.slug}
                 href={`/service-areas/${city.slug}`}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-muted/50 border border-border text-sm font-medium text-foreground/80 hover:border-accent hover:text-accent hover:bg-accent/5 transition-all"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-muted/50 border border-border text-sm font-medium text-foreground/80 hover:border-accent hover:text-accent hover:bg-accent/5 transition-colors"
               >
                 <MapPin className="w-3.5 h-3.5" />
                 {city.name}
@@ -254,10 +254,10 @@ export default function DrywallRepair() {
             Get a free estimate for your drywall repair project. Most repairs are completed same-day with texture matching and paint included.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href="/contact" className="inline-flex justify-center items-center gap-2 px-8 py-4 rounded-xl font-bold bg-white text-accent shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all">
+            <Link href="/contact" className="inline-flex justify-center items-center gap-2 px-8 py-4 rounded-xl font-bold bg-white text-accent shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-transform">
               Get Free Estimate <ArrowRight className="w-4 h-4" />
             </Link>
-            <a href="tel:+17208852838" className="inline-flex justify-center items-center gap-2 px-8 py-4 rounded-xl font-bold border-2 border-white text-white hover:bg-white/10 transition-all">
+            <a href="tel:+17208852838" className="inline-flex justify-center items-center gap-2 px-8 py-4 rounded-xl font-bold border-2 border-white text-white hover:bg-white/10 transition-colors">
               <Phone className="w-4 h-4" /> (720) 885-2838
             </a>
           </div>

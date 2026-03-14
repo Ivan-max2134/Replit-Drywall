@@ -78,8 +78,20 @@ export function Navbar() {
         </div>
       </div>
 
-      <nav aria-label="Main navigation" className={`sticky top-0 z-50 transition-all duration-300 ${isScrolled ? 'bg-background/95 backdrop-blur-lg shadow-md py-3' : 'bg-background py-5 border-b border-border/50'}`}>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+      <nav aria-label="Main navigation" className={`sticky top-0 z-50 bg-background ${isScrolled ? 'py-3' : 'py-5'}`}>
+        {/* Scrolled-state overlay: only opacity transitions — composited, no paint/layout cost */}
+        <div
+          className="absolute inset-0 bg-background/95 backdrop-blur-lg shadow-md"
+          style={{ opacity: isScrolled ? 1 : 0, transition: 'opacity 0.3s', willChange: 'opacity' }}
+          aria-hidden="true"
+        />
+        {/* Default border: fades out when scrolled */}
+        <div
+          className="absolute inset-0 border-b border-border/50"
+          style={{ opacity: isScrolled ? 0 : 1, transition: 'opacity 0.3s', willChange: 'opacity' }}
+          aria-hidden="true"
+        />
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
           <Link href="/" className="flex flex-col" aria-label="Immaculate Drywall Repair — Home">
             <span className="font-display font-extrabold text-xl md:text-2xl text-primary tracking-tight leading-none">
               IMMACULATE
@@ -127,7 +139,7 @@ export function Navbar() {
             </Link>
             <Link 
               href="/contact" 
-              className="px-6 py-2.5 bg-accent text-accent-foreground font-bold rounded-lg shadow-lg shadow-accent/20 hover:shadow-xl hover:shadow-accent/30 hover:-translate-y-0.5 transition-all"
+              className="px-6 py-2.5 bg-accent text-accent-foreground font-bold rounded-lg shadow-lg shadow-accent/20 hover:shadow-xl hover:shadow-accent/30 hover:-translate-y-0.5 transition-transform"
             >
               Get Free Estimate
             </Link>

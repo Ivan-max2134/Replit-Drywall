@@ -153,7 +153,7 @@ export function ReviewsSection() {
                   initial="hidden"
                   whileInView="visible"
                   viewport={{ once: true }}
-                  className={`bg-white rounded-2xl border border-border p-7 hover:border-accent/30 hover:shadow-lg transition-all duration-300 flex flex-col${idx >= 3 ? " hidden md:flex" : ""}`}
+                  className={`bg-white rounded-2xl border border-border p-7 hover:border-accent/30 hover:shadow-lg transition-colors duration-300 flex flex-col${idx >= 3 ? " hidden md:flex" : ""}`}
                 >
                   <div className="flex gap-1 mb-4">
                     {[1,2,3,4,5].map(s => (
@@ -189,7 +189,7 @@ export function ReviewsSection() {
             href="https://search.google.com/local/writereview?placeid=ChIJY1lEhr2Qs6kRNJNdvzVF1wI"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-bold bg-primary text-white hover:bg-primary/90 hover:-translate-y-0.5 transition-all shadow-lg text-sm"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-bold bg-primary text-white hover:bg-primary/90 hover:-translate-y-0.5 transition-transform shadow-lg text-sm"
           >
             <Star className="w-4 h-4 fill-white" /> Leave Us a Google Review
           </a>

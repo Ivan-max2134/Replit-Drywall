@@ -106,7 +106,7 @@ export function BeforeAfterSlider({ before, after, beforeAlt = "Before repair", 
         style={{ left: `${sliderPos}%` }}
       >
         <div 
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 bg-white rounded-full shadow-[0_4px_20px_rgba(0,0,0,0.25)] flex items-center justify-center text-primary cursor-ew-resize hover:scale-110 hover:bg-muted transition-all active:scale-95 z-20"
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 bg-white rounded-full shadow-[0_4px_20px_rgba(0,0,0,0.25)] flex items-center justify-center text-primary cursor-ew-resize hover:scale-110 hover:bg-muted transition-transform active:scale-95 z-20"
           tabIndex={0}
           role="slider"
           aria-label="Drag to compare before and after images"

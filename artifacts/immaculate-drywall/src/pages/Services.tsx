@@ -68,14 +68,14 @@ export default function Services() {
                 whileInView="visible"
                 viewport={{ once: true }}
                 variants={variants}
-                className="bg-muted/30 rounded-2xl border border-border p-8 hover:bg-white hover:border-accent/30 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group flex flex-col"
+                className="bg-muted/30 rounded-2xl border border-border p-8 hover:bg-white hover:border-accent/30 hover:shadow-xl hover:-translate-y-1 transition-transform duration-300 group flex flex-col"
               >
-                <div className="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center mb-6 group-hover:bg-accent transition-all duration-300">
+                <div className="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center mb-6 group-hover:bg-accent transition-colors duration-300">
                   <svc.icon className="w-6 h-6 text-accent group-hover:text-white transition-colors" />
                 </div>
                 <h2 className="font-display font-bold text-xl text-primary mb-3">{svc.title}</h2>
                 <p className="text-muted-foreground leading-relaxed mb-6 flex-grow text-sm">{svc.desc}</p>
-                <Link href="/contact" className="inline-flex items-center text-accent font-semibold hover:gap-3 gap-2 transition-all text-sm">
+                <Link href="/contact" className="inline-flex items-center text-accent font-semibold hover:gap-3 gap-2 transition-[gap] text-sm">
                   Get Estimate <ArrowRight className="w-4 h-4" />
                 </Link>
               </m.div>
@@ -94,19 +94,19 @@ export default function Services() {
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <Link
               href="/contact"
-              className="inline-flex justify-center items-center gap-2 px-8 py-4 rounded-xl font-bold bg-white text-accent hover:bg-white/90 shadow-xl hover:-translate-y-0.5 transition-all text-base"
+              className="inline-flex justify-center items-center gap-2 px-8 py-4 rounded-xl font-bold bg-white text-accent hover:bg-white/90 shadow-xl hover:-translate-y-0.5 transition-transform text-base"
             >
               Get Free Estimate <ArrowRight className="w-4 h-4" />
             </Link>
             <a
               href="sms:+17208852838"
-              className="inline-flex justify-center items-center gap-2 px-8 py-4 rounded-xl font-bold border-2 border-white/30 text-white hover:bg-white/10 transition-all text-base"
+              className="inline-flex justify-center items-center gap-2 px-8 py-4 rounded-xl font-bold border-2 border-white/30 text-white hover:bg-white/10 transition-colors text-base"
             >
               <MessageSquare className="w-4 h-4" /> Text Us a Photo
             </a>
             <a
               href="tel:+17208852838"
-              className="inline-flex justify-center items-center gap-2 px-8 py-4 rounded-xl font-bold border-2 border-white/30 text-white hover:bg-white/10 transition-all text-base"
+              className="inline-flex justify-center items-center gap-2 px-8 py-4 rounded-xl font-bold border-2 border-white/30 text-white hover:bg-white/10 transition-colors text-base"
             >
               <Phone className="w-4 h-4" /> Call Now
             </a>

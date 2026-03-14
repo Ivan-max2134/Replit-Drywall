@@ -160,7 +160,7 @@ export default function DrywallTextureMatching() {
                 initial="hidden"
                 whileInView="visible"
                 viewport={{ once: true }}
-                className="bg-white rounded-2xl border border-border p-6 hover:border-accent/40 hover:shadow-md transition-all duration-300"
+                className="bg-white rounded-2xl border border-border p-6 hover:border-accent/40 hover:shadow-md transition-colors duration-300"
               >
                 <h3 className="font-bold text-primary mb-2">{texture.name}</h3>
                 <p className="text-sm text-muted-foreground leading-relaxed">{texture.desc}</p>
@@ -185,7 +185,7 @@ export default function DrywallTextureMatching() {
               <m.div key={idx} custom={idx} variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }}>
                 <Link
                   href={svc.href}
-                  className="flex items-center justify-between bg-white rounded-xl border border-border px-5 py-4 hover:border-accent/40 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 group"
+                  className="flex items-center justify-between bg-white rounded-xl border border-border px-5 py-4 hover:border-accent/40 hover:shadow-md hover:-translate-y-0.5 transition-transform duration-200 group"
                 >
                   <span className="font-semibold text-primary group-hover:text-accent transition-colors">{svc.title}</span>
                   <ArrowRight className="w-4 h-4 text-muted-foreground/40 group-hover:text-accent transition-colors" />

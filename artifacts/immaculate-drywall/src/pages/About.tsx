@@ -206,13 +206,13 @@ export default function About() {
                 <div className="flex flex-col gap-4">
                   <Link 
                     href="/contact" 
-                    className="inline-flex justify-center items-center px-8 py-4 rounded-xl font-bold bg-accent text-white hover:bg-accent/90 shadow-lg transition-all text-lg"
+                    className="inline-flex justify-center items-center px-8 py-4 rounded-xl font-bold bg-accent text-white hover:bg-accent/90 shadow-lg transition-colors text-lg"
                   >
                     Request Estimate <ArrowRight className="ml-2 w-5 h-5" />
                   </Link>
                   <a 
                     href="tel:+17208852838"
-                    className="inline-flex justify-center items-center px-8 py-4 rounded-xl font-bold border-2 border-white/30 text-white hover:bg-white/10 transition-all text-lg"
+                    className="inline-flex justify-center items-center px-8 py-4 rounded-xl font-bold border-2 border-white/30 text-white hover:bg-white/10 transition-colors text-lg"
                   >
                     <Phone className="w-5 h-5 mr-2" /> Call (720) 885-2838
                   </a>

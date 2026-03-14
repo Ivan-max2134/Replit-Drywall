@@ -126,7 +126,7 @@ export default function DrywallRepairCost() {
                 initial="hidden"
                 whileInView="visible"
                 viewport={{ once: true }}
-                className="bg-white rounded-2xl border border-border p-8 hover:border-accent/30 hover:shadow-lg transition-all duration-300"
+                className="bg-white rounded-2xl border border-border p-8 hover:border-accent/30 hover:shadow-lg transition-colors duration-300"
               >
                 <div className="flex items-center gap-3 mb-4">
                   <div className="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center">
@@ -247,7 +247,7 @@ export default function DrywallRepairCost() {
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 max-w-4xl mx-auto">
             {serviceLinks.map((svc, idx) => (
               <m.div key={svc.href} custom={idx} variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }}>
-                <Link href={svc.href} className="block bg-white rounded-2xl border border-border p-6 hover:border-accent/40 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 h-full text-center">
+                <Link href={svc.href} className="block bg-white rounded-2xl border border-border p-6 hover:border-accent/40 hover:shadow-lg hover:-translate-y-1 transition-transform duration-300 h-full text-center">
                   <h3 className="font-bold text-primary mb-2">{svc.title}</h3>
                   <span className="text-accent text-sm font-semibold inline-flex items-center gap-1">
                     Learn more <ArrowRight className="w-3.5 h-3.5" />
@@ -256,7 +256,7 @@ export default function DrywallRepairCost() {
               </m.div>
             ))}
             <m.div custom={5} variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }}>
-              <Link href="/service-areas" className="block bg-white rounded-2xl border border-border p-6 hover:border-accent/40 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 h-full text-center">
+              <Link href="/service-areas" className="block bg-white rounded-2xl border border-border p-6 hover:border-accent/40 hover:shadow-lg hover:-translate-y-1 transition-transform duration-300 h-full text-center">
                 <h3 className="font-bold text-primary mb-2">Service Areas</h3>
                 <span className="text-accent text-sm font-semibold inline-flex items-center gap-1">
                   View cities <ArrowRight className="w-3.5 h-3.5" />

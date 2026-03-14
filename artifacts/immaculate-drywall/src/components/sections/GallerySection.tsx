@@ -81,7 +81,7 @@ export function GallerySection() {
         </div>
 
         <div className="mt-12 text-center">
-          <Link href="/gallery" className="inline-flex justify-center items-center gap-2 px-8 py-4 rounded-xl font-bold bg-accent text-white shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all duration-200">
+          <Link href="/gallery" className="inline-flex justify-center items-center gap-2 px-8 py-4 rounded-xl font-bold bg-accent text-white shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-transform duration-200">
             View Full Gallery <ArrowRight className="w-4 h-4" />
           </Link>
         </div>

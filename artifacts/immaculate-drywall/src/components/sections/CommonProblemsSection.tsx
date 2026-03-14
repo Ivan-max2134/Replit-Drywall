@@ -68,8 +68,8 @@ export function CommonProblemsSection() {
               viewport={{ once: true }}
               variants={variants}
             >
-              <Link href={p.href} className="block bg-white rounded-2xl border border-border p-6 hover:border-accent/40 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 group cursor-pointer h-full">
-                <div className="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center mb-4 group-hover:bg-accent group-hover:text-white transition-all duration-300">
+              <Link href={p.href} className="block bg-white rounded-2xl border border-border p-6 hover:border-accent/40 hover:shadow-lg hover:-translate-y-1 transition-transform duration-300 group cursor-pointer h-full">
+                <div className="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center mb-4 group-hover:bg-accent group-hover:text-white transition-colors duration-300">
                   <p.icon className="w-5 h-5 text-accent group-hover:text-white transition-colors" />
                 </div>
                 <h3 className="font-bold text-primary mb-2 text-base">{p.title}</h3>

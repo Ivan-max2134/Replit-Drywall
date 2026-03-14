@@ -116,7 +116,7 @@ function FinishedProjectCard({ item, onClick }: { item: GalleryDisplayItem; onCl
     <button
       onClick={onClick}
       aria-label={`View full photo: ${item.title}`}
-      className="group relative overflow-hidden rounded-2xl border border-border/50 shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 cursor-pointer text-left w-full"
+      className="group relative overflow-hidden rounded-2xl border border-border/50 shadow-md hover:shadow-xl hover:-translate-y-1 transition-transform duration-300 cursor-pointer text-left w-full"
     >
       <div className="aspect-[4/3] overflow-hidden relative">
         {!imgLoaded && (
@@ -134,7 +134,7 @@ function FinishedProjectCard({ item, onClick }: { item: GalleryDisplayItem; onCl
         />
       </div>
       <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-      <div className="absolute bottom-0 left-0 right-0 p-4 translate-y-2 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-300">
+      <div className="absolute bottom-0 left-0 right-0 p-4 translate-y-2 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-[transform,opacity] duration-300">
         <p className="text-white font-bold text-sm">{item.title}</p>
         <span className="text-white/80 text-xs flex items-center gap-1 mt-0.5">
           <MapPin className="w-3 h-3" /> {item.location}
@@ -268,7 +268,7 @@ export default function Gallery() {
             key={f.key}
             onClick={() => setActiveFilter(f.key)}
             aria-pressed={activeFilter === f.key}
-            className={`px-4 py-2 rounded-full text-sm font-semibold transition-all duration-200 ${
+            className={`px-4 py-2 rounded-full text-sm font-semibold transition-colors duration-200 ${
               activeFilter === f.key
                 ? "bg-accent text-white shadow-md"
                 : "bg-muted/60 text-muted-foreground border border-border hover:border-accent/40 hover:text-accent"
@@ -376,10 +376,10 @@ export default function Gallery() {
             Every repair you see above was completed same-day with texture matching and paint included. Get a free estimate for your project today.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href="/contact" className="inline-flex justify-center items-center gap-2 px-8 py-4 rounded-xl font-bold bg-white text-accent shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all">
+            <Link href="/contact" className="inline-flex justify-center items-center gap-2 px-8 py-4 rounded-xl font-bold bg-white text-accent shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-transform">
               Get Free Estimate <ArrowRight className="w-4 h-4" />
             </Link>
-            <a href="tel:+17208852838" className="inline-flex justify-center items-center gap-2 px-8 py-4 rounded-xl font-bold border-2 border-white text-white hover:bg-white/10 transition-all">
+            <a href="tel:+17208852838" className="inline-flex justify-center items-center gap-2 px-8 py-4 rounded-xl font-bold border-2 border-white text-white hover:bg-white/10 transition-colors">
               <Phone className="w-4 h-4" /> (720) 885-2838
             </a>
           </div>

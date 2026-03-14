@@ -509,9 +509,9 @@ function ContactInner() {
                     <label className="text-sm font-semibold text-foreground">Have Photos of the Damage?</label>
                     <a
                       href="sms:+17208852838?body=Hi%2C%20I%27d%20like%20a%20drywall%20repair%20estimate.%20Here%20are%20photos%20of%20the%20damage%3A"
-                      className="flex items-center gap-4 rounded-xl border-2 border-accent/30 bg-accent/5 p-5 hover:bg-accent/10 hover:border-accent/50 transition-all group"
+                      className="flex items-center gap-4 rounded-xl border-2 border-accent/30 bg-accent/5 p-5 hover:bg-accent/10 hover:border-accent/50 transition-colors group"
                     >
-                      <div className="w-12 h-12 bg-accent/15 rounded-full flex items-center justify-center shrink-0 group-hover:bg-accent group-hover:text-white transition-all">
+                      <div className="w-12 h-12 bg-accent/15 rounded-full flex items-center justify-center shrink-0 group-hover:bg-accent group-hover:text-white transition-colors">
                         <MessageSquare className="w-6 h-6 text-accent group-hover:text-white transition-colors" />
                       </div>
                       <div>

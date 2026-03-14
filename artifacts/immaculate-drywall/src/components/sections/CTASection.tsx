@@ -23,19 +23,19 @@ export function CTASection() {
         <m.div variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={3} className="flex flex-col sm:flex-row gap-4 justify-center">
           <Link
             href="/contact"
-            className="inline-flex justify-center items-center gap-2 px-8 py-4 rounded-xl font-bold bg-white text-accent hover:bg-white/95 shadow-2xl hover:-translate-y-1 transition-all duration-300 text-base"
+            className="inline-flex justify-center items-center gap-2 px-8 py-4 rounded-xl font-bold bg-white text-accent hover:bg-white/95 shadow-2xl hover:-translate-y-1 transition-transform duration-300 text-base"
           >
             Get Free Estimate <ArrowRight className="w-4 h-4" />
           </Link>
           <a
             href="sms:+17208852838"
-            className="inline-flex justify-center items-center gap-2 px-8 py-4 rounded-xl font-bold border-2 border-white/30 text-white hover:bg-white/10 transition-all duration-300 text-base"
+            className="inline-flex justify-center items-center gap-2 px-8 py-4 rounded-xl font-bold border-2 border-white/30 text-white hover:bg-white/10 transition-colors duration-300 text-base"
           >
             <MessageSquare className="w-4 h-4" /> Text Us a Photo
           </a>
           <a
             href="tel:+17208852838"
-            className="inline-flex justify-center items-center gap-2 px-8 py-4 rounded-xl font-bold border-2 border-white/30 text-white hover:bg-white/10 transition-all duration-300 text-base"
+            className="inline-flex justify-center items-center gap-2 px-8 py-4 rounded-xl font-bold border-2 border-white/30 text-white hover:bg-white/10 transition-colors duration-300 text-base"
           >
             <Phone className="w-4 h-4" /> Call Now
           </a>
