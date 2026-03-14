@@ -174,12 +174,22 @@ export default function Gallery() {
       .catch(() => {});
   }, []);
 
-  const showBeforeAfter = activeFilter !== "finished";
+  const showBeforeAfter = activeFilter !== "finished" && (activeFilter === "before-after" || galleryItems.some(item => item.before !== item.after));
   const showFinished = activeFilter !== "before-after";
 
-  const filteredItems = activeFilter === "all" || activeFilter === "before-after" || activeFilter === "finished"
-    ? galleryItems
-    : galleryItems.filter((item) => item.category === activeFilter);
+  const filteredItems = (() => {
+    let items = activeFilter === "all" || activeFilter === "before-after" || activeFilter === "finished"
+      ? galleryItems
+      : galleryItems.filter((item) => item.category === activeFilter);
+
+    if (activeFilter === "before-after") {
+      items = items.filter(item => item.before !== item.after);
+    }
+
+    return items;
+  })();
+
+  const beforeAfterItems = filteredItems.filter(item => item.before !== item.after);
 
   return (
     <div className="min-h-screen bg-background">
@@ -233,7 +243,7 @@ export default function Gallery() {
             </div>
 
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {filteredItems.map((item, idx) => (
+              {beforeAfterItems.map((item, idx) => (
                 <motion.div
                   key={`${item.title}-${idx}`}
                   initial={{ opacity: 0, scale: 0.95 }}
@@ -246,7 +256,7 @@ export default function Gallery() {
               ))}
             </div>
 
-            {filteredItems.length === 0 && (
+            {beforeAfterItems.length === 0 && (
               <p className="text-center text-muted-foreground py-12">No repairs found in this category yet.</p>
             )}
 
