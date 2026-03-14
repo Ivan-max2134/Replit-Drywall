@@ -28,7 +28,7 @@ export default function CityPage() {
   return (
     <div className="min-h-screen bg-background">
       <SeoHead
-        title={`Drywall Repair ${city.name} UT | Immaculate Drywall Repair LLC`}
+        title={`Drywall Repair in ${city.name} | Same-Day Wall Repair`}
         description={city.metaDescription}
         canonical={`https://immaculatedrywallrepair.com/service-areas/${city.slug}`}
       />

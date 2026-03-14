@@ -59,8 +59,8 @@ export default function DrywallRepair() {
   return (
     <div className="min-h-screen bg-background">
       <SeoHead
-        title="Drywall Repair Utah County | Immaculate Drywall Repair LLC"
-        description="Expert drywall repair in Utah County and Salt Lake County. Same-day service, texture matching, and interior painting. Licensed & insured. Free estimates — (720) 885-2838."
+        title="Drywall Repair Near Me | Professional Wall & Ceiling Repair"
+        description="Expert drywall repair including holes, cracks, ceilings, and water damage. Fast, professional drywall repair with seamless texture matching."
       />
 
       <div className="bg-primary py-16 md:py-24 border-b border-border/50 relative overflow-hidden">

@@ -12,8 +12,8 @@ export default function WaterDamageDrywallRepair() {
   return (
     <div className="min-h-screen bg-background">
       <SeoHead
-        title="Water Damage Drywall Repair Utah County | Immaculate Drywall Repair"
-        description="Water-damaged drywall repair in Utah County. Leak stains, soft spots, and sagging ceilings restored. Licensed & insured. Free estimates."
+        title="Water Damage Drywall Repair | Leak & Moisture Damage Repair"
+        description="Repair water damaged drywall after leaks or flooding. Remove damaged drywall and restore walls and ceilings with professional repairs."
       />
 
       <div className="bg-primary py-16 md:py-24 border-b border-border/50 relative overflow-hidden">

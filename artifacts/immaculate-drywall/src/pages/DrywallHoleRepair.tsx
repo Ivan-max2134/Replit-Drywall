@@ -12,8 +12,8 @@ export default function DrywallHoleRepair() {
   return (
     <div className="min-h-screen bg-background">
       <SeoHead
-        title="Drywall Hole Repair Utah County | Immaculate Drywall Repair"
-        description="Professional drywall hole repair in Utah County. Any size hole patched, finished, and painted to match. Same-day service. Free estimates."
+        title="Drywall Hole Repair | Fix Holes in Walls Professionally"
+        description="Professional drywall hole repair for small and large wall damage. Seamless patching and texture matching that restores your walls perfectly."
       />
 
       <div className="bg-primary py-16 md:py-24 border-b border-border/50 relative overflow-hidden">

@@ -506,8 +506,8 @@ export default function Home() {
   return (
     <div className="w-full">
       <SeoHead
-        title="Drywall Repair Near Me | Lehi, Utah County & Salt Lake County | Immaculate Drywall Repair"
-        description="Expert drywall repair in Lehi, Utah County & Salt Lake County. Hole repair, ceiling repair, texture matching, interior painting. Same-day service available. Licensed & insured. Free estimates — call or text (720) 885-2838."
+        title="Drywall Repair Salt Lake City | Immaculate Drywall Repair"
+        description="Professional drywall repair in Salt Lake City and surrounding areas. Hole repair, ceiling repair, water damage repair, and same-day drywall service."
       />
       <LocalBusinessSchema />
       <HeroSection />

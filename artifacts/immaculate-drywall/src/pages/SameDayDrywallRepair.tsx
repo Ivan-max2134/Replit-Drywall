@@ -12,8 +12,8 @@ export default function SameDayDrywallRepair() {
   return (
     <div className="min-h-screen bg-background">
       <SeoHead
-        title="Same-Day Drywall Repair Utah County | Immaculate Drywall Repair"
-        description="Same-day drywall repair and paint completion in Utah County. Most repairs finished in one visit. Licensed & insured. Call (720) 885-2838."
+        title="Same Day Drywall Repair | Fast Wall Repair Service"
+        description="Need drywall repair today? Fast same-day drywall repair services for holes, cracks, and damaged walls."
       />
 
       <div className="bg-primary py-16 md:py-24 border-b border-border/50 relative overflow-hidden">

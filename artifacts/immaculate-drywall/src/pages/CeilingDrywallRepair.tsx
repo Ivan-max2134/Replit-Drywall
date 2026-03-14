@@ -12,8 +12,8 @@ export default function CeilingDrywallRepair() {
   return (
     <div className="min-h-screen bg-background">
       <SeoHead
-        title="Ceiling Drywall Repair Utah County | Immaculate Drywall Repair"
-        description="Ceiling crack, water stain, and sagging ceiling repair in Utah County. Texture matched and painted same day. Free estimates."
+        title="Ceiling Drywall Repair | Fix Ceiling Holes and Damage"
+        description="Expert ceiling drywall repair for cracks, holes, and water damage. Professional repairs that blend perfectly with your ceiling texture."
       />
 
       <div className="bg-primary py-16 md:py-24 border-b border-border/50 relative overflow-hidden">

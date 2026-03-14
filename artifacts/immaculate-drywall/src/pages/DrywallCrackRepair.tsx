@@ -12,8 +12,8 @@ export default function DrywallCrackRepair() {
   return (
     <div className="min-h-screen bg-background">
       <SeoHead
-        title="Drywall Crack Repair Utah County | Immaculate Drywall Repair"
-        description="Hairline to structural drywall crack repair in Utah County. Foundation settling, temperature, stress cracks fixed invisibly. Free estimates."
+        title="Drywall Crack Repair | Wall Crack Repair Experts"
+        description="Professional drywall crack repair for settling cracks, stress cracks, and damaged walls. Clean repairs that restore your wall's appearance."
       />
 
       <div className="bg-primary py-16 md:py-24 border-b border-border/50 relative overflow-hidden">
