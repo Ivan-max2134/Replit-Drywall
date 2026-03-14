@@ -1,0 +1,102 @@
+Create a new SEO-focused page on the Immaculate Drywall Repair website titled **“Drywall Repair Cost Guide.”**
+
+This page should target search phrases such as:
+
+* drywall repair cost
+* how much does drywall repair cost
+* cost to repair drywall
+* drywall repair price
+
+Do not redesign the website layout. Build the page using the same design system, spacing, typography, colors, and visual style already used on the website.
+
+### Page Title
+
+Drywall Repair Cost Guide
+
+### H1 Heading
+
+How Much Does Drywall Repair Cost?
+
+### Introduction Section
+
+Write a short introduction explaining that drywall repair costs depend on the size of the damage, repair complexity, and texture matching requirements.
+
+Mention that most drywall repairs can be completed quickly and that the company specializes in fast, professional drywall repair.
+
+### Pricing Section
+
+Create a clean pricing breakdown section using cards or a structured layout.
+
+Include the following ranges:
+
+Minimum Service Call
+$100+
+
+Small Drywall Repair
+$100 – $200
+Examples include nail holes, small dents, and anchor damage.
+
+Medium Drywall Repair
+$250 – $600
+Examples include door knob holes, fist-sized holes, and damaged wall sections.
+
+Large Drywall Repair
+$500 – $1,000+
+Examples include large drywall cut-outs, major wall damage, and drywall panel replacement.
+
+Ceiling Drywall Repair
+$350 – $850
+Ceiling repairs require additional care and precision.
+
+Water Damage Drywall Repair
+$200 – $1,250+
+Costs vary depending on the amount of moisture damage and drywall replacement required.
+
+### Texture Matching Section
+
+Explain that professional texture matching is included with drywall repairs and that the company matches textures such as orange peel, knockdown, and smooth finishes.
+
+### Same-Day Repair Section
+
+Add a section explaining that many drywall repairs can be completed in a single visit and that same-day drywall repair is available when scheduling allows.
+
+### Average Repair Cost Section
+
+Explain that the average drywall repair job costs around **$600**, depending on the size of the damage.
+
+### CTA Section
+
+Add a strong call-to-action encouraging homeowners to request a drywall repair quote.
+
+Example intent:
+Homeowners can contact Immaculate Drywall Repair for fast, professional drywall repair and accurate repair estimates.
+
+### Internal Linking
+
+Add internal links from this page to:
+
+* the main Drywall Repair page
+* service pages
+* service area pages
+* contact page
+
+### SEO Optimization
+
+Ensure the page includes:
+
+* strong headings
+* helpful content
+* natural keyword use
+* a clear call to action
+
+### Design Consistency
+
+Ensure the page matches the rest of the website’s:
+
+* branding
+* typography
+* spacing
+* layout
+* professional contractor appearance
+
+The page should feel informative, trustworthy, and helpful rather than like a hard sales page.
