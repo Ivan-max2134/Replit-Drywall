@@ -244,6 +244,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
               <Link href="/privacy-policy" className="hover:text-white transition-colors">Privacy Policy</Link>
               <Link href="/terms-of-service" className="hover:text-white transition-colors">Terms of Service</Link>
               <Link href="/accessibility" className="hover:text-white transition-colors">Accessibility</Link>
+              <Link href="/service-repair-disclaimer" className="hover:text-white transition-colors">Service Disclaimer</Link>
             </div>
           </div>
         </div>

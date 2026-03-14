@@ -22,6 +22,7 @@ import Gallery from "@/pages/Gallery";
 import PrivacyPolicy from "@/pages/PrivacyPolicy";
 import TermsOfService from "@/pages/TermsOfService";
 import AccessibilityStatement from "@/pages/AccessibilityStatement";
+import ServiceRepairDisclaimer from "@/pages/ServiceRepairDisclaimer";
 import AdminGallery from "@/pages/AdminGallery";
 import NotFound from "@/pages/not-found";
 
@@ -49,6 +50,7 @@ function Router() {
         <Route path="/privacy-policy" component={PrivacyPolicy} />
         <Route path="/terms-of-service" component={TermsOfService} />
         <Route path="/accessibility" component={AccessibilityStatement} />
+        <Route path="/service-repair-disclaimer" component={ServiceRepairDisclaimer} />
         <Route path="/admin" component={AdminGallery} />
         <Route component={NotFound} />
       </Switch>
