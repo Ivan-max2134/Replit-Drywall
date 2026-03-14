@@ -1,0 +1,139 @@
+Improve the SEO structure of the website without redesigning the current homepage or changing the existing visual design.
+
+The goal is to create crawlable SEO page architecture, implement consistent NAP information, and add LocalBusiness structured data to improve local search visibility.
+
+IMPORTANT:
+Do not modify the current homepage layout, branding, or messaging.
+Only add SEO structure and supporting pages.
+
+----------------------------------------
+
+PART 1 — CREATE SEO SERVICE PAGES
+
+Create the following crawlable pages:
+
+/drywall-repair
+/hole-in-wall-repair
+/drywall-crack-repair
+/ceiling-drywall-repair
+/drywall-texture-matching
+
+Each page should include:
+
+• an H1 heading targeting the service keyword
+• clear explanation of the repair type
+• mention of service areas (Lehi, Utah County, Salt Lake County)
+• internal links to related services
+• a call to action encouraging users to text a photo for an estimate
+• SEO-friendly headings (H2 / H3)
+
+Example CTA wording:
+
+"Text us a photo of your drywall damage for a fast repair estimate."
+
+----------------------------------------
+
+PART 2 — CREATE LOCAL SERVICE AREA PAGES
+
+Create the following location pages:
+
+/drywall-repair-lehi
+/drywall-repair-salt-lake-city
+/drywall-repair-utah-county
+
+Each page should include:
+
+• localized service description
+• references to common drywall repairs
+• mentions of the specific city or county
+• internal links to the core service pages
+• CTA encouraging users to text a photo for an estimate
+
+----------------------------------------
+
+PART 3 — CREATE NAVIGATION SUPPORT PAGES
+
+Add two organizational pages:
+
+/services
+/service-areas
+
+SERVICES PAGE:
+List and link to all service pages:
+
+Drywall Repair
+Hole in Wall Repair
+Drywall Crack Repair
+Ceiling Drywall Repair
+Drywall Texture Matching
+
+SERVICE AREAS PAGE:
+List and link to:
+
+Drywall Repair Lehi
+Drywall Repair Salt Lake City
+Drywall Repair Utah County
+
+----------------------------------------
+
+PART 4 — INTERNAL LINKING STRUCTURE
+
+Ensure all pages link logically.
+
+Example:
+
+Service pages link to related services.
+Location pages link to service pages.
+Homepage links to services and service areas.
+
+This helps Google crawl the site and build topical authority.
+
+----------------------------------------
+
+PART 5 — NAP CONSISTENCY
+
+Add a consistent NAP section in the footer or contact section.
+
+Business Name:
+Immaculate Drywall Repair
+
+Phone:
+(720) 885-2838
+
+Website:
+https://immaculatedrywallrepair.com
+
+Service Area:
+Salt Lake County & Utah County, Utah
+
+----------------------------------------
+
+PART 6 — LOCAL BUSINESS SCHEMA
+
+Add structured data in the website head using JSON-LD.
+
+Use schema type:
+
+HomeAndConstructionBusiness
+
+Include:
+
+business name
+website URL
+telephone number
+service type drywall repair
+service areas Lehi, Utah County, Salt Lake County
+
+----------------------------------------
+
+PART 7 — SITEMAP UPDATE
+
+Update the sitemap.xml file to include all new pages.
+
+----------------------------------------
+
+GOAL
+
+Create a strong SEO crawl structure for drywall repair services so Google can recognize the website as an authority for drywall repair in Lehi, Utah County, and Salt Lake County.
+
+Do not redesign the site or change existing branding.
