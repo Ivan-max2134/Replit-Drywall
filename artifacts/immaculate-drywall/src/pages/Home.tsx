@@ -196,9 +196,12 @@ function CommonProblemsSection() {
           ))}
         </div>
 
-        <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={5} className="mt-12 text-center">
-          <Link href="/contact" className="inline-flex items-center gap-2 text-accent font-bold hover:text-primary transition-colors text-base">
-            Not sure if we can fix yours? Send us a photo <ChevronRight className="w-4 h-4" />
+        <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={5} className="mt-12 text-center flex flex-col sm:flex-row items-center justify-center gap-6">
+          <Link href="/drywall-repair" className="inline-flex items-center gap-2 text-accent font-bold hover:text-primary transition-colors text-base">
+            View all drywall repair services <ArrowRight className="w-4 h-4" />
+          </Link>
+          <Link href="/contact" className="inline-flex items-center gap-2 text-muted-foreground font-semibold hover:text-accent transition-colors text-base">
+            Not sure? Send us a photo <ChevronRight className="w-4 h-4" />
           </Link>
         </motion.div>
       </div>

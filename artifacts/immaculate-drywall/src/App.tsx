@@ -10,6 +10,12 @@ import Contact from "@/pages/Contact";
 import About from "@/pages/About";
 import FAQ from "@/pages/FAQ";
 import ServiceAreas from "@/pages/ServiceAreas";
+import DrywallRepair from "@/pages/DrywallRepair";
+import DrywallHoleRepair from "@/pages/DrywallHoleRepair";
+import CeilingDrywallRepair from "@/pages/CeilingDrywallRepair";
+import DrywallCrackRepair from "@/pages/DrywallCrackRepair";
+import WaterDamageDrywallRepair from "@/pages/WaterDamageDrywallRepair";
+import SameDayDrywallRepair from "@/pages/SameDayDrywallRepair";
 import NotFound from "@/pages/not-found";
 
 const queryClient = new QueryClient();
@@ -20,6 +26,12 @@ function Router() {
       <Switch>
         <Route path="/" component={Home} />
         <Route path="/services" component={Services} />
+        <Route path="/drywall-repair" component={DrywallRepair} />
+        <Route path="/drywall-hole-repair" component={DrywallHoleRepair} />
+        <Route path="/ceiling-drywall-repair" component={CeilingDrywallRepair} />
+        <Route path="/drywall-crack-repair" component={DrywallCrackRepair} />
+        <Route path="/water-damage-drywall-repair" component={WaterDamageDrywallRepair} />
+        <Route path="/same-day-drywall-repair" component={SameDayDrywallRepair} />
         <Route path="/contact" component={Contact} />
         <Route path="/about" component={About} />
         <Route path="/faq" component={FAQ} />
