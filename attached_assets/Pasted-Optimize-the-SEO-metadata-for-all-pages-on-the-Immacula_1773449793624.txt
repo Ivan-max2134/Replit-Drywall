@@ -1,0 +1,94 @@
+Optimize the SEO metadata for all pages on the Immaculate Drywall Repair website.
+
+Do not redesign page layouts. Only update SEO metadata and heading structure.
+
+Requirements
+
+Ensure every page contains:
+
+an optimized title tag
+
+a compelling meta description
+
+a single clear H1 heading
+
+Do not duplicate titles across pages.
+
+Homepage
+
+Title Tag
+Drywall Repair Salt Lake City | Immaculate Drywall Repair
+
+Meta Description
+Professional drywall repair in Salt Lake City and surrounding areas. Hole repair, ceiling repair, water damage repair, and same-day drywall service.
+
+Drywall Repair Page
+
+Title Tag
+Drywall Repair Near Me | Professional Wall & Ceiling Repair
+
+Meta Description
+Expert drywall repair including holes, cracks, ceilings, and water damage. Fast, professional drywall repair with seamless texture matching.
+
+Drywall Hole Repair
+
+Title Tag
+Drywall Hole Repair | Fix Holes in Walls Professionally
+
+Meta Description
+Professional drywall hole repair for small and large wall damage. Seamless patching and texture matching that restores your walls perfectly.
+
+Ceiling Drywall Repair
+
+Title Tag
+Ceiling Drywall Repair | Fix Ceiling Holes and Damage
+
+Meta Description
+Expert ceiling drywall repair for cracks, holes, and water damage. Professional repairs that blend perfectly with your ceiling texture.
+
+Drywall Crack Repair
+
+Title Tag
+Drywall Crack Repair | Wall Crack Repair Experts
+
+Meta Description
+Professional drywall crack repair for settling cracks, stress cracks, and damaged walls. Clean repairs that restore your wall’s appearance.
+
+Water Damage Drywall Repair
+
+Title Tag
+Water Damage Drywall Repair | Leak & Moisture Damage Repair
+
+Meta Description
+Repair water damaged drywall after leaks or flooding. Remove damaged drywall and restore walls and ceilings with professional repairs.
+
+Same-Day Drywall Repair
+
+Title Tag
+Same Day Drywall Repair | Fast Wall Repair Service
+
+Meta Description
+Need drywall repair today? Fast same-day drywall repair services for holes, cracks, and damaged walls.
+
+Service Area Pages
+
+Use this structure for city pages:
+
+Title Tag
+Drywall Repair in [City Name] | Same-Day Wall Repair
+
+Meta Description
+Professional drywall repair in [City Name]. Expert wall and ceiling repair, hole patching, crack repair, and texture matching.
+
+Example:
+Drywall Repair in West Valley City | Same-Day Wall Repair
+
+Additional SEO rules
+
+Keep title tags under 60 characters
+
+Keep meta descriptions under 160 characters
+
+Include Drywall Repair + City on city pages
+
+Ensure every page links back to the main Drywall Repair page

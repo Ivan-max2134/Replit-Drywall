@@ -1,5 +1,5 @@
 import { Link, useLocation } from "wouter";
-import { Phone, Mail, MapPin, Instagram, Facebook, Menu, X } from "lucide-react";
+import { Phone, Mail, MapPin, Instagram, Facebook, Menu, X, ChevronDown } from "lucide-react";
 import { useState, useEffect } from "react";
 
 const NavAnchor = ({ href, children, onClick }: { href: string, children: React.ReactNode, onClick?: () => void }) => {
@@ -22,6 +22,20 @@ const NavAnchor = ({ href, children, onClick }: { href: string, children: React.
     </a>
   );
 };
+
+const serviceAreaCities = [
+  { name: "Salt Lake City", slug: "salt-lake-city" },
+  { name: "West Valley City", slug: "west-valley-city" },
+  { name: "Sandy", slug: "sandy" },
+  { name: "Draper", slug: "draper" },
+  { name: "South Jordan", slug: "south-jordan" },
+  { name: "Riverton", slug: "riverton" },
+  { name: "Herriman", slug: "herriman" },
+  { name: "Taylorsville", slug: "taylorsville" },
+  { name: "Murray", slug: "murray" },
+  { name: "Midvale", slug: "midvale" },
+  { name: "Lehi", slug: "lehi" },
+];
 
 function MobileCallBar() {
   return (
@@ -82,17 +96,32 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center space-x-8">
-            <Link href="/services" className="text-sm font-semibold text-foreground/80 hover:text-accent transition-colors">Services</Link>
-            <Link href="/service-areas" className="text-sm font-semibold text-foreground/80 hover:text-accent transition-colors">Service Areas</Link>
+            <Link href="/drywall-repair" className="text-sm font-semibold text-foreground/80 hover:text-accent transition-colors">Drywall Repair</Link>
             <NavAnchor href="/#gallery">Gallery</NavAnchor>
+            <div className="relative group">
+              <Link href="/service-areas" className="text-sm font-semibold text-foreground/80 hover:text-accent transition-colors flex items-center gap-1">
+                Service Areas
+                <ChevronDown className="w-3.5 h-3.5" />
+              </Link>
+              <div className="hidden group-hover:block absolute top-full left-1/2 -translate-x-1/2 pt-2 w-56 z-50">
+                <div className="bg-background rounded-xl shadow-xl border border-border/50 py-2">
+                  {serviceAreaCities.map((city) => (
+                    <Link
+                      key={city.slug}
+                      href={`/service-areas/${city.slug}`}
+                      className="block px-4 py-2 text-sm text-foreground/80 hover:text-accent hover:bg-muted/50 transition-colors"
+                    >
+                      {city.name}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            </div>
             <Link href="/about" className="text-sm font-semibold text-foreground/80 hover:text-accent transition-colors">
               About Us
             </Link>
             <Link href="/contact" className="text-sm font-semibold text-foreground/80 hover:text-accent transition-colors">
               Contact
-            </Link>
-            <Link href="/faq" className="text-sm font-semibold text-foreground/80 hover:text-accent transition-colors">
-              FAQ
             </Link>
             <Link 
               href="/contact" 
@@ -116,17 +145,26 @@ export function Layout({ children }: { children: React.ReactNode }) {
         {/* Mobile Navigation Dropdown */}
         {mobileMenuOpen && (
           <div className="absolute top-full left-0 right-0 bg-background border-b border-border shadow-xl p-6 flex flex-col gap-6 md:hidden animate-in slide-in-from-top-2">
-            <Link href="/services" onClick={() => setMobileMenuOpen(false)} className="text-sm font-semibold text-foreground/80">Services</Link>
-            <Link href="/service-areas" onClick={() => setMobileMenuOpen(false)} className="text-sm font-semibold text-foreground/80">Service Areas</Link>
+            <Link href="/drywall-repair" onClick={() => setMobileMenuOpen(false)} className="text-sm font-semibold text-foreground/80">Drywall Repair</Link>
             <NavAnchor href="/#gallery" onClick={() => setMobileMenuOpen(false)}>Gallery</NavAnchor>
+            <Link href="/service-areas" onClick={() => setMobileMenuOpen(false)} className="text-sm font-semibold text-foreground/80">Service Areas</Link>
+            <div className="pl-4 flex flex-col gap-3">
+              {serviceAreaCities.map((city) => (
+                <Link
+                  key={city.slug}
+                  href={`/service-areas/${city.slug}`}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="text-xs font-medium text-foreground/60 hover:text-accent transition-colors"
+                >
+                  {city.name}
+                </Link>
+              ))}
+            </div>
             <Link href="/about" onClick={() => setMobileMenuOpen(false)} className="text-sm font-semibold text-foreground/80">
               About Us
             </Link>
             <Link href="/contact" onClick={() => setMobileMenuOpen(false)} className="text-sm font-semibold text-foreground/80">
               Contact
-            </Link>
-            <Link href="/faq" onClick={() => setMobileMenuOpen(false)} className="text-sm font-semibold text-foreground/80">
-              FAQ
             </Link>
             <div className="h-px bg-border my-2"></div>
             <Link 
@@ -174,11 +212,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
             <div>
               <h3 className="font-display font-bold text-lg mb-6">Quick Links</h3>
               <ul className="space-y-4 text-white/80">
-                <li><Link href="/services" className="hover:text-white transition-colors">Services</Link></li>
+                <li><Link href="/drywall-repair" className="hover:text-white transition-colors">Drywall Repair</Link></li>
                 <li><Link href="/service-areas" className="hover:text-white transition-colors">Service Areas</Link></li>
                 <li><NavAnchor href="/#gallery">Before & After Gallery</NavAnchor></li>
                 <li><Link href="/about" className="hover:text-white transition-colors">About Us</Link></li>
-                <li><Link href="/faq" className="hover:text-white transition-colors">FAQ</Link></li>
                 <li><Link href="/contact" className="hover:text-white transition-colors">Request an Estimate</Link></li>
               </ul>
             </div>
@@ -200,6 +237,20 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 </li>
               </ul>
             </div>
+          </div>
+
+          <div className="border-t border-white/10 pt-8 mb-8">
+            <p className="text-sm text-white/60 mb-3 font-semibold">Drywall Repair Service Areas:</p>
+            <p className="text-sm text-white/50 leading-relaxed">
+              {serviceAreaCities.map((city, i) => (
+                <span key={city.slug}>
+                  <Link href={`/service-areas/${city.slug}`} className="hover:text-white transition-colors">
+                    {city.name}
+                  </Link>
+                  {i < serviceAreaCities.length - 1 && <span className="mx-1.5">|</span>}
+                </span>
+              ))}
+            </p>
           </div>
           
           <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-white/50">
