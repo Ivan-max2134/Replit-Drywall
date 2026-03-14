@@ -1,11 +1,16 @@
+import { lazy, Suspense } from "react";
 import { Switch, Route, Router as WouterRouter } from "wouter";
 import { HelmetProvider } from "react-helmet-async";
-import { LazyMotion, domAnimation, MotionConfig } from "framer-motion";
-import { Toaster } from "@/components/ui/toaster";
+import { LazyMotion, MotionConfig } from "framer-motion";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Layout } from "@/components/Layout";
-import { lazy, Suspense } from "react";
 import Home from "@/pages/Home";
+
+const loadMotionFeatures = () => import("@/lib/motionFeatures").then((m) => m.default);
+
+const Toaster = lazy(() =>
+  import("@/components/ui/toaster").then((m) => ({ default: m.Toaster })),
+);
 
 const Services = lazy(() => import("@/pages/Services"));
 const Contact = lazy(() => import("@/pages/Contact"));
@@ -79,13 +84,15 @@ function Router() {
 function App() {
   return (
     <HelmetProvider>
-      <LazyMotion features={domAnimation}>
+      <LazyMotion features={loadMotionFeatures}>
         <MotionConfig reducedMotion="user">
           <TooltipProvider>
             <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
               <Router />
             </WouterRouter>
-            <Toaster />
+            <Suspense fallback={null}>
+              <Toaster />
+            </Suspense>
           </TooltipProvider>
         </MotionConfig>
       </LazyMotion>

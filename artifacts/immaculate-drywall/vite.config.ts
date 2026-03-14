@@ -68,7 +68,6 @@ export default defineConfig({
       output: {
         manualChunks: {
           "vendor-react": ["react", "react-dom", "wouter"],
-          "vendor-motion": ["framer-motion"],
           "vendor-utils": ["react-helmet-async"],
         },
       },

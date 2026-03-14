@@ -1,23 +1,18 @@
 import { useState, useEffect } from "react";
-import { m, useReducedMotion } from "framer-motion";
 import { Link } from "wouter";
 import {
   Shield, ArrowRight, Clock, MapPin,
   MessageSquare, Award, CheckCircle2, Star,
 } from "lucide-react";
 import { BeforeAfterSlider } from "@/components/ui/BeforeAfterSlider";
-import { fadeUp, getReducedVariants, noMotionContainer } from "@/lib/animations";
 
 export function HeroSection() {
-  const prefersReducedMotion = useReducedMotion();
   const base = import.meta.env.BASE_URL;
   const staticBefore = `${base}images/hero-before.webp`;
   const staticAfter = `${base}images/hero-after.webp`;
   const [heroBefore, setHeroBefore] = useState(staticBefore);
   const [heroAfter, setHeroAfter] = useState(staticAfter);
   const [useStaticImages, setUseStaticImages] = useState(true);
-  const variants = getReducedVariants(prefersReducedMotion);
-  const containerVariants = prefersReducedMotion ? noMotionContainer : { visible: { transition: { staggerChildren: 0.1 } } };
 
   useEffect(() => {
     fetch("/api/gallery?hero=true")
@@ -50,30 +45,41 @@ export function HeroSection() {
 
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 w-full">
         <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
-          <m.div
-            initial="hidden"
-            animate="visible"
-            variants={containerVariants}
-          >
-            <m.div variants={variants} className="inline-flex items-center gap-2 px-3 sm:px-4 py-2 rounded-full bg-accent/10 text-accent font-semibold text-xs sm:text-sm mb-8 border border-accent/20 tracking-wide whitespace-nowrap">
+          <div>
+            <div
+              className="hero-item inline-flex items-center gap-2 px-3 sm:px-4 py-2 rounded-full bg-accent/10 text-accent font-semibold text-xs sm:text-sm mb-8 border border-accent/20 tracking-wide whitespace-nowrap"
+              style={{ "--hero-delay": "0s" } as React.CSSProperties}
+            >
               <Shield className="w-4 h-4 shrink-0" /> <span>Licensed & Insured · Utah's Drywall Specialists</span>
-            </m.div>
+            </div>
 
-            <m.h1 variants={variants} className="font-display font-extrabold tracking-tight leading-[1.05] text-primary mb-6">
+            <h1
+              className="hero-item font-display font-extrabold tracking-tight leading-[1.05] text-primary mb-6"
+              style={{ "--hero-delay": "0.1s" } as React.CSSProperties}
+            >
               <span className="block text-5xl sm:text-6xl lg:text-7xl">IMMACULATE</span>
               <span className="block text-4xl sm:text-5xl lg:text-6xl text-accent">Drywall Repair</span>
-            </m.h1>
+            </h1>
 
-            <m.p variants={variants} className="text-lg md:text-xl text-foreground/75 leading-relaxed mb-3 max-w-xl">
+            <p
+              className="hero-item text-lg md:text-xl text-foreground/75 leading-relaxed mb-3 max-w-xl"
+              style={{ "--hero-delay": "0.2s" } as React.CSSProperties}
+            >
               Professional drywall repair, texture matching, and interior painting. Same-day repair and paint completion available for most projects.
-            </m.p>
+            </p>
 
-            <m.p variants={variants} className="text-sm font-medium text-foreground/70 mb-10 flex items-center gap-1.5">
+            <p
+              className="hero-item text-sm font-medium text-foreground/70 mb-10 flex items-center gap-1.5"
+              style={{ "--hero-delay": "0.3s" } as React.CSSProperties}
+            >
               <MapPin className="w-3.5 h-3.5 text-accent" />
               Serving Lehi, Utah County, Salt Lake County, and surrounding areas
-            </m.p>
+            </p>
 
-            <m.div variants={variants} className="flex flex-col sm:flex-row gap-3 mb-12">
+            <div
+              className="hero-item flex flex-col sm:flex-row gap-3 mb-12"
+              style={{ "--hero-delay": "0.4s" } as React.CSSProperties}
+            >
               <Link
                 href="/contact"
                 className="inline-flex justify-center items-center gap-2 px-7 py-4 rounded-xl font-bold bg-accent text-white shadow-lg shadow-accent/30 hover:shadow-xl hover:shadow-accent/40 hover:-translate-y-0.5 transition-all duration-200 text-base"
@@ -86,9 +92,12 @@ export function HeroSection() {
               >
                 <MessageSquare className="w-4 h-4" /> Text Us a Photo
               </a>
-            </m.div>
+            </div>
 
-            <m.div variants={variants} className="grid grid-cols-3 gap-2 sm:gap-4 pt-6 border-t border-border/60">
+            <div
+              className="hero-item grid grid-cols-3 gap-2 sm:gap-4 pt-6 border-t border-border/60"
+              style={{ "--hero-delay": "0.5s" } as React.CSSProperties}
+            >
               {[
                 { icon: Clock, label: "Same-Day", sub: "Completion" },
                 { icon: Award, label: "10+ Years", sub: "Experience" },
@@ -104,14 +113,12 @@ export function HeroSection() {
                   </div>
                 </div>
               ))}
-            </m.div>
-          </m.div>
+            </div>
+          </div>
 
-          <m.div
-            initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.96, y: 12 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={prefersReducedMotion ? { duration: 0 } : { duration: 0.7, delay: 0.2, ease: "easeOut" }}
-            className="relative hidden lg:block"
+          <div
+            className="hero-image relative hidden lg:block"
+            style={{ "--hero-delay": "0.2s" } as React.CSSProperties}
           >
             <div className="absolute inset-6 bg-accent/10 rounded-3xl blur-3xl -z-10" />
             <div className="rounded-2xl overflow-hidden shadow-2xl ring-1 ring-black/10">
@@ -138,7 +145,7 @@ export function HeroSection() {
                 <p className="text-[11px] text-muted-foreground">Utah Homeowners</p>
               </div>
             </div>
-          </m.div>
+          </div>
 
           <div className="lg:hidden rounded-2xl overflow-hidden shadow-xl ring-1 ring-black/10">
             <BeforeAfterSlider
