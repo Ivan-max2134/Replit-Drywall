@@ -4,15 +4,6 @@ const router: IRouter = Router();
 
 const BUSINESS_SEARCH_QUERY = "Immaculate Contracting Lehi Utah";
 
-interface GoogleReview {
-  author_name: string;
-  rating: number;
-  text: string;
-  relative_time_description: string;
-  time: number;
-  profile_photo_url?: string;
-}
-
 interface CachedReviewsData {
   rating: number;
   totalReviews: number;
@@ -30,62 +21,91 @@ let cache: CachedReviewsData | null = null;
 let cachedPlaceId: string | null = null;
 const CACHE_TTL_MS = 24 * 60 * 60 * 1000;
 
-async function findPlaceId(apiKey: string): Promise<string | null> {
+function formatRelativeTime(publishTime: string): string {
+  try {
+    const ms = Date.now() - new Date(publishTime).getTime();
+    const days = Math.floor(ms / 86400000);
+    if (days < 7) return days <= 1 ? "a day ago" : `${days} days ago`;
+    const weeks = Math.floor(days / 7);
+    if (weeks < 5) return weeks === 1 ? "a week ago" : `${weeks} weeks ago`;
+    const months = Math.floor(days / 30);
+    if (months < 12) return months === 1 ? "a month ago" : `${months} months ago`;
+    const years = Math.floor(days / 365);
+    return years === 1 ? "a year ago" : `${years} years ago`;
+  } catch {
+    return "recently";
+  }
+}
+
+async function searchPlaceId(apiKey: string): Promise<string | null> {
   if (cachedPlaceId) return cachedPlaceId;
 
-  const url = `https://maps.googleapis.com/maps/api/place/findplacefromtext/json?input=${encodeURIComponent(BUSINESS_SEARCH_QUERY)}&inputtype=textquery&fields=place_id,name&key=${encodeURIComponent(apiKey)}`;
+  const url = "https://places.googleapis.com/v1/places:searchText";
+  const response = await fetch(url, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "X-Goog-Api-Key": apiKey,
+      "X-Goog-FieldMask": "places.id,places.displayName",
+    },
+    body: JSON.stringify({ textQuery: BUSINESS_SEARCH_QUERY }),
+  });
 
-  const response = await fetch(url);
   if (!response.ok) {
-    console.error(`[Reviews] Place search returned ${response.status}`);
+    console.error(`[Reviews] Text search returned ${response.status}: ${await response.text()}`);
     return null;
   }
 
   const data = await response.json();
-  if (data.status !== "OK" || !data.candidates?.length) {
-    console.error(`[Reviews] Place search status: ${data.status}`);
+  const place = data.places?.[0];
+  if (!place?.id) {
+    console.error("[Reviews] No places found for query:", BUSINESS_SEARCH_QUERY);
     return null;
   }
 
-  const placeId: string = data.candidates[0].place_id;
-  console.log(`[Reviews] Found Place ID for "${data.candidates[0].name}": ${placeId}`);
-  cachedPlaceId = placeId;
-  return placeId;
+  console.log(`[Reviews] Found place: "${place.displayName?.text}" → ${place.id}`);
+  cachedPlaceId = place.id;
+  return place.id;
 }
 
 async function fetchGoogleReviews(): Promise<CachedReviewsData | null> {
   const apiKey = process.env["GOOGLE_PLACES_API_KEY"];
   if (!apiKey) return null;
 
-  const placeId = process.env["GOOGLE_PLACE_ID"] || await findPlaceId(apiKey);
+  const placeId = process.env["GOOGLE_PLACE_ID"] || await searchPlaceId(apiKey);
   if (!placeId) return null;
 
-  const url = `https://maps.googleapis.com/maps/api/place/details/json?place_id=${encodeURIComponent(placeId)}&fields=rating,user_ratings_total,reviews&reviews_sort=newest&key=${encodeURIComponent(apiKey)}`;
+  const url = `https://places.googleapis.com/v1/places/${encodeURIComponent(placeId)}`;
+  const response = await fetch(url, {
+    headers: {
+      "X-Goog-Api-Key": apiKey,
+      "X-Goog-FieldMask": "rating,userRatingCount,reviews",
+    },
+  });
 
-  const response = await fetch(url);
   if (!response.ok) {
-    console.error(`[Reviews] Place Details API returned ${response.status}`);
+    console.error(`[Reviews] Place Details returned ${response.status}: ${await response.text()}`);
     return null;
   }
 
   const data = await response.json();
-  if (data.status !== "OK" || !data.result) {
-    console.error(`[Reviews] Place Details status: ${data.status}`, data.error_message || "");
-    return null;
-  }
-
-  const result = data.result;
-  const googleReviews: GoogleReview[] = result.reviews || [];
+  const googleReviews = data.reviews || [];
 
   const mapped: CachedReviewsData = {
-    rating: result.rating || 0,
-    totalReviews: result.user_ratings_total || 0,
-    reviews: googleReviews.slice(0, 5).map((r: GoogleReview) => ({
-      author: r.author_name,
+    rating: data.rating || 0,
+    totalReviews: data.userRatingCount || 0,
+    reviews: googleReviews.slice(0, 5).map((r: {
+      authorAttribution: { displayName: string; photoUri?: string };
+      rating: number;
+      text?: { text: string };
+      publishTime?: string;
+      relativePublishTimeDescription?: string;
+    }) => ({
+      author: r.authorAttribution?.displayName ?? "Google Reviewer",
       rating: r.rating,
-      text: r.text,
-      relativeTime: r.relative_time_description,
-      photoUrl: r.profile_photo_url,
+      text: r.text?.text ?? "",
+      relativeTime: r.relativePublishTimeDescription ?? formatRelativeTime(r.publishTime ?? ""),
+      photoUrl: r.authorAttribution?.photoUri,
     })),
     fetchedAt: Date.now(),
   };
@@ -117,12 +137,10 @@ router.get("/reviews", async (_req: Request, res: Response) => {
     res.json({ source: "none" });
   } catch (err) {
     console.error("[Reviews] Fetch failed:", err);
-
     if (cache) {
       res.json({ source: "google", ...cache });
       return;
     }
-
     res.json({ source: "none" });
   }
 });
