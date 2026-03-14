@@ -227,6 +227,10 @@
   body {
     overflow-x: hidden;
   }
+
+  *:not(input):not(textarea):not([contenteditable]) {
+    caret-color: transparent;
+  }
 }
 
 @layer utilities {
