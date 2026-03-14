@@ -1,7 +1,13 @@
+import { lazy, Suspense } from "react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
-import { MobileCallBar } from "@/components/MobileCallBar";
-import { CookieNotice } from "@/components/CookieNotice";
+
+const MobileCallBar = lazy(() =>
+  import("@/components/MobileCallBar").then((m) => ({ default: m.MobileCallBar })),
+);
+const CookieNotice = lazy(() =>
+  import("@/components/CookieNotice").then((m) => ({ default: m.CookieNotice })),
+);
 
 export function Layout({ children }: { children: React.ReactNode }) {
   return (
@@ -14,8 +20,12 @@ export function Layout({ children }: { children: React.ReactNode }) {
         {children}
       </main>
       <Footer />
-      <MobileCallBar />
-      <CookieNotice />
+      <Suspense fallback={null}>
+        <MobileCallBar />
+      </Suspense>
+      <Suspense fallback={null}>
+        <CookieNotice />
+      </Suspense>
     </div>
   );
 }

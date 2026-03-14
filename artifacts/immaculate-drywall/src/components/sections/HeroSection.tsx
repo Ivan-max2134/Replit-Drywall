@@ -15,17 +15,26 @@ export function HeroSection() {
   const [useStaticImages, setUseStaticImages] = useState(true);
 
   useEffect(() => {
-    fetch("/api/gallery?hero=true")
-      .then((r) => r.ok ? r.json() : null)
-      .then((data) => {
-        const item = data?.items?.[0];
-        if (item?.beforeUrl && item?.afterUrl) {
-          setHeroBefore(item.beforeUrl);
-          setHeroAfter(item.afterUrl);
-          setUseStaticImages(false);
-        }
-      })
-      .catch(() => {});
+    const doFetch = () => {
+      fetch("/api/gallery?hero=true")
+        .then((r) => r.ok ? r.json() : null)
+        .then((data) => {
+          const item = data?.items?.[0];
+          if (item?.beforeUrl && item?.afterUrl) {
+            setHeroBefore(item.beforeUrl);
+            setHeroAfter(item.afterUrl);
+            setUseStaticImages(false);
+          }
+        })
+        .catch(() => {});
+    };
+
+    if ("requestIdleCallback" in window) {
+      const id = window.requestIdleCallback(doFetch);
+      return () => window.cancelIdleCallback(id);
+    }
+    const tid = setTimeout(doFetch, 2000);
+    return () => clearTimeout(tid);
   }, []);
 
   const afterSrcSet = useStaticImages
