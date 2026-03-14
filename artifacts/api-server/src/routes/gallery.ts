@@ -108,7 +108,9 @@ router.post(
         return;
       }
 
-      const category = (req.body?.category as string)?.trim() || null;
+      const VALID_CATEGORIES = ["hole", "crack", "ceiling", "water-damage"];
+      const rawCategory = (req.body?.category as string)?.trim() || null;
+      const category = rawCategory && VALID_CATEGORIES.includes(rawCategory) ? rawCategory : null;
       const damageDescription = (req.body?.damageDescription as string)?.trim() || null;
       const repairDescription = (req.body?.repairDescription as string)?.trim() || null;
       const completionTime = (req.body?.completionTime as string)?.trim() || null;
