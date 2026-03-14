@@ -104,7 +104,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 <ChevronDown className="w-3.5 h-3.5" />
               </Link>
               <div className="hidden group-hover:block absolute top-full left-1/2 -translate-x-1/2 pt-2 w-56 z-50">
-                <div className="bg-background rounded-xl shadow-xl border border-border/50 py-2">
+                <div className="bg-white rounded-xl shadow-xl border border-border/50 py-2">
                   {serviceAreaCities.map((city) => (
                     <Link
                       key={city.slug}
