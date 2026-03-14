@@ -52,7 +52,7 @@ export default function Services() {
         description="Professional drywall repair services in Utah County & Salt Lake County. Hole repair, ceiling repair, water damage repair, texture matching, interior painting, and patch repair. Free estimates — call (720) 885-2838."
       />
 
-      <section className="py-20 md:py-28 bg-white">
+      <section className="py-12 md:py-28 bg-white">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
           <div className="text-center max-w-2xl mx-auto mb-14">
             <motion.p variants={fadeUp} initial="hidden" animate="visible" className="text-accent font-bold uppercase tracking-widest text-xs mb-3">Our Services</motion.p>
@@ -85,7 +85,7 @@ export default function Services() {
         </div>
       </section>
 
-      <section className="py-24 bg-accent relative overflow-hidden">
+      <section className="py-14 md:py-24 bg-accent relative overflow-hidden">
         <div className="absolute top-0 right-0 w-[600px] h-[600px] border-[60px] border-white/8 rounded-full translate-x-1/3 -translate-y-1/3 -z-0" />
         <div className="absolute bottom-0 left-0 w-[400px] h-[400px] border-[30px] border-white/8 rounded-full -translate-x-1/3 translate-y-1/3 -z-0" />
 

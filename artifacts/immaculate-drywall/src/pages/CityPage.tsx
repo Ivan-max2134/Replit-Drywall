@@ -56,7 +56,7 @@ export default function CityPage() {
         </div>
       </div>
 
-      <section className="py-20 md:py-28">
+      <section className="py-12 md:py-28">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
           <div className="max-w-4xl">
             <motion.h2 variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} className="font-display text-3xl md:text-4xl font-extrabold text-primary mb-6">
@@ -78,7 +78,7 @@ export default function CityPage() {
         </div>
       </section>
 
-      <section className="py-20 bg-muted/30">
+      <section className="py-12 md:py-20 bg-muted/30">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
           <motion.h2 variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} className="font-display text-3xl md:text-4xl font-extrabold text-primary mb-5 text-center">
             Drywall Repair Services We Offer in {city.name}
@@ -102,7 +102,7 @@ export default function CityPage() {
         </div>
       </section>
 
-      <section className="py-20">
+      <section className="py-12 md:py-20">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
           <div className="grid lg:grid-cols-2 gap-14 items-center">
             <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }}>
@@ -155,7 +155,7 @@ export default function CityPage() {
         </div>
       </section>
 
-      <section className="py-20 bg-background">
+      <section className="py-12 md:py-20 bg-background">
         <div className="max-w-3xl mx-auto px-5 sm:px-8 lg:px-10">
           <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} className="text-center mb-10">
             <h2 className="font-display text-3xl md:text-4xl font-extrabold text-primary mb-4">Drywall Repair FAQs for {city.name}</h2>

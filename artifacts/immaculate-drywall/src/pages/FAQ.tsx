@@ -102,7 +102,7 @@ export default function FAQ() {
         </div>
       </div>
 
-      <section className="py-24 bg-muted/30">
+      <section className="py-14 md:py-24 bg-muted/30">
         <div className="max-w-3xl mx-auto px-5 sm:px-8 lg:px-10">
           {categories.map((category, catIdx) => (
             <div key={catIdx} className={catIdx > 0 ? "mt-14" : ""}>

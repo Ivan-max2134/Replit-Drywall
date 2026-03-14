@@ -197,7 +197,7 @@ export default function Contact() {
                   </div>
                   <div>
                     <h4 className="font-bold text-foreground">Email</h4>
-                    <p className="text-muted-foreground mt-1 mb-2">immaculate.drywall.llc@gmail.com</p>
+                    <p className="text-muted-foreground mt-1 mb-2 break-all">immaculate.drywall.llc@gmail.com</p>
                     <a href="mailto:immaculate.drywall.llc@gmail.com" className="text-accent font-medium text-sm hover:underline">Send an email</a>
                   </div>
                 </div>
@@ -290,7 +290,7 @@ export default function Contact() {
                         <FormItem>
                           <FormLabel className="text-foreground font-semibold">Phone Number *</FormLabel>
                           <FormControl>
-                            <Input placeholder="(801) 555-1234" className="h-12 bg-muted/50 border-border" {...field} />
+                            <Input placeholder="(801) 555-1234" inputMode="tel" className="h-12 bg-muted/50 border-border" {...field} />
                           </FormControl>
                           <FormMessage />
                         </FormItem>
@@ -305,7 +305,7 @@ export default function Contact() {
                       <FormItem>
                         <FormLabel className="text-foreground font-semibold">Email Address *</FormLabel>
                         <FormControl>
-                          <Input type="email" placeholder="john@example.com" className="h-12 bg-muted/50 border-border" {...field} />
+                          <Input type="email" placeholder="john@example.com" inputMode="email" className="h-12 bg-muted/50 border-border" {...field} />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -439,7 +439,7 @@ export default function Contact() {
                           <RadioGroup
                             onValueChange={field.onChange}
                             defaultValue={field.value}
-                            className="flex flex-wrap gap-6 mt-2"
+                            className="flex flex-wrap gap-x-6 gap-y-3 mt-2"
                           >
                             {["Phone Call", "Text", "Email"].map((method) => (
                               <div key={method} className="flex items-center space-x-2">

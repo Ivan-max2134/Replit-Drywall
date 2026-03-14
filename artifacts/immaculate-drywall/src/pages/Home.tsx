@@ -31,8 +31,8 @@ function HeroSection() {
             animate="visible"
             variants={{ visible: { transition: { staggerChildren: 0.1 } } }}
           >
-            <motion.div variants={fadeUp} className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent/10 text-accent font-semibold text-sm mb-8 border border-accent/20 tracking-wide">
-              <Shield className="w-4 h-4" /> Licensed & Insured · Utah's Drywall Specialists
+            <motion.div variants={fadeUp} className="inline-flex items-center gap-2 px-3 sm:px-4 py-2 rounded-full bg-accent/10 text-accent font-semibold text-xs sm:text-sm mb-8 border border-accent/20 tracking-wide">
+              <Shield className="w-4 h-4 shrink-0" /> <span>Licensed & Insured · Utah's Drywall Specialists</span>
             </motion.div>
 
             <motion.h1 variants={fadeUp} className="font-display font-extrabold tracking-tight leading-[1.05] text-primary mb-6">
@@ -64,7 +64,7 @@ function HeroSection() {
               </a>
             </motion.div>
 
-            <motion.div variants={fadeUp} className="grid grid-cols-3 gap-4 pt-6 border-t border-border/60">
+            <motion.div variants={fadeUp} className="grid grid-cols-3 gap-2 sm:gap-4 pt-6 border-t border-border/60">
               {[
                 { icon: Clock, label: "Same-Day", sub: "Completion" },
                 { icon: Award, label: "10+ Years", sub: "Experience" },
@@ -168,7 +168,7 @@ function CommonProblemsSection() {
   ];
 
   return (
-    <section className="py-24 bg-muted/30">
+    <section className="py-14 md:py-24 bg-muted/30">
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
         <div className="text-center max-w-2xl mx-auto mb-14">
           <motion.p variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} className="text-accent font-bold uppercase tracking-widest text-xs mb-3">Common Repairs</motion.p>
@@ -232,7 +232,7 @@ function GallerySection() {
   ];
 
   return (
-    <section id="gallery" className="py-24 bg-background">
+    <section id="gallery" className="py-14 md:py-24 bg-background">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-16">
           <h2 className="text-accent font-bold uppercase tracking-wider text-sm mb-2">Our Work</h2>
@@ -279,7 +279,7 @@ function WhyChooseUsSection() {
   ];
 
   return (
-    <section id="about" className="py-24 bg-muted/50 border-y border-border/50">
+    <section id="about" className="py-14 md:py-24 bg-muted/50 border-y border-border/50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
           <div>
@@ -338,7 +338,7 @@ function ProcessSection() {
   ];
 
   return (
-    <section className="py-24 bg-muted/30">
+    <section className="py-14 md:py-24 bg-muted/30">
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
         <div className="text-center max-w-2xl mx-auto mb-16">
           <motion.p variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} className="text-accent font-bold uppercase tracking-widest text-xs mb-3">The Process</motion.p>
@@ -346,7 +346,7 @@ function ProcessSection() {
           <motion.p variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={2} className="text-muted-foreground text-lg">Simple, transparent, and efficient from the first contact to flawless walls.</motion.p>
         </div>
 
-        <div className="grid md:grid-cols-4 gap-6 relative">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 relative">
           <div className="hidden md:block absolute top-8 left-[12.5%] right-[12.5%] h-px bg-gradient-to-r from-transparent via-border to-transparent z-0" />
           {steps.map((step, idx) => (
             <motion.div
@@ -412,7 +412,7 @@ function ReviewsSection() {
   ];
 
   return (
-    <section className="py-24 bg-muted/30">
+    <section className="py-14 md:py-24 bg-muted/30">
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
         <div className="text-center max-w-2xl mx-auto mb-14">
           <motion.p variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} className="text-accent font-bold uppercase tracking-widest text-xs mb-3">Testimonials</motion.p>
@@ -429,7 +429,7 @@ function ReviewsSection() {
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true }}
-              className="bg-white rounded-2xl border border-border p-7 hover:border-accent/30 hover:shadow-lg transition-all duration-300 flex flex-col"
+              className={`bg-white rounded-2xl border border-border p-7 hover:border-accent/30 hover:shadow-lg transition-all duration-300 flex flex-col${idx >= 3 ? " hidden md:flex" : ""}`}
             >
               <div className="flex gap-1 mb-4">
                 {[1,2,3,4,5].map(s => <Star key={s} className="w-4 h-4 fill-accent text-accent" />)}
@@ -465,7 +465,7 @@ function ReviewsSection() {
 
 function CTASection() {
   return (
-    <section className="py-24 bg-accent relative overflow-hidden">
+    <section className="py-14 md:py-24 bg-accent relative overflow-hidden">
       <div className="absolute top-0 right-0 w-[600px] h-[600px] border-[60px] border-white/8 rounded-full translate-x-1/3 -translate-y-1/3 -z-0" />
       <div className="absolute bottom-0 left-0 w-[400px] h-[400px] border-[30px] border-white/8 rounded-full -translate-x-1/3 translate-y-1/3 -z-0" />
 

@@ -30,7 +30,7 @@ export default function ServiceAreas() {
         </div>
       </div>
 
-      <section className="py-20 md:py-28">
+      <section className="py-12 md:py-28">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
           <div className="max-w-3xl mx-auto text-center mb-14">
             <motion.h2 variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} className="font-display text-3xl md:text-4xl font-extrabold text-primary mb-5">
