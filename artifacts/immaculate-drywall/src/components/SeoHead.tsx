@@ -4,9 +4,14 @@ interface SeoHeadProps {
   title: string;
   description: string;
   canonical?: string;
+  image?: string;
 }
 
-export function SeoHead({ title, description, canonical }: SeoHeadProps) {
+const DEFAULT_OG_IMAGE = `${import.meta.env.BASE_URL}opengraph.jpg`;
+
+export function SeoHead({ title, description, canonical, image }: SeoHeadProps) {
+  const ogImage = image || DEFAULT_OG_IMAGE;
+
   return (
     <Helmet>
       <title>{title}</title>
@@ -14,9 +19,11 @@ export function SeoHead({ title, description, canonical }: SeoHeadProps) {
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
       <meta property="og:type" content="website" />
-      <meta name="twitter:card" content="summary" />
+      <meta property="og:image" content={ogImage} />
+      <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={title} />
       <meta name="twitter:description" content={description} />
+      <meta name="twitter:image" content={ogImage} />
       {canonical && <link rel="canonical" href={canonical} />}
     </Helmet>
   );
