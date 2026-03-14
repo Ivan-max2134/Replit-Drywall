@@ -1,4 +1,5 @@
 import path from "path";
+import { constants as zlibConstants } from "zlib";
 import express, { type Express, type Request, type Response, type NextFunction } from "express";
 import compression from "compression";
 import cors from "cors";
@@ -60,7 +61,23 @@ const globalLimiter = rateLimit({
 
 app.use(globalLimiter);
 
-app.use(compression());
+// ── Compression ─────────────────────────────────────────────────────────────
+// Brotli (br) is preferred where the client signals support; gzip is the
+// fallback.  Both are applied to all compressible text responses ≥ 512 bytes:
+// text/html, text/css, application/javascript, application/json, image/svg+xml,
+// application/xml, text/plain, and any other type deemed compressible by the
+// `compressible` package that backs this middleware.
+app.use(
+  compression({
+    threshold: 512,
+    level: 6,
+    brotli: {
+      params: {
+        [zlibConstants.BROTLI_PARAM_QUALITY]: 5,
+      },
+    },
+  }),
+);
 
 app.use(express.json({ limit: "50kb" }));
 app.use(express.urlencoded({ extended: true, limit: "50kb" }));
