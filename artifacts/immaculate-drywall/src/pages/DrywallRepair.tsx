@@ -177,7 +177,7 @@ export default function DrywallRepair() {
                   "Enjoy flawless walls. You won't be able to tell where the damage was.",
                 ].map((step, i) => (
                   <li key={i} className="flex gap-3">
-                    <span className="w-7 h-7 rounded-lg bg-accent/10 flex items-center justify-center shrink-0 font-bold text-accent text-sm">{i + 1}</span>
+                    <span className="w-7 h-7 rounded-lg bg-accent/5 flex items-center justify-center shrink-0 font-bold text-accent text-sm">{i + 1}</span>
                     <span className="text-foreground/80 text-sm leading-relaxed">{step}</span>
                   </li>
                 ))}
@@ -250,7 +250,7 @@ export default function DrywallRepair() {
           <h2 className="font-display text-3xl md:text-4xl font-bold text-white mb-4">
             Ready for Flawless Walls?
           </h2>
-          <p className="text-white/80 text-lg mb-8 max-w-2xl mx-auto">
+          <p className="text-white text-lg mb-8 max-w-2xl mx-auto">
             Get a free estimate for your drywall repair project. Most repairs are completed same-day with texture matching and paint included.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">

@@ -174,7 +174,7 @@ export default function CityPage() {
           <h2 className="font-display text-3xl md:text-4xl font-bold text-white mb-4">
             Get a Free Estimate in {city.name}
           </h2>
-          <p className="text-white/80 text-lg mb-8 max-w-2xl mx-auto">
+          <p className="text-white text-lg mb-8 max-w-2xl mx-auto">
             Ready for flawless walls? Contact us today for a free drywall repair estimate. Most {city.name} repairs are completed same-day.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">

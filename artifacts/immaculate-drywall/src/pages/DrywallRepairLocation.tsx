@@ -133,7 +133,7 @@ export default function DrywallRepairLocation() {
           <h2 className="font-display text-3xl md:text-4xl font-bold text-white mb-4">
             Ready to Fix Your Drywall in {data.name}?
           </h2>
-          <p className="text-white/80 text-lg mb-8 max-w-2xl mx-auto">
+          <p className="text-white text-lg mb-8 max-w-2xl mx-auto">
             Text us a photo of your drywall damage for a fast repair estimate. Most repairs are completed same-day with texture matching and paint included.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">

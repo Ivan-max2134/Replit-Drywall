@@ -47,7 +47,7 @@ export function HeroSection() {
         <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
           <div>
             <div
-              className="hero-item inline-flex items-center gap-2 px-3 sm:px-4 py-2 rounded-full bg-accent/10 text-accent font-semibold text-xs sm:text-sm mb-8 border border-accent/20 tracking-wide whitespace-nowrap"
+              className="hero-item inline-flex items-center gap-2 px-3 sm:px-4 py-2 rounded-full bg-accent/5 text-accent font-semibold text-xs sm:text-sm mb-8 border border-accent/20 tracking-wide whitespace-nowrap"
               style={{ "--hero-delay": "0s" } as React.CSSProperties}
             >
               <Shield className="w-4 h-4 shrink-0" /> <span>Licensed & Insured · Utah's Drywall Specialists</span>

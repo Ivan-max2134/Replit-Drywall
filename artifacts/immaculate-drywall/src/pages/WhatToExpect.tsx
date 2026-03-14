@@ -292,7 +292,7 @@ export default function WhatToExpect() {
           <h2 className="font-display text-3xl md:text-4xl font-bold text-white mb-4">
             Ready to Schedule? Request a Free Estimate
           </h2>
-          <p className="text-white/80 text-lg mb-8 max-w-2xl mx-auto">
+          <p className="text-white text-lg mb-8 max-w-2xl mx-auto">
             Now that you know what to expect, take the first step. Get a free estimate for your drywall repair — most jobs are completed same-day with texture matching and paint included.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">

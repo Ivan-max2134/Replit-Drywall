@@ -90,7 +90,7 @@ export default function Services() {
 
         <div className="max-w-4xl mx-auto px-5 text-center relative z-10">
           <h2 className="font-display text-3xl md:text-4xl font-bold text-white mb-4">Ready to Get Started?</h2>
-          <p className="text-lg text-white/85 mb-10 max-w-2xl mx-auto">Get your free, no-obligation estimate today. In-person, over the phone, or send us photos for a fast quote.</p>
+          <p className="text-lg text-white mb-10 max-w-2xl mx-auto">Get your free, no-obligation estimate today. In-person, over the phone, or send us photos for a fast quote.</p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <Link
               href="/contact"

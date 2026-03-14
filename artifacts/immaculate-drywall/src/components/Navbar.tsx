@@ -168,7 +168,7 @@ export function Navbar() {
                   key={city.slug}
                   href={`/service-areas/${city.slug}`}
                   onClick={closeMobileMenu}
-                  className="text-xs font-medium text-foreground/60 hover:text-accent transition-colors"
+                  className="text-xs font-medium text-foreground/70 hover:text-accent transition-colors"
                 >
                   {city.name}
                 </Link>

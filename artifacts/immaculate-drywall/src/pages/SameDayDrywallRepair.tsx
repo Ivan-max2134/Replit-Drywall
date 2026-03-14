@@ -78,7 +78,7 @@ export default function SameDayDrywallRepair() {
                     { time: "Afternoon", step: "Primer and color-matched paint applied to complete" },
                   ].map((item, i) => (
                     <li key={i} className="flex items-start gap-3">
-                      <span className="w-24 shrink-0 text-xs font-bold text-accent bg-accent/10 rounded-lg px-2 py-1 text-center">{item.time}</span>
+                      <span className="w-24 shrink-0 text-xs font-bold text-accent bg-accent/5 rounded-lg px-2 py-1 text-center">{item.time}</span>
                       <span className="text-foreground/80 text-sm">{item.step}</span>
                     </li>
                   ))}

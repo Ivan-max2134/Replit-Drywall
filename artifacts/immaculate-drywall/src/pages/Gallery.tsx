@@ -60,7 +60,7 @@ function GalleryCard({ item }: { item: GalleryDisplayItem }) {
   return (
     <div className="flex flex-col gap-3">
       <div className="flex items-center gap-2">
-        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent/10 text-accent text-xs font-semibold border border-accent/20">
+        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent/5 text-accent text-xs font-semibold border border-accent/20">
           <Sparkles className="w-3 h-3" /> Real Repair Example
         </span>
         {item.category && CATEGORY_LABEL_MAP[item.category] && (
@@ -147,7 +147,7 @@ function FinishedProjectCard({ item, onClick }: { item: GalleryDisplayItem; onCl
             <MapPin className="w-3 h-3" /> {item.location}
           </span>
           {item.category && CATEGORY_LABEL_MAP[item.category] && (
-            <span className="px-2 py-0.5 rounded-full bg-accent/10 text-accent text-[10px] font-semibold">
+            <span className="px-2 py-0.5 rounded-full bg-accent/5 text-accent text-[10px] font-semibold">
               {CATEGORY_LABEL_MAP[item.category]}
             </span>
           )}
@@ -180,7 +180,7 @@ function LightboxDialog({ item, onClose }: { item: GalleryDisplayItem | null; on
             <MapPin className="w-3.5 h-3.5" /> {item.location}
           </span>
           {item.category && CATEGORY_LABEL_MAP[item.category] && (
-            <span className="inline-block mt-2 px-3 py-1 rounded-full bg-accent/10 text-accent text-xs font-semibold border border-accent/20">
+            <span className="inline-block mt-2 px-3 py-1 rounded-full bg-accent/5 text-accent text-xs font-semibold border border-accent/20">
               {CATEGORY_LABEL_MAP[item.category]}
             </span>
           )}
@@ -372,7 +372,7 @@ export default function Gallery() {
           <h2 className="font-display text-3xl md:text-4xl font-bold text-white mb-4">
             Ready for Flawless Walls?
           </h2>
-          <p className="text-white/80 text-lg mb-8 max-w-2xl mx-auto">
+          <p className="text-white text-lg mb-8 max-w-2xl mx-auto">
             Every repair you see above was completed same-day with texture matching and paint included. Get a free estimate for your project today.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">

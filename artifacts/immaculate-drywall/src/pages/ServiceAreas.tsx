@@ -19,7 +19,7 @@ function CityCard({ city }: { city: CityData }) {
         <div>
           <h3 className="font-bold text-primary text-lg">{city.name}</h3>
           {city.slug === "lehi" && (
-            <span className="text-[10px] font-bold text-accent bg-accent/10 rounded-full px-2 py-0.5">Home Base</span>
+            <span className="text-[10px] font-bold text-accent bg-accent/5 rounded-full px-2 py-0.5">Home Base</span>
           )}
         </div>
       </div>
@@ -105,7 +105,7 @@ export default function ServiceAreas() {
           <h2 className="font-display text-3xl md:text-4xl font-bold text-white mb-4">
             Don't See Your City?
           </h2>
-          <p className="text-white/80 text-lg mb-8 max-w-2xl mx-auto">
+          <p className="text-white text-lg mb-8 max-w-2xl mx-auto">
             We serve homeowners throughout the valley. If your city isn't listed, give us a call — we likely cover your area. Free estimates for all drywall repair projects.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">

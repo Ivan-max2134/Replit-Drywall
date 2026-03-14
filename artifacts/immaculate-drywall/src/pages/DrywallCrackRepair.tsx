@@ -86,7 +86,7 @@ export default function DrywallCrackRepair() {
                     "Sand smooth, match existing wall texture, and paint to blend",
                   ].map((item, i) => (
                     <li key={i} className="flex items-start gap-3">
-                      <span className="w-6 h-6 rounded-lg bg-accent/10 flex items-center justify-center shrink-0 font-bold text-accent text-sm">{i + 1}</span>
+                      <span className="w-6 h-6 rounded-lg bg-accent/5 flex items-center justify-center shrink-0 font-bold text-accent text-sm">{i + 1}</span>
                       <span className="text-foreground/80">{item}</span>
                     </li>
                   ))}

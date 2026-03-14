@@ -9,7 +9,7 @@ function GalleryPreviewCard({ item }: { item: GalleryDisplayItem }) {
 
   return (
     <div className="flex flex-col gap-3">
-      <span className="inline-flex self-start items-center gap-1.5 px-3 py-1 rounded-full bg-accent/10 text-accent text-xs font-semibold border border-accent/20">
+      <span className="inline-flex self-start items-center gap-1.5 px-3 py-1 rounded-full bg-accent/5 text-accent text-xs font-semibold border border-accent/20">
         <Sparkles className="w-3 h-3" /> Real Repair Example
       </span>
 

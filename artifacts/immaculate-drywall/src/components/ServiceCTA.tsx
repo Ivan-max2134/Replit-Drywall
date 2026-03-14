@@ -12,7 +12,7 @@ export function ServiceCTA({ title, description, showServiceAreasLink = true }: 
     <section className="py-16 bg-accent">
       <div className="max-w-4xl mx-auto px-5 sm:px-8 lg:px-10 text-center">
         <h2 className="font-display text-3xl md:text-4xl font-bold text-white mb-4">{title}</h2>
-        <p className="text-white/80 text-lg mb-8 max-w-2xl mx-auto">{description}</p>
+        <p className="text-white text-lg mb-8 max-w-2xl mx-auto">{description}</p>
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
           <Link href="/contact" className="inline-flex justify-center items-center gap-2 px-8 py-4 rounded-xl font-bold bg-white text-accent shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-transform">
             Get Free Estimate <ArrowRight className="w-4 h-4" />
@@ -22,7 +22,7 @@ export function ServiceCTA({ title, description, showServiceAreasLink = true }: 
           </a>
         </div>
         {showServiceAreasLink && (
-          <p className="text-white/80 text-sm mt-6">
+          <p className="text-white text-sm mt-6">
             <Link href="/service-areas" className="underline hover:text-white transition-colors">View all service areas</Link> we cover across Utah County and Salt Lake County.
           </p>
         )}

@@ -406,7 +406,7 @@ export default function AdminGallery() {
                 type="file"
                 accept="image/*"
                 onChange={(e) => setBeforeFile(e.target.files?.[0] ?? null)}
-                className="w-full text-sm text-muted-foreground file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-accent/10 file:text-accent hover:file:bg-accent/20 cursor-pointer"
+                className="w-full text-sm text-muted-foreground file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-accent/5 file:text-accent hover:file:bg-accent/10 cursor-pointer"
               />
             </div>
             <div>
@@ -417,7 +417,7 @@ export default function AdminGallery() {
                 type="file"
                 accept="image/*"
                 onChange={(e) => setAfterFile(e.target.files?.[0] ?? null)}
-                className="w-full text-sm text-muted-foreground file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-accent/10 file:text-accent hover:file:bg-accent/20 cursor-pointer"
+                className="w-full text-sm text-muted-foreground file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-accent/5 file:text-accent hover:file:bg-accent/10 cursor-pointer"
               />
             </div>
           </div>
@@ -476,7 +476,7 @@ export default function AdminGallery() {
                   <div className="flex items-center gap-2 mb-1">
                     <h3 className="font-bold text-primary text-sm truncate">{item.title}</h3>
                     {item.isHero && (
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-accent/10 text-accent text-xs font-semibold shrink-0">
+                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-accent/5 text-accent text-xs font-semibold shrink-0">
                         <Star className="w-3 h-3 fill-accent" /> Hero
                       </span>
                     )}
