@@ -1,13 +1,12 @@
+import { lazy, Suspense } from "react";
 import { SeoHead } from "@/components/SeoHead";
 import { LocalBusinessSchema } from "@/components/LocalBusinessSchema";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { TrustBar } from "@/components/sections/TrustBar";
-import { CommonProblemsSection } from "@/components/sections/CommonProblemsSection";
-import { GallerySection } from "@/components/sections/GallerySection";
-import { ProcessSection } from "@/components/sections/ProcessSection";
-import { WhyChooseUsSection } from "@/components/sections/WhyChooseUsSection";
-import { ReviewsSection } from "@/components/sections/ReviewsSection";
-import { CTASection } from "@/components/sections/CTASection";
+
+const BelowFoldSections = lazy(
+  () => import("@/components/sections/BelowFoldSections"),
+);
 
 export default function Home() {
   return (
@@ -20,12 +19,9 @@ export default function Home() {
       <LocalBusinessSchema />
       <HeroSection />
       <TrustBar />
-      <CommonProblemsSection />
-      <GallerySection />
-      <ProcessSection />
-      <WhyChooseUsSection />
-      <ReviewsSection />
-      <CTASection />
+      <Suspense fallback={null}>
+        <BelowFoldSections />
+      </Suspense>
     </div>
   );
 }
