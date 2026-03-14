@@ -31,7 +31,7 @@ function HeroSection() {
             animate="visible"
             variants={{ visible: { transition: { staggerChildren: 0.1 } } }}
           >
-            <motion.div variants={fadeUp} className="inline-flex items-center gap-2 px-3 sm:px-4 py-2 rounded-full bg-accent/10 text-accent font-semibold text-xs sm:text-sm mb-8 border border-accent/20 tracking-wide">
+            <motion.div variants={fadeUp} className="inline-flex items-center gap-2 px-3 sm:px-4 py-2 rounded-full bg-accent/10 text-accent font-semibold text-xs sm:text-sm mb-8 border border-accent/20 tracking-wide whitespace-nowrap">
               <Shield className="w-4 h-4 shrink-0" /> <span>Licensed & Insured · Utah's Drywall Specialists</span>
             </motion.div>
 

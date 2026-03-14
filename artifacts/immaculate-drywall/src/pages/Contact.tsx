@@ -439,12 +439,12 @@ export default function Contact() {
                           <RadioGroup
                             onValueChange={field.onChange}
                             defaultValue={field.value}
-                            className="flex flex-wrap gap-x-6 gap-y-3 mt-2"
+                            className="grid grid-cols-3 gap-3 mt-2"
                           >
                             {["Phone Call", "Text", "Email"].map((method) => (
-                              <div key={method} className="flex items-center space-x-2">
+                              <div key={method} className="flex items-center gap-2 rounded-lg border border-border px-3 py-2.5 has-[:checked]:border-accent has-[:checked]:bg-accent/5 transition-colors">
                                 <RadioGroupItem value={method} id={`contact-${method}`} />
-                                <Label htmlFor={`contact-${method}`} className="cursor-pointer text-sm font-medium">{method}</Label>
+                                <Label htmlFor={`contact-${method}`} className="cursor-pointer text-sm font-medium flex-1">{method}</Label>
                               </div>
                             ))}
                           </RadioGroup>
