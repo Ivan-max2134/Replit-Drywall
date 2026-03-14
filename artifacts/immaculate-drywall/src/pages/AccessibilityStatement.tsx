@@ -25,7 +25,7 @@ export default function AccessibilityStatement() {
         <div className="bg-card border border-border rounded-2xl p-8 md:p-12 shadow-sm prose prose-slate max-w-none">
           <h2 className="font-display text-xl font-bold text-primary mt-0 mb-4">Our Commitment</h2>
           <p className="text-muted-foreground leading-relaxed">
-            Immaculate Drywall LLC, doing business as Immaculate Drywall Repair, is committed to ensuring that our website is accessible to all visitors, including people with disabilities. We strive to provide a positive experience for everyone and are actively working to improve the accessibility and usability of our website.
+            Immaculate Drywall LLC, doing business as Immaculate Drywall Repair ("we," "us," or "our"), is committed to ensuring that our website is accessible to all visitors, including people with disabilities. We strive to provide a positive experience for everyone and are actively working to improve the accessibility and usability of our website.
           </p>
 
           <h2 className="font-display text-xl font-bold text-primary mt-10 mb-4">Standards We Follow</h2>
