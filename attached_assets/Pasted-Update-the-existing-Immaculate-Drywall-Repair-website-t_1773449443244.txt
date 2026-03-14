@@ -1,0 +1,230 @@
+Update the existing Immaculate Drywall Repair website to improve SEO structure, internal linking, and service page targeting without rebuilding or disrupting the homepage sections that have already been refined.
+
+Core instruction
+
+Do not redesign the homepage from scratch. Preserve the current branding, layout quality, visual style, and previously made homepage edits unless a change below specifically requires it.
+
+Preserve existing homepage work
+
+Keep the current homepage improvements already in place, including:
+
+the restored Before and After section
+
+the updated Why Choose Us section
+
+the repositioned The Process – How It Works section
+
+the current color scheme, typography, spacing, and overall design language
+
+Navigation updates
+
+Update the top navigation for stronger SEO and better usability.
+
+Use this navigation structure:
+
+Home
+
+Drywall Repair
+
+Gallery
+
+Service Areas
+
+About Us
+
+Contact
+
+Requirements:
+
+Replace the current Services nav item with Drywall Repair
+
+Keep Service Areas as its own top-level nav item
+
+Make Service Areas a desktop dropdown menu that reveals clickable city pages
+
+Use real crawlable HTML links for dropdown items, not JavaScript-only actions
+
+Service page strategy
+
+Review the current site structure and avoid creating duplicate pages if similar ones already exist. If a relevant page already exists, revise and optimize it instead of duplicating it.
+
+Create or optimize the following service pages using these exact SEO targets and slugs:
+
+Drywall Repair
+
+slug: /drywall-repair
+
+this is the main service authority page
+
+Drywall Hole Repair
+
+slug: /drywall-hole-repair
+
+Ceiling Drywall Repair
+
+slug: /ceiling-drywall-repair
+
+Drywall Crack Repair
+
+slug: /drywall-crack-repair
+
+Water Damage Drywall Repair
+
+slug: /water-damage-drywall-repair
+
+Same-Day Drywall Repair
+
+slug: /same-day-drywall-repair
+
+Main Drywall Repair page requirements
+
+The Drywall Repair page should act as the main service hub and include well-structured sections for:
+
+drywall hole repair
+
+ceiling drywall repair
+
+drywall crack repair
+
+water damage drywall repair
+
+same-day drywall repair
+
+This page should be written for both SEO and conversions, with strong headings, clean layout, internal links, and calls to action.
+
+Service Areas structure
+
+Keep the dedicated Service Areas page and build it out as the central hub for all local pages.
+
+The Service Areas page should:
+
+introduce the areas served
+
+link clearly to each city page
+
+feel like a local SEO hub page
+
+match the site’s current design
+
+Then create or optimize individual city pages for:
+
+Salt Lake City
+
+West Valley City
+
+Sandy
+
+Draper
+
+South Jordan
+
+Riverton
+
+Herriman
+
+Taylorsville
+
+Murray
+
+Midvale
+
+Lehi
+
+Each city page should:
+
+target Drywall Repair + City
+
+contain unique, localized copy
+
+include internal links to the main Drywall Repair page
+
+include internal links back to the Service Areas page
+
+include strong CTA sections
+
+avoid duplicate wording across pages
+
+Internal linking requirements
+
+Improve internal linking across the site.
+
+Requirements:
+
+link from the homepage to the Drywall Repair page where appropriate
+
+link from the homepage and footer to the Service Areas page
+
+link each city page to the main Drywall Repair page
+
+link the main Drywall Repair page to relevant city pages
+
+add a footer text-link section for service areas
+
+Footer example:
+Drywall Repair Service Areas: Salt Lake City, West Valley City, Sandy, Draper, South Jordan, Riverton, Herriman, Taylorsville, Murray, Midvale, Lehi
+
+On-page SEO requirements
+
+Optimize all service pages and city pages with:
+
+strong H1 headings
+
+keyword-focused title tags
+
+meta descriptions
+
+clean slugs
+
+image alt text
+
+internal links
+
+clear CTA sections
+
+Quality control rules
+
+do not create thin pages
+
+do not create duplicate pages
+
+do not reuse the same copy across city pages
+
+do not break existing styling or homepage sections
+
+do not remove current trust-building and conversion-focused elements
+
+Design consistency
+
+All new or updated pages must match the current website’s:
+
+branding
+
+color palette
+
+typography
+
+spacing
+
+card styles
+
+button styles
+
+professional contractor look and feel
+
+Goal
+
+The final result should improve:
+
+local SEO
+
+keyword targeting
+
+crawlability
+
+internal linking
+
+user navigation
+
+lead conversion
+
+Keep the site clean, trustworthy, local, and highly professional.
