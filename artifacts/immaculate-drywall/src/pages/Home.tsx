@@ -366,7 +366,7 @@ function ProcessSection() {
   const steps = [
     { num: "01", title: "Request Estimate", desc: "Call, text, or fill out the form. We respond quickly and offer free quotes in person, by phone, or by photo." },
     { num: "02", title: "Send Photos or Schedule Review", desc: "Text us a photo for a fast estimate, or we'll visit your home for an on-site assessment." },
-    { num: "03", title: "We Repair & Match Texture / Paint", desc: "Expert repair completed efficiently — often in a single visit — with seamless texture and paint matching." },
+    { num: "03", title: "Professional Repair.", desc: "Expert drywall repair completed efficiently, often in a single visit with same-day completion." },
     { num: "04", title: "Enjoy Flawless Walls", desc: "Your walls look perfect. You can't see where the damage was. That's the Immaculate standard." },
   ];
 
@@ -706,8 +706,8 @@ export default function Home() {
       <TrustBar />
       <CommonProblemsSection />
       <GallerySection />
-      <WhyChooseUsSection />
       <ProcessSection />
+      <WhyChooseUsSection />
       <PricingSection />
       <ReviewsSection />
       <AreasWeServeSection />
