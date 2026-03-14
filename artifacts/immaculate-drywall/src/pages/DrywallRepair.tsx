@@ -19,6 +19,24 @@ const fadeUp = {
 
 const services = [
   {
+    title: "Same-Day Drywall Repair",
+    slug: "/same-day-drywall-repair",
+    description: "Most drywall repairs don't need to stretch across multiple days. Our efficient workflow allows us to complete the repair, texture match, and paint in a single visit — saving you time and the inconvenience of a multi-day project.",
+    features: ["Repair, texture, and paint in one visit", "No waiting for callbacks or return trips", "Ideal for pre-sale or move-in prep", "Available Monday through Saturday"],
+  },
+  {
+    title: "Water Damage Drywall Repair",
+    slug: "/water-damage-drywall-repair",
+    description: "Water-damaged drywall needs more than a coat of paint. We remove compromised material, treat for moisture, install new drywall where needed, and finish with texture matching and paint — all typically in one visit.",
+    features: ["Damaged section removal and replacement", "Moisture assessment before repair", "Mold-resistant materials when needed", "Complete texture and paint restoration"],
+  },
+  {
+    title: "Drywall Crack Repair",
+    slug: "/drywall-crack-repair",
+    description: "Cracks in drywall are more than cosmetic — they can signal foundation settling, temperature stress, or structural movement. We diagnose the cause, apply the right repair method, and finish the surface so the crack never shows again.",
+    features: ["Hairline and stress crack repair", "Corner bead and joint tape repair", "Foundation settling crack treatment", "Flexible compound for movement-prone areas"],
+  },
+  {
     title: "Drywall Hole Repair",
     slug: "/drywall-hole-repair",
     description: "From small doorknob dings to large punch-throughs, we patch, finish, and paint any size hole so it disappears completely. Our multi-step process includes proper backing, mesh or California patch, skim coating, and precision texture matching.",
@@ -29,24 +47,6 @@ const services = [
     slug: "/ceiling-drywall-repair",
     description: "Ceiling damage requires specialized skill — gravity works against every repair. We handle water stains, sagging panels, cracks, and texture restoration on both flat and textured ceilings throughout Utah County.",
     features: ["Water stain removal and restoration", "Sagging panel re-securing", "Popcorn and knockdown texture matching", "Smooth ceiling crack repair"],
-  },
-  {
-    title: "Drywall Crack Repair",
-    slug: "/drywall-crack-repair",
-    description: "Cracks in drywall are more than cosmetic — they can signal foundation settling, temperature stress, or structural movement. We diagnose the cause, apply the right repair method, and finish the surface so the crack never shows again.",
-    features: ["Hairline and stress crack repair", "Corner bead and joint tape repair", "Foundation settling crack treatment", "Flexible compound for movement-prone areas"],
-  },
-  {
-    title: "Water Damage Drywall Repair",
-    slug: "/water-damage-drywall-repair",
-    description: "Water-damaged drywall needs more than a coat of paint. We remove compromised material, treat for moisture, install new drywall where needed, and finish with texture matching and paint — all typically in one visit.",
-    features: ["Damaged section removal and replacement", "Moisture assessment before repair", "Mold-resistant materials when needed", "Complete texture and paint restoration"],
-  },
-  {
-    title: "Same-Day Drywall Repair",
-    slug: "/same-day-drywall-repair",
-    description: "Most drywall repairs don't need to stretch across multiple days. Our efficient workflow allows us to complete the repair, texture match, and paint in a single visit — saving you time and the inconvenience of a multi-day project.",
-    features: ["Repair, texture, and paint in one visit", "No waiting for callbacks or return trips", "Ideal for pre-sale or move-in prep", "Available Monday through Saturday"],
   },
 ];
 
