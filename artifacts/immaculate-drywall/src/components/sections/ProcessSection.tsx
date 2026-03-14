@@ -1,9 +1,12 @@
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { Link } from "wouter";
 import { ArrowRight } from "lucide-react";
-import { fadeUp } from "@/lib/animations";
+import { fadeUp, getReducedVariants } from "@/lib/animations";
 
 export function ProcessSection() {
+  const prefersReducedMotion = useReducedMotion();
+  const variants = getReducedVariants(prefersReducedMotion);
+
   const steps = [
     { num: "01", title: "Request Estimate", desc: "Call, text, or fill out the form. We respond quickly and offer free quotes in person, by phone, or by photo." },
     { num: "02", title: "Send Photos or Schedule Review", desc: "Text us a photo for a fast estimate, or we'll visit your home for an on-site assessment." },
@@ -15,9 +18,9 @@ export function ProcessSection() {
     <section className="py-14 md:py-24 bg-muted/30">
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
         <div className="text-center max-w-2xl mx-auto mb-16">
-          <motion.p variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} className="text-accent font-bold uppercase tracking-widest text-xs mb-3">The Process</motion.p>
-          <motion.h2 variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={1} className="font-display text-3xl md:text-4xl lg:text-5xl font-extrabold text-primary mb-5">How It Works</motion.h2>
-          <motion.p variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={2} className="text-muted-foreground text-lg">Simple, transparent, and efficient from the first contact to flawless walls.</motion.p>
+          <motion.p variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} className="text-accent font-bold uppercase tracking-widest text-xs mb-3">The Process</motion.p>
+          <motion.h2 variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={1} className="font-display text-3xl md:text-4xl lg:text-5xl font-extrabold text-primary mb-5">How It Works</motion.h2>
+          <motion.p variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={2} className="text-muted-foreground text-lg">Simple, transparent, and efficient from the first contact to flawless walls.</motion.p>
         </div>
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6 relative">
@@ -26,7 +29,7 @@ export function ProcessSection() {
             <motion.div
               key={idx}
               custom={idx}
-              variants={fadeUp}
+              variants={variants}
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true }}
@@ -41,7 +44,7 @@ export function ProcessSection() {
           ))}
         </div>
 
-        <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={5} className="mt-14 text-center flex flex-col items-center gap-4">
+        <motion.div variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={5} className="mt-14 text-center flex flex-col items-center gap-4">
           <Link href="/contact" className="inline-flex justify-center items-center gap-2 px-8 py-4 rounded-xl font-bold bg-accent text-white shadow-lg shadow-accent/25 hover:shadow-xl hover:-translate-y-0.5 transition-all text-base">
             Start Step 1 — Get a Free Estimate <ArrowRight className="w-4 h-4" />
           </Link>

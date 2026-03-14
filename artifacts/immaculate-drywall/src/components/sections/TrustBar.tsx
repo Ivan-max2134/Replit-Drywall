@@ -1,7 +1,9 @@
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { Shield, Clock, Sparkles, CircleDollarSign } from "lucide-react";
 
 export function TrustBar() {
+  const prefersReducedMotion = useReducedMotion();
+
   const items = [
     { icon: Shield, text: "Licensed & Insured" },
     { icon: Clock, text: "Same Day Completion" },
@@ -16,10 +18,10 @@ export function TrustBar() {
           {items.map((item, idx) => (
             <motion.div
               key={idx}
-              initial={{ opacity: 0, y: 20 }}
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: idx * 0.1 }}
+              transition={prefersReducedMotion ? { duration: 0 } : { delay: idx * 0.1 }}
               className="flex flex-col items-center justify-center space-y-4"
             >
               <div className="w-14 h-14 rounded-2xl bg-white/10 flex items-center justify-center text-accent">

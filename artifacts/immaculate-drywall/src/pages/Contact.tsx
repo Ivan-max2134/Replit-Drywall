@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Phone, Mail, MapPin, MessageSquare, Loader2, CircleDollarSign, Camera, Clock, ArrowRight } from "lucide-react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { SeoHead } from "@/components/SeoHead";
 import { Label } from "@/components/ui/label";
 
@@ -92,6 +92,7 @@ type ContactFormValues = z.infer<typeof contactSchema>;
 
 
 export default function Contact() {
+  const prefersReducedMotion = useReducedMotion();
   const form = useForm<ContactFormValues>({
     resolver: zodResolver(contactSchema),
     defaultValues: {
@@ -166,8 +167,9 @@ export default function Contact() {
         <div className="grid lg:grid-cols-3 gap-12">
           
           <motion.div 
-            initial={{ opacity: 0, x: -20 }}
+            initial={prefersReducedMotion ? false : { opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
+            transition={prefersReducedMotion ? { duration: 0 } : undefined}
             className="lg:col-span-1 space-y-8"
           >
             <div className="bg-card border border-border p-8 rounded-2xl shadow-sm">
@@ -251,9 +253,9 @@ export default function Contact() {
           </motion.div>
 
           <motion.div 
-            initial={{ opacity: 0, y: 20 }}
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 }}
+            transition={prefersReducedMotion ? { duration: 0 } : { delay: 0.1 }}
             className="lg:col-span-2"
           >
             <div className="bg-card border border-border p-8 md:p-10 rounded-2xl shadow-sm">

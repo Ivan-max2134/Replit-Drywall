@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { Star, MapPin } from "lucide-react";
-import { fadeUp } from "@/lib/animations";
+import { fadeUp, getReducedVariants } from "@/lib/animations";
 
 interface ReviewDisplayItem {
   text: string;
@@ -46,6 +46,8 @@ const FALLBACK_REVIEWS: ReviewDisplayItem[] = [
 ];
 
 export function ReviewsSection() {
+  const prefersReducedMotion = useReducedMotion();
+  const variants = getReducedVariants(prefersReducedMotion);
   const [reviews, setReviews] = useState<ReviewDisplayItem[]>(FALLBACK_REVIEWS);
   const [isGoogle, setIsGoogle] = useState(false);
   const [aggregateRating, setAggregateRating] = useState<number | null>(null);
@@ -83,14 +85,14 @@ export function ReviewsSection() {
     <section className="py-14 md:py-24 bg-muted/30">
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
         <div className="text-center max-w-2xl mx-auto mb-14">
-          <motion.p variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} className="text-accent font-bold uppercase tracking-widest text-xs mb-3">Testimonials</motion.p>
+          <motion.p variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} className="text-accent font-bold uppercase tracking-widest text-xs mb-3">Testimonials</motion.p>
 
           {isGoogle && aggregateRating !== null && totalReviews !== null ? (
             <>
-              <motion.h2 variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={1} className="font-display text-3xl md:text-4xl lg:text-5xl font-extrabold text-primary mb-5">
+              <motion.h2 variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={1} className="font-display text-3xl md:text-4xl lg:text-5xl font-extrabold text-primary mb-5">
                 What Utah Homeowners Say
               </motion.h2>
-              <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={2} className="flex items-center justify-center gap-3 flex-wrap">
+              <motion.div variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={2} className="flex items-center justify-center gap-3 flex-wrap">
                 <div className="flex items-center gap-1.5 bg-white rounded-full px-4 py-2 border border-border shadow-sm">
                   <svg viewBox="0 0 24 24" className="w-5 h-5" aria-label="Google">
                     <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 01-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4"/>
@@ -110,8 +112,8 @@ export function ReviewsSection() {
             </>
           ) : (
             <>
-              <motion.h2 variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={1} className="font-display text-3xl md:text-4xl lg:text-5xl font-extrabold text-primary mb-5">What Utah Homeowners Say</motion.h2>
-              <motion.p variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={2} className="text-muted-foreground text-lg">Real reviews from homeowners across Utah County and Salt Lake County.</motion.p>
+              <motion.h2 variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={1} className="font-display text-3xl md:text-4xl lg:text-5xl font-extrabold text-primary mb-5">What Utah Homeowners Say</motion.h2>
+              <motion.p variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={2} className="text-muted-foreground text-lg">Real reviews from homeowners across Utah County and Salt Lake County.</motion.p>
             </>
           )}
         </div>
@@ -146,7 +148,7 @@ export function ReviewsSection() {
                 <motion.div
                   key={idx}
                   custom={idx}
-                  variants={fadeUp}
+                  variants={variants}
                   initial="hidden"
                   whileInView="visible"
                   viewport={{ once: true }}
@@ -181,7 +183,7 @@ export function ReviewsSection() {
           </div>
         )}
 
-        <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={5} className="mt-12 text-center">
+        <motion.div variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={5} className="mt-12 text-center">
           <a
             href="https://search.google.com/local/writereview?placeid=ChIJY1lEhr2Qs6kRNJNdvzVF1wI"
             target="_blank"

@@ -14,3 +14,7 @@ export const noMotionContainer: Variants = {
   hidden: { opacity: 1 },
   visible: { opacity: 1, transition: { duration: 0 } },
 };
+
+export function getReducedVariants(prefersReducedMotion: boolean | null, variants: Variants = fadeUp): Variants {
+  return prefersReducedMotion ? noMotion : variants;
+}

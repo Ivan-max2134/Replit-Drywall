@@ -53,7 +53,7 @@ export function BeforeAfterSlider({ before, after, beforeAlt = "Before repair", 
   return (
     <div 
       ref={containerRef}
-      role="group"
+      role="img"
       aria-label={`Before and after comparison: ${beforeAlt} vs ${afterAlt}`}
       className={`relative w-full ${aspectClass} overflow-hidden rounded-2xl shadow-2xl border border-border/50 select-none group touch-none`}
       onMouseMove={(e) => isDragging && handleMove(e.clientX)}

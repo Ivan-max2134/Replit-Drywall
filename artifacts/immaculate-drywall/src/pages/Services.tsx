@@ -1,11 +1,11 @@
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { Link } from "wouter";
 import {
   SquareDashed, Maximize, Droplets, Grid3X3, Paintbrush, Wrench,
   ArrowRight, Phone, MessageSquare,
 } from "lucide-react";
 import { SeoHead } from "@/components/SeoHead";
-import { fadeUp } from "@/lib/animations";
+import { fadeUp, getReducedVariants } from "@/lib/animations";
 
 const services = [
   {
@@ -41,6 +41,8 @@ const services = [
 ];
 
 export default function Services() {
+  const prefersReducedMotion = useReducedMotion();
+  const variants = getReducedVariants(prefersReducedMotion);
   return (
     <div className="w-full">
       <SeoHead
@@ -52,9 +54,9 @@ export default function Services() {
       <section className="py-12 md:py-28 bg-white">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
           <div className="text-center max-w-2xl mx-auto mb-14">
-            <motion.p variants={fadeUp} initial="hidden" animate="visible" className="text-accent font-bold uppercase tracking-widest text-xs mb-3">Our Services</motion.p>
-            <motion.h1 variants={fadeUp} initial="hidden" animate="visible" custom={1} className="font-display text-3xl md:text-4xl lg:text-5xl font-extrabold text-primary mb-5">Drywall Repair Services in Utah County</motion.h1>
-            <motion.p variants={fadeUp} initial="hidden" animate="visible" custom={2} className="text-muted-foreground text-lg">Dedicated drywall specialists — not handymen. We make repairs that are completely invisible.</motion.p>
+            <motion.p variants={variants} initial="hidden" animate="visible" className="text-accent font-bold uppercase tracking-widest text-xs mb-3">Our Services</motion.p>
+            <motion.h1 variants={variants} initial="hidden" animate="visible" custom={1} className="font-display text-3xl md:text-4xl lg:text-5xl font-extrabold text-primary mb-5">Drywall Repair Services in Utah County</motion.h1>
+            <motion.p variants={variants} initial="hidden" animate="visible" custom={2} className="text-muted-foreground text-lg">Dedicated drywall specialists — not handymen. We make repairs that are completely invisible.</motion.p>
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -65,7 +67,7 @@ export default function Services() {
                 initial="hidden"
                 whileInView="visible"
                 viewport={{ once: true }}
-                variants={fadeUp}
+                variants={variants}
                 className="bg-muted/30 rounded-2xl border border-border p-8 hover:bg-white hover:border-accent/30 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group flex flex-col"
               >
                 <div className="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center mb-6 group-hover:bg-accent transition-all duration-300">

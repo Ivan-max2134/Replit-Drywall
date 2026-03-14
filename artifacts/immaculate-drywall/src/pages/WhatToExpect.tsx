@@ -1,8 +1,8 @@
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { Link } from "wouter";
 import { Phone, ArrowRight, CheckCircle2, Clock, Shield, Paintbrush, ClipboardList, Sparkles, HardHat, Home } from "lucide-react";
 import { SeoHead } from "@/components/SeoHead";
-import { fadeUp } from "@/lib/animations";
+import { fadeUp, getReducedVariants } from "@/lib/animations";
 
 const steps = [
   {
@@ -59,6 +59,8 @@ const afterRepairSteps = [
 ];
 
 export default function WhatToExpect() {
+  const prefersReducedMotion = useReducedMotion();
+  const variants = getReducedVariants(prefersReducedMotion);
   return (
     <div className="min-h-screen bg-background">
       <SeoHead
@@ -82,11 +84,11 @@ export default function WhatToExpect() {
       <section className="py-12 md:py-24">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
           <div className="max-w-3xl mx-auto text-center mb-16">
-            <motion.p variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} className="text-accent font-bold uppercase tracking-widest text-xs mb-3">Overview</motion.p>
-            <motion.h2 variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={1} className="font-display text-3xl md:text-4xl lg:text-5xl font-extrabold text-primary mb-5">
+            <motion.p variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} className="text-accent font-bold uppercase tracking-widest text-xs mb-3">Overview</motion.p>
+            <motion.h2 variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={1} className="font-display text-3xl md:text-4xl lg:text-5xl font-extrabold text-primary mb-5">
               A Simple, Professional Process
             </motion.h2>
-            <motion.p variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={2} className="text-muted-foreground text-lg leading-relaxed">
+            <motion.p variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={2} className="text-muted-foreground text-lg leading-relaxed">
               At Immaculate Drywall Repair, we understand that having someone work in your home can feel like a disruption. That's why we've streamlined our process to be as clean, efficient, and hassle-free as possible. Most repairs are completed in a single visit — from patching and sanding to texture matching and paint. We protect your floors and furniture, minimize dust, and leave the work area spotless when we're done. You'll know exactly what to expect at every step.
             </motion.p>
           </div>
@@ -96,11 +98,11 @@ export default function WhatToExpect() {
       <section className="py-12 md:py-24 bg-muted/30">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
           <div className="text-center max-w-2xl mx-auto mb-16">
-            <motion.p variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} className="text-accent font-bold uppercase tracking-widest text-xs mb-3">Step by Step</motion.p>
-            <motion.h2 variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={1} className="font-display text-3xl md:text-4xl lg:text-5xl font-extrabold text-primary mb-5">
+            <motion.p variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} className="text-accent font-bold uppercase tracking-widest text-xs mb-3">Step by Step</motion.p>
+            <motion.h2 variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={1} className="font-display text-3xl md:text-4xl lg:text-5xl font-extrabold text-primary mb-5">
               Our 4-Step Repair Process
             </motion.h2>
-            <motion.p variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={2} className="text-muted-foreground text-lg">From first contact to flawless walls — here's how it works.</motion.p>
+            <motion.p variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={2} className="text-muted-foreground text-lg">From first contact to flawless walls — here's how it works.</motion.p>
           </div>
 
           <div className="grid md:grid-cols-2 gap-8">
@@ -108,7 +110,7 @@ export default function WhatToExpect() {
               <motion.div
                 key={idx}
                 custom={idx}
-                variants={fadeUp}
+                variants={variants}
                 initial="hidden"
                 whileInView="visible"
                 viewport={{ once: true }}
@@ -133,7 +135,7 @@ export default function WhatToExpect() {
       <section className="py-12 md:py-24">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
           <div className="grid lg:grid-cols-2 gap-14 items-center">
-            <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }}>
+            <motion.div variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }}>
               <p className="text-accent font-bold uppercase tracking-widest text-xs mb-3">Before Your Appointment</p>
               <h2 className="font-display text-3xl md:text-4xl font-extrabold text-primary mb-5">
                 How to Prepare for Your Repair Visit
@@ -150,7 +152,7 @@ export default function WhatToExpect() {
                 ))}
               </ul>
             </motion.div>
-            <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={2} className="bg-muted/30 rounded-2xl border border-border p-8">
+            <motion.div variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={2} className="bg-muted/30 rounded-2xl border border-border p-8">
               <div className="flex items-center gap-3 mb-5">
                 <Home className="w-6 h-6 text-accent" />
                 <h3 className="font-display text-xl font-bold text-primary">What We Handle</h3>
@@ -169,11 +171,11 @@ export default function WhatToExpect() {
       <section className="py-12 md:py-24 bg-muted/30">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
           <div className="max-w-3xl mx-auto text-center mb-14">
-            <motion.p variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} className="text-accent font-bold uppercase tracking-widest text-xs mb-3">Timelines</motion.p>
-            <motion.h2 variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={1} className="font-display text-3xl md:text-4xl font-extrabold text-primary mb-5">
+            <motion.p variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} className="text-accent font-bold uppercase tracking-widest text-xs mb-3">Timelines</motion.p>
+            <motion.h2 variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={1} className="font-display text-3xl md:text-4xl font-extrabold text-primary mb-5">
               Typical Repair Timelines
             </motion.h2>
-            <motion.p variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={2} className="text-muted-foreground text-lg">
+            <motion.p variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={2} className="text-muted-foreground text-lg">
               Every repair is different, but here are typical timeframes for common drywall damage. Most jobs are completed in a single visit.
             </motion.p>
           </div>
@@ -182,7 +184,7 @@ export default function WhatToExpect() {
               <motion.div
                 key={idx}
                 custom={idx}
-                variants={fadeUp}
+                variants={variants}
                 initial="hidden"
                 whileInView="visible"
                 viewport={{ once: true }}
@@ -203,7 +205,7 @@ export default function WhatToExpect() {
       <section className="py-12 md:py-24">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
           <div className="grid lg:grid-cols-2 gap-14 items-start">
-            <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }}>
+            <motion.div variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }}>
               <p className="text-accent font-bold uppercase tracking-widest text-xs mb-3">Setting Expectations</p>
               <h2 className="font-display text-3xl md:text-4xl font-extrabold text-primary mb-5">
                 Texture & Paint Matching
@@ -220,7 +222,7 @@ export default function WhatToExpect() {
                 </p>
               </div>
             </motion.div>
-            <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={2}>
+            <motion.div variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={2}>
               <div className="bg-white rounded-2xl border border-border p-8 shadow-sm">
                 <div className="flex items-center gap-3 mb-5">
                   <Paintbrush className="w-6 h-6 text-accent" />
@@ -249,7 +251,7 @@ export default function WhatToExpect() {
       <section className="py-12 md:py-24 bg-muted/30">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
           <div className="grid lg:grid-cols-2 gap-14 items-center">
-            <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} className="lg:order-2">
+            <motion.div variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} className="lg:order-2">
               <p className="text-accent font-bold uppercase tracking-widest text-xs mb-3">After the Repair</p>
               <h2 className="font-display text-3xl md:text-4xl font-extrabold text-primary mb-5">
                 What Happens After Your Repair
@@ -266,7 +268,7 @@ export default function WhatToExpect() {
                 ))}
               </ul>
             </motion.div>
-            <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={2} className="lg:order-1 bg-white rounded-2xl border border-border p-8 shadow-sm">
+            <motion.div variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={2} className="lg:order-1 bg-white rounded-2xl border border-border p-8 shadow-sm">
               <div className="flex items-center gap-3 mb-5">
                 <Shield className="w-6 h-6 text-accent" />
                 <h3 className="font-display text-xl font-bold text-primary">3-Month Workmanship Warranty</h3>

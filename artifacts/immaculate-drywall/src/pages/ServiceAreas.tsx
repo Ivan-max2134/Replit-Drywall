@@ -1,10 +1,10 @@
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { Link } from "wouter";
 import { Phone, ArrowRight, MapPin } from "lucide-react";
 import { SeoHead } from "@/components/SeoHead";
 import { saltLakeCountyCities, utahCountyCities } from "@/data/cityData";
 import type { CityData } from "@/data/cityData";
-import { fadeUp } from "@/lib/animations";
+import { fadeUp, getReducedVariants } from "@/lib/animations";
 
 function CityCard({ city }: { city: CityData }) {
   return (
@@ -32,6 +32,8 @@ function CityCard({ city }: { city: CityData }) {
 }
 
 export default function ServiceAreas() {
+  const prefersReducedMotion = useReducedMotion();
+  const variants = getReducedVariants(prefersReducedMotion);
   return (
     <div className="min-h-screen bg-background">
       <SeoHead
@@ -55,13 +57,13 @@ export default function ServiceAreas() {
       <section className="py-12 md:py-28">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
           <div className="max-w-3xl mx-auto text-center mb-14">
-            <motion.h2 variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} className="font-display text-3xl md:text-4xl font-extrabold text-primary mb-5">
+            <motion.h2 variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} className="font-display text-3xl md:text-4xl font-extrabold text-primary mb-5">
               Proudly Serving Homeowners Across the Valley
             </motion.h2>
-            <motion.p variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={1} className="text-muted-foreground text-lg leading-relaxed">
+            <motion.p variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={1} className="text-muted-foreground text-lg leading-relaxed">
               From our home base in Lehi, we provide professional drywall repair to communities throughout Utah County and Salt Lake County. Click your city below to learn more about our services in your area — or give us a call if your city isn't listed. We likely cover it.
             </motion.p>
-            <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={2} className="mt-6">
+            <motion.div variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={2} className="mt-6">
               <Link href="/drywall-repair" className="inline-flex items-center gap-2 text-accent font-bold hover:text-primary transition-colors">
                 View all drywall repair services <ArrowRight className="w-4 h-4" />
               </Link>
@@ -69,13 +71,13 @@ export default function ServiceAreas() {
           </div>
 
           <div className="mb-16">
-            <motion.h3 variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} className="font-display text-2xl font-bold text-primary mb-6 flex items-center gap-3">
+            <motion.h3 variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} className="font-display text-2xl font-bold text-primary mb-6 flex items-center gap-3">
               <span className="w-2 h-8 bg-accent rounded-full inline-block"></span>
               Salt Lake County
             </motion.h3>
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
               {saltLakeCountyCities.map((city, idx) => (
-                <motion.div key={city.slug} custom={idx} variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }}>
+                <motion.div key={city.slug} custom={idx} variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }}>
                   <CityCard city={city} />
                 </motion.div>
               ))}
@@ -83,13 +85,13 @@ export default function ServiceAreas() {
           </div>
 
           <div>
-            <motion.h3 variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} className="font-display text-2xl font-bold text-primary mb-6 flex items-center gap-3">
+            <motion.h3 variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} className="font-display text-2xl font-bold text-primary mb-6 flex items-center gap-3">
               <span className="w-2 h-8 bg-accent rounded-full inline-block"></span>
               Utah County
             </motion.h3>
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
               {utahCountyCities.map((city, idx) => (
-                <motion.div key={city.slug} custom={idx} variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }}>
+                <motion.div key={city.slug} custom={idx} variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }}>
                   <CityCard city={city} />
                 </motion.div>
               ))}

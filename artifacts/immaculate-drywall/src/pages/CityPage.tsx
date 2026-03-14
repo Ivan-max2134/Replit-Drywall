@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { Link, useParams } from "wouter";
 import { Phone, ArrowRight, CheckCircle2, Clock, Shield, Sparkles, CircleDollarSign } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
@@ -7,7 +7,7 @@ import { FaqSchema } from "@/components/LocalBusinessSchema";
 import { LinkifyPhone } from "@/components/LinkifyPhone";
 import { cityData } from "@/data/cityData";
 import NotFound from "@/pages/not-found";
-import { fadeUp } from "@/lib/animations";
+import { fadeUp, getReducedVariants } from "@/lib/animations";
 
 const serviceLinks = [
   { title: "Drywall Hole Repair", href: "/drywall-hole-repair", desc: "Any size hole patched, textured, and painted to match." },
@@ -19,6 +19,8 @@ const serviceLinks = [
 ];
 
 export default function CityPage() {
+  const prefersReducedMotion = useReducedMotion();
+  const variants = getReducedVariants(prefersReducedMotion);
   const { city: citySlug } = useParams<{ city: string }>();
   const city = cityData[citySlug];
 
@@ -50,17 +52,17 @@ export default function CityPage() {
       <section className="py-12 md:py-28">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
           <div className="max-w-4xl">
-            <motion.h2 variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} className="font-display text-3xl md:text-4xl font-extrabold text-primary mb-6">
+            <motion.h2 variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} className="font-display text-3xl md:text-4xl font-extrabold text-primary mb-6">
               Professional Drywall Repair in {city.name}
             </motion.h2>
             <div className="space-y-5">
               {city.intro.map((paragraph, i) => (
-                <motion.p key={i} variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={i + 1} className="text-muted-foreground text-lg leading-relaxed">
+                <motion.p key={i} variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={i + 1} className="text-muted-foreground text-lg leading-relaxed">
                   <LinkifyPhone text={paragraph} />
                 </motion.p>
               ))}
             </div>
-            <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={4} className="mt-8">
+            <motion.div variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={4} className="mt-8">
               <Link href="/drywall-repair" className="inline-flex items-center gap-2 text-accent font-bold hover:text-primary transition-colors">
                 View all drywall repair services <ArrowRight className="w-4 h-4" />
               </Link>
@@ -71,15 +73,15 @@ export default function CityPage() {
 
       <section className="py-12 md:py-20 bg-muted/30">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
-          <motion.h2 variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} className="font-display text-3xl md:text-4xl font-extrabold text-primary mb-5 text-center">
+          <motion.h2 variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} className="font-display text-3xl md:text-4xl font-extrabold text-primary mb-5 text-center">
             Drywall Repair Services We Offer in {city.name}
           </motion.h2>
-          <motion.p variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={1} className="text-muted-foreground text-lg text-center max-w-2xl mx-auto mb-12">
+          <motion.p variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={1} className="text-muted-foreground text-lg text-center max-w-2xl mx-auto mb-12">
             Every service includes texture matching and paint so the repair disappears completely.
           </motion.p>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {serviceLinks.map((svc, idx) => (
-              <motion.div key={svc.href} custom={idx} variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }}>
+              <motion.div key={svc.href} custom={idx} variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }}>
                 <Link href={svc.href} className="block bg-white rounded-2xl border border-border p-6 hover:border-accent/40 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 h-full">
                   <h3 className="font-bold text-primary mb-2">{svc.title}</h3>
                   <p className="text-sm text-muted-foreground leading-relaxed mb-3">{svc.desc}</p>
@@ -96,7 +98,7 @@ export default function CityPage() {
       <section className="py-12 md:py-20">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
           <div className="grid lg:grid-cols-2 gap-14 items-center">
-            <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }}>
+            <motion.div variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }}>
               <h2 className="font-display text-3xl md:text-4xl font-extrabold text-primary mb-6">
                 {city.whyChooseHeading}
               </h2>
@@ -124,7 +126,7 @@ export default function CityPage() {
                 </Link>
               </div>
             </motion.div>
-            <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={2} className="bg-muted/30 rounded-2xl border border-border p-8">
+            <motion.div variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={2} className="bg-muted/30 rounded-2xl border border-border p-8">
               <h3 className="font-display text-xl font-bold text-primary mb-6">What Every Repair Includes</h3>
               <ul className="space-y-4">
                 {[
@@ -148,7 +150,7 @@ export default function CityPage() {
 
       <section className="py-12 md:py-20 bg-background">
         <div className="max-w-3xl mx-auto px-5 sm:px-8 lg:px-10">
-          <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} className="text-center mb-10">
+          <motion.div variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} className="text-center mb-10">
             <h2 className="font-display text-3xl md:text-4xl font-extrabold text-primary mb-4">Drywall Repair FAQs for {city.name}</h2>
           </motion.div>
           <Accordion type="single" collapsible className="space-y-2.5">

@@ -1,9 +1,10 @@
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { Link } from "wouter";
 import { Shield, CheckCircle2, Clock, Star, Award, Users, Hammer, ArrowRight, Phone } from "lucide-react";
 import { SeoHead } from "@/components/SeoHead";
 
 export default function About() {
+  const prefersReducedMotion = useReducedMotion();
   return (
     <div className="min-h-screen bg-background">
       <SeoHead
@@ -28,9 +29,9 @@ export default function About() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <motion.div
-              initial={{ opacity: 0, x: -30 }}
+              initial={prefersReducedMotion ? false : { opacity: 0, x: -30 }}
               animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6 }}
+              transition={prefersReducedMotion ? { duration: 0 } : { duration: 0.6 }}
             >
               <h2 className="text-accent font-bold uppercase tracking-wider text-sm mb-2">Our Story</h2>
               <h3 className="font-display text-4xl md:text-5xl font-bold text-primary mb-8">
@@ -59,9 +60,9 @@ export default function About() {
             </motion.div>
 
             <motion.div
-              initial={{ opacity: 0, x: 30 }}
+              initial={prefersReducedMotion ? false : { opacity: 0, x: 30 }}
               animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
+              transition={prefersReducedMotion ? { duration: 0 } : { duration: 0.6, delay: 0.2 }}
               className="relative"
             >
               <img 
@@ -125,10 +126,10 @@ export default function About() {
             ].map((item, idx) => (
               <motion.div
                 key={idx}
-                initial={{ opacity: 0, y: 20 }}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: idx * 0.1 }}
+                transition={prefersReducedMotion ? { duration: 0 } : { delay: idx * 0.1 }}
                 className="bg-card p-8 rounded-2xl border border-border shadow-sm"
               >
                 <div className="w-14 h-14 rounded-xl bg-accent/10 flex items-center justify-center text-accent mb-6">
@@ -167,10 +168,10 @@ export default function About() {
                 ].map((svc, idx) => (
                   <motion.div
                     key={idx}
-                    initial={{ opacity: 0, x: -10 }}
+                    initial={prefersReducedMotion ? false : { opacity: 0, x: -10 }}
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true }}
-                    transition={{ delay: idx * 0.05 }}
+                    transition={prefersReducedMotion ? { duration: 0 } : { delay: idx * 0.05 }}
                     className="flex items-center gap-3"
                   >
                     <CheckCircle2 className="w-5 h-5 text-accent shrink-0" />

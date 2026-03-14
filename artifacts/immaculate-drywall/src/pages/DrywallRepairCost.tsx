@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { Link } from "wouter";
 import { ArrowRight, CheckCircle2, CircleDollarSign, Clock, Sparkles } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
@@ -7,7 +7,7 @@ import { FaqSchema } from "@/components/LocalBusinessSchema";
 import { LinkifyPhone } from "@/components/LinkifyPhone";
 import { PageHero } from "@/components/PageHero";
 import { ServiceCTA } from "@/components/ServiceCTA";
-import { fadeUp } from "@/lib/animations";
+import { fadeUp, getReducedVariants } from "@/lib/animations";
 
 const pricingTiers = [
   {
@@ -64,6 +64,8 @@ const serviceLinks = [
 ];
 
 export default function DrywallRepairCost() {
+  const prefersReducedMotion = useReducedMotion();
+  const variants = getReducedVariants(prefersReducedMotion);
   return (
     <div className="min-h-screen bg-background">
       <SeoHead
@@ -81,7 +83,7 @@ export default function DrywallRepairCost() {
 
       <section className="py-12 md:py-28">
         <div className="max-w-4xl mx-auto px-5 sm:px-8 lg:px-10">
-          <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }}>
+          <motion.div variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }}>
             <h2 className="font-display text-3xl md:text-4xl font-extrabold text-primary mb-6">Understanding Drywall Repair Costs</h2>
             <div className="space-y-5 text-muted-foreground text-lg leading-relaxed">
               <p>
@@ -95,7 +97,7 @@ export default function DrywallRepairCost() {
               </p>
             </div>
           </motion.div>
-          <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={2} className="mt-8">
+          <motion.div variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={2} className="mt-8">
             <Link href="/drywall-repair" className="inline-flex items-center gap-2 text-accent font-bold hover:text-primary transition-colors">
               View all drywall repair services <ArrowRight className="w-4 h-4" />
             </Link>
@@ -105,7 +107,7 @@ export default function DrywallRepairCost() {
 
       <section className="py-12 md:py-20 bg-muted/30">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
-          <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} className="text-center mb-14">
+          <motion.div variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} className="text-center mb-14">
             <p className="text-accent font-bold uppercase tracking-widest text-xs mb-3">Pricing Breakdown</p>
             <h2 className="font-display text-3xl md:text-4xl font-extrabold text-primary mb-5">
               Drywall Repair Pricing by Project Size
@@ -120,7 +122,7 @@ export default function DrywallRepairCost() {
               <motion.div
                 key={idx}
                 custom={idx}
-                variants={fadeUp}
+                variants={variants}
                 initial="hidden"
                 whileInView="visible"
                 viewport={{ once: true }}
@@ -146,7 +148,7 @@ export default function DrywallRepairCost() {
             ))}
           </div>
 
-          <motion.p variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={6} className="text-center text-sm text-muted-foreground mt-8">
+          <motion.p variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={6} className="text-center text-sm text-muted-foreground mt-8">
             Prices are typical ranges and may vary based on project specifics. Contact us for a free, no-obligation estimate.
           </motion.p>
         </div>
@@ -155,7 +157,7 @@ export default function DrywallRepairCost() {
       <section className="py-12 md:py-20 bg-background">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
           <div className="grid lg:grid-cols-2 gap-14 items-center">
-            <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }}>
+            <motion.div variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }}>
               <div className="bg-accent/5 rounded-2xl border border-accent/20 p-10 text-center">
                 <p className="text-accent font-bold uppercase tracking-widest text-xs mb-3">Average Cost</p>
                 <p className="font-display text-5xl md:text-6xl font-extrabold text-primary mb-3">~$600</p>
@@ -165,7 +167,7 @@ export default function DrywallRepairCost() {
               </div>
             </motion.div>
 
-            <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={2}>
+            <motion.div variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={2}>
               <h2 className="font-display text-3xl md:text-4xl font-extrabold text-primary mb-6">What Affects the Price?</h2>
               <div className="space-y-5">
                 {[
@@ -192,7 +194,7 @@ export default function DrywallRepairCost() {
       <section className="py-12 md:py-20 bg-muted/30">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
           <div className="grid lg:grid-cols-2 gap-14 items-center">
-            <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }}>
+            <motion.div variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }}>
               <div className="flex items-center gap-3 mb-4">
                 <div className="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center">
                   <Sparkles className="w-5 h-5 text-accent" />
@@ -209,7 +211,7 @@ export default function DrywallRepairCost() {
               </div>
             </motion.div>
 
-            <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={2}>
+            <motion.div variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={2}>
               <div className="flex items-center gap-3 mb-4">
                 <div className="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center">
                   <Clock className="w-5 h-5 text-accent" />
@@ -236,7 +238,7 @@ export default function DrywallRepairCost() {
 
       <section className="py-12 md:py-20 bg-background">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
-          <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} className="text-center mb-10">
+          <motion.div variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} className="text-center mb-10">
             <h2 className="font-display text-3xl md:text-4xl font-extrabold text-primary mb-4">Explore Our Repair Services</h2>
             <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
               Learn more about each type of drywall repair we offer, including detailed information on the repair process and what's included.
@@ -244,7 +246,7 @@ export default function DrywallRepairCost() {
           </motion.div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 max-w-4xl mx-auto">
             {serviceLinks.map((svc, idx) => (
-              <motion.div key={svc.href} custom={idx} variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }}>
+              <motion.div key={svc.href} custom={idx} variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }}>
                 <Link href={svc.href} className="block bg-white rounded-2xl border border-border p-6 hover:border-accent/40 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 h-full text-center">
                   <h3 className="font-bold text-primary mb-2">{svc.title}</h3>
                   <span className="text-accent text-sm font-semibold inline-flex items-center gap-1">
@@ -253,7 +255,7 @@ export default function DrywallRepairCost() {
                 </Link>
               </motion.div>
             ))}
-            <motion.div custom={5} variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }}>
+            <motion.div custom={5} variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }}>
               <Link href="/service-areas" className="block bg-white rounded-2xl border border-border p-6 hover:border-accent/40 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 h-full text-center">
                 <h3 className="font-bold text-primary mb-2">Service Areas</h3>
                 <span className="text-accent text-sm font-semibold inline-flex items-center gap-1">
@@ -267,7 +269,7 @@ export default function DrywallRepairCost() {
 
       <section className="py-12 md:py-20 bg-muted/30">
         <div className="max-w-3xl mx-auto px-5 sm:px-8 lg:px-10">
-          <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} className="text-center mb-10">
+          <motion.div variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} className="text-center mb-10">
             <h2 className="font-display text-3xl md:text-4xl font-extrabold text-primary mb-4">Cost & Pricing FAQs</h2>
           </motion.div>
           <Accordion type="single" collapsible className="space-y-2.5">
