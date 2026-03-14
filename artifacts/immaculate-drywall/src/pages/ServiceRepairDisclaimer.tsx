@@ -6,8 +6,8 @@ export default function ServiceRepairDisclaimer() {
   return (
     <div className="min-h-screen bg-background">
       <SeoHead
-        title="Service & Repair Disclaimer | Immaculate Drywall Repair LLC"
-        description="Service and repair disclaimer for Immaculate Drywall Repair LLC. Learn about our estimate policies, texture and paint matching limitations, and workmanship warranty."
+        title="Service & Repair Disclaimer | Immaculate Drywall Repair"
+        description="Service and repair disclaimer for Immaculate Drywall Repair. Learn about our estimate policies, texture and paint matching limitations, and workmanship warranty."
         canonical="https://immaculatedrywallrepair.com/service-repair-disclaimer"
       />
       <Helmet>
@@ -24,7 +24,7 @@ export default function ServiceRepairDisclaimer() {
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
         <div className="bg-card border border-border rounded-2xl p-8 md:p-12 shadow-sm prose prose-slate max-w-none">
           <p className="text-muted-foreground leading-relaxed">
-            Immaculate Drywall Repair LLC ("we," "us," or "our") is committed to delivering high-quality drywall repair services. The following disclaimer outlines important limitations, expectations, and policies related to our services. By requesting an estimate or hiring us for a project, you acknowledge and agree to the terms described below.
+            Immaculate Drywall LLC, doing business as Immaculate Drywall Repair ("we," "us," or "our"), is committed to delivering high-quality drywall repair services. The following disclaimer outlines important limitations, expectations, and policies related to our services. By requesting an estimate or hiring us for a project, you acknowledge and agree to the terms described below.
           </p>
 
           <h2 className="font-display text-xl font-bold text-primary mt-10 mb-4">Estimate Accuracy</h2>
@@ -59,7 +59,7 @@ export default function ServiceRepairDisclaimer() {
 
           <h2 className="font-display text-xl font-bold text-primary mt-10 mb-4">Workmanship Warranty</h2>
           <p className="text-muted-foreground leading-relaxed">
-            Immaculate Drywall Repair LLC provides a 3-month workmanship warranty on all labor performed. This warranty covers defects in our craftsmanship, including issues such as cracking, bubbling, or peeling of repaired areas that result from our work. The warranty does not cover:
+            Immaculate Drywall LLC provides a 3-month workmanship warranty on all labor performed. This warranty covers defects in our craftsmanship, including issues such as cracking, bubbling, or peeling of repaired areas that result from our work. The warranty does not cover:
           </p>
           <ul className="text-muted-foreground space-y-2 mt-3 list-disc pl-6">
             <li>Damage caused by water intrusion, leaks, or flooding</li>
@@ -77,7 +77,7 @@ export default function ServiceRepairDisclaimer() {
             If you have questions about this disclaimer or our service policies, please contact us:
           </p>
           <div className="mt-4 bg-muted/40 rounded-xl p-6 text-muted-foreground">
-            <p className="font-semibold text-foreground">Immaculate Drywall Repair LLC</p>
+            <p className="font-semibold text-foreground">Immaculate Drywall LLC</p>
             <p>Lehi, Utah</p>
             <p>Phone: <a href="tel:+17208852838" className="text-accent hover:underline">(720) 885-2838</a></p>
             <p>Email: <a href="mailto:immaculate.drywall.llc@gmail.com" className="text-accent hover:underline">immaculate.drywall.llc@gmail.com</a></p>

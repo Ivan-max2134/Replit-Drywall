@@ -42,7 +42,7 @@ function ImageGallerySchema({ items }: { items: GalleryDisplayItem[] }) {
     },
     about: {
       "@type": "HomeAndConstructionBusiness",
-      name: "Immaculate Drywall Repair LLC",
+      name: "Immaculate Drywall Repair",
     },
   }));
 

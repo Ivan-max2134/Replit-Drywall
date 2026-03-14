@@ -6,8 +6,8 @@ export default function AccessibilityStatement() {
   return (
     <div className="min-h-screen bg-background">
       <SeoHead
-        title="Accessibility Statement | Immaculate Drywall Repair LLC"
-        description="Accessibility commitment for the Immaculate Drywall Repair LLC website. Learn about our efforts to provide an accessible experience for all users."
+        title="Accessibility Statement | Immaculate Drywall Repair"
+        description="Accessibility commitment for the Immaculate Drywall Repair website. Learn about our efforts to provide an accessible experience for all users."
         canonical="https://immaculatedrywallrepair.com/accessibility"
       />
       <Helmet>
@@ -25,7 +25,7 @@ export default function AccessibilityStatement() {
         <div className="bg-card border border-border rounded-2xl p-8 md:p-12 shadow-sm prose prose-slate max-w-none">
           <h2 className="font-display text-xl font-bold text-primary mt-0 mb-4">Our Commitment</h2>
           <p className="text-muted-foreground leading-relaxed">
-            Immaculate Drywall Repair LLC is committed to ensuring that our website is accessible to all visitors, including people with disabilities. We strive to provide a positive experience for everyone and are actively working to improve the accessibility and usability of our website.
+            Immaculate Drywall LLC, doing business as Immaculate Drywall Repair, is committed to ensuring that our website is accessible to all visitors, including people with disabilities. We strive to provide a positive experience for everyone and are actively working to improve the accessibility and usability of our website.
           </p>
 
           <h2 className="font-display text-xl font-bold text-primary mt-10 mb-4">Standards We Follow</h2>
@@ -67,7 +67,7 @@ export default function AccessibilityStatement() {
             We welcome your feedback on the accessibility of our website. If you experience any accessibility barriers or have suggestions for improvement, please contact us:
           </p>
           <div className="mt-4 bg-muted/40 rounded-xl p-6 text-muted-foreground">
-            <p className="font-semibold text-foreground">Immaculate Drywall Repair LLC</p>
+            <p className="font-semibold text-foreground">Immaculate Drywall LLC</p>
             <p>Lehi, Utah</p>
             <p>Phone: <a href="tel:+17208852838" className="text-accent hover:underline">(720) 885-2838</a></p>
             <p>Email: <a href="mailto:immaculate.drywall.llc@gmail.com" className="text-accent hover:underline">immaculate.drywall.llc@gmail.com</a></p>

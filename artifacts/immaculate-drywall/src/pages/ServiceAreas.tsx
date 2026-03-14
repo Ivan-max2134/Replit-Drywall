@@ -37,7 +37,7 @@ export default function ServiceAreas() {
   return (
     <div className="min-h-screen bg-background">
       <SeoHead
-        title="Drywall Repair Service Areas in Utah | Immaculate Drywall Repair LLC"
+        title="Drywall Repair Service Areas in Utah | Immaculate Drywall Repair"
         description="Immaculate Drywall Repair serves homeowners across Utah County and Salt Lake County. Drywall repair in Salt Lake City, Sandy, Draper, South Jordan, Lehi, and more. Free estimates — (720) 885-2838."
         canonical="https://immaculatedrywallrepair.com/service-areas"
       />

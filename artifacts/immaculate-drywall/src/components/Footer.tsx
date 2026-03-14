@@ -92,7 +92,10 @@ export function Footer() {
         </nav>
         
         <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-white/70">
-          <p>&copy; {new Date().getFullYear()} Immaculate Drywall Repair LLC. All rights reserved.</p>
+          <div>
+            <p>&copy; {new Date().getFullYear()} Immaculate Drywall LLC. All rights reserved.</p>
+            <p className="text-white/50 text-xs mt-1">Immaculate Drywall Repair is a registered trade name of Immaculate Drywall LLC.</p>
+          </div>
           <nav aria-label="Legal" className="flex flex-wrap gap-6 mt-4 md:mt-0">
             <Link href="/privacy-policy" className="hover:text-white transition-colors">Privacy Policy</Link>
             <Link href="/terms-of-service" className="hover:text-white transition-colors">Terms of Service</Link>

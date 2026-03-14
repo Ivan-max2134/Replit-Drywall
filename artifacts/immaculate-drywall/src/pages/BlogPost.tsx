@@ -37,7 +37,7 @@ function ArticleSchema({
     },
     publisher: {
       "@type": "Organization",
-      name: "Immaculate Drywall Repair LLC",
+      name: "Immaculate Drywall Repair",
       url: "https://immaculatedrywallrepair.com",
     },
   };

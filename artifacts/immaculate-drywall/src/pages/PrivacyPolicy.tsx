@@ -6,8 +6,8 @@ export default function PrivacyPolicy() {
   return (
     <div className="min-h-screen bg-background">
       <SeoHead
-        title="Privacy Policy | Immaculate Drywall Repair LLC"
-        description="Privacy policy for Immaculate Drywall Repair LLC. Learn how we collect, use, and protect your personal information."
+        title="Privacy Policy | Immaculate Drywall Repair"
+        description="Privacy policy for Immaculate Drywall Repair. Learn how we collect, use, and protect your personal information."
         canonical="https://immaculatedrywallrepair.com/privacy-policy"
       />
       <Helmet>
@@ -24,7 +24,7 @@ export default function PrivacyPolicy() {
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
         <div className="bg-card border border-border rounded-2xl p-8 md:p-12 shadow-sm prose prose-slate max-w-none">
           <p className="text-muted-foreground leading-relaxed">
-            Immaculate Drywall Repair LLC ("we," "us," or "our") is committed to protecting the privacy of visitors to our website. This Privacy Policy explains what information we collect, how we use it, and your choices regarding that information.
+            Immaculate Drywall LLC, doing business as Immaculate Drywall Repair ("we," "us," or "our"), is committed to protecting the privacy of visitors to our website. This Privacy Policy explains what information we collect, how we use it, and your choices regarding that information.
           </p>
 
           <h2 className="font-display text-xl font-bold text-primary mt-10 mb-4">Information We Collect</h2>
@@ -91,7 +91,7 @@ export default function PrivacyPolicy() {
             If you have questions about this Privacy Policy or wish to exercise your data rights, please contact us:
           </p>
           <div className="mt-4 bg-muted/40 rounded-xl p-6 text-muted-foreground">
-            <p className="font-semibold text-foreground">Immaculate Drywall Repair LLC</p>
+            <p className="font-semibold text-foreground">Immaculate Drywall LLC</p>
             <p>Lehi, Utah</p>
             <p>Phone: <a href="tel:+17208852838" className="text-accent hover:underline">(720) 885-2838</a></p>
             <p>Email: <a href="mailto:immaculate.drywall.llc@gmail.com" className="text-accent hover:underline">immaculate.drywall.llc@gmail.com</a></p>

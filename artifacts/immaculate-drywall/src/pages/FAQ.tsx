@@ -64,7 +64,7 @@ const generalFaqs = [
   },
   {
     question: "Are you licensed and insured?",
-    answer: "Yes. Immaculate Drywall Repair LLC is fully licensed and insured. Your home is protected throughout the entire repair process.",
+    answer: "Yes. Immaculate Drywall Repair is fully licensed and insured. Your home is protected throughout the entire repair process.",
   },
   {
     question: "Can you repair the drywall and paint it in the same visit?",
@@ -86,8 +86,8 @@ export default function FAQ() {
   return (
     <div className="min-h-screen bg-background">
       <SeoHead
-        title="FAQ | Common Drywall Repair Questions | Immaculate Drywall Repair LLC"
-        description="Answers to frequently asked questions about drywall repair in Utah. Learn about pricing, same-day service, texture matching, and more from Immaculate Drywall Repair LLC."
+        title="FAQ | Common Drywall Repair Questions | Immaculate Drywall Repair"
+        description="Answers to frequently asked questions about drywall repair in Utah. Learn about pricing, same-day service, texture matching, and more from Immaculate Drywall Repair."
         canonical="https://immaculatedrywallrepair.com/faq"
       />
       <FaqSchema faqs={allFaqs} />

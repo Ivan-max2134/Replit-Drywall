@@ -3,7 +3,8 @@ export function LocalBusinessSchema() {
     "@context": "https://schema.org",
     "@type": ["LocalBusiness", "HomeAndConstructionBusiness"],
     "@id": "#business",
-    name: "Immaculate Drywall Repair LLC",
+    name: "Immaculate Drywall Repair",
+    legalName: "Immaculate Drywall LLC",
     description:
       "Professional drywall repair, texture matching, and interior painting serving Utah County and Salt Lake County. Same-day service available. Licensed & insured with 10+ years experience.",
     telephone: "+1-720-885-2838",
