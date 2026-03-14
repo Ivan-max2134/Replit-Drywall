@@ -2,6 +2,8 @@ import { Router, type IRouter, type Request, type Response } from "express";
 
 const router: IRouter = Router();
 
+const BUSINESS_SEARCH_QUERY = "Immaculate Contracting Lehi Utah";
+
 interface GoogleReview {
   author_name: string;
   rating: number;
@@ -25,28 +27,50 @@ interface CachedReviewsData {
 }
 
 let cache: CachedReviewsData | null = null;
+let cachedPlaceId: string | null = null;
 const CACHE_TTL_MS = 24 * 60 * 60 * 1000;
+
+async function findPlaceId(apiKey: string): Promise<string | null> {
+  if (cachedPlaceId) return cachedPlaceId;
+
+  const url = `https://maps.googleapis.com/maps/api/place/findplacefromtext/json?input=${encodeURIComponent(BUSINESS_SEARCH_QUERY)}&inputtype=textquery&fields=place_id,name&key=${encodeURIComponent(apiKey)}`;
+
+  const response = await fetch(url);
+  if (!response.ok) {
+    console.error(`[Reviews] Place search returned ${response.status}`);
+    return null;
+  }
+
+  const data = await response.json();
+  if (data.status !== "OK" || !data.candidates?.length) {
+    console.error(`[Reviews] Place search status: ${data.status}`);
+    return null;
+  }
+
+  const placeId: string = data.candidates[0].place_id;
+  console.log(`[Reviews] Found Place ID for "${data.candidates[0].name}": ${placeId}`);
+  cachedPlaceId = placeId;
+  return placeId;
+}
 
 async function fetchGoogleReviews(): Promise<CachedReviewsData | null> {
   const apiKey = process.env["GOOGLE_PLACES_API_KEY"];
-  const placeId = process.env["GOOGLE_PLACE_ID"];
+  if (!apiKey) return null;
 
-  if (!apiKey || !placeId) {
-    return null;
-  }
+  const placeId = process.env["GOOGLE_PLACE_ID"] || await findPlaceId(apiKey);
+  if (!placeId) return null;
 
   const url = `https://maps.googleapis.com/maps/api/place/details/json?place_id=${encodeURIComponent(placeId)}&fields=rating,user_ratings_total,reviews&reviews_sort=newest&key=${encodeURIComponent(apiKey)}`;
 
   const response = await fetch(url);
   if (!response.ok) {
-    console.error(`[Reviews] Google Places API returned ${response.status}`);
+    console.error(`[Reviews] Place Details API returned ${response.status}`);
     return null;
   }
 
   const data = await response.json();
-
   if (data.status !== "OK" || !data.result) {
-    console.error(`[Reviews] Google Places API status: ${data.status}`, data.error_message || "");
+    console.error(`[Reviews] Place Details status: ${data.status}`, data.error_message || "");
     return null;
   }
 
