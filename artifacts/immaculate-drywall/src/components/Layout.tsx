@@ -82,7 +82,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center space-x-8">
-            <Link href="/services" className="text-sm font-semibold text-foreground/80 hover:text-accent transition-colors">Service Areas</Link>
+            <Link href="/services" className="text-sm font-semibold text-foreground/80 hover:text-accent transition-colors">Services</Link>
+            <Link href="/service-areas" className="text-sm font-semibold text-foreground/80 hover:text-accent transition-colors">Service Areas</Link>
             <NavAnchor href="/#gallery">Gallery</NavAnchor>
             <Link href="/about" className="text-sm font-semibold text-foreground/80 hover:text-accent transition-colors">
               About Us
@@ -115,7 +116,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
         {/* Mobile Navigation Dropdown */}
         {mobileMenuOpen && (
           <div className="absolute top-full left-0 right-0 bg-background border-b border-border shadow-xl p-6 flex flex-col gap-6 md:hidden animate-in slide-in-from-top-2">
-            <Link href="/services" onClick={() => setMobileMenuOpen(false)} className="text-sm font-semibold text-foreground/80">Service Areas</Link>
+            <Link href="/services" onClick={() => setMobileMenuOpen(false)} className="text-sm font-semibold text-foreground/80">Services</Link>
+            <Link href="/service-areas" onClick={() => setMobileMenuOpen(false)} className="text-sm font-semibold text-foreground/80">Service Areas</Link>
             <NavAnchor href="/#gallery" onClick={() => setMobileMenuOpen(false)}>Gallery</NavAnchor>
             <Link href="/about" onClick={() => setMobileMenuOpen(false)} className="text-sm font-semibold text-foreground/80">
               About Us
@@ -172,7 +174,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
             <div>
               <h3 className="font-display font-bold text-lg mb-6">Quick Links</h3>
               <ul className="space-y-4 text-white/80">
-                <li><Link href="/services" className="hover:text-white transition-colors">Service Areas</Link></li>
+                <li><Link href="/services" className="hover:text-white transition-colors">Services</Link></li>
+                <li><Link href="/service-areas" className="hover:text-white transition-colors">Service Areas</Link></li>
                 <li><NavAnchor href="/#gallery">Before & After Gallery</NavAnchor></li>
                 <li><Link href="/about" className="hover:text-white transition-colors">About Us</Link></li>
                 <li><Link href="/faq" className="hover:text-white transition-colors">FAQ</Link></li>
