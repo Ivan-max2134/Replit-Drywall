@@ -37,11 +37,11 @@ export default defineConfig({
   plugins: [
     react(),
     tailwindcss(),
-    runtimeErrorOverlay(),
     cssPreloadFirst(),
     ...(process.env.NODE_ENV !== "production" &&
     process.env.REPL_ID !== undefined
       ? [
+          runtimeErrorOverlay(),
           await import("@replit/vite-plugin-cartographer").then((m) =>
             m.cartographer({
               root: path.resolve(import.meta.dirname, ".."),
@@ -69,6 +69,7 @@ export default defineConfig({
         manualChunks: {
           "vendor-react": ["react", "react-dom", "wouter"],
           "vendor-utils": ["react-helmet-async"],
+          "vendor-motion": ["framer-motion"],
         },
       },
     },

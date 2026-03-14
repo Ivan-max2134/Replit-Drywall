@@ -1,7 +1,9 @@
 import { lazy, Suspense } from "react";
 import { Navbar } from "@/components/Navbar";
-import { Footer } from "@/components/Footer";
 
+const Footer = lazy(() =>
+  import("@/components/Footer").then((m) => ({ default: m.Footer })),
+);
 const MobileCallBar = lazy(() =>
   import("@/components/MobileCallBar").then((m) => ({ default: m.MobileCallBar })),
 );
@@ -19,7 +21,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
       <main id="main-content" className="flex-1 flex flex-col pb-20 md:pb-0">
         {children}
       </main>
-      <Footer />
+      <Suspense fallback={null}>
+        <Footer />
+      </Suspense>
       <Suspense fallback={null}>
         <MobileCallBar />
       </Suspense>
