@@ -87,7 +87,7 @@ function buildEmailHtml(data: z.infer<typeof contactSchema>, submittedAt: string
 
   return `
     <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;">
-      <h2 style="color:#1a365d;border-bottom:2px solid #c59a4a;padding-bottom:8px;">New Free Quote Request</h2>
+      <h2 style="color:#1a3860;border-bottom:2px solid #1e6fd9;padding-bottom:8px;">New Free Quote Request</h2>
       <table style="width:100%;border-collapse:collapse;margin-top:16px;">
         ${rowsHtml}
       </table>

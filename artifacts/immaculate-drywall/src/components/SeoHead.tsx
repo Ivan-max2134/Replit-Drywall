@@ -20,6 +20,7 @@ export function SeoHead({ title, description, canonical, image }: SeoHeadProps) 
       <meta property="og:description" content={description} />
       <meta property="og:type" content="website" />
       <meta property="og:image" content={ogImage} />
+      {canonical && <meta property="og:url" content={canonical} />}
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={title} />
       <meta name="twitter:description" content={description} />

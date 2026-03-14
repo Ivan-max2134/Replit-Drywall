@@ -9,7 +9,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import { Phone, Mail, MapPin, UploadCloud, Loader2, CircleDollarSign, Camera, Clock, ArrowRight } from "lucide-react";
+import { Phone, Mail, MapPin, MessageSquare, Loader2, CircleDollarSign, Camera, Clock, ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
 import { SeoHead } from "@/components/SeoHead";
 import { Label } from "@/components/ui/label";
@@ -501,14 +501,20 @@ export default function Contact() {
                   />
 
                   <div className="space-y-3">
-                    <label className="text-sm font-semibold text-foreground">Attach Photos (Optional)</label>
-                    <div className="border-2 border-dashed border-border rounded-xl p-8 flex flex-col items-center justify-center text-center bg-muted/30 hover:bg-muted/50 transition-colors cursor-pointer group">
-                      <div className="w-12 h-12 bg-primary/5 rounded-full flex items-center justify-center text-primary mb-4 group-hover:scale-110 transition-transform">
-                        <UploadCloud className="w-6 h-6" />
+                    <label className="text-sm font-semibold text-foreground">Have Photos of the Damage?</label>
+                    <a
+                      href="sms:+17208852838?body=Hi%2C%20I%27d%20like%20a%20drywall%20repair%20estimate.%20Here%20are%20photos%20of%20the%20damage%3A"
+                      className="flex items-center gap-4 rounded-xl border-2 border-accent/30 bg-accent/5 p-5 hover:bg-accent/10 hover:border-accent/50 transition-all group"
+                    >
+                      <div className="w-12 h-12 bg-accent/15 rounded-full flex items-center justify-center shrink-0 group-hover:bg-accent group-hover:text-white transition-all">
+                        <MessageSquare className="w-6 h-6 text-accent group-hover:text-white transition-colors" />
                       </div>
-                      <p className="font-semibold text-foreground mb-1">Send Photos for a Quick Estimate</p>
-                      <p className="text-sm text-muted-foreground">JPG, PNG or WEBP (max. 10MB)</p>
-                    </div>
+                      <div>
+                        <p className="font-bold text-primary mb-0.5">Text Us Your Photos</p>
+                        <p className="text-sm text-muted-foreground">Snap a photo and text it to (720) 885-2838 for a faster estimate.</p>
+                      </div>
+                      <ArrowRight className="w-5 h-5 text-accent shrink-0 ml-auto" />
+                    </a>
                   </div>
 
                   <Button 

@@ -1,5 +1,5 @@
 import { Link, useLocation } from "wouter";
-import { Phone, Mail, MapPin, Instagram, Facebook, Menu, X, ChevronDown } from "lucide-react";
+import { Phone, Mail, MapPin, Menu, X, ChevronDown } from "lucide-react";
 import { useState, useEffect } from "react";
 import { CookieNotice } from "@/components/CookieNotice";
 
@@ -187,14 +187,6 @@ export function Layout({ children }: { children: React.ReactNode }) {
               <p className="text-white/70 max-w-sm mb-6 leading-relaxed">
                 Flawless Walls. Done Right. Professional drywall repair, texture matching, and interior painting. Serving homeowners across Utah County and Salt Lake County from our base in Lehi, Utah.
               </p>
-              <div className="flex gap-4">
-                <a href="#" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-accent transition-colors">
-                  <Instagram className="w-5 h-5 text-white" />
-                </a>
-                <a href="#" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-accent transition-colors">
-                  <Facebook className="w-5 h-5 text-white" />
-                </a>
-              </div>
             </div>
             
             <div>
