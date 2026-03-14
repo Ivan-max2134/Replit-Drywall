@@ -52,6 +52,15 @@ The "Leave Us a Review" CTA in `Home.tsx` links directly to `https://search.goog
 - Served via proxy route `GET /api/storage/objects/...` streaming from GCS with proper Content-Type and cache headers
 - Env vars: `DEFAULT_OBJECT_STORAGE_BUCKET_ID`, `PUBLIC_OBJECT_SEARCH_PATHS`, `PRIVATE_OBJECT_DIR`
 
+### FormanAI CRM Integration
+- **FORMANAI_WEBHOOK_URL** — HTTPS POST endpoint on FormanAI that receives lead data
+- **FORMANAI_WEBHOOK_SECRET** — Bearer token sent as `Authorization` header for authentication
+- Integration is server-side only; secrets never reach the browser
+- If either env var is missing, CRM step is skipped with a `[FormanAI]` warning log — form works normally
+- Timeout: 5 seconds; idempotency key: DB submission ID sent as `X-Idempotency-Key` header
+- CRM failure is logged but never surfaces to end users or blocks the form response
+- Payload includes: source, leadType, submissionId, submittedAt, contact (name/phone/email/address/city), project (type/description/timeline), meta (contactMethod/referralSource), notes
+
 ### Frontend
 - Admin page (`/admin`) requires password login; token stored in `sessionStorage` (cleared on tab close)
 - Sends `Authorization: Bearer <token>` header with every gallery admin mutation

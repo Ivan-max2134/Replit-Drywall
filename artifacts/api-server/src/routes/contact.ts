@@ -4,6 +4,7 @@ import { z } from "zod/v4";
 import { db } from "@workspace/db";
 import { contactsTable } from "@workspace/db/schema";
 import { requireApiKey } from "../middlewares/apiKey.js";
+import { sendLeadToFormanAI } from "../lib/formanai.js";
 import nodemailer from "nodemailer";
 
 const router: IRouter = Router();
@@ -186,6 +187,37 @@ router.post(
         console.log(`[Contact] Email notification sent for submission #${inserted!.id}`);
       } catch (emailErr) {
         console.error(`[Contact] Email failed for submission #${inserted!.id}:`, emailErr);
+      }
+
+      try {
+        const crmResult = await sendLeadToFormanAI({
+          source: "ImmaculateDrywallRepair.com",
+          leadType: "Website Quote Request",
+          submissionId: inserted!.id,
+          submittedAt: new Date().toISOString(),
+          contact: {
+            name: parsed.data.name,
+            phone: parsed.data.phone,
+            email: parsed.data.email,
+            address: parsed.data.address,
+            city: parsed.data.city,
+          },
+          project: {
+            type: parsed.data.repairType,
+            description: parsed.data.description,
+            timeline: parsed.data.timeline,
+          },
+          meta: {
+            contactMethod: parsed.data.contactMethod,
+            referralSource: parsed.data.referralSource,
+          },
+          notes: "New website lead submitted from Immaculate Drywall Repair website",
+        });
+        if (crmResult.success) {
+          console.log(`[FormanAI] Lead #${inserted!.id} sent successfully`);
+        }
+      } catch (crmErr) {
+        console.error(`[FormanAI] Unexpected error for lead #${inserted!.id}:`, crmErr);
       }
 
       res.status(201).json({
