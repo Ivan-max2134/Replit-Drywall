@@ -67,7 +67,16 @@ import router from "./routes/index.js";
 app.use("/api", router);
 
 if (isProduction) {
-  app.use(express.static(STATIC_DIR, { maxAge: "1y", immutable: true, index: false }));
+  app.use(express.static(STATIC_DIR, {
+    maxAge: "1y",
+    immutable: true,
+    index: false,
+    setHeaders(res, filePath) {
+      if (filePath.endsWith("index.html")) {
+        res.setHeader("Cache-Control", "no-cache");
+      }
+    },
+  }));
 
   app.use((req: Request, res: Response, next: NextFunction) => {
     if (req.path.startsWith("/api")) {
