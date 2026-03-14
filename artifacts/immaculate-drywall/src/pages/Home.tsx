@@ -50,8 +50,8 @@ const fadeUp = {
 } as unknown as Variants;
 
 function HeroSection() {
-  const staticBefore = `${import.meta.env.BASE_URL}images/hero-before.png`;
-  const staticAfter = `${import.meta.env.BASE_URL}images/hero-after.png`;
+  const staticBefore = `${import.meta.env.BASE_URL}images/hero-before.webp`;
+  const staticAfter = `${import.meta.env.BASE_URL}images/hero-after.webp`;
   const [heroBefore, setHeroBefore] = useState(staticBefore);
   const [heroAfter, setHeroAfter] = useState(staticAfter);
 
