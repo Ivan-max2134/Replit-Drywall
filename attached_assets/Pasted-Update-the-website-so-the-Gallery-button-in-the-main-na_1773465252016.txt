@@ -1,0 +1,130 @@
+Update the website so the Gallery button in the main navigation no longer scrolls to the homepage artwork section. Instead, make it link to a brand-new dedicated Gallery page.
+
+Do not redesign the site’s branding or overall style. Keep the current visual language, colors, typography, spacing, and professional contractor feel consistent.
+
+Main goal
+
+Create a full Gallery page that showcases real drywall repair work in a polished, trustworthy, and mobile-friendly way.
+
+Navigation update
+	•	Change the existing Gallery nav item so it links to a new standalone page
+	•	Use a clean route such as /gallery
+	•	Do not make the Gallery button scroll to the homepage anymore
+
+Gallery page structure
+
+Create a dedicated Gallery page that includes:
+
+1. Intro section
+Add a clean page intro with:
+	•	an H1 such as Our Work or Drywall Repair Gallery
+	•	a short paragraph explaining that the page showcases real repair projects and finished work
+	•	optional small badge text in the style already used on the site, such as:
+	•	Real Repairs
+	•	Real Results
+	•	Actual Project Examples
+
+2. Before-and-after slider section
+Bring over the before-and-after slider style from the homepage artwork section and use it on this new Gallery page.
+
+Requirements:
+	•	preserve the same polished before/after slider style
+	•	allow multiple sliders on the page
+	•	keep the slider design consistent with the homepage version
+	•	make the sliders work well on desktop and mobile
+	•	maintain the improved mobile behavior so the slider only moves when the user grabs the center handle on mobile
+
+3. Repair summary details under slider items
+Under each before/after slider, add the compact repair details format previously discussed.
+
+Use a clean, elegant layout with:
+	•	repair title
+	•	damage
+	•	repair
+	•	completion or time
+
+Keep this text concise, visually balanced, and not bulky.
+
+4. Standard project photo section
+Also add a section for regular project photos that are not before/after sliders.
+
+This section should:
+	•	display finished job photos in a clean grid or card layout
+	•	match the rest of the website visually
+	•	look polished and mobile-friendly
+	•	allow captions if useful
+
+These regular photos should feel like real completed work and support trust.
+
+5. Gallery organization
+Organize the gallery in a way that is easy for users to scan.
+
+Include clean filter buttons or tabs such as:
+	•	All Work
+	•	Before & After
+	•	Hole Repairs
+	•	Crack Repairs
+	•	Ceiling Repairs
+	•	Water Damage
+	•	Finished Projects
+
+Keep the filter UI simple, modern, and mobile-friendly.
+
+6. SEO and internal linking
+Optimize the Gallery page as a real SEO page.
+
+Requirements:
+	•	strong page title
+	•	strong H1
+	•	helpful intro copy
+	•	natural keyword use related to drywall repair, wall repair, ceiling repair, water damage repair, etc.
+	•	internal links where appropriate to:
+	•	Drywall Repair page
+	•	Service Areas page
+	•	Contact page
+	•	relevant repair service pages
+
+7. Performance and images
+Ensure the Gallery page is optimized for performance:
+	•	use image optimization
+	•	lazy load gallery images
+	•	use responsive image sizing
+	•	convert to WebP where appropriate
+	•	keep mobile load speed strong
+
+8. Homepage artwork section handling
+If the homepage currently has an artwork / gallery preview section, keep it as a smaller preview if it fits well, but make it point users to the full Gallery page.
+
+Do not let the homepage gallery section feel redundant or oversized once the dedicated Gallery page exists.
+
+9. CTA section
+Near the bottom of the Gallery page, add a clean CTA section encouraging users to request a quote or contact the company for their own repair project.
+
+Keep the CTA professional and conversion-focused.
+
+10. Design consistency
+Make sure the full Gallery page matches the rest of the site’s:
+	•	branding
+	•	color palette
+	•	typography
+	•	spacing
+	•	button styles
+	•	polished contractor look
+
+Final goal
+
+The finished Gallery page should feel like a premium portfolio page that:
+	•	showcases real repair work
+	•	builds trust
+	•	supports SEO
+	•	works well on mobile
+	•	helps convert visitors into leads
+
+A few smart extras you could also add:
+	•	a lightbox when someone taps a regular photo
+	•	a city label under each project for local SEO
+	•	a small repair type tag on each item
+	•	a “See more repairs like this” style internal link to related service pages
+
+The best three extras to add are:
+filter buttons, lightbox viewing for regular photos, and location/repair-type captions.
