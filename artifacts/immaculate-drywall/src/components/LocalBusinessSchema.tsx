@@ -1,7 +1,7 @@
 export function LocalBusinessSchema() {
   const schema = {
     "@context": "https://schema.org",
-    "@type": "LocalBusiness",
+    "@type": ["LocalBusiness", "HomeAndConstructionBusiness"],
     "@id": "#business",
     name: "Immaculate Drywall Repair LLC",
     description:

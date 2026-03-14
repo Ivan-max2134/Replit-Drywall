@@ -64,6 +64,10 @@ export function Footer() {
                 <MapPin className="w-5 h-5 text-accent shrink-0 mt-0.5" />
                 <span>Lehi, Utah<br/>Serving Utah County<br/>& Salt Lake County</span>
               </li>
+              <li className="flex items-start gap-3">
+                <svg className="w-5 h-5 text-accent shrink-0 mt-0.5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" /></svg>
+                <a href="https://immaculatedrywallrepair.com" className="hover:text-white transition-colors">immaculatedrywallrepair.com</a>
+              </li>
             </ul>
           </div>
         </div>

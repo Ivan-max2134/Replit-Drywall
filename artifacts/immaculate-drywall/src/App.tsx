@@ -27,6 +27,8 @@ const TermsOfService = lazy(() => import("@/pages/TermsOfService"));
 const AccessibilityStatement = lazy(() => import("@/pages/AccessibilityStatement"));
 const ServiceRepairDisclaimer = lazy(() => import("@/pages/ServiceRepairDisclaimer"));
 const WhatToExpect = lazy(() => import("@/pages/WhatToExpect"));
+const DrywallTextureMatching = lazy(() => import("@/pages/DrywallTextureMatching"));
+const DrywallRepairLocation = lazy(() => import("@/pages/DrywallRepairLocation"));
 const AdminGallery = lazy(() => import("@/pages/AdminGallery"));
 const NotFound = lazy(() => import("@/pages/not-found"));
 
@@ -65,6 +67,10 @@ function Router() {
           <Route path="/accessibility" component={AccessibilityStatement} />
           <Route path="/service-repair-disclaimer" component={ServiceRepairDisclaimer} />
           <Route path="/what-to-expect" component={WhatToExpect} />
+          <Route path="/drywall-texture-matching" component={DrywallTextureMatching} />
+          <Route path="/drywall-repair-lehi" component={DrywallRepairLocation} />
+          <Route path="/drywall-repair-salt-lake-city" component={DrywallRepairLocation} />
+          <Route path="/drywall-repair-utah-county" component={DrywallRepairLocation} />
           <Route path="/admin" component={AdminGallery} />
           <Route component={NotFound} />
         </Switch>
