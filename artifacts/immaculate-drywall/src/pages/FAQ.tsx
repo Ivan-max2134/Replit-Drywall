@@ -32,11 +32,7 @@ const pricingFaqs = [
 const repairFaqs = [
   {
     question: "Can drywall repair be done in one day?",
-    answer: "Yes — in many cases we complete the repair, texture match, and paint in a single visit. Our efficient workflow and fast-setting compounds allow same-day completion for most standard projects.",
-  },
-  {
-    question: "Do you offer same-day drywall repair?",
-    answer: "Yes. Same-day service is available Monday through Saturday for most repair types. We arrive in the morning and complete the full repair — including texture matching and paint — before the end of the day.",
+    answer: "Yes — same-day service is available Monday through Saturday for most repair types. We arrive in the morning and complete the full repair — including texture matching and paint — before the end of the day. Our fast-setting compounds and efficient workflow make single-visit completion possible for most standard projects.",
   },
   {
     question: "Can you match existing wall texture?",

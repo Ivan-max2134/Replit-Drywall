@@ -6,9 +6,9 @@ import { SeoHead } from "@/components/SeoHead";
 import { FaqSchema } from "@/components/LocalBusinessSchema";
 
 const pageFaqs = [
+  { question: "Can you repair drywall after a leak or flood?", answer: "Yes — once the water source has been stopped and the area is dry, we remove all compromised drywall, install new material where needed, and restore the surface with texture matching and stain-blocking paint. Most water damage repairs are completed same-day." },
   { question: "How soon should water-damaged drywall be repaired to prevent mold?", answer: "As soon as the water source is stopped. Mold can begin growing within 24-48 hours in wet drywall. The longer compromised material stays in place, the greater the risk of mold spreading behind the wall. We offer same-day service once the source has been addressed." },
   { question: "Do you repair water damage on both walls and ceilings?", answer: "Yes — we handle water damage restoration on walls and ceilings. Ceiling water damage is especially common from roof leaks and burst pipes. We remove all compromised material, install new drywall where needed, match texture, and apply stain-blocking primer and paint." },
-  { question: "Why shouldn't I just paint over a water stain on my ceiling?", answer: "Painting over a water stain hides the visible evidence but doesn't address the compromised drywall underneath. Weakened gypsum core can harbor mold, sag over time, and eventually fail. Proper repair means removing the damaged material and restoring the surface correctly." },
 ];
 
 const fadeUp = {

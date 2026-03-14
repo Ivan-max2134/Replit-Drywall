@@ -6,9 +6,9 @@ import { SeoHead } from "@/components/SeoHead";
 import { FaqSchema } from "@/components/LocalBusinessSchema";
 
 const pageFaqs = [
+  { question: "Can water stains on a ceiling be fully removed?", answer: "Yes. We remove the stained and compromised drywall, install new material if needed, apply stain-blocking primer, match the existing ceiling texture, and paint. The result is a ceiling that looks like the water damage never happened. We always verify the water source has been stopped first." },
   { question: "Can a sagging ceiling be repaired without replacing the entire panel?", answer: "In most cases, yes. If the drywall is still structurally sound, we re-secure it to the joists and refinish the surface. If the panel is compromised from moisture, we replace only the affected section — not the entire ceiling." },
   { question: "What causes cracks in ceilings?", answer: "Common causes include foundation settling, truss uplift from seasonal temperature changes, moisture exposure, and normal aging of tape joints. We assess the cause before repairing so we can choose the right technique to prevent recurrence." },
-  { question: "Do you match popcorn, knockdown, and smooth ceiling textures?", answer: "Yes — we match all common ceiling textures including popcorn (acoustic), knockdown, orange peel, smooth, and skip trowel. We blend the repaired area so it's invisible from every angle in the room." },
 ];
 
 const fadeUp = {
