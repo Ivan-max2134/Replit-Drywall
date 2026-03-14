@@ -78,6 +78,7 @@ function getBucketAndDir() {
 
 async function processAndUpload(buffer: Buffer, label: string): Promise<string> {
   const webpBuffer = await sharp(buffer)
+    .rotate()
     .resize({ width: 1400, withoutEnlargement: true })
     .webp({ quality: 85 })
     .toBuffer();
