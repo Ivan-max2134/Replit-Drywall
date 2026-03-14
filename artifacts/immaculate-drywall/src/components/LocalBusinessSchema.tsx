@@ -44,7 +44,7 @@ export function LocalBusinessSchema() {
     ],
     priceRange: "$$",
     image:
-      "https://immaculatedrywallrepair.com/images/schema-photo.jpg",
+      "https://immaculatedrywallrepair.com/images/schema-photo.webp",
     founder: {
       "@type": "Person",
       name: "Ivan Johnson",

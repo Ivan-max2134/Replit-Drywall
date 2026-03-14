@@ -65,7 +65,10 @@ The "Leave Us a Review" CTA in `Home.tsx` links directly to `https://search.goog
 - **Target**: Autoscale (stateless, scales with traffic)
 - **Build**: `pnpm install --frozen-lockfile && pnpm run build` (builds all packages: typecheck → esbuild API server → Vite frontend)
 - **Run**: `node artifacts/api-server/dist/index.cjs` (single process serves API + frontend)
-- **Static files**: In production (`NODE_ENV=production`), the API server serves the Vite build output from `artifacts/immaculate-drywall/dist/public/` via `express.static` with 1-year cache headers. Non-API routes fall through to `index.html` for SPA client-side routing.
+- **Static files**: In production (`NODE_ENV=production`), the API server serves the Vite build output from `artifacts/immaculate-drywall/dist/public/` via `express.static` with 1-year immutable cache headers. Non-API routes fall through to `index.html` (with `Cache-Control: no-cache`) for SPA client-side routing.
+- **Fonts**: Inter + Montserrat are self-hosted as WOFF2 in `public/fonts/` (latin + latin-ext subsets). No external Google Fonts CDN dependency.
+- **Vite chunks**: `manualChunks` splits vendor-react (React/ReactDOM/wouter), vendor-motion (framer-motion), and vendor-ui (Radix UI) into separate cacheable chunks.
+- **Gallery storage cache**: Object storage proxy serves images with `max-age=31536000, immutable` since UUID-based paths never change.
 - **Path resolution**: Uses `process.cwd()` (workspace root) to locate the frontend build directory, compatible with esbuild CJS bundling.
 
 ## Stack

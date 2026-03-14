@@ -23,7 +23,7 @@ app.use(
         styleSrc: ["'self'", "'unsafe-inline'"],
         imgSrc: ["'self'", "data:", "https:"],
         connectSrc: ["'self'"],
-        fontSrc: ["'self'", "https://fonts.gstatic.com"],
+        fontSrc: ["'self'"],
         objectSrc: ["'none'"],
         upgradeInsecureRequests: [],
       },
@@ -73,6 +73,7 @@ if (isProduction) {
     if (req.path.startsWith("/api")) {
       return next();
     }
+    res.setHeader("Cache-Control", "no-cache");
     res.sendFile(path.join(STATIC_DIR, "index.html"));
   });
 }

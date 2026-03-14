@@ -1,0 +1,152 @@
+The current website for Immaculate Drywall Repair is complete and visually finalized.
+
+IMPORTANT:
+The current design, layout, branding, color scheme, and overall structure of the site should remain unchanged.
+
+Do NOT redesign the site.
+Do NOT significantly change the layout.
+Do NOT rewrite major sections of copy.
+Do NOT replace the visual identity.
+
+The goal is to refine and optimize the existing site while preserving the exact look and structure that already exists.
+
+Think of this as a performance, UX, and SEO optimization pass.
+
+Your task is to carefully audit the current codebase and improve the site only where meaningful improvements are possible.
+
+Focus on the following areas:
+
+--------------------------------------------------
+
+1. PERFORMANCE / PAGE SPEED
+
+Audit the site for performance improvements and implement them without changing the visual design.
+
+Focus on improving:
+
+• Largest Contentful Paint (LCP)
+• Cumulative Layout Shift (CLS)
+• Interaction to Next Paint (INP)
+• overall load time
+
+Improvements may include:
+
+• image compression and modern formats (WebP/AVIF)
+• properly sized responsive images
+• lazy loading for below-the-fold images
+• reducing unnecessary JavaScript
+• improving font loading
+• optimizing CSS delivery
+• reducing layout shift
+• improving caching
+• reducing network requests
+
+Do not remove visuals or sections unless they are technically harmful.
+
+--------------------------------------------------
+
+2. CODE QUALITY
+
+Clean and refactor the codebase while preserving the existing functionality and design.
+
+Focus on:
+
+• improving file organization
+• reducing duplicated code
+• improving component structure
+• improving maintainability
+• removing unused assets
+• simplifying logic where possible
+
+The goal is a cleaner and more maintainable codebase.
+
+--------------------------------------------------
+
+3. MOBILE EXPERIENCE
+
+Audit the entire site on mobile and refine small usability improvements without changing the layout.
+
+Focus on:
+
+• spacing
+• tap target sizes
+• button usability
+• form usability
+• text readability
+• consistent margins
+• stacked layouts
+
+Do not redesign sections — only refine usability.
+
+--------------------------------------------------
+
+4. SEO TECHNICAL IMPROVEMENTS
+
+Improve the technical SEO of the site without rewriting the content.
+
+Focus on:
+
+• page title optimization
+• meta description improvements
+• heading structure (H1/H2/H3)
+• image alt tags
+• semantic HTML structure
+• internal linking
+• structured data / schema markup
+• sitemap generation
+• robots.txt configuration
+
+Preserve the existing messaging and tone.
+
+--------------------------------------------------
+
+5. CONVERSION OPTIMIZATION
+
+Audit the site for small improvements that increase lead conversion without altering the design.
+
+Possible improvements include:
+
+• improving CTA button accessibility
+• improving form usability
+• improving button hierarchy
+• improving section scanability
+• improving trust signal placement
+• ensuring phone numbers are clickable
+• ensuring contact forms are easy to use on mobile
+
+Only make small improvements if they clearly improve usability.
+
+--------------------------------------------------
+
+6. ACCESSIBILITY
+
+Improve accessibility without changing the design.
+
+Focus on:
+
+• color contrast
+• ARIA attributes
+• semantic HTML
+• alt text
+• keyboard navigation
+• screen reader friendliness
+
+--------------------------------------------------
+
+7. FINAL RESULT
+
+The final result should look visually identical to the current site but be:
+
+• faster
+• cleaner
+• more SEO friendly
+• easier to maintain
+• more mobile friendly
+• more technically optimized
+
+After completing the optimization pass, summarize:
+
+• what improvements were made
+• what performance gains were achieved
+• what SEO improvements were implemented
+• what technical improvements were added

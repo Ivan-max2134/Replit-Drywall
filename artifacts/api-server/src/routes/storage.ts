@@ -18,10 +18,10 @@ router.get("/storage/objects/{*objectPath}", async (req: Request, res: Response)
 
     const objectPath = "/objects/" + normalized;
     const objectFile = await storageService.getObjectEntityFile(objectPath);
-    const response = await storageService.downloadObject(objectFile, 86400);
+    const response = await storageService.downloadObject(objectFile, 31536000);
 
     res.setHeader("Content-Type", response.headers.get("Content-Type") || "application/octet-stream");
-    res.setHeader("Cache-Control", response.headers.get("Cache-Control") || "public, max-age=86400");
+    res.setHeader("Cache-Control", "public, max-age=31536000, immutable");
     if (response.headers.get("Content-Length")) {
       res.setHeader("Content-Length", response.headers.get("Content-Length")!);
     }
