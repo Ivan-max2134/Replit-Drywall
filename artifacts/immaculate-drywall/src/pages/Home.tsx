@@ -3,8 +3,8 @@ import { motion, type Variants } from "framer-motion";
 import { Link } from "wouter";
 import {
   Shield, Sparkles, CircleDollarSign, CheckCircle2, Star,
-  ArrowRight, Clock, Paintbrush, Wrench, MapPin, Phone,
-  MessageSquare, Hammer, Droplets, Grid3X3,
+  ArrowRight, Clock, Wrench, MapPin, Phone,
+  MessageSquare, Hammer, Droplets,
   SquareDashed, Maximize, ChevronRight, Award,
   Eye,
 } from "lucide-react";
@@ -208,14 +208,14 @@ function TrustBar() {
 
 function CommonProblemsSection() {
   const problems = [
-    { icon: SquareDashed, title: "Holes in Walls", desc: "From doorknob dings to large punch-throughs — any size, perfectly patched." },
-    { icon: Droplets, title: "Ceiling Water Damage", desc: "Water stains, soft spots, and sagging from leaks restored to like-new." },
-    { icon: Wrench, title: "Stress & Settling Cracks", desc: "Cracks from foundation settling, temperature changes, or normal wear." },
-    { icon: Hammer, title: "Nail Pops", desc: "Popped nail heads and fasteners repaired and refinished flush." },
-    { icon: Eye, title: "Bad Previous Patches", desc: "Failed DIY patches or rough contractor work redone correctly." },
-    { icon: Grid3X3, title: "Texture Mismatch", desc: "Repairs that don't match surrounding texture — blended invisibly." },
-    { icon: Maximize, title: "Dents & Gouges", desc: "Surface damage from furniture, moving, or everyday life." },
-    { icon: Paintbrush, title: "Paint Touch-Up After Repair", desc: "Color-matched paint blended so the repair disappears completely." },
+    { icon: SquareDashed, title: "Hole in Wall Repair", desc: "From doorknob dings to large punch-throughs — we patch any size hole and make it disappear.", href: "/drywall-hole-repair" },
+    { icon: Droplets, title: "Water Damage Repair", desc: "Ceiling stains, soft spots, and sagging from leaks repaired and restored to like-new condition.", href: "/water-damage-drywall-repair" },
+    { icon: Wrench, title: "Settling Crack Repair", desc: "Cracks from foundation settling or temperature changes filled, taped, and blended smooth.", href: "/drywall-crack-repair" },
+    { icon: Maximize, title: "Ceiling Repair", desc: "Damaged, sagging, or water-stained ceilings fixed so they look brand new again.", href: "/ceiling-drywall-repair" },
+    { icon: Clock, title: "Same-Day Repair", desc: "Need it fixed fast? Most drywall repairs completed same-day so your home looks perfect tonight.", href: "/same-day-drywall-repair" },
+    { icon: Hammer, title: "Nail Pops & Fasteners", desc: "Popped nail heads and loose fasteners repaired flush — a common issue in Utah homes.", href: "/drywall-crack-repair" },
+    { icon: Eye, title: "Failed Patch Redo", desc: "Bad DIY patches or sloppy contractor work torn out and redone the right way.", href: "/drywall-repair" },
+    { icon: SquareDashed, title: "Dents & Gouges", desc: "Surface damage from furniture, moving, or everyday life patched and finished seamlessly.", href: "/drywall-hole-repair" },
   ];
 
   return (
@@ -236,13 +236,17 @@ function CommonProblemsSection() {
               whileInView="visible"
               viewport={{ once: true }}
               variants={fadeUp}
-              className="bg-white rounded-2xl border border-border p-6 hover:border-accent/40 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 group"
             >
-              <div className="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center mb-4 group-hover:bg-accent group-hover:text-white transition-all duration-300">
-                <p.icon className="w-5 h-5 text-accent group-hover:text-white transition-colors" />
-              </div>
-              <h3 className="font-bold text-primary mb-2 text-base">{p.title}</h3>
-              <p className="text-sm text-muted-foreground leading-relaxed">{p.desc}</p>
+              <Link href={p.href} className="block bg-white rounded-2xl border border-border p-6 hover:border-accent/40 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 group cursor-pointer h-full">
+                <div className="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center mb-4 group-hover:bg-accent group-hover:text-white transition-all duration-300">
+                  <p.icon className="w-5 h-5 text-accent group-hover:text-white transition-colors" />
+                </div>
+                <h3 className="font-bold text-primary mb-2 text-base">{p.title}</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed mb-3">{p.desc}</p>
+                <div className="flex justify-end">
+                  <ChevronRight className="w-4 h-4 text-muted-foreground/40 group-hover:text-accent transition-colors" />
+                </div>
+              </Link>
             </motion.div>
           ))}
         </div>
