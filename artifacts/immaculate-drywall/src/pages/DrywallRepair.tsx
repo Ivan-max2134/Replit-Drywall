@@ -96,7 +96,7 @@ export default function DrywallRepair() {
                 initial="hidden"
                 whileInView="visible"
                 viewport={{ once: true }}
-                className={`grid lg:grid-cols-2 gap-10 items-center ${idx % 2 === 1 ? "lg:direction-rtl" : ""}`}
+                className="grid lg:grid-cols-2 gap-10 items-center"
               >
                 <div className={idx % 2 === 1 ? "lg:order-2" : ""}>
                   <h2 className="font-display text-2xl md:text-3xl font-extrabold text-primary mb-4">{svc.title}</h2>
@@ -198,7 +198,7 @@ export default function DrywallRepair() {
             {cityLinks.map((city) => (
               <Link
                 key={city.slug}
-                href={`/service-areas/${city.slug}`}
+                href="/service-areas"
                 className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-muted/50 border border-border text-sm font-medium text-foreground/80 hover:border-accent hover:text-accent hover:bg-accent/5 transition-all"
               >
                 <MapPin className="w-3.5 h-3.5" />
