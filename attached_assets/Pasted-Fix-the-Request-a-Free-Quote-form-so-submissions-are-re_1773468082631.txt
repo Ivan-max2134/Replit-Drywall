@@ -1,0 +1,75 @@
+Fix the “Request a Free Quote” form so submissions are reliably delivered by email.
+
+Main goals:
+1. When a user submits the quote form, send a well-organized email to:
+   immaculate.drywall.llc@gmail.com
+2. Make the “Project Details” field optional, not required.
+
+Form behavior requirements:
+- Keep the existing form design and layout unless a very small improvement is needed for usability
+- Do not break the current mobile experience
+- Do not remove any useful fields unless necessary
+
+Email delivery requirements:
+- Ensure every successful form submission sends an email to:
+  immaculate.drywall.llc@gmail.com
+- The email should be clean, professional, and easy to read
+- Use a clear subject line such as:
+  New Free Quote Request – [Customer Name]
+- Organize the email body clearly with labels for each form field
+
+Organize the email in this style:
+
+New Free Quote Request
+
+Name:
+[customer name]
+
+Phone:
+[customer phone]
+
+Email:
+[customer email]
+
+City:
+[customer city]
+
+Type of Repair:
+[selected repair type]
+
+Project Details:
+[project details if provided, otherwise show “Not provided”]
+
+Submitted At:
+[timestamp]
+
+Technical requirements:
+- Audit the current form submission flow and identify why emails are not being sent
+- Fix the backend/API/email integration so submissions are actually delivered
+- Use a secure and production-ready method for sending email
+- Store any email credentials or API keys in Replit Secrets / environment variables, not hardcoded in source code
+- Add proper success and error handling
+- Prevent silent failures
+- Log useful server-side errors for debugging without exposing sensitive information to the user
+
+Validation requirements:
+- Make “Project Details” optional
+- Keep the required fields for the important quote information such as:
+  - Name
+  - Phone
+  - City
+  - Type of Repair
+- Only require Email if it is currently intended to be required; otherwise preserve the current intended logic
+
+User experience requirements:
+- After successful submission, show a clear success message
+- If sending fails, show a clean user-friendly error message
+- Do not lose the form data unnecessarily if an error occurs
+
+Testing requirements:
+- Test the form submission end-to-end in the deployed environment
+- Confirm that a real submission sends the email correctly
+- Confirm that “Project Details” can be left blank and the form still submits successfully
+- Confirm the email formatting is clean and easy to read
+
+Do not redesign the page. Focus on fixing delivery, making Project Details optional, and improving the submission reliability and email formatting.
