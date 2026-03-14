@@ -1,0 +1,141 @@
+Create a reusable city page template for the Immaculate Drywall Repair website and use it to expand the current Service Areas structure.
+
+Do not redesign the site. Preserve the current branding, colors, typography, spacing, and existing SEO structure.
+
+Main goal:
+Build out all city service pages in a structured, scalable way using one strong template, while making each page unique enough to avoid thin or duplicate content.
+
+Cities to include:
+
+Salt Lake County
+- Salt Lake City
+- West Valley City
+- West Jordan
+- Sandy
+- South Jordan
+- Draper
+- Riverton
+- Herriman
+- Taylorsville
+- Murray
+- Midvale
+- Cottonwood Heights
+- Holladay
+- Millcreek
+- Bluffdale
+- Magna
+- Kearns
+
+Utah County
+- Lehi
+- American Fork
+- Pleasant Grove
+- Lindon
+- Orem
+- Provo
+- Saratoga Springs
+- Eagle Mountain
+- Highland
+- Alpine
+- Cedar Hills
+- Vineyard
+- Spanish Fork
+- Springville
+- Mapleton
+
+City page template requirements:
+Each page should include:
+- unique page title
+- unique meta description
+- H1: Drywall Repair in [City], Utah
+- short city-specific intro paragraph
+- one unique localized paragraph that is not reused on other city pages
+- a services section referencing:
+  - same-day drywall repair
+  - water damage drywall repair
+  - drywall crack repair
+  - drywall hole repair
+  - ceiling drywall repair
+- a short city-specific FAQ block
+- a CTA section
+- internal links to:
+  - the main Drywall Repair page
+  - the Service Areas page
+  - Contact page
+  - relevant service pages
+
+Service Areas page requirements:
+- update the main Service Areas page to include all cities
+- visually group cities by county:
+  - Salt Lake County
+  - Utah County
+- make the page clean and easy to scan
+- link every city to its own page
+
+Navigation requirements:
+- keep the Service Areas dropdown clean for mobile
+- include the highest-priority cities in the dropdown:
+  - Salt Lake City
+  - West Valley City
+  - Sandy
+  - South Jordan
+  - Draper
+  - Provo
+  - Orem
+  - Lehi
+  - West Jordan
+  - American Fork
+- include a link to the full Service Areas page for the rest
+
+Footer requirements:
+- add a footer service area section with a curated list of priority cities
+- include a link to the full Service Areas page
+
+Priority order:
+Use this order for featured linking and display priority:
+Tier 1:
+- Salt Lake City
+- West Valley City
+- Sandy
+- South Jordan
+- Draper
+- Provo
+- Orem
+- Lehi
+- West Jordan
+- American Fork
+
+Tier 2:
+- Riverton
+- Herriman
+- Murray
+- Taylorsville
+- Midvale
+- Pleasant Grove
+- Saratoga Springs
+- Eagle Mountain
+- Millcreek
+- Holladay
+- Cottonwood Heights
+
+Tier 3:
+- Lindon
+- Highland
+- Alpine
+- Spanish Fork
+- Springville
+- Bluffdale
+- Magna
+- Kearns
+- Vineyard
+- Mapleton
+
+SEO rules:
+- do not create thin pages
+- do not duplicate the same paragraphs across all cities
+- make each page feel locally relevant and homeowner-focused
+- maintain strong internal linking
+- ensure all pages are included in the sitemap if applicable
+
+Final goal:
+Create a scalable, high-quality local SEO structure that expands city coverage without cluttering the site or creating duplicate-content issues.

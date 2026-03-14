@@ -70,7 +70,7 @@ const contactSchema = z.object({
   contactMethod: z.string().optional(),
   timeline: z.string().optional(),
   referralSource: z.string().optional(),
-  description: z.string().min(10, "Please provide more details about your project"),
+  description: z.string().optional(),
 }).superRefine((data, ctx) => {
   if (data.city === "Other" && (!data.cityOther || data.cityOther.trim().length === 0)) {
     ctx.addIssue({
@@ -90,27 +90,6 @@ const contactSchema = z.object({
 
 type ContactFormValues = z.infer<typeof contactSchema>;
 
-function serializeToDescription(data: ContactFormValues): string {
-  const parts: string[] = [];
-
-  if (data.address) parts.push(`Address: ${data.address}`);
-  if (data.city) {
-    const cityValue = data.city === "Other" && data.cityOther ? data.cityOther : data.city;
-    parts.push(`City: ${cityValue}`);
-  }
-  if (data.repairType) {
-    const repairValue = data.repairType === "Other" && data.repairTypeOther ? data.repairTypeOther : data.repairType;
-    parts.push(`Repair Type: ${repairValue}`);
-  }
-  if (data.contactMethod) parts.push(`Preferred Contact: ${data.contactMethod}`);
-  if (data.timeline) parts.push(`Timeline: ${data.timeline}`);
-  if (data.referralSource) parts.push(`Found Us Via: ${data.referralSource}`);
-
-  if (parts.length > 0) {
-    return `${parts.join(" | ")}\n\n${data.description}`;
-  }
-  return data.description;
-}
 
 export default function Contact() {
   const form = useForm<ContactFormValues>({
@@ -139,12 +118,21 @@ export default function Contact() {
   const [honeypot, setHoneypot] = useState("");
 
   const onSubmit = (data: ContactFormValues) => {
+    const city = data.city === "Other" && data.cityOther ? data.cityOther : data.city;
+    const repairType = data.repairType === "Other" && data.repairTypeOther ? data.repairTypeOther : data.repairType;
+
     mutation.mutate(
       {
         name: data.name,
         phone: data.phone,
         email: data.email,
-        description: serializeToDescription(data),
+        city: city || undefined,
+        repairType: repairType || undefined,
+        address: data.address || undefined,
+        timeline: data.timeline || undefined,
+        contactMethod: data.contactMethod || undefined,
+        referralSource: data.referralSource || undefined,
+        description: data.description || undefined,
         website: honeypot,
       },
       {
@@ -499,7 +487,7 @@ export default function Contact() {
                     name="description"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel className="text-foreground font-semibold">Project Details *</FormLabel>
+                        <FormLabel className="text-foreground font-semibold">Project Details (Optional)</FormLabel>
                         <FormControl>
                           <Textarea 
                             placeholder="Please describe the damage or project you need help with..." 

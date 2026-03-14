@@ -5,20 +5,18 @@ export interface ContactFormInput {
   name: string;
   phone: string;
   email: string;
-  description: string;
+  city?: string;
+  repairType?: string;
+  address?: string;
+  timeline?: string;
+  contactMethod?: string;
+  referralSource?: string;
+  description?: string;
   website?: string;
 }
 
 const API_KEY = import.meta.env.VITE_API_KEY as string | undefined;
 
-/**
- * Submits the contact form to the secure API endpoint.
- *
- * Security measures applied here:
- *  - X-Api-Key header authenticates the request to the backend
- *  - Content-Type is explicitly set to prevent MIME sniffing issues
- *  - Response is strictly parsed — any non-2xx triggers the error handler
- */
 async function submitContact(data: ContactFormInput): Promise<{ success: boolean; message: string; id: number }> {
   const res = await fetch("/api/contact", {
     method: "POST",
