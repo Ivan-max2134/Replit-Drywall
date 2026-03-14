@@ -1,0 +1,152 @@
+Run a full security hardening pass on the entire website and application stack.
+
+This is a production security task. Do not make cosmetic changes unless they are required for security. Audit the frontend, backend, API routes, forms, authentication, authorization, file upload flows, environment variables, cookies, headers, storage, and deployment settings.
+
+Main objective:
+Harden the site so client information is protected, API transfers are secure, abusive traffic is rate-limited, secrets are properly handled, and the site follows strong modern web security practices.
+
+Perform these tasks:
+
+1. Full security audit
+- Inspect the full codebase for common web vulnerabilities
+- Identify insecure patterns, weak points, and missing protections
+- Review authentication, session handling, API endpoints, forms, storage, file uploads, and third-party integrations
+- Produce a concise summary of findings and what was fixed
+
+2. HTTPS and transport security
+- Ensure the site assumes HTTPS/TLS everywhere in production
+- Add or verify HSTS in production
+- Eliminate mixed-content risks
+- Ensure cookies used for auth/session are Secure and transmitted only over HTTPS
+
+3. Authentication hardening
+- Audit the authentication flow
+- Use secure session handling or secure token-based auth as appropriate
+- If tokens are used, ensure proper expiration, rotation strategy where appropriate, and server-side validation
+- Prevent insecure token storage
+- Add brute-force and credential-stuffing protections to login or auth-related endpoints
+- Require strong password policy if this app manages passwords directly
+- Do not expose secrets or auth tokens to the client unnecessarily
+
+4. Authorization hardening
+- Enforce server-side authorization checks on every protected route and API endpoint
+- Do not rely only on frontend route hiding
+- Validate that users can access only data and actions they are authorized to access
+- Prevent IDOR-style access issues
+- Apply least-privilege access rules
+
+5. Rate limiting and abuse protection
+- Add rate limiting to:
+  - login/auth endpoints
+  - contact/quote form submissions
+  - file upload endpoints
+  - API routes
+  - any expensive or sensitive actions
+- Add request throttling or abuse protection for repeated failed requests
+- Return safe error responses without leaking sensitive implementation details
+
+6. Input validation and output safety
+- Validate and sanitize all user input on the server
+- Apply strict validation to forms, query params, request bodies, uploads, and URL params
+- Prevent XSS, injection, unsafe redirects, header injection, and malformed payload abuse
+- Escape or sanitize output where appropriate
+
+7. CSRF, CORS, and request security
+- Add CSRF protection where state-changing requests require it
+- Lock down CORS to only allowed origins and methods
+- Avoid permissive wildcard production CORS settings unless absolutely necessary
+- Review fetch/AJAX requests for secure patterns
+
+8. Security headers
+Add or verify strong production security headers, including where appropriate:
+- Content-Security-Policy
+- Strict-Transport-Security
+- X-Content-Type-Options
+- Referrer-Policy
+- Permissions-Policy
+- Frame-ancestors or X-Frame-Options
+- A safe cross-origin policy setup as appropriate for the app
+
+Make CSP practical and strong without breaking the site.
+
+9. Secrets and environment security
+- Remove any hardcoded API keys, tokens, credentials, or secrets from source code
+- Move secrets to Replit deployment secrets or environment secrets
+- Ensure no secret values are exposed in frontend bundles, logs, or client responses
+- Audit config files for leaked credentials or weak defaults
+
+10. API and data transfer security
+- Audit all API requests and responses
+- Ensure sensitive data is minimized in responses
+- Validate request origin and auth where required
+- Add rate limits and authorization checks to all sensitive endpoints
+- Ensure file uploads and API transfers are securely handled
+- Reject oversized or invalid payloads safely
+
+11. Client data protection
+- Review all places where customer or lead information is collected, stored, transmitted, or logged
+- Minimize stored sensitive data
+- Prevent unnecessary console logging of user data
+- Ensure forms and API routes handling contact/client information are secure
+- Use secure storage patterns for any persisted user data
+
+12. File upload security
+If the app supports image or file upload:
+- restrict allowed mime types and extensions
+- validate file signatures where appropriate
+- limit file size
+- prevent executable upload risks
+- sanitize file names
+- store uploaded files safely
+- avoid direct trust in user-provided metadata
+
+13. Error handling and logging
+- Replace verbose production errors with safe generic messages
+- Keep useful server-side logging without exposing secrets or client data
+- Avoid stack traces in public responses
+- Make logs safe for debugging and incident review
+
+14. Dependency and package review
+- audit dependencies for known security risks
+- update insecure or outdated packages where safe
+- remove unnecessary packages if they increase attack surface
+
+15. Session and cookie security
+If cookies or sessions are used:
+- use HttpOnly, Secure, and appropriate SameSite settings
+- regenerate session identifiers when appropriate
+- use safe session expiration behavior
+- avoid insecure session fixation patterns
+
+16. Bot and spam resistance
+- Harden public forms against spam and abusive submission patterns
+- Add practical protections such as honeypots, rate limits, or CAPTCHA only if needed
+- Keep the user experience clean and not overly aggressive
+
+17. Security testing
+- Add practical security checks or tests where possible
+- Verify protected routes reject unauthorized access
+- Verify rate limiting works
+- Verify invalid input is rejected safely
+- Verify auth/session protections behave correctly
+- Verify uploads are constrained correctly
+
+18. Deployment hardening
+- review production deployment configuration
+- ensure secrets are provided through Replit deployment secrets
+- remove debug settings in production
+- ensure production mode is enabled where relevant
+
+19. Final deliverable
+After implementing the hardening:
+- provide a concise security report
+- list vulnerabilities found
+- list what was fixed
+- list any remaining risks or recommended follow-up items
+- identify anything that still needs manual review
+
+Important constraints:
+- Do not break the site’s existing design or core functionality
+- Keep the current UX unless a small change is required for security
+- Prefer strong but practical defaults
+- If a security control could affect functionality, implement the safest working version and explain it
