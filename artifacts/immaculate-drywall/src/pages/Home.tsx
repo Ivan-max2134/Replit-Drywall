@@ -11,38 +11,7 @@ import {
 import { BeforeAfterSlider } from "@/components/ui/BeforeAfterSlider";
 import { SeoHead } from "@/components/SeoHead";
 import { LocalBusinessSchema } from "@/components/LocalBusinessSchema";
-
-interface GalleryApiItem {
-  id: number;
-  title: string;
-  location: string;
-  isHero: boolean;
-  beforeUrl: string;
-  afterUrl: string;
-  category: string | null;
-  damageDescription: string | null;
-  repairDescription: string | null;
-  completionTime: string | null;
-}
-
-interface GalleryDisplayItem {
-  before: string;
-  after: string;
-  title: string;
-  location: string;
-  category?: string;
-  damageDescription?: string;
-  repairDescription?: string;
-  completionTime?: string;
-}
-
-const CATEGORY_FILTERS = [
-  { key: "all", label: "All" },
-  { key: "hole", label: "Hole Repairs" },
-  { key: "crack", label: "Crack Repairs" },
-  { key: "ceiling", label: "Ceiling Repairs" },
-  { key: "water-damage", label: "Water Damage" },
-] as const;
+import { staticGalleryItems, type GalleryDisplayItem } from "@/data/galleryData";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
@@ -264,40 +233,7 @@ function CommonProblemsSection() {
   );
 }
 
-const staticGalleryItems: GalleryDisplayItem[] = [
-  {
-    before: `${import.meta.env.BASE_URL}images/gallery-1-before.webp`,
-    after: `${import.meta.env.BASE_URL}images/gallery-1-after.webp`,
-    title: "Ceiling Water Damage Repair",
-    location: "Lehi, UT",
-    category: "water-damage",
-    damageDescription: "Ceiling bubbling & staining from roof leak",
-    repairDescription: "Cut out damaged drywall, replaced, taped, textured & painted",
-    completionTime: "4 hours",
-  },
-  {
-    before: `${import.meta.env.BASE_URL}images/gallery-2-before.webp`,
-    after: `${import.meta.env.BASE_URL}images/gallery-2-after.webp`,
-    title: "Structural Crack Repair",
-    location: "Draper, UT",
-    category: "crack",
-    damageDescription: "Settling crack running 3 ft across wall",
-    repairDescription: "V-grooved, mesh-taped, skimmed & blended",
-    completionTime: "2 hours",
-  },
-  {
-    before: `${import.meta.env.BASE_URL}images/gallery-3-before.webp`,
-    after: `${import.meta.env.BASE_URL}images/gallery-3-after.webp`,
-    title: "Expert Texture Matching",
-    location: "South Jordan, UT",
-    category: "hole",
-    damageDescription: "6-inch hole from doorknob impact",
-    repairDescription: "Patched, taped, texture-matched & painted",
-    completionTime: "1.5 hours",
-  },
-];
-
-function GalleryCard({ item }: { item: GalleryDisplayItem }) {
+function GalleryPreviewCard({ item }: { item: GalleryDisplayItem }) {
   const hasDetails = item.damageDescription || item.repairDescription || item.completionTime;
 
   return (
@@ -347,38 +283,10 @@ function GalleryCard({ item }: { item: GalleryDisplayItem }) {
 }
 
 function GallerySection() {
-  const [galleryItems, setGalleryItems] = useState<GalleryDisplayItem[]>(staticGalleryItems);
-  const [activeFilter, setActiveFilter] = useState<string>("all");
-
-  useEffect(() => {
-    fetch("/api/gallery")
-      .then((r) => r.ok ? r.json() : null)
-      .then((data) => {
-        const items = data?.items as GalleryApiItem[] | undefined;
-        if (items && items.length > 0) {
-          setGalleryItems(
-            items.map((item) => ({
-              before: item.beforeUrl,
-              after: item.afterUrl,
-              title: item.title,
-              location: item.location,
-              category: item.category || undefined,
-              damageDescription: item.damageDescription || undefined,
-              repairDescription: item.repairDescription || undefined,
-              completionTime: item.completionTime || undefined,
-            }))
-          );
-        }
-      })
-      .catch(() => {});
-  }, []);
-
-  const filteredItems = activeFilter === "all"
-    ? galleryItems
-    : galleryItems.filter((item) => item.category === activeFilter);
+  const previewItems = staticGalleryItems.slice(0, 3);
 
   return (
-    <section id="gallery" className="py-14 md:py-24 bg-background">
+    <section className="py-14 md:py-24 bg-background">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-10">
           <h2 className="text-accent font-bold uppercase tracking-wider text-sm mb-2">Our Work</h2>
@@ -386,24 +294,8 @@ function GallerySection() {
           <p className="text-muted-foreground text-lg">See the difference our professional drywall repairs make for Utah homeowners. Slide to reveal the transformation.</p>
         </div>
 
-        <div className="flex flex-wrap justify-center gap-2 mb-10">
-          {CATEGORY_FILTERS.map((f) => (
-            <button
-              key={f.key}
-              onClick={() => setActiveFilter(f.key)}
-              className={`px-4 py-2 rounded-full text-sm font-semibold transition-all duration-200 ${
-                activeFilter === f.key
-                  ? "bg-accent text-white shadow-md"
-                  : "bg-muted/60 text-muted-foreground border border-border hover:border-accent/40 hover:text-accent"
-              }`}
-            >
-              {f.label}
-            </button>
-          ))}
-        </div>
-
-        <div className="grid lg:grid-cols-3 gap-8">
-          {filteredItems.map((item, idx) => (
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {previewItems.map((item, idx) => (
             <motion.div
               key={`${item.title}-${idx}`}
               initial={{ opacity: 0, scale: 0.95 }}
@@ -411,18 +303,14 @@ function GallerySection() {
               viewport={{ once: true }}
               transition={{ delay: idx * 0.15 }}
             >
-              <GalleryCard item={item} />
+              <GalleryPreviewCard item={item} />
             </motion.div>
           ))}
         </div>
 
-        {filteredItems.length === 0 && (
-          <p className="text-center text-muted-foreground py-12">No repairs found in this category yet.</p>
-        )}
-
-        <div className="mt-16 text-center">
-          <Link href="/contact" className="inline-flex justify-center items-center px-8 py-4 rounded-xl font-bold bg-primary text-primary-foreground hover:bg-primary/90 shadow-lg transition-all duration-200">
-            Get Your Walls Fixed Today
+        <div className="mt-12 text-center">
+          <Link href="/gallery" className="inline-flex justify-center items-center gap-2 px-8 py-4 rounded-xl font-bold bg-accent text-white shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all duration-200">
+            View Full Gallery <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
       </div>

@@ -1,0 +1,331 @@
+import { useState, useEffect } from "react";
+import { motion, type Variants } from "framer-motion";
+import { Link } from "wouter";
+import {
+  Sparkles, MapPin, Phone, ArrowRight, X,
+} from "lucide-react";
+import { BeforeAfterSlider } from "@/components/ui/BeforeAfterSlider";
+import { SeoHead } from "@/components/SeoHead";
+import {
+  staticGalleryItems,
+  CATEGORY_FILTERS,
+  CATEGORY_LABEL_MAP,
+  mapApiItemsToDisplay,
+  type GalleryDisplayItem,
+  type GalleryApiItem,
+} from "@/data/galleryData";
+
+const fadeUp = {
+  hidden: { opacity: 0, y: 24 },
+  visible: (i = 0) => ({ opacity: 1, y: 0, transition: { duration: 0.5, delay: i * 0.08, ease: "easeOut" } }),
+} as unknown as Variants;
+
+function GalleryCard({ item }: { item: GalleryDisplayItem }) {
+  const hasDetails = item.damageDescription || item.repairDescription || item.completionTime;
+
+  return (
+    <div className="flex flex-col gap-3">
+      <div className="flex items-center gap-2">
+        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent/10 text-accent text-xs font-semibold border border-accent/20">
+          <Sparkles className="w-3 h-3" /> Real Repair Example
+        </span>
+        {item.category && CATEGORY_LABEL_MAP[item.category] && (
+          <span className="px-2.5 py-1 rounded-full bg-primary/10 text-primary text-xs font-semibold border border-primary/20">
+            {CATEGORY_LABEL_MAP[item.category]}
+          </span>
+        )}
+      </div>
+
+      <div className="relative">
+        <BeforeAfterSlider before={item.before} after={item.after} aspectRatio="4/3" />
+        <div className="absolute bottom-3 left-3 bg-black/50 backdrop-blur-sm text-white text-[10px] font-semibold px-2.5 py-1 rounded-full z-10 pointer-events-none tracking-wide">
+          Real Repairs. Real Results.
+        </div>
+      </div>
+
+      <div className="text-center">
+        <h3 className="font-display font-bold text-lg text-primary">{item.title}</h3>
+        <span className="text-xs text-muted-foreground flex items-center justify-center gap-1 mt-1">
+          <MapPin className="w-3 h-3" /> {item.location}
+        </span>
+      </div>
+
+      {hasDetails && (
+        <div className="bg-muted/50 rounded-xl px-4 py-3 space-y-1.5 border border-border/50">
+          {item.damageDescription && (
+            <div className="flex items-start gap-2 text-xs">
+              <span className="font-semibold text-destructive/80 shrink-0 w-14">Damage</span>
+              <span className="text-muted-foreground">{item.damageDescription}</span>
+            </div>
+          )}
+          {item.repairDescription && (
+            <div className="flex items-start gap-2 text-xs">
+              <span className="font-semibold text-accent shrink-0 w-14">Repair</span>
+              <span className="text-muted-foreground">{item.repairDescription}</span>
+            </div>
+          )}
+          {item.completionTime && (
+            <div className="flex items-start gap-2 text-xs">
+              <span className="font-semibold text-primary/70 shrink-0 w-14">Time</span>
+              <span className="text-muted-foreground">{item.completionTime}</span>
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function FinishedProjectCard({ item, onClick }: { item: GalleryDisplayItem; onClick: () => void }) {
+  return (
+    <button
+      onClick={onClick}
+      className="group relative overflow-hidden rounded-2xl border border-border/50 shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 cursor-pointer text-left w-full"
+    >
+      <div className="aspect-[4/3] overflow-hidden">
+        <img
+          src={item.after}
+          alt={`${item.title} — finished result`}
+          loading="lazy"
+          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+        />
+      </div>
+      <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+      <div className="absolute bottom-0 left-0 right-0 p-4 translate-y-2 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-300">
+        <p className="text-white font-bold text-sm">{item.title}</p>
+        <span className="text-white/80 text-xs flex items-center gap-1 mt-0.5">
+          <MapPin className="w-3 h-3" /> {item.location}
+        </span>
+      </div>
+      <div className="p-3 bg-white">
+        <p className="font-semibold text-primary text-sm truncate">{item.title}</p>
+        <div className="flex items-center justify-between mt-1">
+          <span className="text-xs text-muted-foreground flex items-center gap-1">
+            <MapPin className="w-3 h-3" /> {item.location}
+          </span>
+          {item.category && CATEGORY_LABEL_MAP[item.category] && (
+            <span className="px-2 py-0.5 rounded-full bg-accent/10 text-accent text-[10px] font-semibold">
+              {CATEGORY_LABEL_MAP[item.category]}
+            </span>
+          )}
+        </div>
+      </div>
+    </button>
+  );
+}
+
+function Lightbox({ item, onClose }: { item: GalleryDisplayItem; onClose: () => void }) {
+  useEffect(() => {
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", handleKey);
+    return () => window.removeEventListener("keydown", handleKey);
+  }, [onClose]);
+
+  return (
+    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-8" onClick={onClose}>
+      <div className="absolute inset-0 bg-black/80 backdrop-blur-sm" />
+      <div className="relative max-w-4xl w-full max-h-[90vh] flex flex-col" onClick={(e) => e.stopPropagation()}>
+        <button
+          onClick={onClose}
+          className="absolute -top-2 -right-2 z-10 w-10 h-10 bg-white rounded-full shadow-lg flex items-center justify-center text-primary hover:bg-muted transition-colors"
+          aria-label="Close lightbox"
+        >
+          <X className="w-5 h-5" />
+        </button>
+        <img
+          src={item.after}
+          alt={`${item.title} — finished result`}
+          className="w-full max-h-[70vh] object-contain rounded-2xl"
+        />
+        <div className="mt-4 text-center">
+          <p className="text-white font-bold text-lg">{item.title}</p>
+          <span className="text-white/70 text-sm flex items-center justify-center gap-1 mt-1">
+            <MapPin className="w-3.5 h-3.5" /> {item.location}
+          </span>
+          {item.category && CATEGORY_LABEL_MAP[item.category] && (
+            <span className="inline-block mt-2 px-3 py-1 rounded-full bg-accent/20 text-accent text-xs font-semibold">
+              {CATEGORY_LABEL_MAP[item.category]}
+            </span>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+const SERVICE_LINKS = [
+  { label: "Hole Repair", href: "/drywall-hole-repair" },
+  { label: "Crack Repair", href: "/drywall-crack-repair" },
+  { label: "Ceiling Repair", href: "/ceiling-drywall-repair" },
+  { label: "Water Damage", href: "/water-damage-drywall-repair" },
+  { label: "Same-Day Service", href: "/same-day-drywall-repair" },
+];
+
+export default function Gallery() {
+  const [galleryItems, setGalleryItems] = useState<GalleryDisplayItem[]>(staticGalleryItems);
+  const [activeFilter, setActiveFilter] = useState<string>("all");
+  const [lightboxItem, setLightboxItem] = useState<GalleryDisplayItem | null>(null);
+
+  useEffect(() => {
+    fetch("/api/gallery")
+      .then((r) => r.ok ? r.json() : null)
+      .then((data) => {
+        const items = data?.items as GalleryApiItem[] | undefined;
+        if (items && items.length > 0) {
+          setGalleryItems(mapApiItemsToDisplay(items));
+        }
+      })
+      .catch(() => {});
+  }, []);
+
+  const filteredItems = activeFilter === "all"
+    ? galleryItems
+    : galleryItems.filter((item) => item.category === activeFilter);
+
+  return (
+    <div className="min-h-screen bg-background">
+      <SeoHead
+        title="Drywall Repair Gallery | Before & After Photos | Immaculate Drywall Repair"
+        description="See real before-and-after drywall repair photos from homes across Utah. Hole patches, crack repairs, ceiling restoration, water damage fixes — all with texture matching and same-day paint."
+        canonical="https://immaculatedrywallrepair.com/gallery"
+      />
+
+      {lightboxItem && <Lightbox item={lightboxItem} onClose={() => setLightboxItem(null)} />}
+
+      <div className="bg-primary py-16 md:py-24 border-b border-border/50 relative overflow-hidden">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+          <motion.p variants={fadeUp} initial="hidden" animate="visible" className="text-accent font-bold uppercase tracking-widest text-xs mb-3">
+            Real Repairs · Real Results · Actual Project Examples
+          </motion.p>
+          <motion.h1 variants={fadeUp} initial="hidden" animate="visible" custom={1} className="font-display text-4xl md:text-5xl lg:text-6xl font-extrabold text-white mb-6 tracking-tight">
+            Drywall Repair Gallery
+          </motion.h1>
+          <motion.p variants={fadeUp} initial="hidden" animate="visible" custom={2} className="text-lg md:text-xl text-white/80 max-w-3xl mx-auto">
+            Every photo below is a real project completed by our team for Utah homeowners. Slide to see the transformation, or browse finished results to see the quality of our work.
+          </motion.p>
+        </div>
+      </div>
+
+      <section className="py-14 md:py-24">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-2xl mx-auto mb-10">
+            <h2 className="text-accent font-bold uppercase tracking-wider text-sm mb-2">Before & After</h2>
+            <h3 className="font-display text-3xl md:text-4xl font-bold text-primary mb-4">See the Transformation</h3>
+            <p className="text-muted-foreground text-lg">
+              Drag the slider to reveal the before and after on each project. Every repair includes texture matching and paint — completed in a single visit.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap justify-center gap-2 mb-10">
+            {CATEGORY_FILTERS.map((f) => (
+              <button
+                key={f.key}
+                onClick={() => setActiveFilter(f.key)}
+                className={`px-4 py-2 rounded-full text-sm font-semibold transition-all duration-200 ${
+                  activeFilter === f.key
+                    ? "bg-accent text-white shadow-md"
+                    : "bg-muted/60 text-muted-foreground border border-border hover:border-accent/40 hover:text-accent"
+                }`}
+              >
+                {f.label}
+              </button>
+            ))}
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {filteredItems.map((item, idx) => (
+              <motion.div
+                key={`${item.title}-${idx}`}
+                initial={{ opacity: 0, scale: 0.95 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ delay: idx * 0.1 }}
+              >
+                <GalleryCard item={item} />
+              </motion.div>
+            ))}
+          </div>
+
+          {filteredItems.length === 0 && (
+            <p className="text-center text-muted-foreground py-12">No repairs found in this category yet.</p>
+          )}
+
+          <div className="mt-10 flex flex-wrap justify-center gap-3">
+            <p className="w-full text-center text-sm text-muted-foreground mb-1">See related repair services:</p>
+            {SERVICE_LINKS.map((link) => (
+              <Link key={link.href} href={link.href} className="text-xs font-semibold text-accent hover:text-primary transition-colors underline underline-offset-2">
+                {link.label}
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="py-14 md:py-24 bg-muted/30 border-t border-border/50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-2xl mx-auto mb-10">
+            <h2 className="text-accent font-bold uppercase tracking-wider text-sm mb-2">Finished Projects</h2>
+            <h3 className="font-display text-3xl md:text-4xl font-bold text-primary mb-4">Completed Results</h3>
+            <p className="text-muted-foreground text-lg">
+              Browse finished drywall repairs from homes across Utah County and Salt Lake County. Tap any photo for a closer look.
+            </p>
+          </div>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {galleryItems.map((item, idx) => (
+              <motion.div
+                key={`finished-${item.title}-${idx}`}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: idx * 0.08 }}
+              >
+                <FinishedProjectCard item={item} onClick={() => setLightboxItem(item)} />
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="py-14 md:py-20 bg-background">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h2 className="font-display text-2xl md:text-3xl font-bold text-primary mb-4">
+            Explore Our Repair Services
+          </h2>
+          <p className="text-muted-foreground text-lg mb-8 max-w-2xl mx-auto">
+            From small holes to full ceiling restorations, we handle every type of drywall damage. Learn more about what we can do for your home.
+          </p>
+          <div className="flex flex-wrap justify-center gap-3">
+            <Link href="/drywall-repair" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-sm bg-primary/10 text-primary hover:bg-primary/20 transition-colors border border-primary/20">
+              All Drywall Services <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+            <Link href="/service-areas" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-sm bg-primary/10 text-primary hover:bg-primary/20 transition-colors border border-primary/20">
+              Service Areas <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="py-16 bg-accent">
+        <div className="max-w-4xl mx-auto px-5 sm:px-8 lg:px-10 text-center">
+          <h2 className="font-display text-3xl md:text-4xl font-bold text-white mb-4">
+            Ready for Flawless Walls?
+          </h2>
+          <p className="text-white/80 text-lg mb-8 max-w-2xl mx-auto">
+            Every repair you see above was completed same-day with texture matching and paint included. Get a free estimate for your project today.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Link href="/contact" className="inline-flex justify-center items-center gap-2 px-8 py-4 rounded-xl font-bold bg-white text-accent shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all">
+              Get Free Estimate <ArrowRight className="w-4 h-4" />
+            </Link>
+            <a href="tel:+17208852838" className="inline-flex justify-center items-center gap-2 px-8 py-4 rounded-xl font-bold border-2 border-white text-white hover:bg-white/10 transition-all">
+              <Phone className="w-4 h-4" /> (720) 885-2838
+            </a>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}

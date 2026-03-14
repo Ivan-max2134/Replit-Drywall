@@ -18,6 +18,7 @@ import WaterDamageDrywallRepair from "@/pages/WaterDamageDrywallRepair";
 import SameDayDrywallRepair from "@/pages/SameDayDrywallRepair";
 import DrywallRepairCost from "@/pages/DrywallRepairCost";
 import CityPage from "@/pages/CityPage";
+import Gallery from "@/pages/Gallery";
 import AdminGallery from "@/pages/AdminGallery";
 import NotFound from "@/pages/not-found";
 
@@ -36,6 +37,7 @@ function Router() {
         <Route path="/water-damage-drywall-repair" component={WaterDamageDrywallRepair} />
         <Route path="/same-day-drywall-repair" component={SameDayDrywallRepair} />
         <Route path="/drywall-repair-cost" component={DrywallRepairCost} />
+        <Route path="/gallery" component={Gallery} />
         <Route path="/contact" component={Contact} />
         <Route path="/about" component={About} />
         <Route path="/faq" component={FAQ} />

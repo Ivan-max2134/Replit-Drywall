@@ -2,27 +2,6 @@ import { Link, useLocation } from "wouter";
 import { Phone, Mail, MapPin, Instagram, Facebook, Menu, X, ChevronDown } from "lucide-react";
 import { useState, useEffect } from "react";
 
-const NavAnchor = ({ href, children, onClick }: { href: string, children: React.ReactNode, onClick?: () => void }) => {
-  const [location] = useLocation();
-  
-  return (
-    <a 
-      href={href} 
-      className="text-sm font-semibold text-foreground/80 hover:text-accent transition-colors"
-      onClick={(e) => {
-        if (location === '/' && href.startsWith('/#')) {
-          e.preventDefault();
-          const id = href.substring(2);
-          document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-        if (onClick) onClick();
-      }}
-    >
-      {children}
-    </a>
-  );
-};
-
 const serviceAreaCities = [
   { name: "Salt Lake City", slug: "salt-lake-city" },
   { name: "West Valley City", slug: "west-valley-city" },
@@ -102,7 +81,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center space-x-8">
             <Link href="/drywall-repair" className="text-sm font-semibold text-foreground/80 hover:text-accent transition-colors">Drywall Repair</Link>
-            <NavAnchor href="/#gallery">Gallery</NavAnchor>
+            <Link href="/gallery" className="text-sm font-semibold text-foreground/80 hover:text-accent transition-colors">Gallery</Link>
             <div className="relative group">
               <Link href="/service-areas" className="text-sm font-semibold text-foreground/80 hover:text-accent transition-colors flex items-center gap-1">
                 Service Areas
@@ -151,7 +130,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         {mobileMenuOpen && (
           <div className="absolute top-full left-0 right-0 bg-background border-b border-border shadow-xl p-6 flex flex-col gap-6 md:hidden animate-in slide-in-from-top-2">
             <Link href="/drywall-repair" onClick={() => setMobileMenuOpen(false)} className="text-sm font-semibold text-foreground/80">Drywall Repair</Link>
-            <NavAnchor href="/#gallery" onClick={() => setMobileMenuOpen(false)}>Gallery</NavAnchor>
+            <Link href="/gallery" onClick={() => setMobileMenuOpen(false)} className="text-sm font-semibold text-foreground/80">Gallery</Link>
             <Link href="/service-areas" onClick={() => setMobileMenuOpen(false)} className="text-sm font-semibold text-foreground/80">Service Areas</Link>
             <div className="pl-4 flex flex-col gap-3">
               {serviceAreaCities.map((city) => (
@@ -219,7 +198,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
               <ul className="space-y-4 text-white/80">
                 <li><Link href="/drywall-repair" className="hover:text-white transition-colors">Drywall Repair</Link></li>
                 <li><Link href="/service-areas" className="hover:text-white transition-colors">Service Areas</Link></li>
-                <li><NavAnchor href="/#gallery">Before & After Gallery</NavAnchor></li>
+                <li><Link href="/gallery" className="hover:text-white transition-colors">Before & After Gallery</Link></li>
                 <li><Link href="/about" className="hover:text-white transition-colors">About Us</Link></li>
                 <li><Link href="/contact" className="hover:text-white transition-colors">Request an Estimate</Link></li>
               </ul>
