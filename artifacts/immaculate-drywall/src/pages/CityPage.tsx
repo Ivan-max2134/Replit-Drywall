@@ -27,12 +27,6 @@ export default function CityPage() {
 
   if (!city) return <NotFound />;
 
-  const cityFaqs = [
-    { question: `Do you offer drywall repair in ${city.name}?`, answer: `Yes — we serve ${city.name} and the surrounding area. Our service covers all of Utah County and Salt Lake County. Most ${city.name} repairs are completed same-day with texture matching and paint included.` },
-    { question: `How quickly can you respond to drywall repair jobs in ${city.name}?`, answer: `We typically schedule ${city.name} repairs within a few days, and many jobs can be booked same-day depending on availability. Call or text (720) 885-2838 for current scheduling.` },
-    { question: `What types of drywall damage do you commonly repair in ${city.name}?`, answer: `In ${city.name}, we frequently repair holes from doorknobs and furniture, settling cracks near windows, water-damaged ceilings, nail pops, and texture mismatches from previous repairs. Every project includes texture matching and paint.` },
-  ];
-
   return (
     <div className="min-h-screen bg-background">
       <SeoHead
@@ -40,7 +34,7 @@ export default function CityPage() {
         description={city.metaDescription}
         canonical={`https://immaculatedrywallrepair.com/service-areas/${city.slug}`}
       />
-      <FaqSchema faqs={cityFaqs} />
+      <FaqSchema faqs={city.faqs} />
 
       <div className="bg-primary py-16 md:py-24 border-b border-border/50 relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
@@ -161,7 +155,7 @@ export default function CityPage() {
             <h2 className="font-display text-3xl md:text-4xl font-extrabold text-primary mb-4">Drywall Repair FAQs for {city.name}</h2>
           </motion.div>
           <Accordion type="single" collapsible className="space-y-2.5">
-            {cityFaqs.map((faq, idx) => (
+            {city.faqs.map((faq, idx) => (
               <AccordionItem key={idx} value={`faq-${idx}`} className="bg-white border border-border rounded-xl px-6 overflow-hidden hover:border-accent/30 transition-colors">
                 <AccordionTrigger className="text-base font-semibold text-primary hover:no-underline py-5 text-left">{faq.question}</AccordionTrigger>
                 <AccordionContent className="text-muted-foreground leading-relaxed text-sm pb-5">{faq.answer}</AccordionContent>
