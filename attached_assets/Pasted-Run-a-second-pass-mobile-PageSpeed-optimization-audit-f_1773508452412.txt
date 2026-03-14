@@ -1,0 +1,176 @@
+Run a second-pass mobile PageSpeed optimization audit for the current production site.
+
+IMPORTANT:
+Do not redesign the site.
+Do not change branding, layout, typography, spacing, color palette, copy, or section order.
+Do not alter the final look and feel unless a tiny technical change is absolutely necessary for performance.
+This is a mobile performance optimization pass only.
+
+The site is already partially optimized, but the mobile Lighthouse score is still around the low 70s.
+Your task is to inspect the current codebase and production configuration, identify the remaining bottlenecks, and fix them.
+
+MAIN GOAL:
+Increase mobile Lighthouse / PageSpeed performance significantly without changing the visible design.
+
+PRIORITIES:
+1. Improve LCP and FCP
+2. Reduce remaining render-blocking resources
+3. Reduce remaining unused JavaScript and runtime work
+4. Ensure compression and caching are truly working in production
+5. Optimize critical-path resource loading
+6. Keep CLS at 0 and avoid regressions
+
+--------------------------------------------------
+1. VERIFY PRODUCTION PERFORMANCE SETTINGS
+--------------------------------------------------
+
+Do not assume previous fixes are working.
+Verify them in the live production setup.
+
+Check and confirm:
+- browser cache headers are actually being sent in production
+- Brotli and/or gzip compression is actually being sent in production
+- HTML uses a short cache policy
+- versioned assets use long-lived immutable caching
+- no redirect chains exist before the main document
+- canonical URL resolves cleanly
+
+If any previous optimization exists only in development and not production, fix that.
+
+--------------------------------------------------
+2. IMPROVE ABOVE-THE-FOLD RENDERING
+--------------------------------------------------
+
+Focus heavily on first paint and largest contentful paint.
+
+Audit the initial mobile viewport and reduce everything required before above-the-fold content appears.
+
+Requirements:
+- keep the hero and top-of-page content rendering as fast as possible
+- ensure the true LCP element is visible and discoverable immediately in the HTML
+- keep only the minimum CSS and JS in the critical path
+- reduce any non-essential content loading before the hero is rendered
+- do not lazy-load the true LCP image
+- use fetchpriority="high" only for the real LCP image
+
+If beneficial:
+- inline critical CSS for above-the-fold content
+- defer the remainder safely
+- preload only the truly critical CSS/font/image assets
+
+--------------------------------------------------
+3. REDUCE REMAINING RENDER-BLOCKING RESOURCES
+--------------------------------------------------
+
+Audit all CSS and JS that still blocks first render.
+
+Do all of the following where appropriate:
+- reduce the main CSS bundle
+- remove unused CSS
+- split or defer non-critical CSS
+- reduce any JS required before first paint
+- prevent unnecessary resources from sitting in the critical request chain
+
+Preserve the exact visual result.
+
+--------------------------------------------------
+4. REDUCE REMAINING UNUSED JAVASCRIPT
+--------------------------------------------------
+
+There were prior issues with oversized JS bundles.
+Audit the current bundles again and reduce them further.
+
+Focus on:
+- dead imports
+- dead code
+- over-imported UI libraries
+- animation library footprint
+- unnecessary hydration
+- below-the-fold code included in the initial bundle
+- non-critical interactive code running too early
+
+Use:
+- code splitting
+- lazy loading
+- selective imports
+- deferred initialization
+- static rendering for non-interactive sections where safe
+
+Preserve all working behavior.
+
+--------------------------------------------------
+5. REDUCE MAIN-THREAD WORK
+--------------------------------------------------
+
+Even if Total Blocking Time is already good, reduce runtime work during initial load on mobile.
+
+Focus on:
+- simplifying page-load JS
+- delaying non-urgent initialization
+- limiting animation setup on first paint
+- splitting large synchronous work into smaller units
+- reducing hydration cost for non-interactive content
+
+Do not break:
+- navigation
+- forms
+- CTAs
+- gallery behavior
+- mobile interactions
+
+--------------------------------------------------
+6. OPTIMIZE IMAGE DELIVERY FURTHER
+--------------------------------------------------
+
+Audit all images used in the first viewport and key above-the-fold sections.
+
+Requirements:
+- serve exact mobile-appropriate image sizes
+- use responsive srcset/sizes properly
+- avoid oversized downloads
+- preserve visual quality
+- keep below-the-fold images lazy-loaded
+- optimize any remaining third-party image usage if present
+
+If a remote image is hurting performance, replace it with an equivalent locally optimized asset only if the visual result remains the same.
+
+--------------------------------------------------
+7. KEEP THIRD-PARTY IMPACT LOW
+--------------------------------------------------
+
+Audit third-party resources and remove or delay anything non-essential.
+
+If any third-party assets still hurt:
+- cache lifetime
+- image delivery
+- render path
+- mobile loading
+
+then reduce, defer, replace, or remove them where possible without changing the visible design materially.
+
+--------------------------------------------------
+8. KEEP THE CURRENT DESIGN IDENTICAL
+--------------------------------------------------
+
+The finished site should look the same to users.
+
+Do not:
+- redesign sections
+- change the final branding
+- change copy structure
+- alter CTA wording or placement unless required for a bug fix
+- make cosmetic changes that do not improve performance
+
+--------------------------------------------------
+9. FINAL OUTPUT
+--------------------------------------------------
+
+After finishing, provide a concise technical summary:
+- what production configuration issues were found
+- whether compression is now confirmed live
+- whether cache headers are now confirmed live
+- what resources were removed from the critical path
+- what JS bundles were reduced
+- what CSS was reduced, deferred, or inlined
+- what was done to improve LCP/FCP specifically
+- what remaining limitations still exist, if any
