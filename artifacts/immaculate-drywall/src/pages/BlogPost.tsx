@@ -12,6 +12,7 @@ function ArticleSchema({
   publishDate,
   updatedDate,
   author,
+  image,
 }: {
   title: string;
   description: string;
@@ -19,6 +20,7 @@ function ArticleSchema({
   publishDate: string;
   updatedDate?: string;
   author: string;
+  image?: string;
 }) {
   const schema = {
     "@context": "https://schema.org",
@@ -28,6 +30,7 @@ function ArticleSchema({
     url,
     datePublished: publishDate,
     ...(updatedDate && { dateModified: updatedDate }),
+    ...(image && { image }),
     author: {
       "@type": "Person",
       name: author,
@@ -126,6 +129,7 @@ export default function BlogPost() {
         description={post.metaDescription}
         canonical={post.canonical}
         ogType="article"
+        image={post.ogImage}
       />
 
       <Helmet>
@@ -142,6 +146,7 @@ export default function BlogPost() {
         publishDate={post.publishDate}
         updatedDate={post.updatedDate}
         author={post.author}
+        image={post.ogImage}
       />
       <BreadcrumbSchema title={post.title} url={post.canonical} />
 

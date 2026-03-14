@@ -10,6 +10,7 @@ export interface BlogPost {
   updatedDate?: string;
   author: string;
   canonical: string;
+  ogImage?: string;
   Content: React.LazyExoticComponent<ComponentType>;
 }
 
@@ -26,6 +27,7 @@ export const blogPosts: BlogPost[] = [
     author: "Ivan Johnson",
     canonical:
       "https://immaculatedrywallrepair.com/blog/cost-to-repair-drywall-in-utah",
+    ogImage: "https://immaculatedrywallrepair.com/opengraph.jpg",
     Content: lazy(
       () => import("@/content/blog/CostToRepairDrywallInUtah"),
     ),
