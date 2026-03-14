@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import { Trash2, Star, Upload, Loader2, AlertCircle, CheckCircle2, Image } from "lucide-react";
 
 const API_KEY = import.meta.env.VITE_API_KEY as string | undefined;
@@ -24,6 +24,8 @@ export default function AdminGallery() {
   const [location, setLocation] = useState("");
   const [beforeFile, setBeforeFile] = useState<File | null>(null);
   const [afterFile, setAfterFile] = useState<File | null>(null);
+  const beforeInputRef = useRef<HTMLInputElement>(null);
+  const afterInputRef = useRef<HTMLInputElement>(null);
 
   const fetchItems = useCallback(async () => {
     try {
@@ -76,9 +78,8 @@ export default function AdminGallery() {
       setLocation("");
       setBeforeFile(null);
       setAfterFile(null);
-
-      const fileInputs = document.querySelectorAll<HTMLInputElement>('input[type="file"]');
-      fileInputs.forEach((input) => { input.value = ""; });
+      if (beforeInputRef.current) beforeInputRef.current.value = "";
+      if (afterInputRef.current) afterInputRef.current.value = "";
 
       await fetchItems();
     } catch (err) {
@@ -171,6 +172,7 @@ export default function AdminGallery() {
             <div>
               <label className="block text-sm font-medium text-foreground mb-1.5">Before Image</label>
               <input
+                ref={beforeInputRef}
                 type="file"
                 accept="image/*"
                 onChange={(e) => setBeforeFile(e.target.files?.[0] ?? null)}
@@ -180,6 +182,7 @@ export default function AdminGallery() {
             <div>
               <label className="block text-sm font-medium text-foreground mb-1.5">After Image</label>
               <input
+                ref={afterInputRef}
                 type="file"
                 accept="image/*"
                 onChange={(e) => setAfterFile(e.target.files?.[0] ?? null)}
