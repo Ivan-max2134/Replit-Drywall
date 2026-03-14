@@ -410,62 +410,6 @@ function ProcessSection() {
   );
 }
 
-function PricingSection() {
-  const ranges = [
-    { label: "Small Hole Repair", range: "Starting at $150+", note: "Nail holes, minor dents, small patches", icon: SquareDashed },
-    { label: "Medium Patch Repair", range: "Varies by scope", note: "Larger patches, multiple areas, finishing included", icon: Wrench },
-    { label: "Ceiling Repair", range: "Custom quote", note: "Water damage, cracks, sagging — priced per project", icon: Maximize },
-    { label: "Texture Match & Paint", range: "Based on scope", note: "Blending repair into surrounding finish", icon: Grid3X3 },
-  ];
-
-  return (
-    <section className="py-24 bg-white">
-      <div className="max-w-5xl mx-auto px-5 sm:px-8 lg:px-10">
-        <div className="text-center mb-14">
-          <motion.p variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} className="text-accent font-bold uppercase tracking-widest text-xs mb-3">Pricing Guide</motion.p>
-          <motion.h2 variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={1} className="font-display text-3xl md:text-4xl font-extrabold text-primary mb-5">Typical Drywall Repair Pricing</motion.h2>
-          <motion.p variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={2} className="text-muted-foreground text-lg max-w-2xl mx-auto">We believe in transparency. Here's a general guide to help set expectations — every project is unique, and your actual quote will be based on the specific scope of work.</motion.p>
-        </div>
-
-        <div className="grid sm:grid-cols-2 gap-5 mb-10">
-          {ranges.map((r, idx) => (
-            <motion.div
-              key={idx}
-              custom={idx}
-              variants={fadeUp}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-              className="flex items-start gap-5 bg-muted/30 rounded-2xl border border-border p-6 hover:border-accent/30 hover:bg-white hover:shadow-md transition-all duration-300"
-            >
-              <div className="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center shrink-0">
-                <r.icon className="w-6 h-6 text-accent" />
-              </div>
-              <div>
-                <h3 className="font-bold text-primary text-base mb-0.5">{r.label}</h3>
-                <p className="text-accent font-bold text-lg mb-1">{r.range}</p>
-                <p className="text-xs text-muted-foreground">{r.note}</p>
-              </div>
-            </motion.div>
-          ))}
-        </div>
-
-        <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={5} className="bg-primary rounded-2xl p-8 text-center">
-          <p className="text-white/80 text-base mb-4 max-w-xl mx-auto">Every project is different. The best way to get an accurate price is a free estimate — in person, by phone, or by photo.</p>
-          <div className="flex flex-col sm:flex-row gap-3 justify-center">
-            <Link href="/contact" className="inline-flex justify-center items-center gap-2 px-7 py-3.5 rounded-xl font-bold bg-accent text-white hover:-translate-y-0.5 transition-all text-sm">
-              Get My Free Estimate
-            </Link>
-            <a href="sms:+17208852838" className="inline-flex justify-center items-center gap-2 px-7 py-3.5 rounded-xl font-bold border-2 border-white/20 text-white hover:bg-white/10 transition-all text-sm">
-              <MessageSquare className="w-4 h-4" /> Text a Photo First
-            </a>
-          </div>
-        </motion.div>
-      </div>
-    </section>
-  );
-}
-
 function ReviewsSection() {
   const reviews = [
     {
@@ -708,7 +652,6 @@ export default function Home() {
       <GallerySection />
       <ProcessSection />
       <WhyChooseUsSection />
-      <PricingSection />
       <ReviewsSection />
       <AreasWeServeSection />
       <FAQSection />
