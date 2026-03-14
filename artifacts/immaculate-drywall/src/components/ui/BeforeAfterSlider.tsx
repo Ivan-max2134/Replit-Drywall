@@ -5,10 +5,9 @@ interface BeforeAfterSliderProps {
   before: string;
   after: string;
   aspectRatio?: "16/9" | "4/3";
-  objectPosition?: string;
 }
 
-export function BeforeAfterSlider({ before, after, aspectRatio = "16/9", objectPosition = "center" }: BeforeAfterSliderProps) {
+export function BeforeAfterSlider({ before, after, aspectRatio = "16/9" }: BeforeAfterSliderProps) {
   const [sliderPos, setSliderPos] = useState(50);
   const [isDragging, setIsDragging] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -52,8 +51,7 @@ export function BeforeAfterSlider({ before, after, aspectRatio = "16/9", objectP
         src={after} 
         alt="After repair" 
         loading="lazy"
-        className="absolute inset-0 w-full h-full object-cover pointer-events-none"
-        style={{ objectPosition }}
+        className="absolute inset-0 w-full h-full object-cover pointer-events-none" 
       />
       
       {/* Before image (Foreground, clipped) */}
@@ -62,7 +60,7 @@ export function BeforeAfterSlider({ before, after, aspectRatio = "16/9", objectP
         alt="Before repair"
         loading="lazy"
         className="absolute inset-0 w-full h-full object-cover pointer-events-none"
-        style={{ clipPath: `inset(0 ${100 - sliderPos}% 0 0)`, objectPosition }}
+        style={{ clipPath: `inset(0 ${100 - sliderPos}% 0 0)` }}
       />
       
       {/* Drag handle line */}

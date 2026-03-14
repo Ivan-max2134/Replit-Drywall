@@ -50,8 +50,8 @@ const fadeUp = {
 } as unknown as Variants;
 
 function HeroSection() {
-  const staticBefore = `${import.meta.env.BASE_URL}images/hero-before.webp`;
-  const staticAfter = `${import.meta.env.BASE_URL}images/hero-after.webp`;
+  const staticBefore = `${import.meta.env.BASE_URL}images/hero-before.png`;
+  const staticAfter = `${import.meta.env.BASE_URL}images/hero-after.png`;
   const [heroBefore, setHeroBefore] = useState(staticBefore);
   const [heroAfter, setHeroAfter] = useState(staticAfter);
 
@@ -145,7 +145,6 @@ function HeroSection() {
               <BeforeAfterSlider
                 before={heroBefore}
                 after={heroAfter}
-                objectPosition="top"
               />
             </div>
             <div className="absolute -bottom-5 -right-5 bg-white rounded-2xl shadow-xl border border-border p-4 flex items-center gap-3">
@@ -166,7 +165,6 @@ function HeroSection() {
             <BeforeAfterSlider
               before={heroBefore}
               after={heroAfter}
-              objectPosition="top"
             />
           </div>
         </div>
