@@ -3,18 +3,14 @@ import { Link } from "wouter";
 import {
   Shield, Sparkles, CircleDollarSign, CheckCircle2, Star,
   ArrowRight, Clock, Paintbrush, Wrench, MapPin, Phone,
-  MessageSquare, Camera, Hammer, Droplets, Grid3X3,
+  MessageSquare, Hammer, Droplets, Grid3X3,
   SquareDashed, Maximize, ChevronRight, Award, Users,
-  Eye, FileText,
+  Eye,
 } from "lucide-react";
 import { BeforeAfterSlider } from "@/components/ui/BeforeAfterSlider";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { SeoHead } from "@/components/SeoHead";
 import { LocalBusinessSchema, FaqSchema } from "@/components/LocalBusinessSchema";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import * as z from "zod";
-import { useSubmitContact } from "@/hooks/use-contact";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
@@ -306,146 +302,6 @@ function GallerySection() {
   );
 }
 
-const quickQuoteSchema = z.object({
-  name: z.string().min(2, "Name is required"),
-  phone: z.string().min(7, "Phone number is required"),
-  email: z.string().email("Valid email is required"),
-  description: z.string().min(10, "Please describe the damage"),
-});
-
-type QuickQuoteInput = z.infer<typeof quickQuoteSchema>;
-
-function QuickQuoteSection() {
-  const { mutate, isPending, isSuccess } = useSubmitContact();
-  const {
-    register,
-    handleSubmit,
-    formState: { errors },
-    reset,
-  } = useForm<QuickQuoteInput>({
-    resolver: zodResolver(quickQuoteSchema),
-  });
-
-  function onSubmit(data: QuickQuoteInput) {
-    mutate(data, { onSuccess: () => reset() });
-  }
-
-  return (
-    <section className="py-24 bg-muted/30 relative">
-      <div className="absolute right-0 top-0 h-full w-1/2 bg-accent/3 -z-10 hidden lg:block" />
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
-          <div>
-            <motion.p variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} className="text-accent font-bold uppercase tracking-widest text-xs mb-3">Fast Quote</motion.p>
-            <motion.h2 variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={1} className="font-display text-3xl md:text-4xl lg:text-5xl font-extrabold text-primary mb-5">Get a Fast Drywall Repair Quote</motion.h2>
-            <motion.p variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={2} className="text-muted-foreground text-lg leading-relaxed mb-8">
-              Tell us about your project and we'll get back to you quickly. For the fastest quote, text us a photo of the damage directly.
-            </motion.p>
-            <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={3} className="space-y-5">
-              {[
-                { icon: Camera, title: "Text Us a Photo", desc: "Fastest option — text a photo to (720) 885-2838 and get an estimate quickly.", link: "sms:+17208852838", linkLabel: "Text Now" },
-                { icon: Phone, title: "Call for an Estimate", desc: "Speak directly with Ivan for an immediate quote on your repair.", link: "tel:+17208852838", linkLabel: "Call (720) 885-2838" },
-                { icon: FileText, title: "Fill Out the Form", desc: "Submit your info below and we'll reach out within a few hours.", link: null, linkLabel: null },
-              ].map(({ icon: Icon, title, desc, link, linkLabel }, i) => (
-                <div key={i} className="flex gap-4">
-                  <div className="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center shrink-0 mt-0.5">
-                    <Icon className="w-5 h-5 text-accent" />
-                  </div>
-                  <div>
-                    <p className="font-bold text-primary text-sm mb-0.5">{title}</p>
-                    <p className="text-sm text-muted-foreground">{desc}</p>
-                    {link && (
-                      <a href={link} className="inline-flex items-center gap-1 text-accent font-semibold text-sm mt-1 hover:text-primary transition-colors">
-                        {linkLabel} <ChevronRight className="w-3.5 h-3.5" />
-                      </a>
-                    )}
-                  </div>
-                </div>
-              ))}
-            </motion.div>
-          </div>
-
-          <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={2}>
-            {isSuccess ? (
-              <div className="bg-white rounded-2xl border border-border shadow-xl p-10 text-center">
-                <div className="w-16 h-16 bg-green-50 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <CheckCircle2 className="w-8 h-8 text-green-500" />
-                </div>
-                <h3 className="font-display font-bold text-xl text-primary mb-2">Request Received</h3>
-                <p className="text-muted-foreground text-sm">We'll be in touch within a few hours. For the fastest response, text us a photo at <a href="sms:+17208852838" className="text-accent font-semibold">(720) 885-2838</a>.</p>
-              </div>
-            ) : (
-              <form onSubmit={handleSubmit(onSubmit)} className="bg-white rounded-2xl border border-border shadow-xl p-8 space-y-5">
-                <div>
-                  <label htmlFor="qq-name" className="block text-sm font-semibold text-primary mb-1.5">Your Name *</label>
-                  <input
-                    id="qq-name"
-                    {...register("name")}
-                    placeholder="John Smith"
-                    className="w-full px-4 py-3 rounded-xl border border-border bg-muted/30 text-sm focus:outline-none focus:ring-2 focus:ring-accent/40 focus:border-accent transition-all"
-                  />
-                  {errors.name && <p className="text-red-500 text-xs mt-1">{errors.name.message}</p>}
-                </div>
-                <div className="grid grid-cols-2 gap-4">
-                  <div>
-                    <label htmlFor="qq-phone" className="block text-sm font-semibold text-primary mb-1.5">Phone *</label>
-                    <input
-                      id="qq-phone"
-                      {...register("phone")}
-                      placeholder="(801) 555-0100"
-                      type="tel"
-                      className="w-full px-4 py-3 rounded-xl border border-border bg-muted/30 text-sm focus:outline-none focus:ring-2 focus:ring-accent/40 focus:border-accent transition-all"
-                    />
-                    {errors.phone && <p className="text-red-500 text-xs mt-1">{errors.phone.message}</p>}
-                  </div>
-                  <div>
-                    <label htmlFor="qq-email" className="block text-sm font-semibold text-primary mb-1.5">Email *</label>
-                    <input
-                      id="qq-email"
-                      {...register("email")}
-                      placeholder="you@email.com"
-                      type="email"
-                      className="w-full px-4 py-3 rounded-xl border border-border bg-muted/30 text-sm focus:outline-none focus:ring-2 focus:ring-accent/40 focus:border-accent transition-all"
-                    />
-                    {errors.email && <p className="text-red-500 text-xs mt-1">{errors.email.message}</p>}
-                  </div>
-                </div>
-                <div>
-                  <label htmlFor="qq-description" className="block text-sm font-semibold text-primary mb-1.5">Describe the Damage *</label>
-                  <textarea
-                    id="qq-description"
-                    {...register("description")}
-                    placeholder="E.g. 6-inch hole in living room wall, ceiling water stain from old leak, texture mismatch after renovation..."
-                    rows={4}
-                    className="w-full px-4 py-3 rounded-xl border border-border bg-muted/30 text-sm focus:outline-none focus:ring-2 focus:ring-accent/40 focus:border-accent transition-all resize-none"
-                  />
-                  {errors.description && <p className="text-red-500 text-xs mt-1">{errors.description.message}</p>}
-                </div>
-                <div className="bg-accent/5 rounded-xl px-4 py-3 flex items-start gap-2.5 border border-accent/10">
-                  <Camera className="w-4 h-4 text-accent shrink-0 mt-0.5" />
-                  <p className="text-xs text-muted-foreground leading-relaxed">
-                    <span className="font-semibold text-primary">Pro tip:</span> After submitting, text us a photo at{" "}
-                    <a href="sms:+17208852838" className="text-accent font-semibold">(720) 885-2838</a> for the fastest estimate.
-                  </p>
-                </div>
-                <button
-                  type="submit"
-                  disabled={isPending}
-                  className="w-full py-4 px-6 bg-accent text-white font-bold rounded-xl shadow-lg shadow-accent/25 hover:shadow-xl hover:shadow-accent/35 hover:-translate-y-0.5 transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed text-base"
-                >
-                  {isPending ? "Sending..." : "Request My Free Estimate →"}
-                </button>
-                <p className="text-center text-xs text-muted-foreground">
-                  We respond to most inquiries within a few hours.
-                </p>
-              </form>
-            )}
-          </motion.div>
-        </div>
-      </div>
-    </section>
-  );
-}
 
 function WhyChooseUsSection() {
   const reasons = [
@@ -879,7 +735,6 @@ export default function Home() {
       <TrustBar />
       <CommonProblemsSection />
       <GallerySection />
-      <QuickQuoteSection />
       <WhyChooseUsSection />
       <ProcessSection />
       <PricingSection />
