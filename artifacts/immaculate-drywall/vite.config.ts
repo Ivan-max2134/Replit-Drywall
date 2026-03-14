@@ -44,6 +44,9 @@ export default defineConfig({
         manualChunks: {
           "vendor-react": ["react", "react-dom", "wouter"],
           "vendor-motion": ["framer-motion"],
+          "vendor-query": ["@tanstack/react-query"],
+          "vendor-forms": ["react-hook-form", "@hookform/resolvers", "zod"],
+          "vendor-utils": ["react-helmet-async", "sonner"],
           "vendor-ui": [
             "@radix-ui/react-accordion",
             "@radix-ui/react-dialog",
