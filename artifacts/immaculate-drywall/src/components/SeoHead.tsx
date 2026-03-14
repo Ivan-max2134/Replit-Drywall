@@ -5,11 +5,12 @@ interface SeoHeadProps {
   description: string;
   canonical?: string;
   image?: string;
+  ogType?: string;
 }
 
 const DEFAULT_OG_IMAGE = `${import.meta.env.BASE_URL}opengraph.jpg`;
 
-export function SeoHead({ title, description, canonical, image }: SeoHeadProps) {
+export function SeoHead({ title, description, canonical, image, ogType = "website" }: SeoHeadProps) {
   const ogImage = image || DEFAULT_OG_IMAGE;
 
   return (
@@ -18,7 +19,7 @@ export function SeoHead({ title, description, canonical, image }: SeoHeadProps) 
       <meta name="description" content={description} />
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
-      <meta property="og:type" content="website" />
+      <meta property="og:type" content={ogType} />
       <meta property="og:image" content={ogImage} />
       {canonical && <meta property="og:url" content={canonical} />}
       <meta name="twitter:card" content="summary_large_image" />

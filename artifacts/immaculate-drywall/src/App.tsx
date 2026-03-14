@@ -33,6 +33,8 @@ const WhatToExpect = lazy(() => import("@/pages/WhatToExpect"));
 const DrywallTextureMatching = lazy(() => import("@/pages/DrywallTextureMatching"));
 const DrywallRepairLocation = lazy(() => import("@/pages/DrywallRepairLocation"));
 const AdminGallery = lazy(() => import("@/pages/AdminGallery"));
+const Blog = lazy(() => import("@/pages/Blog"));
+const BlogPost = lazy(() => import("@/pages/BlogPost"));
 const NotFound = lazy(() => import("@/pages/not-found"));
 
 function PageFallback() {
@@ -72,6 +74,8 @@ function Router() {
           <Route path="/drywall-repair-lehi" component={DrywallRepairLocation} />
           <Route path="/drywall-repair-salt-lake-city" component={DrywallRepairLocation} />
           <Route path="/drywall-repair-utah-county" component={DrywallRepairLocation} />
+          <Route path="/blog" component={Blog} />
+          <Route path="/blog/:slug" component={BlogPost} />
           <Route path="/admin" component={AdminGallery} />
           <Route component={NotFound} />
         </Switch>
