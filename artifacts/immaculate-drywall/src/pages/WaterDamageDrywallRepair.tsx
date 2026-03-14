@@ -53,9 +53,12 @@ export default function WaterDamageDrywallRepair() {
                   Once the source is confirmed dry, we remove all compromised drywall — not just the visibly stained area, but any section that feels soft, spongy, or shows signs of moisture. We install new drywall, tape and mud the seams, apply your existing ceiling or wall texture, and finish with stain-blocking primer and color-matched paint. Most water damage repairs can be completed in a single visit.
                 </p>
               </div>
-              <div className="mt-8">
+              <div className="mt-8 flex flex-col gap-3">
                 <Link href="/drywall-repair" className="inline-flex items-center gap-2 text-accent font-bold hover:text-primary transition-colors">
                   ← Back to all drywall repair services
+                </Link>
+                <Link href="/what-to-expect" className="inline-flex items-center gap-2 text-accent/80 font-semibold hover:text-primary transition-colors text-sm">
+                  Learn what to expect during your repair <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
               </div>
             </motion.div>

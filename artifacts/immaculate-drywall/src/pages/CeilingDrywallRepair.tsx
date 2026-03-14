@@ -53,9 +53,12 @@ export default function CeilingDrywallRepair() {
                   Our ceiling repair process starts with a thorough assessment to ensure the underlying cause has been addressed. We then remove compromised drywall if necessary, install new material, apply compound and sand to a smooth finish, and recreate your existing ceiling texture — whether that's knockdown, orange peel, smooth, or popcorn. Finally, we apply color-matched paint so the repair is completely invisible.
                 </p>
               </div>
-              <div className="mt-8">
+              <div className="mt-8 flex flex-col gap-3">
                 <Link href="/drywall-repair" className="inline-flex items-center gap-2 text-accent font-bold hover:text-primary transition-colors">
                   ← Back to all drywall repair services
+                </Link>
+                <Link href="/what-to-expect" className="inline-flex items-center gap-2 text-accent/80 font-semibold hover:text-primary transition-colors text-sm">
+                  Learn what to expect during your repair <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
               </div>
             </motion.div>

@@ -416,9 +416,12 @@ function ProcessSection() {
           ))}
         </div>
 
-        <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={5} className="mt-14 text-center">
+        <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={5} className="mt-14 text-center flex flex-col items-center gap-4">
           <Link href="/contact" className="inline-flex justify-center items-center gap-2 px-8 py-4 rounded-xl font-bold bg-accent text-white shadow-lg shadow-accent/25 hover:shadow-xl hover:-translate-y-0.5 transition-all text-base">
             Start Step 1 — Get a Free Estimate <ArrowRight className="w-4 h-4" />
+          </Link>
+          <Link href="/what-to-expect" className="inline-flex items-center gap-2 text-accent font-semibold hover:text-primary transition-colors text-sm">
+            Learn what to expect during your repair <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </motion.div>
       </div>

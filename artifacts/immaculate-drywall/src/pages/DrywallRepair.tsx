@@ -188,6 +188,11 @@ export default function DrywallRepair() {
                   </li>
                 ))}
               </ol>
+              <div className="mt-5 pt-4 border-t border-border">
+                <Link href="/what-to-expect" className="inline-flex items-center gap-2 text-accent font-semibold hover:text-primary transition-colors text-sm">
+                  Learn what to expect during your repair <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+              </div>
             </motion.div>
           </div>
         </div>

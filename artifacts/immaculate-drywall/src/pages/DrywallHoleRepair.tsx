@@ -53,9 +53,12 @@ export default function DrywallHoleRepair() {
                   Every repair includes precision texture matching and interior paint so the patched area blends seamlessly into the surrounding wall. In most cases, we complete the entire process — patch, texture, and paint — in a single same-day visit.
                 </p>
               </div>
-              <div className="mt-8">
+              <div className="mt-8 flex flex-col gap-3">
                 <Link href="/drywall-repair" className="inline-flex items-center gap-2 text-accent font-bold hover:text-primary transition-colors">
                   ← Back to all drywall repair services
+                </Link>
+                <Link href="/what-to-expect" className="inline-flex items-center gap-2 text-accent/80 font-semibold hover:text-primary transition-colors text-sm">
+                  Learn what to expect during your repair <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
               </div>
             </motion.div>

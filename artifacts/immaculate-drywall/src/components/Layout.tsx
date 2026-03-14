@@ -171,7 +171,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
       {/* Footer */}
       <footer className="bg-primary text-primary-foreground pt-16 pb-24 md:pb-8">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+          <div className="grid grid-cols-1 md:grid-cols-5 gap-12 mb-12">
             <div className="col-span-1 md:col-span-2">
               <Link href="/" className="flex flex-col mb-6 inline-block">
                 <span className="font-display font-extrabold text-2xl text-white tracking-tight leading-none">
@@ -202,6 +202,15 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 <li><Link href="/gallery" className="hover:text-white transition-colors">Before & After Gallery</Link></li>
                 <li><Link href="/about" className="hover:text-white transition-colors">About Us</Link></li>
                 <li><Link href="/contact" className="hover:text-white transition-colors">Request an Estimate</Link></li>
+              </ul>
+            </div>
+            
+            <div>
+              <h3 className="font-display font-bold text-lg mb-6">Resources</h3>
+              <ul className="space-y-4 text-white/80">
+                <li><Link href="/what-to-expect" className="hover:text-white transition-colors">What to Expect</Link></li>
+                <li><Link href="/faq" className="hover:text-white transition-colors">FAQ</Link></li>
+                <li><Link href="/service-repair-disclaimer" className="hover:text-white transition-colors">Service Disclaimer</Link></li>
               </ul>
             </div>
             
