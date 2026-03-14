@@ -1,0 +1,228 @@
+Audit and optimize the entire Immaculate Drywall Repair website for mobile responsiveness and mobile user experience.
+
+A large percentage of visitors will find this site from their phones, so the mobile experience needs to feel polished, fast, easy to use, and conversion-focused. Review the full site and improve it for mobile devices while preserving the existing branding, desktop design quality, SEO structure, and overall visual style.
+
+Core objective
+
+Make the website feel fully optimized for mobile phones across all pages, sections, buttons, forms, images, navigation, and calls to action.
+
+Mobile optimization requirements
+1. Responsive layout audit
+
+Review every major page and section of the site on mobile screen sizes and fix any layout issues.
+
+Check for and correct:
+
+text that is too small
+
+content that overflows horizontally
+
+buttons that are too small or too close together
+
+cards or sections that feel cramped
+
+broken alignment
+
+excessive whitespace
+
+elements that stack awkwardly
+
+images that crop poorly or display at bad proportions
+
+sections that feel too tall or too compressed on phones
+
+2. Mobile navigation improvements
+
+Optimize the navigation bar and menu for mobile usability.
+
+Requirements:
+
+make sure the mobile menu is clean, easy to open, and easy to close
+
+ensure all nav items are easy to tap
+
+make dropdown behavior mobile-friendly
+
+keep the navigation organized and uncluttered
+
+make sure the call-to-action button is visible and usable on mobile
+
+ensure menu spacing and tap targets are thumb-friendly
+
+3. Mobile typography optimization
+
+Improve typography for small screens.
+
+Requirements:
+
+adjust heading sizes for mobile so they remain strong but do not overwhelm the screen
+
+improve paragraph readability with proper line height and spacing
+
+avoid long line lengths or crowded text blocks
+
+make sure text hierarchy is clear and easy to scan on mobile
+
+4. Mobile CTA optimization
+
+Optimize all call-to-action sections for mobile conversion.
+
+Requirements:
+
+make CTA buttons large enough to tap comfortably
+
+ensure CTA text is clear and readable on mobile
+
+improve spacing around buttons
+
+make important actions such as contact, quote request, and service page navigation easy to find on phones
+
+5. Mobile form optimization
+
+Review all forms and optimize them for mobile entry.
+
+Requirements:
+
+make all fields easy to tap
+
+ensure labels and placeholders are readable
+
+improve spacing between fields
+
+use mobile-friendly input behavior where appropriate
+
+make submit buttons clear and easy to press
+
+reduce friction for mobile users requesting a quote or contacting the business
+
+6. Mobile image and gallery optimization
+
+Improve all images, before-and-after sections, and visual content for mobile screens.
+
+Requirements:
+
+make sure images scale properly
+
+avoid awkward cropping
+
+ensure before-and-after photos are easy to view on phones
+
+maintain good spacing and visual balance
+
+make gallery interactions mobile-friendly
+
+7. Homepage mobile optimization
+
+Give special attention to the homepage since it is the most important page for mobile visitors.
+
+Review and optimize:
+
+hero section
+
+headline readability
+
+subheadline readability
+
+CTA placement
+
+before and after section
+
+process section
+
+why choose us section
+
+service area content
+
+footer
+
+The homepage should feel smooth, clear, trustworthy, and easy to use on a phone.
+
+8. Page speed and performance awareness
+
+While preserving design quality, improve mobile performance where possible.
+
+Look for opportunities to:
+
+reduce unnecessary layout shifts
+
+optimize image sizing
+
+improve loading behavior
+
+avoid heavy mobile rendering issues
+
+keep interactions smooth
+
+Do not remove important SEO or conversion elements just to simplify the page.
+
+9. Sticky and contact-focused mobile UX
+
+Where appropriate, improve mobile conversion UX with smart mobile-friendly behavior.
+
+Consider improvements such as:
+
+a better-positioned mobile call-to-action
+
+a sticky mobile contact button or quote button if it fits the design
+
+clearer phone-first conversion flow
+
+Keep it professional and not overly aggressive.
+
+10. Preserve branding and desktop design
+
+Do not redesign the site from scratch. Do not break the desktop experience.
+
+Preserve:
+
+current branding
+
+color palette
+
+typography style
+
+button styles
+
+SEO page structure
+
+trust-building sections
+
+overall professional contractor appearance
+
+11. Quality control
+
+Test and refine the mobile experience across the full site, including:
+
+homepage
+
+service pages
+
+service area pages
+
+cost guide page
+
+FAQ page
+
+contact page
+
+footer
+
+navigation
+
+Final result
+
+The final website should feel:
+
+fully mobile responsive
+
+easy to navigate on a phone
+
+easy to read
+
+easy to tap through
+
+professional and modern
+
+optimized for mobile leads and conversions
+
+Do not just make the site technically responsive. Make it feel intentionally designed for mobile users.
