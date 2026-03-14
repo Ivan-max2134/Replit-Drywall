@@ -1,0 +1,49 @@
+Website Page Creation Instructions
+
+Create a new page on the website titled “Terms of Service.”
+
+Add this page to the footer navigation where legal links typically appear. The page should be accessible from a link labeled “Terms of Service.”
+
+Use a clean, professional layout consistent with the rest of the website and format the page with clear headings and readable paragraphs.
+
+Insert the following content on the page:
+
+---
+
+# Terms of Service
+
+Effective Date: [Insert Date]
+
+Welcome to the website for Immaculate Drywall Repair. By accessing or using this website, you agree to the following terms and conditions. If you do not agree with these terms, please do not use this website.
+
+## 1. Use of Website
+This website is provided for informational purposes related to the services offered by Immaculate Drywall Repair. Users may browse the website, view information, and contact us through provided forms or contact details. Users may not misuse the website, attempt to disrupt its operation, or access restricted areas.
+
+## 2. Service Information
+Information provided on this website is intended to describe the services offered by Immaculate Drywall Repair. While we aim to keep all information accurate and current, service details, pricing, and availability may change without notice.
+
+## 3. Estimates and Pricing
+Any estimates provided through the website, phone, or contact forms are preliminary and may change after an on-site inspection of the repair area. Final pricing will always be confirmed before work begins.
+
+## 4. Intellectual Property
+All content on this website, including text, graphics, images, logos, and design elements, is the property of Immaculate Drywall Repair and may not be copied, reproduced, or distributed without permission.
+
+## 5. Limitation of Liability
+Immaculate Drywall Repair is not responsible for damages resulting from the use of this website or reliance on information provided on the website.
+
+## 6. Third-Party Links
+This website may include links to third-party websites for convenience. Immaculate Drywall Repair is not responsible for the content, policies, or practices of any external websites.
+
+## 7. Changes to These Terms
+These Terms of Service may be updated from time to time. Any updates will be posted on this page.
+
+## 8. Contact Information
+If you have questions regarding these Terms of Service, please contact:
+
+Immaculate Drywall Repair  
+Phone: [Insert Phone Number]  
+Email: [Insert Email Address]
+
+---
+
+Ensure the page follows the same typography, spacing, and color theme used throughout the website so it matches the site’s branding.
