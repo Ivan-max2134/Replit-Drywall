@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { m, useReducedMotion } from "framer-motion";
 import { Link } from "wouter";
 import {
   Sparkles, MapPin, Phone, ArrowRight,
@@ -250,15 +250,15 @@ export default function Gallery() {
 
       <div className="bg-primary py-16 md:py-24 border-b border-border/50 relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-          <motion.p variants={variants} initial="hidden" animate="visible" className="text-accent font-bold uppercase tracking-widest text-xs mb-3">
+          <m.p variants={variants} initial="hidden" animate="visible" className="text-accent font-bold uppercase tracking-widest text-xs mb-3">
             Real Repairs · Real Results · Actual Project Examples
-          </motion.p>
-          <motion.h1 variants={variants} initial="hidden" animate="visible" custom={1} className="font-display text-4xl md:text-5xl lg:text-6xl font-extrabold text-white mb-6 tracking-tight">
+          </m.p>
+          <m.h1 variants={variants} initial="hidden" animate="visible" custom={1} className="font-display text-4xl md:text-5xl lg:text-6xl font-extrabold text-white mb-6 tracking-tight">
             Drywall Repair Gallery
-          </motion.h1>
-          <motion.p variants={variants} initial="hidden" animate="visible" custom={2} className="text-lg md:text-xl text-white/80 max-w-3xl mx-auto">
+          </m.h1>
+          <m.p variants={variants} initial="hidden" animate="visible" custom={2} className="text-lg md:text-xl text-white/80 max-w-3xl mx-auto">
             Every photo below is a real project completed by our team for Utah homeowners. Slide to see the transformation, or browse finished results to see the quality of our work.
-          </motion.p>
+          </m.p>
         </div>
       </div>
 
@@ -292,7 +292,7 @@ export default function Gallery() {
 
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
               {beforeAfterItems.map((item, idx) => (
-                <motion.div
+                <m.div
                   key={`${item.title}-${idx}`}
                   initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.95 }}
                   whileInView={{ opacity: 1, scale: 1 }}
@@ -300,7 +300,7 @@ export default function Gallery() {
                   transition={prefersReducedMotion ? { duration: 0 } : { delay: idx * 0.1 }}
                 >
                   <GalleryCard item={item} />
-                </motion.div>
+                </m.div>
               ))}
             </div>
 
@@ -333,7 +333,7 @@ export default function Gallery() {
 
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
               {filteredItems.map((item, idx) => (
-                <motion.div
+                <m.div
                   key={`finished-${item.title}-${idx}`}
                   initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
                   whileInView={{ opacity: 1, y: 0 }}
@@ -341,7 +341,7 @@ export default function Gallery() {
                   transition={prefersReducedMotion ? { duration: 0 } : { delay: idx * 0.08 }}
                 >
                   <FinishedProjectCard item={item} onClick={() => setLightboxItem(item)} />
-                </motion.div>
+                </m.div>
               ))}
             </div>
           </div>

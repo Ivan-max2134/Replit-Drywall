@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from "framer-motion";
+import { m, useReducedMotion } from "framer-motion";
 import { Link } from "wouter";
 import { ArrowRight } from "lucide-react";
 import { fadeUp, getReducedVariants } from "@/lib/animations";
@@ -18,15 +18,15 @@ export function ProcessSection() {
     <section className="py-14 md:py-24 bg-muted/30">
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
         <div className="text-center max-w-2xl mx-auto mb-16">
-          <motion.p variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} className="text-accent font-bold uppercase tracking-widest text-xs mb-3">The Process</motion.p>
-          <motion.h2 variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={1} className="font-display text-3xl md:text-4xl lg:text-5xl font-extrabold text-primary mb-5">How It Works</motion.h2>
-          <motion.p variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={2} className="text-muted-foreground text-lg">Simple, transparent, and efficient from the first contact to flawless walls.</motion.p>
+          <m.p variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} className="text-accent font-bold uppercase tracking-widest text-xs mb-3">The Process</m.p>
+          <m.h2 variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={1} className="font-display text-3xl md:text-4xl lg:text-5xl font-extrabold text-primary mb-5">How It Works</m.h2>
+          <m.p variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={2} className="text-muted-foreground text-lg">Simple, transparent, and efficient from the first contact to flawless walls.</m.p>
         </div>
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6 relative">
           <div className="hidden md:block absolute top-8 left-[12.5%] right-[12.5%] h-px bg-gradient-to-r from-transparent via-border to-transparent z-0" />
           {steps.map((step, idx) => (
-            <motion.div
+            <m.div
               key={idx}
               custom={idx}
               variants={variants}
@@ -40,18 +40,18 @@ export function ProcessSection() {
               </div>
               <h3 className="font-bold text-primary mb-2 text-base">{step.title}</h3>
               <p className="text-sm text-muted-foreground leading-relaxed">{step.desc}</p>
-            </motion.div>
+            </m.div>
           ))}
         </div>
 
-        <motion.div variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={5} className="mt-14 text-center flex flex-col items-center gap-4">
+        <m.div variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={5} className="mt-14 text-center flex flex-col items-center gap-4">
           <Link href="/contact" className="inline-flex justify-center items-center gap-2 px-8 py-4 rounded-xl font-bold bg-accent text-white shadow-lg shadow-accent/25 hover:shadow-xl hover:-translate-y-0.5 transition-all text-base">
             Start Step 1 — Get a Free Estimate <ArrowRight className="w-4 h-4" />
           </Link>
           <Link href="/what-to-expect" className="inline-flex items-center gap-2 text-accent font-semibold hover:text-primary transition-colors text-sm">
             Learn what to expect during your repair <ArrowRight className="w-3.5 h-3.5" />
           </Link>
-        </motion.div>
+        </m.div>
       </div>
     </section>
   );

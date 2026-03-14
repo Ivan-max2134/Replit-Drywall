@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from "framer-motion";
+import { m, useReducedMotion } from "framer-motion";
 import { Link } from "wouter";
 import { ArrowRight, MessageSquare, Phone } from "lucide-react";
 import { fadeUp, getReducedVariants } from "@/lib/animations";
@@ -13,14 +13,14 @@ export function CTASection() {
       <div className="absolute bottom-0 left-0 w-[400px] h-[400px] border-[30px] border-white/8 rounded-full -translate-x-1/3 translate-y-1/3 -z-0" />
 
       <div className="max-w-4xl mx-auto px-5 text-center relative z-10">
-        <motion.p variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} className="text-white/80 font-bold uppercase tracking-widest text-xs mb-4">Get Started Today</motion.p>
-        <motion.h2 variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={1} className="font-display text-3xl md:text-5xl font-extrabold text-white mb-5 leading-tight">
+        <m.p variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} className="text-white/80 font-bold uppercase tracking-widest text-xs mb-4">Get Started Today</m.p>
+        <m.h2 variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={1} className="font-display text-3xl md:text-5xl font-extrabold text-white mb-5 leading-tight">
           Ready to fix those walls?
-        </motion.h2>
-        <motion.p variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={2} className="text-xl text-white/80 mb-10 max-w-xl mx-auto leading-relaxed">
+        </m.h2>
+        <m.p variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={2} className="text-xl text-white/80 mb-10 max-w-xl mx-auto leading-relaxed">
           Free estimates — in person, by phone, or by photo. Most jobs completed same-day.
-        </motion.p>
-        <motion.div variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={3} className="flex flex-col sm:flex-row gap-4 justify-center">
+        </m.p>
+        <m.div variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={3} className="flex flex-col sm:flex-row gap-4 justify-center">
           <Link
             href="/contact"
             className="inline-flex justify-center items-center gap-2 px-8 py-4 rounded-xl font-bold bg-white text-accent hover:bg-white/95 shadow-2xl hover:-translate-y-1 transition-all duration-300 text-base"
@@ -39,7 +39,7 @@ export function CTASection() {
           >
             <Phone className="w-4 h-4" /> Call Now
           </a>
-        </motion.div>
+        </m.div>
       </div>
     </section>
   );

@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from "framer-motion";
+import { m, useReducedMotion } from "framer-motion";
 import { Link } from "wouter";
 import { Phone, ArrowRight, CheckCircle2, Clock, Shield, Paintbrush, ClipboardList, Sparkles, HardHat, Home } from "lucide-react";
 import { SeoHead } from "@/components/SeoHead";
@@ -84,13 +84,13 @@ export default function WhatToExpect() {
       <section className="py-12 md:py-24">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
           <div className="max-w-3xl mx-auto text-center mb-16">
-            <motion.p variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} className="text-accent font-bold uppercase tracking-widest text-xs mb-3">Overview</motion.p>
-            <motion.h2 variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={1} className="font-display text-3xl md:text-4xl lg:text-5xl font-extrabold text-primary mb-5">
+            <m.p variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} className="text-accent font-bold uppercase tracking-widest text-xs mb-3">Overview</m.p>
+            <m.h2 variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={1} className="font-display text-3xl md:text-4xl lg:text-5xl font-extrabold text-primary mb-5">
               A Simple, Professional Process
-            </motion.h2>
-            <motion.p variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={2} className="text-muted-foreground text-lg leading-relaxed">
+            </m.h2>
+            <m.p variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={2} className="text-muted-foreground text-lg leading-relaxed">
               At Immaculate Drywall Repair, we understand that having someone work in your home can feel like a disruption. That's why we've streamlined our process to be as clean, efficient, and hassle-free as possible. Most repairs are completed in a single visit — from patching and sanding to texture matching and paint. We protect your floors and furniture, minimize dust, and leave the work area spotless when we're done. You'll know exactly what to expect at every step.
-            </motion.p>
+            </m.p>
           </div>
         </div>
       </section>
@@ -98,16 +98,16 @@ export default function WhatToExpect() {
       <section className="py-12 md:py-24 bg-muted/30">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
           <div className="text-center max-w-2xl mx-auto mb-16">
-            <motion.p variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} className="text-accent font-bold uppercase tracking-widest text-xs mb-3">Step by Step</motion.p>
-            <motion.h2 variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={1} className="font-display text-3xl md:text-4xl lg:text-5xl font-extrabold text-primary mb-5">
+            <m.p variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} className="text-accent font-bold uppercase tracking-widest text-xs mb-3">Step by Step</m.p>
+            <m.h2 variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={1} className="font-display text-3xl md:text-4xl lg:text-5xl font-extrabold text-primary mb-5">
               Our 4-Step Repair Process
-            </motion.h2>
-            <motion.p variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={2} className="text-muted-foreground text-lg">From first contact to flawless walls — here's how it works.</motion.p>
+            </m.h2>
+            <m.p variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={2} className="text-muted-foreground text-lg">From first contact to flawless walls — here's how it works.</m.p>
           </div>
 
           <div className="grid md:grid-cols-2 gap-8">
             {steps.map((step, idx) => (
-              <motion.div
+              <m.div
                 key={idx}
                 custom={idx}
                 variants={variants}
@@ -126,7 +126,7 @@ export default function WhatToExpect() {
                   </div>
                 </div>
                 <p className="text-muted-foreground leading-relaxed">{step.desc}</p>
-              </motion.div>
+              </m.div>
             ))}
           </div>
         </div>
@@ -135,7 +135,7 @@ export default function WhatToExpect() {
       <section className="py-12 md:py-24">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
           <div className="grid lg:grid-cols-2 gap-14 items-center">
-            <motion.div variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }}>
+            <m.div variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }}>
               <p className="text-accent font-bold uppercase tracking-widest text-xs mb-3">Before Your Appointment</p>
               <h2 className="font-display text-3xl md:text-4xl font-extrabold text-primary mb-5">
                 How to Prepare for Your Repair Visit
@@ -151,8 +151,8 @@ export default function WhatToExpect() {
                   </li>
                 ))}
               </ul>
-            </motion.div>
-            <motion.div variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={2} className="bg-muted/30 rounded-2xl border border-border p-8">
+            </m.div>
+            <m.div variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={2} className="bg-muted/30 rounded-2xl border border-border p-8">
               <div className="flex items-center gap-3 mb-5">
                 <Home className="w-6 h-6 text-accent" />
                 <h3 className="font-display text-xl font-bold text-primary">What We Handle</h3>
@@ -163,7 +163,7 @@ export default function WhatToExpect() {
               <p className="text-muted-foreground leading-relaxed">
                 If you're unsure about anything, just ask when we arrive. We're happy to walk through the plan with you before we start.
               </p>
-            </motion.div>
+            </m.div>
           </div>
         </div>
       </section>
@@ -171,17 +171,17 @@ export default function WhatToExpect() {
       <section className="py-12 md:py-24 bg-muted/30">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
           <div className="max-w-3xl mx-auto text-center mb-14">
-            <motion.p variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} className="text-accent font-bold uppercase tracking-widest text-xs mb-3">Timelines</motion.p>
-            <motion.h2 variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={1} className="font-display text-3xl md:text-4xl font-extrabold text-primary mb-5">
+            <m.p variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} className="text-accent font-bold uppercase tracking-widest text-xs mb-3">Timelines</m.p>
+            <m.h2 variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={1} className="font-display text-3xl md:text-4xl font-extrabold text-primary mb-5">
               Typical Repair Timelines
-            </motion.h2>
-            <motion.p variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={2} className="text-muted-foreground text-lg">
+            </m.h2>
+            <m.p variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={2} className="text-muted-foreground text-lg">
               Every repair is different, but here are typical timeframes for common drywall damage. Most jobs are completed in a single visit.
-            </motion.p>
+            </m.p>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {timelines.map((item, idx) => (
-              <motion.div
+              <m.div
                 key={idx}
                 custom={idx}
                 variants={variants}
@@ -196,7 +196,7 @@ export default function WhatToExpect() {
                 </div>
                 <h3 className="font-bold text-primary mb-2">{item.type}</h3>
                 <p className="text-sm text-muted-foreground leading-relaxed">{item.desc}</p>
-              </motion.div>
+              </m.div>
             ))}
           </div>
         </div>
@@ -205,7 +205,7 @@ export default function WhatToExpect() {
       <section className="py-12 md:py-24">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
           <div className="grid lg:grid-cols-2 gap-14 items-start">
-            <motion.div variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }}>
+            <m.div variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }}>
               <p className="text-accent font-bold uppercase tracking-widest text-xs mb-3">Setting Expectations</p>
               <h2 className="font-display text-3xl md:text-4xl font-extrabold text-primary mb-5">
                 Texture & Paint Matching
@@ -221,8 +221,8 @@ export default function WhatToExpect() {
                   Paint matching follows similar principles. We color-match on site and apply paint to blend the repaired area. Factors like lighting, paint aging, multiple previous coats, and paint batch variations can cause slight differences between old and new. For the best possible result, we recommend repainting the full wall or room after repairs.
                 </p>
               </div>
-            </motion.div>
-            <motion.div variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={2}>
+            </m.div>
+            <m.div variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={2}>
               <div className="bg-white rounded-2xl border border-border p-8 shadow-sm">
                 <div className="flex items-center gap-3 mb-5">
                   <Paintbrush className="w-6 h-6 text-accent" />
@@ -243,7 +243,7 @@ export default function WhatToExpect() {
                   ))}
                 </ul>
               </div>
-            </motion.div>
+            </m.div>
           </div>
         </div>
       </section>
@@ -251,7 +251,7 @@ export default function WhatToExpect() {
       <section className="py-12 md:py-24 bg-muted/30">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
           <div className="grid lg:grid-cols-2 gap-14 items-center">
-            <motion.div variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} className="lg:order-2">
+            <m.div variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} className="lg:order-2">
               <p className="text-accent font-bold uppercase tracking-widest text-xs mb-3">After the Repair</p>
               <h2 className="font-display text-3xl md:text-4xl font-extrabold text-primary mb-5">
                 What Happens After Your Repair
@@ -267,8 +267,8 @@ export default function WhatToExpect() {
                   </li>
                 ))}
               </ul>
-            </motion.div>
-            <motion.div variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={2} className="lg:order-1 bg-white rounded-2xl border border-border p-8 shadow-sm">
+            </m.div>
+            <m.div variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={2} className="lg:order-1 bg-white rounded-2xl border border-border p-8 shadow-sm">
               <div className="flex items-center gap-3 mb-5">
                 <Shield className="w-6 h-6 text-accent" />
                 <h3 className="font-display text-xl font-bold text-primary">3-Month Workmanship Warranty</h3>
@@ -282,7 +282,7 @@ export default function WhatToExpect() {
               <p className="text-muted-foreground leading-relaxed">
                 To make a warranty claim, simply call or text us at <a href="tel:+17208852838" className="text-accent font-semibold hover:underline">(720) 885-2838</a> with a description of the issue. We'll schedule a follow-up visit promptly.
               </p>
-            </motion.div>
+            </m.div>
           </div>
         </div>
       </section>

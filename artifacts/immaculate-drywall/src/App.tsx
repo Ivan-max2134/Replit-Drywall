@@ -1,7 +1,6 @@
 import { Switch, Route, Router as WouterRouter } from "wouter";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { HelmetProvider } from "react-helmet-async";
-import { MotionConfig } from "framer-motion";
+import { LazyMotion, domAnimation, MotionConfig } from "framer-motion";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Layout } from "@/components/Layout";
@@ -31,8 +30,6 @@ const DrywallTextureMatching = lazy(() => import("@/pages/DrywallTextureMatching
 const DrywallRepairLocation = lazy(() => import("@/pages/DrywallRepairLocation"));
 const AdminGallery = lazy(() => import("@/pages/AdminGallery"));
 const NotFound = lazy(() => import("@/pages/not-found"));
-
-const queryClient = new QueryClient();
 
 function PageFallback() {
   return (
@@ -82,7 +79,7 @@ function Router() {
 function App() {
   return (
     <HelmetProvider>
-      <QueryClientProvider client={queryClient}>
+      <LazyMotion features={domAnimation}>
         <MotionConfig reducedMotion="user">
           <TooltipProvider>
             <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
@@ -91,7 +88,7 @@ function App() {
             <Toaster />
           </TooltipProvider>
         </MotionConfig>
-      </QueryClientProvider>
+      </LazyMotion>
     </HelmetProvider>
   );
 }

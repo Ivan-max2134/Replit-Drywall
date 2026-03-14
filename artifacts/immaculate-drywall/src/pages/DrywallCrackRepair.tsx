@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from "framer-motion";
+import { m, useReducedMotion } from "framer-motion";
 import { Link } from "wouter";
 import { CheckCircle2 } from "lucide-react";
 import { SeoHead } from "@/components/SeoHead";
@@ -35,7 +35,7 @@ export default function DrywallCrackRepair() {
       <section className="py-12 md:py-28">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
           <div className="grid lg:grid-cols-2 gap-14 items-start">
-            <motion.div variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }}>
+            <m.div variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }}>
               <h2 className="font-display text-3xl md:text-4xl font-extrabold text-primary mb-5">Understanding Drywall Cracks in Utah Homes</h2>
               <div className="space-y-5 text-muted-foreground text-lg leading-relaxed">
                 <p>
@@ -53,9 +53,9 @@ export default function DrywallCrackRepair() {
                   ← Back to all drywall repair services
                 </Link>
               </div>
-            </motion.div>
+            </m.div>
 
-            <motion.div variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={2}>
+            <m.div variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={2}>
               <div className="bg-muted/30 rounded-2xl border border-border p-8">
                 <h3 className="font-display text-xl font-bold text-primary mb-6">Types of Drywall Cracks</h3>
                 <ul className="space-y-4">
@@ -92,14 +92,14 @@ export default function DrywallCrackRepair() {
                   ))}
                 </ol>
               </div>
-            </motion.div>
+            </m.div>
           </div>
         </div>
       </section>
 
       <section className="py-12 md:py-20 bg-muted/30">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
-          <motion.div variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} className="max-w-3xl mx-auto text-center">
+          <m.div variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} className="max-w-3xl mx-auto text-center">
             <h2 className="font-display text-3xl md:text-4xl font-extrabold text-primary mb-5">Why Cracks Come Back — And How We Prevent It</h2>
             <p className="text-muted-foreground text-lg leading-relaxed mb-8">
               The number one complaint with crack repair is recurrence. That happens when the repair doesn't address the underlying cause or uses rigid compound in areas that continue to move. Our approach uses the right materials for each situation so the repair lasts.
@@ -116,7 +116,7 @@ export default function DrywallCrackRepair() {
                 </div>
               ))}
             </div>
-          </motion.div>
+          </m.div>
         </div>
       </section>
 

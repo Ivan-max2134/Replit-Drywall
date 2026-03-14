@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
@@ -10,9 +11,11 @@ import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Phone, Mail, MapPin, MessageSquare, Loader2, CircleDollarSign, Camera, Clock, ArrowRight } from "lucide-react";
-import { motion, useReducedMotion } from "framer-motion";
+import { m, useReducedMotion } from "framer-motion";
 import { SeoHead } from "@/components/SeoHead";
 import { Label } from "@/components/ui/label";
+
+const contactQueryClient = new QueryClient();
 
 const serviceAreas = [
   "Lehi",
@@ -91,7 +94,7 @@ const contactSchema = z.object({
 type ContactFormValues = z.infer<typeof contactSchema>;
 
 
-export default function Contact() {
+function ContactInner() {
   const prefersReducedMotion = useReducedMotion();
   const form = useForm<ContactFormValues>({
     resolver: zodResolver(contactSchema),
@@ -166,7 +169,7 @@ export default function Contact() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 md:mt-16">
         <div className="grid lg:grid-cols-3 gap-12">
           
-          <motion.div 
+          <m.div 
             initial={prefersReducedMotion ? false : { opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={prefersReducedMotion ? { duration: 0 } : undefined}
@@ -250,9 +253,9 @@ export default function Contact() {
                 </a>
               </div>
             </div>
-          </motion.div>
+          </m.div>
 
-          <motion.div 
+          <m.div 
             initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={prefersReducedMotion ? { duration: 0 } : { delay: 0.1 }}
@@ -539,9 +542,17 @@ export default function Contact() {
                 </form>
               </Form>
             </div>
-          </motion.div>
+          </m.div>
         </div>
       </div>
     </div>
+  );
+}
+
+export default function Contact() {
+  return (
+    <QueryClientProvider client={contactQueryClient}>
+      <ContactInner />
+    </QueryClientProvider>
   );
 }

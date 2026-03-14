@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from "framer-motion";
+import { m, useReducedMotion } from "framer-motion";
 import { Shield, Clock, Sparkles, CircleDollarSign } from "lucide-react";
 
 export function TrustBar() {
@@ -16,7 +16,7 @@ export function TrustBar() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-4 text-center">
           {items.map((item, idx) => (
-            <motion.div
+            <m.div
               key={idx}
               initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -28,7 +28,7 @@ export function TrustBar() {
                 <item.icon className="w-7 h-7" />
               </div>
               <span className="font-semibold text-sm md:text-base text-white">{item.text}</span>
-            </motion.div>
+            </m.div>
           ))}
         </div>
       </div>

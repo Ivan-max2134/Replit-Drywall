@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from "framer-motion";
+import { m, useReducedMotion } from "framer-motion";
 import { Link } from "wouter";
 import { Phone, ArrowRight, CheckCircle2, MapPin, Shield, Clock, Sparkles, CircleDollarSign } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
@@ -82,18 +82,18 @@ export default function DrywallRepair() {
       <section className="py-12 md:py-28">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
           <div className="max-w-3xl mx-auto text-center mb-16">
-            <motion.p variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} className="text-accent font-bold uppercase tracking-widest text-xs mb-3">What We Do</motion.p>
-            <motion.h2 variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={1} className="font-display text-3xl md:text-4xl lg:text-5xl font-extrabold text-primary mb-5">
+            <m.p variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} className="text-accent font-bold uppercase tracking-widest text-xs mb-3">What We Do</m.p>
+            <m.h2 variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={1} className="font-display text-3xl md:text-4xl lg:text-5xl font-extrabold text-primary mb-5">
               Complete Drywall Repair Services
-            </motion.h2>
-            <motion.p variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={2} className="text-muted-foreground text-lg leading-relaxed">
+            </m.h2>
+            <m.p variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={2} className="text-muted-foreground text-lg leading-relaxed">
               Immaculate Drywall Repair specializes exclusively in drywall repair, texture matching, and interior painting. We aren't handymen — drywall is all we do, and we do it at an expert level. Every repair includes texture matching and paint so the damage disappears completely.
-            </motion.p>
+            </m.p>
           </div>
 
           <div className="space-y-12">
             {services.map((svc, idx) => (
-              <motion.div
+              <m.div
                 key={svc.slug}
                 custom={idx}
                 variants={variants}
@@ -131,7 +131,7 @@ export default function DrywallRepair() {
                     Every {svc.title.toLowerCase()} project includes a free estimate, expert repair, texture matching, and paint — typically completed in a single visit.
                   </p>
                 </div>
-              </motion.div>
+              </m.div>
             ))}
           </div>
         </div>
@@ -140,7 +140,7 @@ export default function DrywallRepair() {
       <section className="py-12 md:py-20 bg-muted/30">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
           <div className="grid lg:grid-cols-2 gap-14 items-center">
-            <motion.div variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }}>
+            <m.div variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }}>
               <p className="text-accent font-bold uppercase tracking-widest text-xs mb-3">Why Choose Us</p>
               <h2 className="font-display text-3xl md:text-4xl font-extrabold text-primary mb-5">
                 The Immaculate Difference
@@ -166,8 +166,8 @@ export default function DrywallRepair() {
                   </div>
                 ))}
               </div>
-            </motion.div>
-            <motion.div variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={2} className="bg-white rounded-2xl border border-border p-8 shadow-lg">
+            </m.div>
+            <m.div variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={2} className="bg-white rounded-2xl border border-border p-8 shadow-lg">
               <h3 className="font-display text-xl font-bold text-primary mb-4">Our Repair Process</h3>
               <ol className="space-y-4">
                 {[
@@ -187,14 +187,14 @@ export default function DrywallRepair() {
                   Learn what to expect during your repair <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
               </div>
-            </motion.div>
+            </m.div>
           </div>
         </div>
       </section>
 
       <section className="py-12 md:py-20 bg-background">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
-          <motion.div variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} className="text-center mb-12">
+          <m.div variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} className="text-center mb-12">
             <p className="text-accent font-bold uppercase tracking-widest text-xs mb-3">Service Areas</p>
             <h2 className="font-display text-3xl md:text-4xl font-extrabold text-primary mb-5">
               Serving Homeowners Across Utah
@@ -202,8 +202,8 @@ export default function DrywallRepair() {
             <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
               Based in Lehi, we provide professional drywall repair throughout Utah County and Salt Lake County. If you don't see your city, give us a call — we likely cover your area.
             </p>
-          </motion.div>
-          <motion.div variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={2} className="flex flex-wrap justify-center gap-3 mb-8">
+          </m.div>
+          <m.div variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={2} className="flex flex-wrap justify-center gap-3 mb-8">
             {cityLinks.map((city) => (
               <Link
                 key={city.slug}
@@ -214,7 +214,7 @@ export default function DrywallRepair() {
                 {city.name}
               </Link>
             ))}
-          </motion.div>
+          </m.div>
           <div className="text-center">
             <Link href="/service-areas" className="inline-flex items-center gap-2 text-accent font-bold hover:text-primary transition-colors">
               View all service areas <ArrowRight className="w-4 h-4" />
@@ -225,10 +225,10 @@ export default function DrywallRepair() {
 
       <section className="py-12 md:py-20 bg-background">
         <div className="max-w-3xl mx-auto px-5 sm:px-8 lg:px-10">
-          <motion.div variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} className="text-center mb-10">
+          <m.div variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} className="text-center mb-10">
             <h2 className="font-display text-3xl md:text-4xl font-extrabold text-primary mb-4">Common Questions About Drywall Repair</h2>
             <p className="text-muted-foreground text-lg">Quick answers for Utah homeowners.</p>
-          </motion.div>
+          </m.div>
           <Accordion type="single" collapsible className="space-y-2.5">
             {pageFaqs.map((faq, idx) => (
               <AccordionItem key={idx} value={`faq-${idx}`} className="bg-white border border-border rounded-xl px-6 overflow-hidden hover:border-accent/30 transition-colors">

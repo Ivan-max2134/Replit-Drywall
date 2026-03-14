@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { m, useReducedMotion } from "framer-motion";
 import { Link } from "wouter";
 import {
   Shield, ArrowRight, Clock, MapPin,
@@ -50,30 +50,30 @@ export function HeroSection() {
 
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 w-full">
         <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
-          <motion.div
+          <m.div
             initial="hidden"
             animate="visible"
             variants={containerVariants}
           >
-            <motion.div variants={variants} className="inline-flex items-center gap-2 px-3 sm:px-4 py-2 rounded-full bg-accent/10 text-accent font-semibold text-xs sm:text-sm mb-8 border border-accent/20 tracking-wide whitespace-nowrap">
+            <m.div variants={variants} className="inline-flex items-center gap-2 px-3 sm:px-4 py-2 rounded-full bg-accent/10 text-accent font-semibold text-xs sm:text-sm mb-8 border border-accent/20 tracking-wide whitespace-nowrap">
               <Shield className="w-4 h-4 shrink-0" /> <span>Licensed & Insured · Utah's Drywall Specialists</span>
-            </motion.div>
+            </m.div>
 
-            <motion.h1 variants={variants} className="font-display font-extrabold tracking-tight leading-[1.05] text-primary mb-6">
+            <m.h1 variants={variants} className="font-display font-extrabold tracking-tight leading-[1.05] text-primary mb-6">
               <span className="block text-5xl sm:text-6xl lg:text-7xl">IMMACULATE</span>
               <span className="block text-4xl sm:text-5xl lg:text-6xl text-accent">Drywall Repair</span>
-            </motion.h1>
+            </m.h1>
 
-            <motion.p variants={variants} className="text-lg md:text-xl text-foreground/75 leading-relaxed mb-3 max-w-xl">
+            <m.p variants={variants} className="text-lg md:text-xl text-foreground/75 leading-relaxed mb-3 max-w-xl">
               Professional drywall repair, texture matching, and interior painting. Same-day repair and paint completion available for most projects.
-            </motion.p>
+            </m.p>
 
-            <motion.p variants={variants} className="text-sm font-medium text-foreground/70 mb-10 flex items-center gap-1.5">
+            <m.p variants={variants} className="text-sm font-medium text-foreground/70 mb-10 flex items-center gap-1.5">
               <MapPin className="w-3.5 h-3.5 text-accent" />
               Serving Lehi, Utah County, Salt Lake County, and surrounding areas
-            </motion.p>
+            </m.p>
 
-            <motion.div variants={variants} className="flex flex-col sm:flex-row gap-3 mb-12">
+            <m.div variants={variants} className="flex flex-col sm:flex-row gap-3 mb-12">
               <Link
                 href="/contact"
                 className="inline-flex justify-center items-center gap-2 px-7 py-4 rounded-xl font-bold bg-accent text-white shadow-lg shadow-accent/30 hover:shadow-xl hover:shadow-accent/40 hover:-translate-y-0.5 transition-all duration-200 text-base"
@@ -86,9 +86,9 @@ export function HeroSection() {
               >
                 <MessageSquare className="w-4 h-4" /> Text Us a Photo
               </a>
-            </motion.div>
+            </m.div>
 
-            <motion.div variants={variants} className="grid grid-cols-3 gap-2 sm:gap-4 pt-6 border-t border-border/60">
+            <m.div variants={variants} className="grid grid-cols-3 gap-2 sm:gap-4 pt-6 border-t border-border/60">
               {[
                 { icon: Clock, label: "Same-Day", sub: "Completion" },
                 { icon: Award, label: "10+ Years", sub: "Experience" },
@@ -104,10 +104,10 @@ export function HeroSection() {
                   </div>
                 </div>
               ))}
-            </motion.div>
-          </motion.div>
+            </m.div>
+          </m.div>
 
-          <motion.div
+          <m.div
             initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.96, y: 12 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             transition={prefersReducedMotion ? { duration: 0 } : { duration: 0.7, delay: 0.2, ease: "easeOut" }}
@@ -138,7 +138,7 @@ export function HeroSection() {
                 <p className="text-[11px] text-muted-foreground">Utah Homeowners</p>
               </div>
             </div>
-          </motion.div>
+          </m.div>
 
           <div className="lg:hidden rounded-2xl overflow-hidden shadow-xl ring-1 ring-black/10">
             <BeforeAfterSlider

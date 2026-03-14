@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from "framer-motion";
+import { m, useReducedMotion } from "framer-motion";
 import { Link } from "wouter";
 import { ArrowRight } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
@@ -17,9 +17,9 @@ export function ServiceFaqs({ title, faqs }: ServiceFaqsProps) {
   return (
     <section className="py-12 md:py-20 bg-background">
       <div className="max-w-3xl mx-auto px-5 sm:px-8 lg:px-10">
-        <motion.div variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} className="text-center mb-10">
+        <m.div variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} className="text-center mb-10">
           <h2 className="font-display text-3xl md:text-4xl font-extrabold text-primary mb-4">{title}</h2>
-        </motion.div>
+        </m.div>
         <Accordion type="single" collapsible className="space-y-2.5">
           {faqs.map((faq, idx) => (
             <AccordionItem key={idx} value={`faq-${idx}`} className="bg-white border border-border rounded-xl px-6 overflow-hidden hover:border-accent/30 transition-colors">

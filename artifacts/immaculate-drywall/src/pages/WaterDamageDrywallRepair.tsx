@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from "framer-motion";
+import { m, useReducedMotion } from "framer-motion";
 import { Link } from "wouter";
 import { ArrowRight, CheckCircle2, AlertTriangle } from "lucide-react";
 import { SeoHead } from "@/components/SeoHead";
@@ -35,7 +35,7 @@ export default function WaterDamageDrywallRepair() {
       <section className="py-12 md:py-28">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
           <div className="grid lg:grid-cols-2 gap-14 items-start">
-            <motion.div variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }}>
+            <m.div variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }}>
               <h2 className="font-display text-3xl md:text-4xl font-extrabold text-primary mb-5">Professional Water Damage Restoration</h2>
               <div className="space-y-5 text-muted-foreground text-lg leading-relaxed">
                 <p>
@@ -56,9 +56,9 @@ export default function WaterDamageDrywallRepair() {
                   Learn what to expect during your repair <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
               </div>
-            </motion.div>
+            </m.div>
 
-            <motion.div variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={2}>
+            <m.div variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={2}>
               <div className="bg-amber-50 rounded-2xl border border-amber-200 p-8">
                 <div className="flex items-center gap-3 mb-4">
                   <AlertTriangle className="w-6 h-6 text-amber-600" />
@@ -107,14 +107,14 @@ export default function WaterDamageDrywallRepair() {
                   ))}
                 </ol>
               </div>
-            </motion.div>
+            </m.div>
           </div>
         </div>
       </section>
 
       <section className="py-12 md:py-20 bg-muted/30">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
-          <motion.div variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} className="max-w-3xl mx-auto text-center">
+          <m.div variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} className="max-w-3xl mx-auto text-center">
             <h2 className="font-display text-3xl md:text-4xl font-extrabold text-primary mb-5">Don't Just Paint Over Water Damage</h2>
             <p className="text-muted-foreground text-lg leading-relaxed mb-8">
               Painting over water stains might hide the evidence temporarily, but the underlying damage remains — and can worsen over time. Compromised drywall can harbor mold, weaken structural integrity, and lead to much more expensive repairs down the road. Professional repair now saves money later.
@@ -131,7 +131,7 @@ export default function WaterDamageDrywallRepair() {
                 </div>
               ))}
             </div>
-          </motion.div>
+          </m.div>
         </div>
       </section>
 

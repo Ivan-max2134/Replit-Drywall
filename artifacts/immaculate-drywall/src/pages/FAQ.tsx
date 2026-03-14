@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from "framer-motion";
+import { m, useReducedMotion } from "framer-motion";
 import { Link } from "wouter";
 import { Phone, ArrowRight } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
@@ -106,7 +106,7 @@ export default function FAQ() {
         <div className="max-w-3xl mx-auto px-5 sm:px-8 lg:px-10">
           {categories.map((category, catIdx) => (
             <div key={catIdx} className={catIdx > 0 ? "mt-14" : ""}>
-              <motion.h2
+              <m.h2
                 variants={variants}
                 initial="hidden"
                 whileInView="visible"
@@ -114,7 +114,7 @@ export default function FAQ() {
                 className="font-display text-xl md:text-2xl font-bold text-primary mb-5"
               >
                 {category.title}
-              </motion.h2>
+              </m.h2>
               <Accordion type="single" collapsible className="space-y-2.5">
                 {category.faqs.map((faq, idx) => (
                   <AccordionItem
@@ -134,7 +134,7 @@ export default function FAQ() {
             </div>
           ))}
 
-          <motion.div variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={3} className="mt-14 bg-white rounded-2xl border border-border p-8 text-center">
+          <m.div variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={3} className="mt-14 bg-white rounded-2xl border border-border p-8 text-center">
             <p className="text-muted-foreground mb-6">Still have questions? We're happy to help.</p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-6">
               <a href="tel:+17208852838" className="inline-flex items-center gap-2 text-accent font-bold hover:text-primary transition-colors">
@@ -153,7 +153,7 @@ export default function FAQ() {
                 View service areas
               </Link>
             </div>
-          </motion.div>
+          </m.div>
         </div>
       </section>
     </div>

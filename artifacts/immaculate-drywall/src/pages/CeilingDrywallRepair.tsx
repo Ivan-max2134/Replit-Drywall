@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from "framer-motion";
+import { m, useReducedMotion } from "framer-motion";
 import { Link } from "wouter";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { SeoHead } from "@/components/SeoHead";
@@ -35,7 +35,7 @@ export default function CeilingDrywallRepair() {
       <section className="py-12 md:py-28">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
           <div className="grid lg:grid-cols-2 gap-14 items-start">
-            <motion.div variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }}>
+            <m.div variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }}>
               <h2 className="font-display text-3xl md:text-4xl font-extrabold text-primary mb-5">Expert Ceiling Repair for Utah Homes</h2>
               <div className="space-y-5 text-muted-foreground text-lg leading-relaxed">
                 <p>
@@ -56,9 +56,9 @@ export default function CeilingDrywallRepair() {
                   Learn what to expect during your repair <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
               </div>
-            </motion.div>
+            </m.div>
 
-            <motion.div variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={2}>
+            <m.div variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={2}>
               <div className="bg-muted/30 rounded-2xl border border-border p-8">
                 <h3 className="font-display text-xl font-bold text-primary mb-6">Types of Ceiling Damage We Repair</h3>
                 <ul className="space-y-4">
@@ -96,14 +96,14 @@ export default function CeilingDrywallRepair() {
                   ))}
                 </ul>
               </div>
-            </motion.div>
+            </m.div>
           </div>
         </div>
       </section>
 
       <section className="py-12 md:py-20 bg-muted/30">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
-          <motion.div variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} className="max-w-3xl mx-auto text-center">
+          <m.div variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} className="max-w-3xl mx-auto text-center">
             <h2 className="font-display text-3xl md:text-4xl font-extrabold text-primary mb-5">Why Ceiling Repair Requires a Specialist</h2>
             <p className="text-muted-foreground text-lg leading-relaxed mb-8">
               Ceiling work is fundamentally different from wall repair. The overhead angle changes how compound adheres, how texture is applied, and how imperfections catch light. Our decade of experience with ceiling-specific techniques means your repair will be truly invisible — not just "close enough."
@@ -120,7 +120,7 @@ export default function CeilingDrywallRepair() {
                 </div>
               ))}
             </div>
-          </motion.div>
+          </m.div>
         </div>
       </section>
 

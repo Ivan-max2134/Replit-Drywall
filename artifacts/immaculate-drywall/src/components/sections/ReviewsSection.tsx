@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { m, useReducedMotion } from "framer-motion";
 import { Star, MapPin } from "lucide-react";
 import { fadeUp, getReducedVariants } from "@/lib/animations";
 
@@ -85,14 +85,14 @@ export function ReviewsSection() {
     <section className="py-14 md:py-24 bg-muted/30">
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
         <div className="text-center max-w-2xl mx-auto mb-14">
-          <motion.p variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} className="text-accent font-bold uppercase tracking-widest text-xs mb-3">Testimonials</motion.p>
+          <m.p variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} className="text-accent font-bold uppercase tracking-widest text-xs mb-3">Testimonials</m.p>
 
           {isGoogle && aggregateRating !== null && totalReviews !== null ? (
             <>
-              <motion.h2 variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={1} className="font-display text-3xl md:text-4xl lg:text-5xl font-extrabold text-primary mb-5">
+              <m.h2 variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={1} className="font-display text-3xl md:text-4xl lg:text-5xl font-extrabold text-primary mb-5">
                 What Utah Homeowners Say
-              </motion.h2>
-              <motion.div variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={2} className="flex items-center justify-center gap-3 flex-wrap">
+              </m.h2>
+              <m.div variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={2} className="flex items-center justify-center gap-3 flex-wrap">
                 <div className="flex items-center gap-1.5 bg-white rounded-full px-4 py-2 border border-border shadow-sm">
                   <svg viewBox="0 0 24 24" className="w-5 h-5" aria-label="Google">
                     <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 01-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4"/>
@@ -108,12 +108,12 @@ export function ReviewsSection() {
                   </div>
                   <span className="text-muted-foreground text-sm">{totalReviews} reviews</span>
                 </div>
-              </motion.div>
+              </m.div>
             </>
           ) : (
             <>
-              <motion.h2 variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={1} className="font-display text-3xl md:text-4xl lg:text-5xl font-extrabold text-primary mb-5">What Utah Homeowners Say</motion.h2>
-              <motion.p variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={2} className="text-muted-foreground text-lg">Real reviews from homeowners across Utah County and Salt Lake County.</motion.p>
+              <m.h2 variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={1} className="font-display text-3xl md:text-4xl lg:text-5xl font-extrabold text-primary mb-5">What Utah Homeowners Say</m.h2>
+              <m.p variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={2} className="text-muted-foreground text-lg">Real reviews from homeowners across Utah County and Salt Lake County.</m.p>
             </>
           )}
         </div>
@@ -146,7 +146,7 @@ export function ReviewsSection() {
             {displayReviews.map((review, idx) => {
               const starRating = review.rating ?? 5;
               return (
-                <motion.div
+                <m.div
                   key={idx}
                   custom={idx}
                   variants={variants}
@@ -178,13 +178,13 @@ export function ReviewsSection() {
                       ) : null}
                     </div>
                   </div>
-                </motion.div>
+                </m.div>
               );
             })}
           </div>
         )}
 
-        <motion.div variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={5} className="mt-12 text-center">
+        <m.div variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={5} className="mt-12 text-center">
           <a
             href="https://search.google.com/local/writereview?placeid=ChIJY1lEhr2Qs6kRNJNdvzVF1wI"
             target="_blank"
@@ -193,7 +193,7 @@ export function ReviewsSection() {
           >
             <Star className="w-4 h-4 fill-white" /> Leave Us a Google Review
           </a>
-        </motion.div>
+        </m.div>
       </div>
     </section>
   );

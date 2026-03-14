@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from "framer-motion";
+import { m, useReducedMotion } from "framer-motion";
 import { Link } from "wouter";
 import { ArrowRight, CheckCircle2, Phone } from "lucide-react";
 import { SeoHead } from "@/components/SeoHead";
@@ -89,7 +89,7 @@ export default function DrywallTextureMatching() {
       <section className="py-12 md:py-28">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
           <div className="grid lg:grid-cols-2 gap-14 items-start">
-            <motion.div variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }}>
+            <m.div variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }}>
               <h2 className="font-display text-3xl md:text-4xl font-extrabold text-primary mb-5">
                 Why Texture Matching Makes or Breaks a Drywall Repair
               </h2>
@@ -115,9 +115,9 @@ export default function DrywallTextureMatching() {
                   ← Back to all drywall repair services
                 </Link>
               </div>
-            </motion.div>
+            </m.div>
 
-            <motion.div variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={1}>
+            <m.div variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={1}>
               <h3 className="font-display text-xl font-bold text-primary mb-6">What's included in every repair</h3>
               <ul className="space-y-3">
                 {[
@@ -136,24 +136,24 @@ export default function DrywallTextureMatching() {
                   </li>
                 ))}
               </ul>
-            </motion.div>
+            </m.div>
           </div>
         </div>
       </section>
 
       <section className="py-12 md:py-20 bg-muted/30">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
-          <motion.div variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} className="text-center mb-12">
+          <m.div variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} className="text-center mb-12">
             <h2 className="font-display text-3xl md:text-4xl font-extrabold text-primary mb-4">
               Textures We Match
             </h2>
             <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
               From the most common Utah wall finishes to unusual custom textures, we replicate any surface exactly.
             </p>
-          </motion.div>
+          </m.div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {textureTypes.map((texture, idx) => (
-              <motion.div
+              <m.div
                 key={idx}
                 custom={idx}
                 variants={variants}
@@ -164,7 +164,7 @@ export default function DrywallTextureMatching() {
               >
                 <h3 className="font-bold text-primary mb-2">{texture.name}</h3>
                 <p className="text-sm text-muted-foreground leading-relaxed">{texture.desc}</p>
-              </motion.div>
+              </m.div>
             ))}
           </div>
         </div>
@@ -172,17 +172,17 @@ export default function DrywallTextureMatching() {
 
       <section className="py-12 md:py-20 bg-background">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
-          <motion.div variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} className="text-center mb-12">
+          <m.div variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} className="text-center mb-12">
             <h2 className="font-display text-3xl md:text-4xl font-extrabold text-primary mb-4">
               Related Drywall Repair Services
             </h2>
             <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
               Texture matching is included with every repair — but we handle the full job from patch to paint.
             </p>
-          </motion.div>
+          </m.div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {relatedServices.map((svc, idx) => (
-              <motion.div key={idx} custom={idx} variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }}>
+              <m.div key={idx} custom={idx} variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }}>
                 <Link
                   href={svc.href}
                   className="flex items-center justify-between bg-white rounded-xl border border-border px-5 py-4 hover:border-accent/40 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 group"
@@ -190,7 +190,7 @@ export default function DrywallTextureMatching() {
                   <span className="font-semibold text-primary group-hover:text-accent transition-colors">{svc.title}</span>
                   <ArrowRight className="w-4 h-4 text-muted-foreground/40 group-hover:text-accent transition-colors" />
                 </Link>
-              </motion.div>
+              </m.div>
             ))}
           </div>
         </div>

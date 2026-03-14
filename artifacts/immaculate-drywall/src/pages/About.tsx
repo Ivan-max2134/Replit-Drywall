@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from "framer-motion";
+import { m, useReducedMotion } from "framer-motion";
 import { Link } from "wouter";
 import { Shield, CheckCircle2, Clock, Star, Award, Users, Hammer, ArrowRight, Phone } from "lucide-react";
 import { SeoHead } from "@/components/SeoHead";
@@ -28,7 +28,7 @@ export default function About() {
       <section className="py-12 md:py-28">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
-            <motion.div
+            <m.div
               initial={prefersReducedMotion ? false : { opacity: 0, x: -30 }}
               animate={{ opacity: 1, x: 0 }}
               transition={prefersReducedMotion ? { duration: 0 } : { duration: 0.6 }}
@@ -57,9 +57,9 @@ export default function About() {
                   <p className="text-muted-foreground">Owner & Founder, Immaculate Drywall Repair LLC</p>
                 </div>
               </div>
-            </motion.div>
+            </m.div>
 
-            <motion.div
+            <m.div
               initial={prefersReducedMotion ? false : { opacity: 0, x: 30 }}
               animate={{ opacity: 1, x: 0 }}
               transition={prefersReducedMotion ? { duration: 0 } : { duration: 0.6, delay: 0.2 }}
@@ -80,7 +80,7 @@ export default function About() {
                 </div>
                 <p className="font-bold text-primary text-sm">5-Star Rated</p>
               </div>
-            </motion.div>
+            </m.div>
           </div>
         </div>
       </section>
@@ -126,7 +126,7 @@ export default function About() {
                 desc: "Most jobs are priced per project with no hidden fees. $100 minimum service call. Time & materials pricing available on request."
               }
             ].map((item, idx) => (
-              <motion.div
+              <m.div
                 key={idx}
                 initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -139,7 +139,7 @@ export default function About() {
                 </div>
                 <h4 className="font-display font-bold text-xl text-primary mb-3">{item.title}</h4>
                 <p className="text-muted-foreground leading-relaxed">{item.desc}</p>
-              </motion.div>
+              </m.div>
             ))}
           </div>
         </div>
@@ -168,7 +168,7 @@ export default function About() {
                   "Trim repair or replacement",
                   "Interior painting to blend"
                 ].map((svc, idx) => (
-                  <motion.div
+                  <m.div
                     key={idx}
                     initial={prefersReducedMotion ? false : { opacity: 0, x: -10 }}
                     whileInView={{ opacity: 1, x: 0 }}
@@ -178,7 +178,7 @@ export default function About() {
                   >
                     <CheckCircle2 className="w-5 h-5 text-accent shrink-0" />
                     <span className="text-foreground font-medium">{svc}</span>
-                  </motion.div>
+                  </m.div>
                 ))}
               </div>
               <p className="text-sm text-muted-foreground mt-6 italic">
