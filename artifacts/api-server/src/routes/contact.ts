@@ -180,6 +180,8 @@ router.post(
         })
         .returning({ id: contactsTable.id });
 
+      const submittedAt = new Date().toISOString();
+
       console.log(`[Contact] New submission #${inserted!.id} from ${ipAddress}`);
 
       try {
@@ -189,43 +191,42 @@ router.post(
         console.error(`[Contact] Email failed for submission #${inserted!.id}:`, emailErr);
       }
 
-      try {
-        const crmResult = await sendLeadToFormanAI({
-          source: "ImmaculateDrywallRepair.com",
-          leadType: "Website Quote Request",
-          submissionId: inserted!.id,
-          submittedAt: new Date().toISOString(),
-          contact: {
-            name: parsed.data.name,
-            phone: parsed.data.phone,
-            email: parsed.data.email,
-            address: parsed.data.address,
-            city: parsed.data.city,
-          },
-          project: {
-            type: parsed.data.repairType,
-            description: parsed.data.description,
-            timeline: parsed.data.timeline,
-          },
-          meta: {
-            contactMethod: parsed.data.contactMethod,
-            referralSource: parsed.data.referralSource,
-          },
-          notes: "New website lead submitted from Immaculate Drywall Repair website",
-        });
-        if (crmResult.success) {
-          console.log(`[FormanAI] Lead #${inserted!.id} sent successfully`);
-        } else {
-          console.error(`[FormanAI] Lead #${inserted!.id} failed — check logs above`);
-        }
-      } catch (crmErr) {
-        console.error(`[FormanAI] Unexpected error for lead #${inserted!.id}:`, crmErr);
-      }
-
       res.status(201).json({
         success: true,
         message: "Your request has been received. We will contact you shortly.",
         id: inserted!.id,
+      });
+
+      sendLeadToFormanAI({
+        source: "ImmaculateDrywallRepair.com",
+        leadType: "Website Quote Request",
+        submissionId: inserted!.id,
+        submittedAt,
+        contact: {
+          name: parsed.data.name,
+          phone: parsed.data.phone,
+          email: parsed.data.email,
+          address: parsed.data.address,
+          city: parsed.data.city,
+        },
+        project: {
+          type: parsed.data.repairType,
+          description: parsed.data.description,
+          timeline: parsed.data.timeline,
+        },
+        meta: {
+          contactMethod: parsed.data.contactMethod,
+          referralSource: parsed.data.referralSource,
+        },
+        notes: "New website lead submitted from Immaculate Drywall Repair website",
+      }).then((result) => {
+        if (result.success) {
+          console.log(`[FormanAI] Lead #${inserted!.id} sent successfully`);
+        } else {
+          console.error(`[FormanAI] Lead #${inserted!.id} failed — check logs above`);
+        }
+      }).catch((err) => {
+        console.error(`[FormanAI] Unexpected error for lead #${inserted!.id}:`, err);
       });
     } catch (err) {
       console.error("[Contact] DB insert failed:", err);

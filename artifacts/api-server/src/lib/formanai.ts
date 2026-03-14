@@ -37,6 +37,13 @@ export async function sendLeadToFormanAI(
     return { success: false };
   }
 
+  if (!webhookUrl.startsWith("https://")) {
+    console.warn(
+      "[FormanAI] FORMANAI_WEBHOOK_URL must start with https:// — refusing to send credentials over plaintext.",
+    );
+    return { success: false };
+  }
+
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
 
