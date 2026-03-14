@@ -3,6 +3,7 @@ import healthRouter from "./health.js";
 import contactRouter from "./contact.js";
 import galleryRouter from "./gallery.js";
 import storageRouter from "./storage.js";
+import reviewsRouter from "./reviews.js";
 
 const router: IRouter = Router();
 
@@ -10,5 +11,6 @@ router.use(healthRouter);
 router.use(contactRouter);
 router.use(galleryRouter);
 router.use(storageRouter);
+router.use(reviewsRouter);
 
 export default router;
