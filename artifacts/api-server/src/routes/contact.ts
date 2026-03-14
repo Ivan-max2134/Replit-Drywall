@@ -16,13 +16,7 @@ const contactLimiter = rateLimit({
   standardHeaders: "draft-7",
   legacyHeaders: false,
   validate: false,
-  keyGenerator: (req) => {
-    return (
-      (req.headers["x-forwarded-for"] as string | undefined)?.split(",")[0]?.trim() ??
-      req.ip ??
-      "unknown"
-    );
-  },
+  keyGenerator: (req) => req.ip ?? "unknown",
   message: {
     error: "RATE_LIMIT_EXCEEDED",
     message: "Too many contact requests. Please wait 15 minutes before trying again.",

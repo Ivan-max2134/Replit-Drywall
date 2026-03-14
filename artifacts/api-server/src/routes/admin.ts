@@ -10,10 +10,7 @@ const authLimiter = rateLimit({
   standardHeaders: "draft-7",
   legacyHeaders: false,
   validate: false,
-  keyGenerator: (req) =>
-    (req.headers["x-forwarded-for"] as string | undefined)?.split(",")[0]?.trim() ??
-    req.ip ??
-    "unknown",
+  keyGenerator: (req) => req.ip ?? "unknown",
   message: {
     error: "RATE_LIMIT_EXCEEDED",
     message: "Too many login attempts. Please wait 15 minutes.",

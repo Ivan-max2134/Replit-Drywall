@@ -31,8 +31,14 @@ The "Leave Us a Review" CTA in `Home.tsx` links directly to `https://search.goog
 - **CORS** — Restricted to same origin in production (REPLIT_DOMAINS); open in development
 - **Global rate limiter** — 100 req / 15 min / IP across all `/api` routes
 - **Contact rate limiter** — 5 req / 15 min / IP on `POST /api/contact`
-- **API Key auth** — `X-Api-Key` header validated via `API_KEY` env var; stored in `VITE_API_KEY` for frontend
-- **Zod validation** — All contact inputs validated server-side with field-level error reporting
+- **Admin auth** — `POST /api/admin/auth` validates password against `ADMIN_SECRET` env var, returns HMAC-signed token (8h TTL). All gallery write/delete/hero routes require `Authorization: Bearer <token>` via `requireAdminToken` middleware. Login endpoint rate-limited to 5 attempts / 15 min / IP.
+- **Gallery admin rate limiter** — 10 req / 15 min / IP on `POST /api/gallery`, `DELETE /api/gallery/:id`, `POST /api/gallery/:id/hero`
+- **API Key auth** — `X-Api-Key` header validated via `API_KEY` env var for contact form submissions
+- **Zod validation** — All contact and gallery inputs validated server-side with field-level error reporting. Gallery fields: title (max 150), location (max 100), damage/repair/completionTime (max 500).
+- **Magic byte validation** — Gallery image uploads verified by checking file magic bytes (JPEG/PNG/WebP/GIF signatures), not just MIME type
+- **Path traversal protection** — Storage route normalizes paths and rejects `..` segments before GCS lookup
+- **Honeypot spam filter** — Hidden `website` field on contact form; if filled (by bots), returns fake 200 success without DB write
+- **Verbose log suppression** — Google Reviews API errors log HTTP status only, not full response body
 - **Request size limit** — JSON body capped at 50 KB
 
 ### Database
@@ -47,9 +53,12 @@ The "Leave Us a Review" CTA in `Home.tsx` links directly to `https://search.goog
 - Env vars: `DEFAULT_OBJECT_STORAGE_BUCKET_ID`, `PUBLIC_OBJECT_SEARCH_PATHS`, `PRIVATE_OBJECT_DIR`
 
 ### Frontend
+- Admin page (`/admin`) requires password login; token stored in `sessionStorage` (cleared on tab close)
+- Sends `Authorization: Bearer <token>` header with every gallery admin mutation
 - Sends `X-Api-Key` header with every contact form submission
-- Handles 429 (rate limit) and 401 (unauthorized) distinctly with user-friendly messages
+- Handles 429 (rate limit) and 401 (unauthorized) distinctly with user-friendly messages; 401 on admin routes auto-redirects to login
 - Client-side Zod validation as first line of defense before API call
+- Hidden honeypot field in contact form (invisible to real users, traps bots)
 
 ## Stack
 

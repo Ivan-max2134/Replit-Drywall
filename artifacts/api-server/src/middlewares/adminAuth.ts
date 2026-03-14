@@ -33,11 +33,13 @@ function verify(token: string): TokenPayload | null {
     .update(encoded)
     .digest("base64url");
 
-  if (!timingSafeEqual(Buffer.from(sig), Buffer.from(expectedSig))) {
-    return null;
-  }
-
   try {
+    const sigBuf = Buffer.from(sig);
+    const expectedBuf = Buffer.from(expectedSig);
+    if (sigBuf.length !== expectedBuf.length || !timingSafeEqual(sigBuf, expectedBuf)) {
+      return null;
+    }
+
     const payload = JSON.parse(Buffer.from(encoded, "base64url").toString()) as TokenPayload;
     if (Date.now() > payload.exp) return null;
     return payload;
