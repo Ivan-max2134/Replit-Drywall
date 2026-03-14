@@ -56,7 +56,7 @@ async function searchPlaceId(apiKey: string): Promise<string | null> {
     return null;
   }
 
-  const data = await response.json();
+  const data = (await response.json()) as { places?: { id?: string; displayName?: { text?: string } }[] };
   const place = data.places?.[0];
   if (!place?.id) {
     console.error("[Reviews] No places found for query:", BUSINESS_SEARCH_QUERY);
@@ -94,7 +94,7 @@ async function fetchGoogleReviews(): Promise<CachedReviewsData | null> {
     return null;
   }
 
-  const data = await response.json();
+  const data = (await response.json()) as { rating?: number; userRatingCount?: number; reviews?: Record<string, unknown>[] };
   const googleReviews = data.reviews || [];
 
   const injectedReview = {
