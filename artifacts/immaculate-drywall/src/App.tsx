@@ -19,6 +19,9 @@ import SameDayDrywallRepair from "@/pages/SameDayDrywallRepair";
 import DrywallRepairCost from "@/pages/DrywallRepairCost";
 import CityPage from "@/pages/CityPage";
 import Gallery from "@/pages/Gallery";
+import PrivacyPolicy from "@/pages/PrivacyPolicy";
+import TermsOfService from "@/pages/TermsOfService";
+import AccessibilityStatement from "@/pages/AccessibilityStatement";
 import AdminGallery from "@/pages/AdminGallery";
 import NotFound from "@/pages/not-found";
 
@@ -43,6 +46,9 @@ function Router() {
         <Route path="/faq" component={FAQ} />
         <Route path="/service-areas" component={ServiceAreas} />
         <Route path="/service-areas/:city" component={CityPage} />
+        <Route path="/privacy-policy" component={PrivacyPolicy} />
+        <Route path="/terms-of-service" component={TermsOfService} />
+        <Route path="/accessibility" component={AccessibilityStatement} />
         <Route path="/admin" component={AdminGallery} />
         <Route component={NotFound} />
       </Switch>

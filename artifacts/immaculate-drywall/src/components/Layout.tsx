@@ -1,6 +1,7 @@
 import { Link, useLocation } from "wouter";
 import { Phone, Mail, MapPin, Instagram, Facebook, Menu, X, ChevronDown } from "lucide-react";
 import { useState, useEffect } from "react";
+import { CookieNotice } from "@/components/CookieNotice";
 
 const serviceAreaCities = [
   { name: "Salt Lake City", slug: "salt-lake-city" },
@@ -239,15 +240,17 @@ export function Layout({ children }: { children: React.ReactNode }) {
           
           <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-white/50">
             <p>&copy; {new Date().getFullYear()} Immaculate Drywall Repair LLC. All rights reserved.</p>
-            <div className="flex gap-6 mt-4 md:mt-0">
-              <a href="#" className="hover:text-white transition-colors">Privacy Policy</a>
-              <a href="#" className="hover:text-white transition-colors">Terms of Service</a>
+            <div className="flex flex-wrap gap-6 mt-4 md:mt-0">
+              <Link href="/privacy-policy" className="hover:text-white transition-colors">Privacy Policy</Link>
+              <Link href="/terms-of-service" className="hover:text-white transition-colors">Terms of Service</Link>
+              <Link href="/accessibility" className="hover:text-white transition-colors">Accessibility</Link>
             </div>
           </div>
         </div>
       </footer>
 
       <MobileCallBar />
+      <CookieNotice />
     </div>
   );
 }
