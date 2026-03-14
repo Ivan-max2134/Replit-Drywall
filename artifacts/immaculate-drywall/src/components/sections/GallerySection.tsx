@@ -2,7 +2,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { Link } from "wouter";
 import { Sparkles, MapPin, ArrowRight } from "lucide-react";
 import { BeforeAfterSlider } from "@/components/ui/BeforeAfterSlider";
-import { staticGalleryItems, type GalleryDisplayItem } from "@/data/galleryData";
+import { homepagePreviewItems, type GalleryDisplayItem } from "@/data/galleryData";
 
 function GalleryPreviewCard({ item }: { item: GalleryDisplayItem }) {
   const hasDetails = item.damageDescription || item.repairDescription || item.completionTime;
@@ -55,7 +55,7 @@ function GalleryPreviewCard({ item }: { item: GalleryDisplayItem }) {
 
 export function GallerySection() {
   const prefersReducedMotion = useReducedMotion();
-  const previewItems = staticGalleryItems.slice(0, 3);
+  const previewItems = homepagePreviewItems.slice(0, 3);
 
   return (
     <section className="py-14 md:py-24 bg-background">

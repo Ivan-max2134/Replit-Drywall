@@ -94,6 +94,45 @@ export const staticGalleryItems: GalleryDisplayItem[] = [
   },
 ];
 
+export const homepagePreviewItems: GalleryDisplayItem[] = [
+  {
+    before: `${import.meta.env.BASE_URL}images/gallery-1-before.webp`,
+    after: `${import.meta.env.BASE_URL}images/gallery-1-after.webp`,
+    title: "Ceiling Water Damage Repair",
+    location: "Lehi, UT",
+    category: "water-damage",
+    beforeAlt: "ceiling water damage repair before — bubbling and staining from roof leak in Lehi Utah",
+    afterAlt: "ceiling water damage repair after — restored ceiling with texture and paint in Lehi Utah",
+    damageDescription: "Ceiling bubbling & staining from roof leak",
+    repairDescription: "Cut out damaged drywall, replaced, taped, textured & painted",
+    completionTime: "4 hours",
+  },
+  {
+    before: `${import.meta.env.BASE_URL}images/gallery-2-before.webp`,
+    after: `${import.meta.env.BASE_URL}images/gallery-2-after.webp`,
+    title: "Structural Crack Repair",
+    location: "Draper, UT",
+    category: "crack",
+    beforeAlt: "drywall crack repair before — settling crack across wall in Draper Utah",
+    afterAlt: "drywall crack repair after — seamless wall finish in Draper Utah",
+    damageDescription: "Settling crack running 3 ft across wall",
+    repairDescription: "V-grooved, mesh-taped, skimmed & blended",
+    completionTime: "2 hours",
+  },
+  {
+    before: `${import.meta.env.BASE_URL}images/gallery-3-before.webp`,
+    after: `${import.meta.env.BASE_URL}images/gallery-3-after.webp`,
+    title: "Expert Texture Matching",
+    location: "South Jordan, UT",
+    category: "hole",
+    beforeAlt: "drywall hole repair before — doorknob punch-through in South Jordan Utah",
+    afterAlt: "drywall hole repair after — invisible patch with texture matching in South Jordan Utah",
+    damageDescription: "6-inch hole from doorknob impact",
+    repairDescription: "Patched, taped, texture-matched & painted",
+    completionTime: "1.5 hours",
+  },
+];
+
 export function mapApiItemsToDisplay(items: GalleryApiItem[]): GalleryDisplayItem[] {
   return items.map((item) => ({
     before: item.beforeUrl,

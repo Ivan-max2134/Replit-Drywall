@@ -1,0 +1,60 @@
+Fix the “Avoid long main-thread tasks” PageSpeed issue for the current website.
+
+Do not redesign the site or change any visual layout, branding, styling, copy, or user-facing behavior.
+This is a technical performance optimization only.
+
+PageSpeed reports that there are long main-thread tasks on the page.
+The goal is to reduce long blocking work on initial load, especially on mobile, while keeping the site visually and functionally the same.
+
+Focus especially on JavaScript execution, hydration cost, and render work caused by large bundles such as:
+- /assets/index-Cr36hc0K.js
+- /assets/vendor-motion-9xbt1yg_.js
+- /assets/vendor-ui-BJaqCSOV.js
+
+Requirements:
+
+1. Audit what is creating the long tasks during initial page load.
+   Identify whether the biggest cause is:
+   - large JavaScript execution
+   - hydration
+   - animation setup
+   - layout/re-render work
+   - heavy third-party code
+
+2. Break up long tasks by:
+   - code-splitting large bundles
+   - lazy-loading below-the-fold components
+   - deferring non-critical JavaScript
+   - moving non-urgent work off the initial load path
+   - scheduling non-essential work after initial render where safe
+
+3. Reduce hydration and runtime work:
+   - do not hydrate components that do not need interactivity if the current stack allows it
+   - simplify expensive interactive logic
+   - keep above-the-fold execution minimal
+
+4. Reduce animation-related main-thread work:
+   - limit Framer Motion usage to places where it adds real value
+   - remove or simplify animations that cost significant JS execution
+   - preserve the visual feel as much as possible
+
+5. Reduce UI library overhead:
+   - avoid loading large UI helpers for components that can be static
+   - import only what is truly used
+
+6. Keep the current design and UX intact.
+   Do not break:
+   - navigation
+   - forms
+   - image behavior
+   - CTAs
+   - mobile interactions
+
+7. Prefer real reductions in execution cost, not cosmetic code changes.
+
+After making the changes, explain:
+- what caused the long main-thread tasks
+- what work was split, deferred, or removed
+- whether hydration cost was reduced
+- whether animation or UI library cost was reduced
+- what remaining main-thread work is still necessary and why
