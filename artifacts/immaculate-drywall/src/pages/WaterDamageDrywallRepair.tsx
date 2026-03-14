@@ -1,20 +1,18 @@
-import { motion, type Variants } from "framer-motion";
+import { motion } from "framer-motion";
 import { Link } from "wouter";
-import { Phone, ArrowRight, CheckCircle2, AlertTriangle } from "lucide-react";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { ArrowRight, CheckCircle2, AlertTriangle } from "lucide-react";
 import { SeoHead } from "@/components/SeoHead";
 import { FaqSchema } from "@/components/LocalBusinessSchema";
+import { PageHero } from "@/components/PageHero";
+import { ServiceCTA } from "@/components/ServiceCTA";
+import { ServiceFaqs } from "@/components/ServiceFaqs";
+import { fadeUp } from "@/lib/animations";
 
 const pageFaqs = [
   { question: "Can you repair drywall after a leak or flood?", answer: "Yes — once the water source has been stopped and the area is dry, we remove all compromised drywall, install new material where needed, and restore the surface with texture matching and stain-blocking paint. Most water damage repairs are completed same-day." },
   { question: "How soon should water-damaged drywall be repaired to prevent mold?", answer: "As soon as the water source is stopped. Mold can begin growing within 24-48 hours in wet drywall. The longer compromised material stays in place, the greater the risk of mold spreading behind the wall. We offer same-day service once the source has been addressed." },
   { question: "Do you repair water damage on both walls and ceilings?", answer: "Yes — we handle water damage restoration on walls and ceilings. Ceiling water damage is especially common from roof leaks and burst pipes. We remove all compromised material, install new drywall where needed, match texture, and apply stain-blocking primer and paint." },
 ];
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 24 },
-  visible: (i = 0) => ({ opacity: 1, y: 0, transition: { duration: 0.5, delay: i * 0.08, ease: "easeOut" } }),
-} as unknown as Variants;
 
 export default function WaterDamageDrywallRepair() {
   return (
@@ -26,17 +24,11 @@ export default function WaterDamageDrywallRepair() {
       />
       <FaqSchema faqs={pageFaqs} />
 
-      <div className="bg-primary py-16 md:py-24 border-b border-border/50 relative overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-          <p className="text-accent font-bold uppercase tracking-widest text-xs mb-3">Drywall Repair Services</p>
-          <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-extrabold text-white mb-6 tracking-tight">
-            Water Damage Drywall Repair in Utah County
-          </h1>
-          <p className="text-lg md:text-xl text-white/80 max-w-3xl mx-auto">
-            Leak stains, soft spots, bubbling, and sagging drywall restored to like-new condition — with proper moisture assessment before every repair.
-          </p>
-        </div>
-      </div>
+      <PageHero
+        eyebrow="Drywall Repair Services"
+        title="Water Damage Drywall Repair in Utah County"
+        description="Leak stains, soft spots, bubbling, and sagging drywall restored to like-new condition — with proper moisture assessment before every repair."
+      />
 
       <section className="py-12 md:py-28">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
@@ -141,46 +133,12 @@ export default function WaterDamageDrywallRepair() {
         </div>
       </section>
 
-      <section className="py-12 md:py-20 bg-background">
-        <div className="max-w-3xl mx-auto px-5 sm:px-8 lg:px-10">
-          <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} className="text-center mb-10">
-            <h2 className="font-display text-3xl md:text-4xl font-extrabold text-primary mb-4">Water Damage FAQs</h2>
-          </motion.div>
-          <Accordion type="single" collapsible className="space-y-2.5">
-            {pageFaqs.map((faq, idx) => (
-              <AccordionItem key={idx} value={`faq-${idx}`} className="bg-white border border-border rounded-xl px-6 overflow-hidden hover:border-accent/30 transition-colors">
-                <AccordionTrigger className="text-base font-semibold text-primary hover:no-underline py-5 text-left">{faq.question}</AccordionTrigger>
-                <AccordionContent className="text-muted-foreground leading-relaxed text-sm pb-5">{faq.answer}</AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
-          <div className="mt-6 text-center">
-            <Link href="/faq" className="inline-flex items-center gap-2 text-accent font-bold hover:text-primary transition-colors text-sm">
-              View all FAQs <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-        </div>
-      </section>
+      <ServiceFaqs title="Water Damage FAQs" faqs={pageFaqs} />
 
-      <section className="py-16 bg-accent">
-        <div className="max-w-4xl mx-auto px-5 sm:px-8 lg:px-10 text-center">
-          <h2 className="font-display text-3xl md:text-4xl font-bold text-white mb-4">Water Damage on Your Walls or Ceiling?</h2>
-          <p className="text-white/80 text-lg mb-8 max-w-2xl mx-auto">
-            Don't wait — water damage gets worse over time. Get a free estimate and we'll have your walls looking like new, usually in a single visit.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href="/contact" className="inline-flex justify-center items-center gap-2 px-8 py-4 rounded-xl font-bold bg-white text-accent shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all">
-              Get Free Estimate <ArrowRight className="w-4 h-4" />
-            </Link>
-            <a href="tel:+17208852838" className="inline-flex justify-center items-center gap-2 px-8 py-4 rounded-xl font-bold border-2 border-white text-white hover:bg-white/10 transition-all">
-              <Phone className="w-4 h-4" /> (720) 885-2838
-            </a>
-          </div>
-          <p className="text-white/60 text-sm mt-6">
-            <Link href="/service-areas" className="underline hover:text-white transition-colors">View all service areas</Link> we cover across Utah County and Salt Lake County.
-          </p>
-        </div>
-      </section>
+      <ServiceCTA
+        title="Water Damage on Your Walls or Ceiling?"
+        description="Don't wait — water damage gets worse over time. Get a free estimate and we'll have your walls looking like new, usually in a single visit."
+      />
     </div>
   );
 }

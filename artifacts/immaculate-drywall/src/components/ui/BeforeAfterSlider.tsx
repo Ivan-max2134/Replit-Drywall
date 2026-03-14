@@ -1,13 +1,15 @@
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, useCallback } from "react";
 import { ChevronsLeftRight } from "lucide-react";
 
 interface BeforeAfterSliderProps {
   before: string;
   after: string;
+  beforeAlt?: string;
+  afterAlt?: string;
   aspectRatio?: "16/9" | "4/3";
 }
 
-export function BeforeAfterSlider({ before, after, aspectRatio = "16/9" }: BeforeAfterSliderProps) {
+export function BeforeAfterSlider({ before, after, beforeAlt = "Before repair", afterAlt = "After repair", aspectRatio = "16/9" }: BeforeAfterSliderProps) {
   const [sliderPos, setSliderPos] = useState(50);
   const [isDragging, setIsDragging] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -19,6 +21,17 @@ export function BeforeAfterSlider({ before, after, aspectRatio = "16/9" }: Befor
     const percent = (x / rect.width) * 100;
     setSliderPos(percent);
   };
+
+  const handleKeyDown = useCallback((e: React.KeyboardEvent) => {
+    const step = 2;
+    if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      setSliderPos((prev) => Math.max(0, prev - step));
+    } else if (e.key === "ArrowRight") {
+      e.preventDefault();
+      setSliderPos((prev) => Math.min(100, prev + step));
+    }
+  }, []);
 
   useEffect(() => {
     const handleMouseUp = () => setIsDragging(false);
@@ -46,36 +59,43 @@ export function BeforeAfterSlider({ before, after, aspectRatio = "16/9" }: Befor
         }
       }}
     >
-      {/* After image (Background) */}
       <img 
         src={after} 
-        alt="After repair" 
+        alt={afterAlt}
         loading="lazy"
+        width={800}
+        height={aspectRatio === "16/9" ? 450 : 600}
         className="absolute inset-0 w-full h-full object-cover pointer-events-none" 
       />
       
-      {/* Before image (Foreground, clipped) */}
       <img
         src={before}
-        alt="Before repair"
+        alt={beforeAlt}
         loading="lazy"
+        width={800}
+        height={aspectRatio === "16/9" ? 450 : 600}
         className="absolute inset-0 w-full h-full object-cover pointer-events-none"
         style={{ clipPath: `inset(0 ${100 - sliderPos}% 0 0)` }}
       />
       
-      {/* Drag handle line */}
       <div
         className="absolute top-0 bottom-0 w-1 bg-white pointer-events-none z-10 shadow-[0_0_15px_rgba(0,0,0,0.4)]"
         style={{ left: `${sliderPos}%` }}
       >
-        {/* Handle button */}
         <div 
           className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 bg-white rounded-full shadow-[0_4px_20px_rgba(0,0,0,0.25)] flex items-center justify-center text-primary cursor-ew-resize hover:scale-110 hover:bg-muted transition-all active:scale-95 z-20"
+          tabIndex={0}
+          role="slider"
+          aria-label="Drag to compare before and after images"
+          aria-valuenow={Math.round(sliderPos)}
+          aria-valuemin={0}
+          aria-valuemax={100}
+          onKeyDown={handleKeyDown}
           onMouseDown={(e) => {
             e.preventDefault();
             setIsDragging(true);
           }}
-          onTouchStart={(e) => {
+          onTouchStart={() => {
             setIsDragging(true);
           }}
           style={{ pointerEvents: 'auto' }}
@@ -84,7 +104,6 @@ export function BeforeAfterSlider({ before, after, aspectRatio = "16/9" }: Befor
         </div>
       </div>
       
-      {/* Badges */}
       <div className="absolute top-4 left-4 bg-black/60 backdrop-blur-md text-white text-xs font-bold px-4 py-2 rounded-full tracking-wider z-10 pointer-events-none transition-opacity duration-300 opacity-0 group-hover:opacity-100 shadow-md">
         BEFORE
       </div>

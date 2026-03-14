@@ -448,12 +448,16 @@ export default function AdminGallery() {
                     src={item.beforeUrl}
                     alt={`Before — ${item.title}`}
                     loading="lazy"
+                    width={96}
+                    height={72}
                     className="w-24 h-18 object-cover rounded-lg border border-border"
                   />
                   <img
                     src={item.afterUrl}
                     alt={`After — ${item.title}`}
                     loading="lazy"
+                    width={96}
+                    height={72}
                     className="w-24 h-18 object-cover rounded-lg border border-border"
                   />
                 </div>

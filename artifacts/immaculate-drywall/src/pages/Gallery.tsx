@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { motion, type Variants } from "framer-motion";
+import { motion } from "framer-motion";
 import { Link } from "wouter";
 import {
   Sparkles, MapPin, Phone, ArrowRight,
@@ -20,11 +20,7 @@ import {
   type GalleryDisplayItem,
   type GalleryApiItem,
 } from "@/data/galleryData";
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 24 },
-  visible: (i = 0) => ({ opacity: 1, y: 0, transition: { duration: 0.5, delay: i * 0.08, ease: "easeOut" } }),
-} as unknown as Variants;
+import { fadeUp } from "@/lib/animations";
 
 function GalleryCard({ item }: { item: GalleryDisplayItem }) {
   const hasDetails = item.damageDescription || item.repairDescription || item.completionTime;
@@ -43,7 +39,7 @@ function GalleryCard({ item }: { item: GalleryDisplayItem }) {
       </div>
 
       <div className="relative">
-        <BeforeAfterSlider before={item.before} after={item.after} aspectRatio="4/3" />
+        <BeforeAfterSlider before={item.before} after={item.after} aspectRatio="4/3" beforeAlt={`${item.title} — before drywall repair`} afterAlt={`${item.title} — after professional repair`} />
         <div className="absolute bottom-3 left-3 bg-black/50 backdrop-blur-sm text-white text-[10px] font-semibold px-2.5 py-1 rounded-full z-10 pointer-events-none tracking-wide">
           Real Repairs. Real Results.
         </div>
@@ -93,6 +89,8 @@ function FinishedProjectCard({ item, onClick }: { item: GalleryDisplayItem; onCl
           src={item.after}
           alt={`${item.title} — finished result`}
           loading="lazy"
+          width={600}
+          height={450}
           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
         />
       </div>
@@ -131,6 +129,8 @@ function LightboxDialog({ item, onClose }: { item: GalleryDisplayItem | null; on
         <img
           src={item.after}
           alt={`${item.title} — finished result`}
+          width={1200}
+          height={900}
           className="w-full max-h-[75vh] object-contain rounded-xl"
         />
         <div className="text-center pb-2">

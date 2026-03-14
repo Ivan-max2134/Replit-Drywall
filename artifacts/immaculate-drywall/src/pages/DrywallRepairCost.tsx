@@ -1,14 +1,13 @@
-import { motion, type Variants } from "framer-motion";
+import { motion } from "framer-motion";
 import { Link } from "wouter";
-import { Phone, ArrowRight, CheckCircle2, CircleDollarSign, Clock, Sparkles } from "lucide-react";
+import { ArrowRight, CheckCircle2, CircleDollarSign, Clock, Sparkles } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { SeoHead } from "@/components/SeoHead";
 import { FaqSchema } from "@/components/LocalBusinessSchema";
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 24 },
-  visible: (i = 0) => ({ opacity: 1, y: 0, transition: { duration: 0.5, delay: i * 0.08, ease: "easeOut" } }),
-} as unknown as Variants;
+import { LinkifyPhone } from "@/components/LinkifyPhone";
+import { PageHero } from "@/components/PageHero";
+import { ServiceCTA } from "@/components/ServiceCTA";
+import { fadeUp } from "@/lib/animations";
 
 const pricingTiers = [
   {
@@ -74,17 +73,11 @@ export default function DrywallRepairCost() {
       />
       <FaqSchema faqs={costFaqs} />
 
-      <div className="bg-primary py-16 md:py-24 border-b border-border/50 relative overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-          <p className="text-accent font-bold uppercase tracking-widest text-xs mb-3">Pricing Guide</p>
-          <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-extrabold text-white mb-6 tracking-tight">
-            How Much Does Drywall Repair Cost?
-          </h1>
-          <p className="text-lg md:text-xl text-white/80 max-w-3xl mx-auto">
-            Transparent pricing for professional drywall repair in Utah County and Salt Lake County. Free estimates for every project.
-          </p>
-        </div>
-      </div>
+      <PageHero
+        eyebrow="Pricing Guide"
+        title="How Much Does Drywall Repair Cost?"
+        description="Transparent pricing for professional drywall repair in Utah County and Salt Lake County. Free estimates for every project."
+      />
 
       <section className="py-12 md:py-28">
         <div className="max-w-4xl mx-auto px-5 sm:px-8 lg:px-10">
@@ -281,7 +274,7 @@ export default function DrywallRepairCost() {
             {costFaqs.map((faq, idx) => (
               <AccordionItem key={idx} value={`faq-${idx}`} className="bg-white border border-border rounded-xl px-6 overflow-hidden hover:border-accent/30 transition-colors">
                 <AccordionTrigger className="text-base font-semibold text-primary hover:no-underline py-5 text-left">{faq.question}</AccordionTrigger>
-                <AccordionContent className="text-muted-foreground leading-relaxed text-sm pb-5">{faq.answer}</AccordionContent>
+                <AccordionContent className="text-muted-foreground leading-relaxed text-sm pb-5"><LinkifyPhone text={faq.answer} /></AccordionContent>
               </AccordionItem>
             ))}
           </Accordion>
@@ -293,27 +286,10 @@ export default function DrywallRepairCost() {
         </div>
       </section>
 
-      <section className="py-16 bg-accent">
-        <div className="max-w-4xl mx-auto px-5 sm:px-8 lg:px-10 text-center">
-          <h2 className="font-display text-3xl md:text-4xl font-bold text-white mb-4">
-            Get a Free Drywall Repair Estimate
-          </h2>
-          <p className="text-white/80 text-lg mb-8 max-w-2xl mx-auto">
-            Contact Immaculate Drywall Repair for fast, professional drywall repair and an accurate estimate for your project. Most repairs are completed same-day.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href="/contact" className="inline-flex justify-center items-center gap-2 px-8 py-4 rounded-xl font-bold bg-white text-accent shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all">
-              Get Free Estimate <ArrowRight className="w-4 h-4" />
-            </Link>
-            <a href="tel:+17208852838" className="inline-flex justify-center items-center gap-2 px-8 py-4 rounded-xl font-bold border-2 border-white text-white hover:bg-white/10 transition-all">
-              <Phone className="w-4 h-4" /> (720) 885-2838
-            </a>
-          </div>
-          <p className="text-white/60 text-sm mt-6">
-            <Link href="/service-areas" className="underline hover:text-white transition-colors">View all service areas</Link> we cover across Utah County and Salt Lake County.
-          </p>
-        </div>
-      </section>
+      <ServiceCTA
+        title="Get a Free Drywall Repair Estimate"
+        description="Contact Immaculate Drywall Repair for fast, professional drywall repair and an accurate estimate for your project. Most repairs are completed same-day."
+      />
     </div>
   );
 }

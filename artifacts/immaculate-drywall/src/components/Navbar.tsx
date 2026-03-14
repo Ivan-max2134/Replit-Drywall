@@ -1,0 +1,149 @@
+import { Link, useLocation } from "wouter";
+import { Phone, Mail, MapPin, Menu, X, ChevronDown } from "lucide-react";
+import { useState, useEffect } from "react";
+import { tier1Cities } from "@/data/cityData";
+
+export function Navbar() {
+  const [location] = useLocation();
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [location]);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 20);
+    };
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  return (
+    <>
+      <div className="bg-primary text-primary-foreground py-2.5 px-4 text-xs font-medium hidden md:block">
+        <div className="max-w-7xl mx-auto flex justify-between items-center">
+          <div className="flex gap-8">
+            <a href="tel:+17208852838" className="flex items-center gap-2 hover:text-accent-foreground/80 transition-colors">
+              <Phone className="w-3.5 h-3.5"/> (720) 885-2838
+            </a>
+            <a href="mailto:immaculate.drywall.llc@gmail.com" className="flex items-center gap-2 hover:text-accent-foreground/80 transition-colors">
+              <Mail className="w-3.5 h-3.5"/> immaculate.drywall.llc@gmail.com
+            </a>
+          </div>
+          <div className="flex items-center gap-2">
+            <MapPin className="w-3.5 h-3.5"/> Serving Utah County & Salt Lake County
+          </div>
+        </div>
+      </div>
+
+      <nav className={`sticky top-0 z-50 transition-all duration-300 ${isScrolled ? 'bg-background/95 backdrop-blur-lg shadow-md py-3' : 'bg-background py-5 border-b border-border/50'}`}>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+          <Link href="/" className="flex flex-col">
+            <span className="font-display font-extrabold text-xl md:text-2xl text-primary tracking-tight leading-none">
+              IMMACULATE
+            </span>
+            <span className="text-[0.65rem] md:text-xs font-bold text-accent tracking-[0.2em] uppercase mt-0.5">
+              Drywall Repair
+            </span>
+          </Link>
+
+          <div className="hidden md:flex items-center space-x-8">
+            <Link href="/drywall-repair" className="text-sm font-semibold text-foreground/80 hover:text-accent transition-colors">Drywall Repair</Link>
+            <Link href="/gallery" className="text-sm font-semibold text-foreground/80 hover:text-accent transition-colors">Gallery</Link>
+            <div className="relative group">
+              <Link href="/service-areas" className="text-sm font-semibold text-foreground/80 hover:text-accent transition-colors flex items-center gap-1">
+                Service Areas
+                <ChevronDown className="w-3.5 h-3.5" />
+              </Link>
+              <div className="hidden group-hover:block absolute top-full left-1/2 -translate-x-1/2 pt-2 w-56 z-50">
+                <div className="bg-white rounded-xl shadow-xl border border-border/50 py-2">
+                  {tier1Cities.map((city) => (
+                    <Link
+                      key={city.slug}
+                      href={`/service-areas/${city.slug}`}
+                      className="block px-4 py-2 text-sm text-foreground/80 hover:text-accent hover:bg-muted/50 transition-colors"
+                    >
+                      {city.name}
+                    </Link>
+                  ))}
+                  <div className="border-t border-border/50 mt-1 pt-1">
+                    <Link
+                      href="/service-areas"
+                      className="block px-4 py-2 text-sm font-semibold text-accent hover:bg-muted/50 transition-colors"
+                    >
+                      View All Service Areas →
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <Link href="/about" className="text-sm font-semibold text-foreground/80 hover:text-accent transition-colors">
+              About Us
+            </Link>
+            <Link href="/contact" className="text-sm font-semibold text-foreground/80 hover:text-accent transition-colors">
+              Contact
+            </Link>
+            <Link 
+              href="/contact" 
+              className="px-6 py-2.5 bg-accent text-accent-foreground font-bold rounded-lg shadow-lg shadow-accent/20 hover:shadow-xl hover:shadow-accent/30 hover:-translate-y-0.5 transition-all"
+            >
+              Get Free Estimate
+            </Link>
+          </div>
+
+          <button 
+            className="md:hidden p-2 text-foreground"
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={mobileMenuOpen}
+          >
+            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          </button>
+        </div>
+
+        {mobileMenuOpen && (
+          <div className="absolute top-full left-0 right-0 bg-background border-b border-border shadow-xl p-6 flex flex-col gap-6 md:hidden animate-in slide-in-from-top-2">
+            <Link href="/drywall-repair" onClick={() => setMobileMenuOpen(false)} className="text-sm font-semibold text-foreground/80">Drywall Repair</Link>
+            <Link href="/gallery" onClick={() => setMobileMenuOpen(false)} className="text-sm font-semibold text-foreground/80">Gallery</Link>
+            <Link href="/service-areas" onClick={() => setMobileMenuOpen(false)} className="text-sm font-semibold text-foreground/80">Service Areas</Link>
+            <div className="pl-4 flex flex-col gap-3">
+              {tier1Cities.map((city) => (
+                <Link
+                  key={city.slug}
+                  href={`/service-areas/${city.slug}`}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="text-xs font-medium text-foreground/60 hover:text-accent transition-colors"
+                >
+                  {city.name}
+                </Link>
+              ))}
+              <Link
+                href="/service-areas"
+                onClick={() => setMobileMenuOpen(false)}
+                className="text-xs font-semibold text-accent hover:text-primary transition-colors"
+              >
+                View All Service Areas →
+              </Link>
+            </div>
+            <Link href="/about" onClick={() => setMobileMenuOpen(false)} className="text-sm font-semibold text-foreground/80">
+              About Us
+            </Link>
+            <Link href="/contact" onClick={() => setMobileMenuOpen(false)} className="text-sm font-semibold text-foreground/80">
+              Contact
+            </Link>
+            <div className="h-px bg-border my-2"></div>
+            <Link 
+              href="/contact" 
+              onClick={() => setMobileMenuOpen(false)}
+              className="px-6 py-3 bg-accent text-accent-foreground text-center font-bold rounded-lg shadow-md"
+            >
+              Get Free Estimate
+            </Link>
+          </div>
+        )}
+      </nav>
+    </>
+  );
+}

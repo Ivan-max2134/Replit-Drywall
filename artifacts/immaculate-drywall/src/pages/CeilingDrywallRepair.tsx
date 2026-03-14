@@ -1,20 +1,18 @@
-import { motion, type Variants } from "framer-motion";
+import { motion } from "framer-motion";
 import { Link } from "wouter";
-import { Phone, ArrowRight, CheckCircle2 } from "lucide-react";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { SeoHead } from "@/components/SeoHead";
 import { FaqSchema } from "@/components/LocalBusinessSchema";
+import { PageHero } from "@/components/PageHero";
+import { ServiceCTA } from "@/components/ServiceCTA";
+import { ServiceFaqs } from "@/components/ServiceFaqs";
+import { fadeUp } from "@/lib/animations";
 
 const pageFaqs = [
   { question: "Can water stains on a ceiling be fully removed?", answer: "Yes. We remove the stained and compromised drywall, install new material if needed, apply stain-blocking primer, match the existing ceiling texture, and paint. The result is a ceiling that looks like the water damage never happened. We always verify the water source has been stopped first." },
   { question: "Can a sagging ceiling be repaired without replacing the entire panel?", answer: "In most cases, yes. If the drywall is still structurally sound, we re-secure it to the joists and refinish the surface. If the panel is compromised from moisture, we replace only the affected section — not the entire ceiling." },
   { question: "What causes cracks in ceilings?", answer: "Common causes include foundation settling, truss uplift from seasonal temperature changes, moisture exposure, and normal aging of tape joints. We assess the cause before repairing so we can choose the right technique to prevent recurrence." },
 ];
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 24 },
-  visible: (i = 0) => ({ opacity: 1, y: 0, transition: { duration: 0.5, delay: i * 0.08, ease: "easeOut" } }),
-} as unknown as Variants;
 
 export default function CeilingDrywallRepair() {
   return (
@@ -26,17 +24,11 @@ export default function CeilingDrywallRepair() {
       />
       <FaqSchema faqs={pageFaqs} />
 
-      <div className="bg-primary py-16 md:py-24 border-b border-border/50 relative overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-          <p className="text-accent font-bold uppercase tracking-widest text-xs mb-3">Drywall Repair Services</p>
-          <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-extrabold text-white mb-6 tracking-tight">
-            Ceiling Drywall Repair in Utah County
-          </h1>
-          <p className="text-lg md:text-xl text-white/80 max-w-3xl mx-auto">
-            Water stains, sagging panels, cracks, and texture damage — we restore ceilings to like-new condition with expert finishing and same-day service.
-          </p>
-        </div>
-      </div>
+      <PageHero
+        eyebrow="Drywall Repair Services"
+        title="Ceiling Drywall Repair in Utah County"
+        description="Water stains, sagging panels, cracks, and texture damage — we restore ceilings to like-new condition with expert finishing and same-day service."
+      />
 
       <section className="py-12 md:py-28">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
@@ -130,46 +122,12 @@ export default function CeilingDrywallRepair() {
         </div>
       </section>
 
-      <section className="py-12 md:py-20 bg-background">
-        <div className="max-w-3xl mx-auto px-5 sm:px-8 lg:px-10">
-          <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} className="text-center mb-10">
-            <h2 className="font-display text-3xl md:text-4xl font-extrabold text-primary mb-4">Ceiling Repair FAQs</h2>
-          </motion.div>
-          <Accordion type="single" collapsible className="space-y-2.5">
-            {pageFaqs.map((faq, idx) => (
-              <AccordionItem key={idx} value={`faq-${idx}`} className="bg-white border border-border rounded-xl px-6 overflow-hidden hover:border-accent/30 transition-colors">
-                <AccordionTrigger className="text-base font-semibold text-primary hover:no-underline py-5 text-left">{faq.question}</AccordionTrigger>
-                <AccordionContent className="text-muted-foreground leading-relaxed text-sm pb-5">{faq.answer}</AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
-          <div className="mt-6 text-center">
-            <Link href="/faq" className="inline-flex items-center gap-2 text-accent font-bold hover:text-primary transition-colors text-sm">
-              View all FAQs <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-        </div>
-      </section>
+      <ServiceFaqs title="Ceiling Repair FAQs" faqs={pageFaqs} />
 
-      <section className="py-16 bg-accent">
-        <div className="max-w-4xl mx-auto px-5 sm:px-8 lg:px-10 text-center">
-          <h2 className="font-display text-3xl md:text-4xl font-bold text-white mb-4">Ceiling Damage? We Can Fix It.</h2>
-          <p className="text-white/80 text-lg mb-8 max-w-2xl mx-auto">
-            Get a free estimate for your ceiling repair. Send us a photo for a quick quote or schedule an in-home assessment.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href="/contact" className="inline-flex justify-center items-center gap-2 px-8 py-4 rounded-xl font-bold bg-white text-accent shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all">
-              Get Free Estimate <ArrowRight className="w-4 h-4" />
-            </Link>
-            <a href="tel:+17208852838" className="inline-flex justify-center items-center gap-2 px-8 py-4 rounded-xl font-bold border-2 border-white text-white hover:bg-white/10 transition-all">
-              <Phone className="w-4 h-4" /> (720) 885-2838
-            </a>
-          </div>
-          <p className="text-white/60 text-sm mt-6">
-            <Link href="/service-areas" className="underline hover:text-white transition-colors">View all service areas</Link> we cover across Utah County and Salt Lake County.
-          </p>
-        </div>
-      </section>
+      <ServiceCTA
+        title="Ceiling Damage? We Can Fix It."
+        description="Get a free estimate for your ceiling repair. Send us a photo for a quick quote or schedule an in-home assessment."
+      />
     </div>
   );
 }

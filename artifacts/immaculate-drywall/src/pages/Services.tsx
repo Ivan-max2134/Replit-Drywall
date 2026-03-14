@@ -1,15 +1,11 @@
-import { motion, type Variants } from "framer-motion";
+import { motion } from "framer-motion";
 import { Link } from "wouter";
 import {
   SquareDashed, Maximize, Droplets, Grid3X3, Paintbrush, Wrench,
   ArrowRight, Phone, MessageSquare,
 } from "lucide-react";
 import { SeoHead } from "@/components/SeoHead";
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 24 },
-  visible: (i = 0) => ({ opacity: 1, y: 0, transition: { duration: 0.5, delay: i * 0.08, ease: "easeOut" } }),
-} as unknown as Variants;
+import { fadeUp } from "@/lib/animations";
 
 const services = [
   {

@@ -1,16 +1,13 @@
-import { motion, type Variants } from "framer-motion";
+import { motion } from "framer-motion";
 import { Link, useParams } from "wouter";
 import { Phone, ArrowRight, CheckCircle2, Clock, Shield, Sparkles, CircleDollarSign } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { SeoHead } from "@/components/SeoHead";
 import { FaqSchema } from "@/components/LocalBusinessSchema";
+import { LinkifyPhone } from "@/components/LinkifyPhone";
 import { cityData } from "@/data/cityData";
 import NotFound from "@/pages/not-found";
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 24 },
-  visible: (i = 0) => ({ opacity: 1, y: 0, transition: { duration: 0.5, delay: i * 0.08, ease: "easeOut" } }),
-} as unknown as Variants;
+import { fadeUp } from "@/lib/animations";
 
 const serviceLinks = [
   { title: "Drywall Hole Repair", href: "/drywall-hole-repair", desc: "Any size hole patched, textured, and painted to match." },
@@ -59,7 +56,7 @@ export default function CityPage() {
             <div className="space-y-5">
               {city.intro.map((paragraph, i) => (
                 <motion.p key={i} variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={i + 1} className="text-muted-foreground text-lg leading-relaxed">
-                  {paragraph}
+                  <LinkifyPhone text={paragraph} />
                 </motion.p>
               ))}
             </div>
@@ -158,7 +155,7 @@ export default function CityPage() {
             {city.faqs.map((faq, idx) => (
               <AccordionItem key={idx} value={`faq-${idx}`} className="bg-white border border-border rounded-xl px-6 overflow-hidden hover:border-accent/30 transition-colors">
                 <AccordionTrigger className="text-base font-semibold text-primary hover:no-underline py-5 text-left">{faq.question}</AccordionTrigger>
-                <AccordionContent className="text-muted-foreground leading-relaxed text-sm pb-5">{faq.answer}</AccordionContent>
+                <AccordionContent className="text-muted-foreground leading-relaxed text-sm pb-5"><LinkifyPhone text={faq.answer} /></AccordionContent>
               </AccordionItem>
             ))}
           </Accordion>

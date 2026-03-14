@@ -1,9 +1,11 @@
-import { motion, type Variants } from "framer-motion";
+import { motion } from "framer-motion";
 import { Link } from "wouter";
 import { Phone, ArrowRight, CheckCircle2, MapPin, Shield, Clock, Sparkles, CircleDollarSign } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { SeoHead } from "@/components/SeoHead";
 import { FaqSchema } from "@/components/LocalBusinessSchema";
+import { PageHero } from "@/components/PageHero";
+import { fadeUp } from "@/lib/animations";
 
 const pageFaqs = [
   { question: "What does your drywall repair process look like?", answer: "Every project starts with a free estimate. We then protect the surrounding area, complete the repair, match your existing wall texture, and apply color-matched paint — often completing the entire process in a single same-day visit." },
@@ -11,11 +13,6 @@ const pageFaqs = [
   { question: "What's included in every drywall repair?", answer: "Every repair includes a free estimate, professional drywall work, precision texture matching to your existing finish, and color-matched interior paint. We also protect and clean up the job site before we leave." },
   { question: "Do I need to provide the paint for my repair?", answer: "No — we handle paint matching as part of the repair. If you have leftover paint from the original job, it can help with a perfect match. Otherwise, we color-match on site to blend the repaired area seamlessly." },
 ];
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 24 },
-  visible: (i = 0) => ({ opacity: 1, y: 0, transition: { duration: 0.5, delay: i * 0.08, ease: "easeOut" } }),
-} as unknown as Variants;
 
 const services = [
   {
@@ -74,17 +71,11 @@ export default function DrywallRepair() {
       />
       <FaqSchema faqs={pageFaqs} />
 
-      <div className="bg-primary py-16 md:py-24 border-b border-border/50 relative overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-          <p className="text-accent font-bold uppercase tracking-widest text-xs mb-3">Professional Drywall Services</p>
-          <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-extrabold text-white mb-6 tracking-tight">
-            Drywall Repair in Utah County & Salt Lake County
-          </h1>
-          <p className="text-lg md:text-xl text-white/80 max-w-3xl mx-auto">
-            From small holes to full ceiling restorations, Immaculate Drywall Repair delivers flawless results — often completed same-day. Licensed, insured, and trusted by homeowners across Utah.
-          </p>
-        </div>
-      </div>
+      <PageHero
+        eyebrow="Professional Drywall Services"
+        title="Drywall Repair in Utah County & Salt Lake County"
+        description="From small holes to full ceiling restorations, Immaculate Drywall Repair delivers flawless results — often completed same-day. Licensed, insured, and trusted by homeowners across Utah."
+      />
 
       <section className="py-12 md:py-28">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">

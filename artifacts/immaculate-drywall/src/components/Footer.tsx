@@ -1,0 +1,101 @@
+import { Link } from "wouter";
+import { Phone, Mail, MapPin, Instagram, Facebook } from "lucide-react";
+import { tier1Cities } from "@/data/cityData";
+
+export function Footer() {
+  return (
+    <footer className="bg-primary text-primary-foreground pt-16 pb-24 md:pb-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 md:grid-cols-5 gap-12 mb-12">
+          <div className="col-span-1 md:col-span-2">
+            <Link href="/" className="flex flex-col mb-6 inline-block">
+              <span className="font-display font-extrabold text-2xl text-white tracking-tight leading-none">
+                IMMACULATE
+              </span>
+              <span className="text-xs font-bold text-accent tracking-[0.2em] uppercase mt-1">
+                Drywall Repair
+              </span>
+            </Link>
+            <p className="text-white/70 max-w-sm mb-6 leading-relaxed">
+              Flawless Walls. Done Right. Professional drywall repair, texture matching, and interior painting. Serving homeowners across Utah County and Salt Lake County from our base in Lehi, Utah.
+            </p>
+            <div className="flex gap-4">
+              <a href="https://www.instagram.com/immaculatedrywallrepair/" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-accent transition-colors" aria-label="Follow us on Instagram">
+                <Instagram className="w-5 h-5 text-white" />
+              </a>
+              <a href="https://www.facebook.com/immaculatedrywallrepair/" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-accent transition-colors" aria-label="Follow us on Facebook">
+                <Facebook className="w-5 h-5 text-white" />
+              </a>
+            </div>
+          </div>
+          
+          <div>
+            <h3 className="font-display font-bold text-lg mb-6">Quick Links</h3>
+            <ul className="space-y-4 text-white/80">
+              <li><Link href="/drywall-repair" className="hover:text-white transition-colors">Drywall Repair</Link></li>
+              <li><Link href="/service-areas" className="hover:text-white transition-colors">Service Areas</Link></li>
+              <li><Link href="/gallery" className="hover:text-white transition-colors">Before & After Gallery</Link></li>
+              <li><Link href="/about" className="hover:text-white transition-colors">About Us</Link></li>
+              <li><Link href="/contact" className="hover:text-white transition-colors">Request an Estimate</Link></li>
+            </ul>
+          </div>
+          
+          <div>
+            <h3 className="font-display font-bold text-lg mb-6">Resources</h3>
+            <ul className="space-y-4 text-white/80">
+              <li><Link href="/what-to-expect" className="hover:text-white transition-colors">What to Expect</Link></li>
+              <li><Link href="/faq" className="hover:text-white transition-colors">FAQ</Link></li>
+              <li><Link href="/service-repair-disclaimer" className="hover:text-white transition-colors">Service Disclaimer</Link></li>
+            </ul>
+          </div>
+          
+          <div>
+            <h3 className="font-display font-bold text-lg mb-6">Contact Info</h3>
+            <ul className="space-y-4 text-white/80">
+              <li className="flex items-start gap-3">
+                <Phone className="w-5 h-5 text-accent shrink-0 mt-0.5" />
+                <span><a href="tel:+17208852838" className="hover:text-white transition-colors">(720) 885-2838</a><br/>Mon-Sat: 8am - 8pm</span>
+              </li>
+              <li className="flex items-start gap-3">
+                <Mail className="w-5 h-5 text-accent shrink-0 mt-0.5" />
+                <a href="mailto:immaculate.drywall.llc@gmail.com" className="hover:text-white transition-colors">immaculate.drywall.llc@gmail.com</a>
+              </li>
+              <li className="flex items-start gap-3">
+                <MapPin className="w-5 h-5 text-accent shrink-0 mt-0.5" />
+                <span>Lehi, Utah<br/>Serving Utah County<br/>& Salt Lake County</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="border-t border-white/10 pt-8 mb-8">
+          <p className="text-sm text-white/60 mb-3 font-semibold">Drywall Repair Service Areas:</p>
+          <p className="text-sm text-white/50 leading-relaxed">
+            {tier1Cities.map((city, i) => (
+              <span key={city.slug}>
+                <Link href={`/service-areas/${city.slug}`} className="hover:text-white transition-colors">
+                  {city.name}
+                </Link>
+                {i < tier1Cities.length - 1 && <span className="mx-1.5">|</span>}
+              </span>
+            ))}
+            <span className="mx-1.5">|</span>
+            <Link href="/service-areas" className="hover:text-white transition-colors font-semibold">
+              View All →
+            </Link>
+          </p>
+        </div>
+        
+        <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-white/50">
+          <p>&copy; {new Date().getFullYear()} Immaculate Drywall Repair LLC. All rights reserved.</p>
+          <div className="flex flex-wrap gap-6 mt-4 md:mt-0">
+            <Link href="/privacy-policy" className="hover:text-white transition-colors">Privacy Policy</Link>
+            <Link href="/terms-of-service" className="hover:text-white transition-colors">Terms of Service</Link>
+            <Link href="/accessibility" className="hover:text-white transition-colors">Accessibility</Link>
+            <Link href="/service-repair-disclaimer" className="hover:text-white transition-colors">Service Disclaimer</Link>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+}

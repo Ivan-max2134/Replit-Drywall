@@ -1,20 +1,18 @@
-import { motion, type Variants } from "framer-motion";
+import { motion } from "framer-motion";
 import { Link } from "wouter";
-import { Phone, ArrowRight, CheckCircle2, Clock } from "lucide-react";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { CheckCircle2, Clock } from "lucide-react";
 import { SeoHead } from "@/components/SeoHead";
 import { FaqSchema } from "@/components/LocalBusinessSchema";
+import { PageHero } from "@/components/PageHero";
+import { ServiceCTA } from "@/components/ServiceCTA";
+import { ServiceFaqs } from "@/components/ServiceFaqs";
+import { fadeUp } from "@/lib/animations";
 
 const pageFaqs = [
   { question: "Do you also paint the wall during the same-day visit?", answer: "Yes — every same-day repair includes texture matching and color-matched paint. We complete the full cycle — patch, tape, sand, texture, and paint — before we leave. You won't need to schedule a separate painting appointment." },
   { question: "How do you schedule a same-day drywall repair?", answer: "Call or text us at (720) 885-2838 or submit a request through our contact form. Same-day service is available Monday through Saturday. We recommend morning bookings for the best availability." },
   { question: "What types of repairs qualify for same-day completion?", answer: "Most standard repairs qualify: holes of any size, crack repairs, nail pops, water stain restoration (once the source is stopped), ceiling patches, and texture matching. Larger full-room restorations may require a planned timeline, which we'll discuss during your estimate." },
 ];
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 24 },
-  visible: (i = 0) => ({ opacity: 1, y: 0, transition: { duration: 0.5, delay: i * 0.08, ease: "easeOut" } }),
-} as unknown as Variants;
 
 export default function SameDayDrywallRepair() {
   return (
@@ -26,17 +24,11 @@ export default function SameDayDrywallRepair() {
       />
       <FaqSchema faqs={pageFaqs} />
 
-      <div className="bg-primary py-16 md:py-24 border-b border-border/50 relative overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-          <p className="text-accent font-bold uppercase tracking-widest text-xs mb-3">Drywall Repair Services</p>
-          <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-extrabold text-white mb-6 tracking-tight">
-            Same-Day Drywall Repair in Utah County
-          </h1>
-          <p className="text-lg md:text-xl text-white/80 max-w-3xl mx-auto">
-            Most drywall repairs completed in a single visit — including texture matching and paint. No multi-day projects, no return trips.
-          </p>
-        </div>
-      </div>
+      <PageHero
+        eyebrow="Drywall Repair Services"
+        title="Same-Day Drywall Repair in Utah County"
+        description="Most drywall repairs completed in a single visit — including texture matching and paint. No multi-day projects, no return trips."
+      />
 
       <section className="py-12 md:py-28">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
@@ -138,46 +130,12 @@ export default function SameDayDrywallRepair() {
         </div>
       </section>
 
-      <section className="py-12 md:py-20 bg-background">
-        <div className="max-w-3xl mx-auto px-5 sm:px-8 lg:px-10">
-          <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} className="text-center mb-10">
-            <h2 className="font-display text-3xl md:text-4xl font-extrabold text-primary mb-4">Same-Day Repair FAQs</h2>
-          </motion.div>
-          <Accordion type="single" collapsible className="space-y-2.5">
-            {pageFaqs.map((faq, idx) => (
-              <AccordionItem key={idx} value={`faq-${idx}`} className="bg-white border border-border rounded-xl px-6 overflow-hidden hover:border-accent/30 transition-colors">
-                <AccordionTrigger className="text-base font-semibold text-primary hover:no-underline py-5 text-left">{faq.question}</AccordionTrigger>
-                <AccordionContent className="text-muted-foreground leading-relaxed text-sm pb-5">{faq.answer}</AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
-          <div className="mt-6 text-center">
-            <Link href="/faq" className="inline-flex items-center gap-2 text-accent font-bold hover:text-primary transition-colors text-sm">
-              View all FAQs <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-        </div>
-      </section>
+      <ServiceFaqs title="Same-Day Repair FAQs" faqs={pageFaqs} />
 
-      <section className="py-16 bg-accent">
-        <div className="max-w-4xl mx-auto px-5 sm:px-8 lg:px-10 text-center">
-          <h2 className="font-display text-3xl md:text-4xl font-bold text-white mb-4">Get It Fixed Today</h2>
-          <p className="text-white/80 text-lg mb-8 max-w-2xl mx-auto">
-            Schedule your same-day drywall repair. Call now or request a free estimate online — most repairs are completed the same day you book.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href="/contact" className="inline-flex justify-center items-center gap-2 px-8 py-4 rounded-xl font-bold bg-white text-accent shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all">
-              Get Free Estimate <ArrowRight className="w-4 h-4" />
-            </Link>
-            <a href="tel:+17208852838" className="inline-flex justify-center items-center gap-2 px-8 py-4 rounded-xl font-bold border-2 border-white text-white hover:bg-white/10 transition-all">
-              <Phone className="w-4 h-4" /> (720) 885-2838
-            </a>
-          </div>
-          <p className="text-white/60 text-sm mt-6">
-            <Link href="/service-areas" className="underline hover:text-white transition-colors">View all service areas</Link> we cover across Utah County and Salt Lake County.
-          </p>
-        </div>
-      </section>
+      <ServiceCTA
+        title="Get It Fixed Today"
+        description="Schedule your same-day drywall repair. Call now or request a free estimate online — most repairs are completed the same day you book."
+      />
     </div>
   );
 }

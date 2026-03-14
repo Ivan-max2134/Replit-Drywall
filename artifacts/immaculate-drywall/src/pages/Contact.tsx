@@ -180,7 +180,7 @@ export default function Contact() {
                   </div>
                   <div>
                     <h4 className="font-bold text-foreground">Phone</h4>
-                    <p className="text-muted-foreground mt-1 mb-2">(720) 885-2838</p>
+                    <p className="text-muted-foreground mt-1 mb-2"><a href="tel:+17208852838">(720) 885-2838</a></p>
                     <a href="tel:+17208852838" className="text-accent font-medium text-sm hover:underline">Call us now</a>
                   </div>
                 </div>
@@ -511,7 +511,7 @@ export default function Contact() {
                       </div>
                       <div>
                         <p className="font-bold text-primary mb-0.5">Text Us Your Photos</p>
-                        <p className="text-sm text-muted-foreground">Snap a photo and text it to (720) 885-2838 for a faster estimate.</p>
+                        <p className="text-sm text-muted-foreground">Snap a photo and text it to <a href="tel:+17208852838" className="text-accent hover:underline">(720) 885-2838</a> for a faster estimate.</p>
                       </div>
                       <ArrowRight className="w-5 h-5 text-accent shrink-0 ml-auto" />
                     </a>

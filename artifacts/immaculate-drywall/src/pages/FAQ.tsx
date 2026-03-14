@@ -1,14 +1,11 @@
-import { motion, type Variants } from "framer-motion";
+import { motion } from "framer-motion";
 import { Link } from "wouter";
 import { Phone, ArrowRight } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { SeoHead } from "@/components/SeoHead";
 import { FaqSchema } from "@/components/LocalBusinessSchema";
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 24 },
-  visible: (i = 0) => ({ opacity: 1, y: 0, transition: { duration: 0.5, delay: i * 0.08, ease: "easeOut" } }),
-} as unknown as Variants;
+import { LinkifyPhone } from "@/components/LinkifyPhone";
+import { fadeUp } from "@/lib/animations";
 
 const pricingFaqs = [
   {
@@ -127,7 +124,7 @@ export default function FAQ() {
                       {faq.question}
                     </AccordionTrigger>
                     <AccordionContent className="text-muted-foreground leading-relaxed text-sm pb-5">
-                      {faq.answer}
+                      <LinkifyPhone text={faq.answer} />
                     </AccordionContent>
                   </AccordionItem>
                 ))}

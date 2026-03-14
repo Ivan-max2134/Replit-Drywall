@@ -4,58 +4,70 @@ import { HelmetProvider } from "react-helmet-async";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Layout } from "@/components/Layout";
+import { lazy, Suspense } from "react";
 import Home from "@/pages/Home";
-import Services from "@/pages/Services";
-import Contact from "@/pages/Contact";
-import About from "@/pages/About";
-import FAQ from "@/pages/FAQ";
-import ServiceAreas from "@/pages/ServiceAreas";
-import DrywallRepair from "@/pages/DrywallRepair";
-import DrywallHoleRepair from "@/pages/DrywallHoleRepair";
-import CeilingDrywallRepair from "@/pages/CeilingDrywallRepair";
-import DrywallCrackRepair from "@/pages/DrywallCrackRepair";
-import WaterDamageDrywallRepair from "@/pages/WaterDamageDrywallRepair";
-import SameDayDrywallRepair from "@/pages/SameDayDrywallRepair";
-import DrywallRepairCost from "@/pages/DrywallRepairCost";
-import CityPage from "@/pages/CityPage";
-import Gallery from "@/pages/Gallery";
-import PrivacyPolicy from "@/pages/PrivacyPolicy";
-import TermsOfService from "@/pages/TermsOfService";
-import AccessibilityStatement from "@/pages/AccessibilityStatement";
-import ServiceRepairDisclaimer from "@/pages/ServiceRepairDisclaimer";
-import WhatToExpect from "@/pages/WhatToExpect";
-import AdminGallery from "@/pages/AdminGallery";
-import NotFound from "@/pages/not-found";
+
+const Services = lazy(() => import("@/pages/Services"));
+const Contact = lazy(() => import("@/pages/Contact"));
+const About = lazy(() => import("@/pages/About"));
+const FAQ = lazy(() => import("@/pages/FAQ"));
+const ServiceAreas = lazy(() => import("@/pages/ServiceAreas"));
+const DrywallRepair = lazy(() => import("@/pages/DrywallRepair"));
+const DrywallHoleRepair = lazy(() => import("@/pages/DrywallHoleRepair"));
+const CeilingDrywallRepair = lazy(() => import("@/pages/CeilingDrywallRepair"));
+const DrywallCrackRepair = lazy(() => import("@/pages/DrywallCrackRepair"));
+const WaterDamageDrywallRepair = lazy(() => import("@/pages/WaterDamageDrywallRepair"));
+const SameDayDrywallRepair = lazy(() => import("@/pages/SameDayDrywallRepair"));
+const DrywallRepairCost = lazy(() => import("@/pages/DrywallRepairCost"));
+const CityPage = lazy(() => import("@/pages/CityPage"));
+const Gallery = lazy(() => import("@/pages/Gallery"));
+const PrivacyPolicy = lazy(() => import("@/pages/PrivacyPolicy"));
+const TermsOfService = lazy(() => import("@/pages/TermsOfService"));
+const AccessibilityStatement = lazy(() => import("@/pages/AccessibilityStatement"));
+const ServiceRepairDisclaimer = lazy(() => import("@/pages/ServiceRepairDisclaimer"));
+const WhatToExpect = lazy(() => import("@/pages/WhatToExpect"));
+const AdminGallery = lazy(() => import("@/pages/AdminGallery"));
+const NotFound = lazy(() => import("@/pages/not-found"));
 
 const queryClient = new QueryClient();
+
+function PageFallback() {
+  return (
+    <div className="min-h-[60vh] flex items-center justify-center">
+      <div className="w-8 h-8 border-4 border-accent border-t-transparent rounded-full animate-spin" />
+    </div>
+  );
+}
 
 function Router() {
   return (
     <Layout>
-      <Switch>
-        <Route path="/" component={Home} />
-        <Route path="/services" component={Services} />
-        <Route path="/drywall-repair" component={DrywallRepair} />
-        <Route path="/drywall-hole-repair" component={DrywallHoleRepair} />
-        <Route path="/ceiling-drywall-repair" component={CeilingDrywallRepair} />
-        <Route path="/drywall-crack-repair" component={DrywallCrackRepair} />
-        <Route path="/water-damage-drywall-repair" component={WaterDamageDrywallRepair} />
-        <Route path="/same-day-drywall-repair" component={SameDayDrywallRepair} />
-        <Route path="/drywall-repair-cost" component={DrywallRepairCost} />
-        <Route path="/gallery" component={Gallery} />
-        <Route path="/contact" component={Contact} />
-        <Route path="/about" component={About} />
-        <Route path="/faq" component={FAQ} />
-        <Route path="/service-areas" component={ServiceAreas} />
-        <Route path="/service-areas/:city" component={CityPage} />
-        <Route path="/privacy-policy" component={PrivacyPolicy} />
-        <Route path="/terms-of-service" component={TermsOfService} />
-        <Route path="/accessibility" component={AccessibilityStatement} />
-        <Route path="/service-repair-disclaimer" component={ServiceRepairDisclaimer} />
-        <Route path="/what-to-expect" component={WhatToExpect} />
-        <Route path="/admin" component={AdminGallery} />
-        <Route component={NotFound} />
-      </Switch>
+      <Suspense fallback={<PageFallback />}>
+        <Switch>
+          <Route path="/" component={Home} />
+          <Route path="/services" component={Services} />
+          <Route path="/drywall-repair" component={DrywallRepair} />
+          <Route path="/drywall-hole-repair" component={DrywallHoleRepair} />
+          <Route path="/ceiling-drywall-repair" component={CeilingDrywallRepair} />
+          <Route path="/drywall-crack-repair" component={DrywallCrackRepair} />
+          <Route path="/water-damage-drywall-repair" component={WaterDamageDrywallRepair} />
+          <Route path="/same-day-drywall-repair" component={SameDayDrywallRepair} />
+          <Route path="/drywall-repair-cost" component={DrywallRepairCost} />
+          <Route path="/gallery" component={Gallery} />
+          <Route path="/contact" component={Contact} />
+          <Route path="/about" component={About} />
+          <Route path="/faq" component={FAQ} />
+          <Route path="/service-areas" component={ServiceAreas} />
+          <Route path="/service-areas/:city" component={CityPage} />
+          <Route path="/privacy-policy" component={PrivacyPolicy} />
+          <Route path="/terms-of-service" component={TermsOfService} />
+          <Route path="/accessibility" component={AccessibilityStatement} />
+          <Route path="/service-repair-disclaimer" component={ServiceRepairDisclaimer} />
+          <Route path="/what-to-expect" component={WhatToExpect} />
+          <Route path="/admin" component={AdminGallery} />
+          <Route component={NotFound} />
+        </Switch>
+      </Suspense>
     </Layout>
   );
 }
