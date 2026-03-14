@@ -71,12 +71,23 @@ app.use("/api", router);
 
 if (isProduction) {
   app.use(express.static(STATIC_DIR, {
-    maxAge: "1y",
-    immutable: true,
     index: false,
+    etag: true,
+    lastModified: true,
     setHeaders(res, filePath) {
-      if (filePath.endsWith("index.html")) {
-        res.setHeader("Cache-Control", "no-cache");
+      if (filePath.endsWith(".html")) {
+        // HTML documents must not be cached so deploys are picked up immediately.
+        res.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
+        res.setHeader("Pragma", "no-cache");
+      } else if (/[/\\](assets|fonts|images)[/\\]/.test(filePath)) {
+        // Content-hashed JS/CSS bundles, fonts, and local images — safe to
+        // cache for one year.  The immutable directive tells browsers they
+        // never need to revalidate as long as the entry is fresh.
+        res.setHeader("Cache-Control", "public, max-age=31536000, immutable");
+      } else {
+        // Everything else (robots.txt, sitemap.xml, favicons …) — cache for
+        // one hour so changes propagate reasonably quickly.
+        res.setHeader("Cache-Control", "public, max-age=3600");
       }
     },
   }));
@@ -85,7 +96,8 @@ if (isProduction) {
     if (req.path.startsWith("/api")) {
       return next();
     }
-    res.setHeader("Cache-Control", "no-cache");
+    res.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
+    res.setHeader("Pragma", "no-cache");
     res.sendFile(path.join(STATIC_DIR, "index.html"));
   });
 }
