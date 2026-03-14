@@ -1,4 +1,6 @@
 import { Router, type IRouter, type Request, type Response, type NextFunction } from "express";
+import { rateLimit } from "express-rate-limit";
+import { z } from "zod/v4";
 import multer from "multer";
 import sharp from "sharp";
 import { randomUUID } from "crypto";
@@ -6,9 +8,52 @@ import { db } from "@workspace/db";
 import { galleryPhotosTable } from "@workspace/db/schema";
 import { eq, asc, desc } from "drizzle-orm";
 import { objectStorageClient } from "../lib/objectStorage.js";
-import { requireApiKey } from "../middlewares/apiKey.js";
+import { requireAdminToken } from "../middlewares/adminAuth.js";
 
 const router: IRouter = Router();
+
+const MAGIC_BYTES: { prefix: number[]; suffix?: number[]; offsetSuffix?: number }[] = [
+  { prefix: [0xff, 0xd8, 0xff] },
+  { prefix: [0x89, 0x50, 0x4e, 0x47] },
+  { prefix: [0x47, 0x49, 0x46, 0x38] },
+  { prefix: [0x52, 0x49, 0x46, 0x46], suffix: [0x57, 0x45, 0x42, 0x50], offsetSuffix: 8 },
+];
+
+function hasValidMagicBytes(buffer: Buffer): boolean {
+  return MAGIC_BYTES.some((sig) => {
+    const prefixMatch = sig.prefix.every((b, i) => buffer[i] === b);
+    if (!prefixMatch) return false;
+    if (sig.suffix && sig.offsetSuffix !== undefined) {
+      return sig.suffix.every((b, i) => buffer[sig.offsetSuffix! + i] === b);
+    }
+    return true;
+  });
+}
+
+const galleryFieldSchema = z.object({
+  title: z.string().trim().min(1).max(150),
+  location: z.string().trim().min(1).max(100),
+  category: z.string().trim().max(50).optional(),
+  damageDescription: z.string().trim().max(500).optional(),
+  repairDescription: z.string().trim().max(500).optional(),
+  completionTime: z.string().trim().max(500).optional(),
+});
+
+const adminMutationLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 10,
+  standardHeaders: "draft-7",
+  legacyHeaders: false,
+  validate: false,
+  keyGenerator: (req) =>
+    (req.headers["x-forwarded-for"] as string | undefined)?.split(",")[0]?.trim() ??
+    req.ip ??
+    "unknown",
+  message: {
+    error: "RATE_LIMIT_EXCEEDED",
+    message: "Too many admin requests. Please wait 15 minutes.",
+  },
+});
 
 const upload = multer({
   storage: multer.memoryStorage(),
@@ -83,7 +128,8 @@ function handleMulterError(err: unknown, _req: Request, res: Response, next: Nex
 
 router.post(
   "/gallery",
-  requireApiKey,
+  adminMutationLimiter,
+  requireAdminToken,
   upload.fields([
     { name: "beforeImage", maxCount: 1 },
     { name: "afterImage", maxCount: 1 },
@@ -100,20 +146,28 @@ router.post(
         return;
       }
 
-      const title = (req.body?.title as string)?.trim();
-      const location = (req.body?.location as string)?.trim();
-
-      if (!title || !location) {
-        res.status(400).json({ error: "VALIDATION_ERROR", message: "Title and location are required." });
+      if (!hasValidMagicBytes(beforeFile.buffer) || !hasValidMagicBytes(afterFile.buffer)) {
+        res.status(400).json({ error: "INVALID_FILE_TYPE", message: "Uploaded file is not a valid image (JPEG, PNG, WebP, or GIF required)." });
         return;
       }
 
+      const parsed = galleryFieldSchema.safeParse(req.body);
+      if (!parsed.success) {
+        res.status(400).json({
+          error: "VALIDATION_ERROR",
+          message: "Invalid field data.",
+          details: parsed.error.issues.map((i) => ({
+            field: i.path.join("."),
+            message: i.message,
+          })),
+        });
+        return;
+      }
+
+      const { title, location, category: rawCategory, damageDescription, repairDescription, completionTime } = parsed.data;
+
       const VALID_CATEGORIES = ["hole", "crack", "ceiling", "water-damage"];
-      const rawCategory = (req.body?.category as string)?.trim() || null;
       const category = rawCategory && VALID_CATEGORIES.includes(rawCategory) ? rawCategory : null;
-      const damageDescription = (req.body?.damageDescription as string)?.trim() || null;
-      const repairDescription = (req.body?.repairDescription as string)?.trim() || null;
-      const completionTime = (req.body?.completionTime as string)?.trim() || null;
 
       const [beforePath, afterPath] = await Promise.all([
         processAndUpload(beforeFile.buffer, "before"),
@@ -128,9 +182,9 @@ router.post(
           beforeObjectPath: beforePath,
           afterObjectPath: afterPath,
           category,
-          damageDescription,
-          repairDescription,
-          completionTime,
+          damageDescription: damageDescription || null,
+          repairDescription: repairDescription || null,
+          completionTime: completionTime || null,
         })
         .returning();
 
@@ -182,7 +236,7 @@ router.get("/gallery", async (req: Request, res: Response) => {
   }
 });
 
-router.post("/gallery/:id/hero", requireApiKey, async (req: Request, res: Response) => {
+router.post("/gallery/:id/hero", adminMutationLimiter, requireAdminToken, async (req: Request, res: Response) => {
   try {
     const id = parseInt(String(req.params.id), 10);
     if (isNaN(id)) {
@@ -221,7 +275,7 @@ router.post("/gallery/:id/hero", requireApiKey, async (req: Request, res: Respon
   }
 });
 
-router.delete("/gallery/:id", requireApiKey, async (req: Request, res: Response) => {
+router.delete("/gallery/:id", adminMutationLimiter, requireAdminToken, async (req: Request, res: Response) => {
   try {
     const id = parseInt(String(req.params.id), 10);
     if (isNaN(id)) {

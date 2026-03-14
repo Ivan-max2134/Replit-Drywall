@@ -52,7 +52,7 @@ async function searchPlaceId(apiKey: string): Promise<string | null> {
   });
 
   if (!response.ok) {
-    console.error(`[Reviews] Text search returned ${response.status}: ${await response.text()}`);
+    console.error(`[Reviews] Text search returned ${response.status}`);
     return null;
   }
 
@@ -90,7 +90,7 @@ async function fetchGoogleReviews(): Promise<CachedReviewsData | null> {
   });
 
   if (!response.ok) {
-    console.error(`[Reviews] Place Details returned ${response.status}: ${await response.text()}`);
+    console.error(`[Reviews] Place Details returned ${response.status}`);
     return null;
   }
 

@@ -4,6 +4,7 @@ import contactRouter from "./contact.js";
 import galleryRouter from "./gallery.js";
 import storageRouter from "./storage.js";
 import reviewsRouter from "./reviews.js";
+import adminRouter from "./admin.js";
 
 const router: IRouter = Router();
 
@@ -12,5 +13,6 @@ router.use(contactRouter);
 router.use(galleryRouter);
 router.use(storageRouter);
 router.use(reviewsRouter);
+router.use(adminRouter);
 
 export default router;

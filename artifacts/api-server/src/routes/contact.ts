@@ -37,6 +37,7 @@ const contactSchema = z.object({
   phone: z.string().trim().min(7).max(20),
   email: z.email().max(254),
   description: z.string().trim().min(10).max(2000),
+  website: z.string().optional(),
 });
 
 // ── POST /api/contact ───────────────────────────────────────────────────────
@@ -59,7 +60,17 @@ router.post(
       return;
     }
 
-    const { name, phone, email, description } = parsed.data;
+    const { name, phone, email, description, website } = parsed.data;
+
+    if (website && website.trim().length > 0) {
+      console.log(`[Contact] Honeypot triggered from ${req.ip}`);
+      res.status(201).json({
+        success: true,
+        message: "Your request has been received. We will contact you shortly.",
+        id: 0,
+      });
+      return;
+    }
 
     const ipAddress =
       (req.headers["x-forwarded-for"] as string | undefined)?.split(",")[0]?.trim() ??

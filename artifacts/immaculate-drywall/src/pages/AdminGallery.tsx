@@ -1,7 +1,5 @@
 import { useState, useEffect, useCallback, useRef } from "react";
-import { Trash2, Star, Upload, Loader2, AlertCircle, CheckCircle2, Image } from "lucide-react";
-
-const API_KEY = import.meta.env.VITE_API_KEY as string | undefined;
+import { Trash2, Star, Upload, Loader2, AlertCircle, CheckCircle2, Image, Lock } from "lucide-react";
 
 interface GalleryItem {
   id: number;
@@ -17,7 +15,109 @@ interface GalleryItem {
   createdAt: string;
 }
 
+function getToken(): string | null {
+  return sessionStorage.getItem("admin_token");
+}
+
+function setToken(token: string) {
+  sessionStorage.setItem("admin_token", token);
+}
+
+function clearToken() {
+  sessionStorage.removeItem("admin_token");
+}
+
+function authHeaders(): Record<string, string> {
+  const token = getToken();
+  return token ? { Authorization: `Bearer ${token}` } : {};
+}
+
+function LoginGate({ onLogin }: { onLogin: () => void }) {
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState<string | null>(null);
+  const [loading, setLoading] = useState(false);
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setLoading(true);
+    setError(null);
+
+    try {
+      const res = await fetch("/api/admin/auth", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ password }),
+      });
+
+      if (res.status === 429) {
+        setError("Too many login attempts. Please wait 15 minutes.");
+        return;
+      }
+
+      if (!res.ok) {
+        setError("Invalid password.");
+        return;
+      }
+
+      const data = await res.json();
+      if (data.token) {
+        setToken(data.token);
+        onLogin();
+      } else {
+        setError("Login failed.");
+      }
+    } catch {
+      setError("Connection error. Please try again.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-muted/30 flex items-center justify-center px-4">
+      <div className="bg-white rounded-2xl border border-border p-8 shadow-sm w-full max-w-md">
+        <div className="flex items-center gap-3 mb-6">
+          <div className="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center">
+            <Lock className="w-5 h-5 text-primary" />
+          </div>
+          <div>
+            <h1 className="text-xl font-display font-extrabold text-primary">Admin Login</h1>
+            <p className="text-sm text-muted-foreground">Enter the admin password to continue.</p>
+          </div>
+        </div>
+
+        {error && (
+          <div className="mb-4 p-3 bg-destructive/10 border border-destructive/30 rounded-xl flex items-start gap-2">
+            <AlertCircle className="w-4 h-4 text-destructive shrink-0 mt-0.5" />
+            <p className="text-sm text-destructive">{error}</p>
+          </div>
+        )}
+
+        <form onSubmit={handleSubmit}>
+          <input
+            type="password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            placeholder="Admin password"
+            autoFocus
+            className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-accent/40 focus:border-accent mb-4"
+          />
+          <button
+            type="submit"
+            disabled={loading || !password}
+            className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-primary text-white font-bold shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
+          >
+            {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Lock className="w-4 h-4" />}
+            {loading ? "Logging in…" : "Login"}
+          </button>
+        </form>
+      </div>
+    </div>
+  );
+}
+
 export default function AdminGallery() {
+  const [authenticated, setAuthenticated] = useState(!!getToken());
   const [items, setItems] = useState<GalleryItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [uploading, setUploading] = useState(false);
@@ -49,8 +149,14 @@ export default function AdminGallery() {
   }, []);
 
   useEffect(() => {
-    fetchItems();
-  }, [fetchItems]);
+    if (authenticated) fetchItems();
+  }, [fetchItems, authenticated]);
+
+  function handleAuthError() {
+    clearToken();
+    setAuthenticated(false);
+    setError(null);
+  }
 
   const handleUpload = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -76,9 +182,11 @@ export default function AdminGallery() {
 
       const res = await fetch("/api/gallery", {
         method: "POST",
-        headers: { ...(API_KEY ? { "X-Api-Key": API_KEY } : {}) },
+        headers: authHeaders(),
         body: formData,
       });
+
+      if (res.status === 401) { handleAuthError(); return; }
 
       if (!res.ok) {
         const data = await res.json().catch(() => ({}));
@@ -110,8 +218,9 @@ export default function AdminGallery() {
     try {
       const res = await fetch(`/api/gallery/${id}/hero`, {
         method: "POST",
-        headers: { ...(API_KEY ? { "X-Api-Key": API_KEY } : {}) },
+        headers: authHeaders(),
       });
+      if (res.status === 401) { handleAuthError(); return; }
       if (!res.ok) throw new Error("Failed to set hero");
       setSuccess("Hero image updated!");
       await fetchItems();
@@ -126,8 +235,9 @@ export default function AdminGallery() {
     try {
       const res = await fetch(`/api/gallery/${id}`, {
         method: "DELETE",
-        headers: { ...(API_KEY ? { "X-Api-Key": API_KEY } : {}) },
+        headers: authHeaders(),
       });
+      if (res.status === 401) { handleAuthError(); return; }
       if (!res.ok) throw new Error("Failed to delete");
       setSuccess("Item deleted.");
       await fetchItems();
@@ -136,10 +246,22 @@ export default function AdminGallery() {
     }
   };
 
+  if (!authenticated) {
+    return <LoginGate onLogin={() => { setAuthenticated(true); setLoading(true); }} />;
+  }
+
   return (
     <div className="min-h-screen bg-muted/30 py-12">
       <div className="max-w-4xl mx-auto px-4 sm:px-6">
-        <h1 className="text-3xl font-display font-extrabold text-primary mb-2">Gallery Admin</h1>
+        <div className="flex items-center justify-between mb-2">
+          <h1 className="text-3xl font-display font-extrabold text-primary">Gallery Admin</h1>
+          <button
+            onClick={handleAuthError}
+            className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+          >
+            Logout
+          </button>
+        </div>
         <p className="text-muted-foreground mb-8">Upload before & after photos, manage gallery items, and set the hero image.</p>
 
         {error && (
@@ -169,6 +291,7 @@ export default function AdminGallery() {
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="e.g. Ceiling Water Damage Repair"
+                maxLength={150}
                 className="w-full px-4 py-2.5 rounded-xl border border-border bg-background text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-accent/40 focus:border-accent"
               />
             </div>
@@ -179,6 +302,7 @@ export default function AdminGallery() {
                 value={location}
                 onChange={(e) => setLocation(e.target.value)}
                 placeholder="e.g. Lehi, UT"
+                maxLength={100}
                 className="w-full px-4 py-2.5 rounded-xl border border-border bg-background text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-accent/40 focus:border-accent"
               />
             </div>
@@ -206,6 +330,7 @@ export default function AdminGallery() {
                 value={completionTime}
                 onChange={(e) => setCompletionTime(e.target.value)}
                 placeholder="e.g. 2 hours"
+                maxLength={500}
                 className="w-full px-4 py-2.5 rounded-xl border border-border bg-background text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-accent/40 focus:border-accent"
               />
             </div>
@@ -219,6 +344,7 @@ export default function AdminGallery() {
                 value={damageDesc}
                 onChange={(e) => setDamageDesc(e.target.value)}
                 placeholder="e.g. 6-inch hole from doorknob impact"
+                maxLength={500}
                 className="w-full px-4 py-2.5 rounded-xl border border-border bg-background text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-accent/40 focus:border-accent"
               />
             </div>
@@ -229,6 +355,7 @@ export default function AdminGallery() {
                 value={repairDesc}
                 onChange={(e) => setRepairDesc(e.target.value)}
                 placeholder="e.g. Patched, taped, textured & painted"
+                maxLength={500}
                 className="w-full px-4 py-2.5 rounded-xl border border-border bg-background text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-accent/40 focus:border-accent"
               />
             </div>

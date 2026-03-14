@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
@@ -135,6 +136,8 @@ export default function Contact() {
 
   const mutation = useSubmitContact();
 
+  const [honeypot, setHoneypot] = useState("");
+
   const onSubmit = (data: ContactFormValues) => {
     mutation.mutate(
       {
@@ -142,10 +145,12 @@ export default function Contact() {
         phone: data.phone,
         email: data.email,
         description: serializeToDescription(data),
+        website: honeypot,
       },
       {
         onSuccess: () => {
           form.reset();
+          setHoneypot("");
         },
       }
     );
@@ -269,6 +274,18 @@ export default function Contact() {
 
               <Form {...form}>
                 <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+                  <div aria-hidden="true" style={{ position: "absolute", left: "-9999px", top: "-9999px", opacity: 0, height: 0, overflow: "hidden" }}>
+                    <label htmlFor="website">Website</label>
+                    <input
+                      type="text"
+                      id="website"
+                      name="website"
+                      value={honeypot}
+                      onChange={(e) => setHoneypot(e.target.value)}
+                      tabIndex={-1}
+                      autoComplete="off"
+                    />
+                  </div>
                   <div className="grid md:grid-cols-2 gap-6">
                     <FormField
                       control={form.control}

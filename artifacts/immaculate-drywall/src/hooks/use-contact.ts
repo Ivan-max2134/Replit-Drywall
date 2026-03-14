@@ -6,6 +6,7 @@ export interface ContactFormInput {
   phone: string;
   email: string;
   description: string;
+  website?: string;
 }
 
 const API_KEY = import.meta.env.VITE_API_KEY as string | undefined;

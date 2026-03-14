@@ -8,7 +8,15 @@ router.get("/storage/objects/{*objectPath}", async (req: Request, res: Response)
   try {
     const rawPath = (req.params as any).objectPath;
     const pathStr = Array.isArray(rawPath) ? rawPath.join("/") : rawPath;
-    const objectPath = "/objects/" + pathStr;
+
+    const { posix } = await import("path");
+    const normalized = posix.normalize(pathStr);
+    if (normalized.includes("..") || normalized.startsWith("/")) {
+      res.status(400).json({ error: "BAD_REQUEST", message: "Invalid object path" });
+      return;
+    }
+
+    const objectPath = "/objects/" + normalized;
     const objectFile = await storageService.getObjectEntityFile(objectPath);
     const response = await storageService.downloadObject(objectFile, 86400);
 
