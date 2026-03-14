@@ -50,6 +50,7 @@ export function BeforeAfterSlider({ before, after, aspectRatio = "16/9" }: Befor
       <img 
         src={after} 
         alt="After repair" 
+        loading="lazy"
         className="absolute inset-0 w-full h-full object-cover pointer-events-none" 
       />
       
@@ -57,6 +58,7 @@ export function BeforeAfterSlider({ before, after, aspectRatio = "16/9" }: Befor
       <img
         src={before}
         alt="Before repair"
+        loading="lazy"
         className="absolute inset-0 w-full h-full object-cover pointer-events-none"
         style={{ clipPath: `inset(0 ${100 - sliderPos}% 0 0)` }}
       />

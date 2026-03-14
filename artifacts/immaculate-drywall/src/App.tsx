@@ -18,6 +18,7 @@ import WaterDamageDrywallRepair from "@/pages/WaterDamageDrywallRepair";
 import SameDayDrywallRepair from "@/pages/SameDayDrywallRepair";
 import DrywallRepairCost from "@/pages/DrywallRepairCost";
 import CityPage from "@/pages/CityPage";
+import AdminGallery from "@/pages/AdminGallery";
 import NotFound from "@/pages/not-found";
 
 const queryClient = new QueryClient();
@@ -40,6 +41,7 @@ function Router() {
         <Route path="/faq" component={FAQ} />
         <Route path="/service-areas" component={ServiceAreas} />
         <Route path="/service-areas/:city" component={CityPage} />
+        <Route path="/admin" component={AdminGallery} />
         <Route component={NotFound} />
       </Switch>
     </Layout>

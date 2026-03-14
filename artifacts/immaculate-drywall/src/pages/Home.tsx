@@ -1,3 +1,4 @@
+import { useState, useEffect } from "react";
 import { motion, type Variants } from "framer-motion";
 import { Link } from "wouter";
 import {
@@ -11,12 +12,39 @@ import { BeforeAfterSlider } from "@/components/ui/BeforeAfterSlider";
 import { SeoHead } from "@/components/SeoHead";
 import { LocalBusinessSchema } from "@/components/LocalBusinessSchema";
 
+interface GalleryApiItem {
+  id: number;
+  title: string;
+  location: string;
+  isHero: boolean;
+  beforeUrl: string;
+  afterUrl: string;
+}
+
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
   visible: (i = 0) => ({ opacity: 1, y: 0, transition: { duration: 0.5, delay: i * 0.08, ease: "easeOut" } }),
 } as unknown as Variants;
 
 function HeroSection() {
+  const staticBefore = `${import.meta.env.BASE_URL}images/hero-before.png`;
+  const staticAfter = `${import.meta.env.BASE_URL}images/hero-after.png`;
+  const [heroBefore, setHeroBefore] = useState(staticBefore);
+  const [heroAfter, setHeroAfter] = useState(staticAfter);
+
+  useEffect(() => {
+    fetch("/api/gallery?hero=true")
+      .then((r) => r.ok ? r.json() : null)
+      .then((data) => {
+        const item = data?.items?.[0];
+        if (item?.beforeUrl && item?.afterUrl) {
+          setHeroBefore(item.beforeUrl);
+          setHeroAfter(item.afterUrl);
+        }
+      })
+      .catch(() => {});
+  }, []);
+
   return (
     <section className="relative min-h-[90vh] flex items-center pt-10 pb-20 md:pt-16 md:pb-28 overflow-hidden">
       <div className="absolute inset-0 -z-10">
@@ -92,8 +120,8 @@ function HeroSection() {
             <div className="absolute inset-6 bg-accent/10 rounded-3xl blur-3xl -z-10" />
             <div className="rounded-2xl overflow-hidden shadow-2xl ring-1 ring-black/10">
               <BeforeAfterSlider
-                before={`${import.meta.env.BASE_URL}images/hero-before.png`}
-                after={`${import.meta.env.BASE_URL}images/hero-after.png`}
+                before={heroBefore}
+                after={heroAfter}
               />
             </div>
             <div className="absolute -bottom-5 -right-5 bg-white rounded-2xl shadow-xl border border-border p-4 flex items-center gap-3">
@@ -112,8 +140,8 @@ function HeroSection() {
 
           <div className="lg:hidden rounded-2xl overflow-hidden shadow-xl ring-1 ring-black/10">
             <BeforeAfterSlider
-              before={`${import.meta.env.BASE_URL}images/hero-before.png`}
-              after={`${import.meta.env.BASE_URL}images/hero-after.png`}
+              before={heroBefore}
+              after={heroAfter}
             />
           </div>
         </div>
@@ -209,27 +237,48 @@ function CommonProblemsSection() {
   );
 }
 
+const staticGalleryItems = [
+  {
+    before: `${import.meta.env.BASE_URL}images/gallery-1-before.png`,
+    after: `${import.meta.env.BASE_URL}images/gallery-1-after.png`,
+    title: "Ceiling Water Damage Repair",
+    location: "Lehi, UT",
+  },
+  {
+    before: `${import.meta.env.BASE_URL}images/gallery-2-before.png`,
+    after: `${import.meta.env.BASE_URL}images/gallery-2-after.png`,
+    title: "Structural Crack Repair",
+    location: "Draper, UT",
+  },
+  {
+    before: `${import.meta.env.BASE_URL}images/gallery-3-before.png`,
+    after: `${import.meta.env.BASE_URL}images/gallery-3-after.png`,
+    title: "Expert Texture Matching",
+    location: "South Jordan, UT",
+  },
+];
+
 function GallerySection() {
-  const galleryItems = [
-    {
-      before: `${import.meta.env.BASE_URL}images/gallery-1-before.png`,
-      after: `${import.meta.env.BASE_URL}images/gallery-1-after.png`,
-      title: "Ceiling Water Damage Repair",
-      location: "Lehi, UT",
-    },
-    {
-      before: `${import.meta.env.BASE_URL}images/gallery-2-before.png`,
-      after: `${import.meta.env.BASE_URL}images/gallery-2-after.png`,
-      title: "Structural Crack Repair",
-      location: "Draper, UT",
-    },
-    {
-      before: `${import.meta.env.BASE_URL}images/gallery-3-before.png`,
-      after: `${import.meta.env.BASE_URL}images/gallery-3-after.png`,
-      title: "Expert Texture Matching",
-      location: "South Jordan, UT",
-    },
-  ];
+  const [galleryItems, setGalleryItems] = useState(staticGalleryItems);
+
+  useEffect(() => {
+    fetch("/api/gallery")
+      .then((r) => r.ok ? r.json() : null)
+      .then((data) => {
+        const items = data?.items as GalleryApiItem[] | undefined;
+        if (items && items.length > 0) {
+          setGalleryItems(
+            items.map((item) => ({
+              before: item.beforeUrl,
+              after: item.afterUrl,
+              title: item.title,
+              location: item.location,
+            }))
+          );
+        }
+      })
+      .catch(() => {});
+  }, []);
 
   return (
     <section id="gallery" className="py-14 md:py-24 bg-background">
