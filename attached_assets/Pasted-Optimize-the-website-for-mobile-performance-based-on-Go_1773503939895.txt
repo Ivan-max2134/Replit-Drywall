@@ -1,0 +1,153 @@
+Optimize the website for mobile performance based on Google PageSpeed Insights findings.
+
+IMPORTANT:
+Do NOT redesign the site.
+Do NOT change branding, layout, copy, colors, or section structure.
+This is strictly a technical performance optimization pass.
+
+The site already has good interaction metrics (0 ms Total Blocking Time and 0 CLS).
+Focus only on improving load speed and resource efficiency for mobile.
+
+Current mobile metrics:
+First Contentful Paint: ~3.9 s
+Largest Contentful Paint: ~4.5 s
+Speed Index: ~5.2 s
+
+Goal:
+Improve mobile performance by optimizing caching, compression, JavaScript usage, and main-thread workload without affecting the visual design.
+
+------------------------------------------------
+
+1. FIX EFFICIENT CACHE LIFETIMES
+
+Implement proper browser caching headers.
+
+For static versioned assets apply:
+
+Cache-Control: public, max-age=31536000, immutable
+
+Apply this to:
+- /assets JavaScript bundles
+- /assets CSS bundles
+- images in /images
+- font files (.woff2)
+
+Do NOT apply long caching to HTML documents.
+
+HTML should use a shorter cache policy so new deployments update normally.
+
+------------------------------------------------
+
+2. FIX DOCUMENT REQUEST LATENCY
+
+Optimize the initial HTML request.
+
+Ensure:
+
+• no redirect chains
+• the canonical domain resolves in one request
+• server compression is enabled
+
+Enable Brotli compression where supported and gzip fallback for:
+
+- text/html
+- text/css
+- application/javascript
+- application/json
+- text/plain
+- XML files such as sitemap.xml
+- SVG assets
+
+Verify compression is applied in production responses.
+
+------------------------------------------------
+
+3. REDUCE UNUSED JAVASCRIPT
+
+Audit the JavaScript bundles and reduce unused code.
+
+Focus especially on large bundles such as:
+
+- vendor UI libraries
+- animation libraries
+- the main index bundle
+
+Implement:
+
+• tree-shaking
+• selective imports
+• removal of dead code
+• lazy-loading of non-critical components
+• code splitting for below-the-fold features
+
+Examples of components that should load lazily if possible:
+
+- gallery sections
+- animation-heavy elements
+- non-essential UI helpers
+- interactive elements not required for first paint
+
+Ensure the initial JavaScript payload is smaller for mobile devices.
+
+------------------------------------------------
+
+4. AVOID LONG MAIN-THREAD TASKS
+
+PageSpeed reports long tasks during page load.
+
+Reduce synchronous execution work by:
+
+• splitting large JavaScript tasks
+• deferring non-critical scripts
+• delaying initialization of animation libraries
+• breaking large JS operations into smaller chunks
+
+Ensure visible content renders quickly before heavy scripts execute.
+
+Preserve current functionality and user experience.
+
+------------------------------------------------
+
+5. IMPROVE ABOVE-THE-FOLD RENDERING
+
+Improve First Contentful Paint and Largest Contentful Paint.
+
+Ensure:
+
+• the hero content loads quickly
+• the LCP element is discoverable immediately in the HTML
+• only minimal CSS and JS are required for the first render
+
+If possible:
+
+• inline critical CSS for above-the-fold content
+• defer non-critical CSS safely
+• keep the initial render path minimal
+
+------------------------------------------------
+
+6. PRESERVE CURRENT DESIGN
+
+Do NOT change:
+
+• layout
+• colors
+• branding
+• typography
+• section order
+• copy
+• CTAs
+• animations unless necessary for performance
+
+The site should look and behave exactly the same to users.
+
+------------------------------------------------
+
+After implementing the optimizations, explain:
+
+• where caching headers were configured
+• whether Brotli or gzip compression was enabled
+• how much JavaScript was reduced
+• what scripts were deferred or lazy-loaded
+• what caused the long main-thread tasks
+• how the initial render path was improved
