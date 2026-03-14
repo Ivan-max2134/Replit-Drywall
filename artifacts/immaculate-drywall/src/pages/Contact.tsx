@@ -238,8 +238,7 @@ export default function Contact() {
             <div className="bg-primary p-8 rounded-2xl text-primary-foreground shadow-lg">
               <h3 className="font-display font-bold text-xl mb-3">Business Hours</h3>
               <ul className="space-y-2 text-white/80">
-                <li className="flex justify-between"><span>Monday - Friday</span> <span>8:00 AM - 6:00 PM</span></li>
-                <li className="flex justify-between"><span>Saturday</span> <span>9:00 AM - 4:00 PM</span></li>
+                <li className="flex justify-between"><span>Monday - Saturday</span> <span>8:00 AM - 8:00 PM</span></li>
                 <li className="flex justify-between text-white/50"><span>Sunday</span> <span>Closed</span></li>
               </ul>
               <div className="mt-6 pt-4 border-t border-white/10">
