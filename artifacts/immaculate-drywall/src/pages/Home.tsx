@@ -145,6 +145,7 @@ function HeroSection() {
               <BeforeAfterSlider
                 before={heroBefore}
                 after={heroAfter}
+                objectPosition="top"
               />
             </div>
             <div className="absolute -bottom-5 -right-5 bg-white rounded-2xl shadow-xl border border-border p-4 flex items-center gap-3">
