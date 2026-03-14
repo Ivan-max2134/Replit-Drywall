@@ -56,8 +56,8 @@ function HeroSection() {
             </motion.div>
 
             <motion.h1 variants={fadeUp} className="font-display font-extrabold tracking-tight leading-[1.05] text-primary mb-6">
-              <span className="block text-4xl sm:text-5xl lg:text-6xl">Flawless Walls.</span>
-              <span className="block text-4xl sm:text-5xl lg:text-6xl text-accent">Done Right.</span>
+              <span className="block text-4xl sm:text-5xl lg:text-6xl">IMMACULATE</span>
+              <span className="block text-4xl sm:text-5xl lg:text-6xl text-accent">Drywall Repair</span>
             </motion.h1>
 
             <motion.p variants={fadeUp} className="text-lg md:text-xl text-foreground/75 leading-relaxed mb-3 max-w-xl">
