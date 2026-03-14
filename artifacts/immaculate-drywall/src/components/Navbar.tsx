@@ -1,7 +1,7 @@
 import { Link, useLocation } from "wouter";
 import { Phone, Mail, MapPin, Menu, X, ChevronDown } from "lucide-react";
 import { useState, useEffect, useRef, useCallback } from "react";
-import { tier1Cities } from "@/data/cityData";
+import { navCities } from "@/data/navCities";
 
 export function Navbar() {
   const [location] = useLocation();
@@ -111,7 +111,7 @@ export function Navbar() {
               </Link>
               <div className="hidden group-hover:block absolute top-full left-1/2 -translate-x-1/2 pt-2 w-56 z-50">
                 <div className="bg-white rounded-xl shadow-xl border border-border/50 py-2">
-                  {tier1Cities.map((city) => (
+                  {navCities.map((city) => (
                     <Link
                       key={city.slug}
                       href={`/service-areas/${city.slug}`}
@@ -163,7 +163,7 @@ export function Navbar() {
             <Link href="/gallery" onClick={closeMobileMenu} className="text-sm font-semibold text-foreground/80">Gallery</Link>
             <Link href="/service-areas" onClick={closeMobileMenu} className="text-sm font-semibold text-foreground/80">Service Areas</Link>
             <div className="pl-4 flex flex-col gap-3">
-              {tier1Cities.map((city) => (
+              {navCities.map((city) => (
                 <Link
                   key={city.slug}
                   href={`/service-areas/${city.slug}`}
