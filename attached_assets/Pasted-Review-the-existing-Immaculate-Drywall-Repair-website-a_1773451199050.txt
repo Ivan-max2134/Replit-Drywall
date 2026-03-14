@@ -1,0 +1,189 @@
+Review the existing Immaculate Drywall Repair website and its current FAQ page. Do not create a second standalone FAQ page. Keep the existing FAQ page and improve the website’s FAQ strategy around what already exists.
+
+Core instruction
+
+Preserve the current FAQ page as the main central FAQ resource for the website. Do not duplicate it or replace it with a brand-new version unless a light structural improvement is needed.
+
+Main FAQ page strategy
+
+Audit the existing FAQ page and improve it so it becomes the primary FAQ hub for the website.
+
+Requirements for the existing FAQ page:
+
+keep the current FAQ page route and navigation placement if already working
+
+improve layout only if needed for readability and consistency
+
+organize questions into clear categories if helpful
+
+make the page feel professional, helpful, and conversion-friendly
+
+match the site’s current branding, colors, spacing, typography, and design style
+
+FAQ page content focus
+
+Make sure the main FAQ page includes strong, useful homeowner questions related to drywall repair, such as:
+
+How much does drywall repair cost?
+
+Can drywall repair be done in one day?
+
+Do you offer same-day drywall repair?
+
+Can you match existing wall texture?
+
+Do you repair ceilings?
+
+Do you repair water-damaged drywall?
+
+Do you fix drywall cracks?
+
+How large of a hole can be repaired?
+
+Do I need to replace the whole wall?
+
+What areas do you serve?
+
+How do I get a quote?
+
+Is there a minimum service charge?
+
+Do not write spammy answers. Keep the answers natural, concise, trustworthy, and useful.
+
+Avoid redundancy
+
+Because the website already has a dedicated FAQ page:
+
+do not add a large duplicate FAQ section to the homepage
+
+do not copy the exact same FAQ block onto every service page or city page
+
+do not create repetitive FAQ content across the site
+
+Service page FAQ strategy
+
+On the main service pages, add only small, page-specific FAQ sections where they support SEO and conversions.
+
+Pages that may have a small tailored FAQ block:
+
+Drywall Repair
+
+Drywall Hole Repair
+
+Ceiling Drywall Repair
+
+Drywall Crack Repair
+
+Water Damage Drywall Repair
+
+Same-Day Drywall Repair
+
+Each service page FAQ block should:
+
+be short and highly relevant to that service
+
+contain 2 to 4 unique questions maximum
+
+avoid duplicating the full main FAQ page
+
+support long-tail SEO naturally
+
+link users to the main FAQ page for more general questions when appropriate
+
+Examples:
+
+On Water Damage Drywall Repair, include questions specific to leaks, staining, and replacing damaged drywall
+
+On Same-Day Drywall Repair, include questions about scheduling, turnaround time, and repair types that can be completed quickly
+
+On Ceiling Drywall Repair, include questions about cracks, sagging, and ceiling texture matching
+
+City page FAQ strategy
+
+On service area / city pages, add only a small localized FAQ block if it helps that page rank and does not create duplication.
+
+Requirements:
+
+2 to 3 localized questions maximum per city page
+
+keep each city page FAQ slightly unique
+
+focus on service availability, response time, and common drywall repair needs in that area
+
+include natural city references without keyword stuffing
+
+Examples:
+
+Do you offer drywall repair in [City Name]?
+
+How quickly can you get to jobs in [City Name]?
+
+What drywall damage do you commonly repair in [City Name]?
+
+Internal linking
+
+Strengthen FAQ-related internal linking across the site.
+
+Requirements:
+
+link relevant service pages to the main FAQ page where appropriate
+
+link city pages to the main FAQ page where appropriate
+
+include one subtle CTA or text link on the FAQ page that directs users to:
+
+the Contact page
+
+the main Drywall Repair page
+
+the Service Areas page
+
+SEO rules
+
+keep all FAQ content visible on the page
+
+use natural homeowner-friendly wording
+
+support long-tail SEO without keyword stuffing
+
+avoid duplicate answers across multiple pages
+
+make the main FAQ page the strongest authority page for general questions
+
+Schema rule
+
+If FAQ schema is already implemented or will be implemented:
+
+only apply FAQPage schema to visible FAQ content
+
+do not mark up hidden content
+
+avoid duplicating identical FAQ schema across many pages
+
+Design consistency
+
+All FAQ improvements must match the site’s current:
+
+branding
+
+spacing
+
+typography
+
+card or accordion style
+
+professional contractor appearance
+
+Final goal
+
+The final FAQ strategy should:
+
+keep the existing FAQ page as the main FAQ hub
+
+improve that page for clarity, trust, and SEO
+
+add only small targeted FAQ blocks to service and city pages where useful
+
+avoid duplicate content
+
+improve rankings, user trust, and conversions without cluttering the website
