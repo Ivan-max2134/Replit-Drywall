@@ -1,0 +1,131 @@
+The website is already visually finalized and functioning the way I want.
+
+IMPORTANT:
+Do not redesign the site.
+Do not change the branding, layout, color palette, section structure, or overall look and feel.
+Do not rewrite major copy unless absolutely necessary for technical SEO.
+The goal is to improve Google PageSpeed Insights performance, especially on mobile, while keeping the site visually the same.
+
+Your task is to audit the current codebase and optimize it specifically for PageSpeed Insights and Lighthouse.
+
+Priority:
+1. Mobile performance
+2. Efficient cache lifetimes
+3. Faster loading of static assets
+4. Reduced layout shift
+5. Better overall Lighthouse performance without changing design
+
+--------------------------------------------------
+PRIMARY TASK: FIX “USE EFFICIENT CACHE LIFETIMES”
+--------------------------------------------------
+
+Inspect all static assets being served by the site, including:
+- images
+- CSS
+- JavaScript
+- fonts
+- icons
+- other cacheable subresources
+
+Implement proper caching strategy:
+
+1. For versioned / hashed static assets that rarely change:
+- use long-lived Cache-Control headers
+- prefer max-age=31536000 with immutable where appropriate
+
+2. For HTML documents:
+- do NOT use overly aggressive long-term caching
+- use a caching strategy that still allows fresh page updates
+
+3. For assets that are not currently fingerprinted / hashed:
+- use safe versioning or fingerprinting so long-term caching does not break future updates
+
+4. Identify whether any third-party resources are being flagged for cache lifetime issues
+- if third-party assets cannot be controlled directly, explain which ones are limiting the score
+- reduce, defer, replace, or remove non-essential third-party assets if they are hurting performance
+
+--------------------------------------------------
+SECONDARY TASK: IMPROVE MOBILE PERFORMANCE
+--------------------------------------------------
+
+Audit the site specifically for mobile Lighthouse / PageSpeed performance issues and improve them without changing design.
+
+Focus on:
+
+1. Image optimization
+- convert oversized images to modern formats where possible
+- resize images to actual rendered dimensions
+- lazy-load below-the-fold images
+- preload only the most critical above-the-fold image if needed
+- avoid loading unnecessarily large gallery/media assets on initial load
+
+2. JavaScript optimization
+- reduce unnecessary JavaScript
+- remove unused code where possible
+- lazy-load non-critical components
+- minimize hydration cost if applicable
+- reduce main-thread work
+
+3. CSS and rendering
+- reduce render-blocking resources
+- optimize CSS delivery
+- remove unused CSS where possible
+- preserve the current visual design exactly
+
+4. Font optimization
+- optimize font loading
+- reduce unnecessary font variants/weights
+- use proper font-display strategy
+- preload critical fonts only if truly beneficial
+
+5. Layout stability
+- make sure all images and media have explicit dimensions or aspect ratio
+- reserve space for dynamic content
+- prevent layout shifts during load
+
+6. Network / request optimization
+- reduce unnecessary requests
+- optimize static asset delivery
+- ensure compression is enabled where applicable
+- review whether any assets can be inlined or deferred
+
+--------------------------------------------------
+TECHNICAL SEO / BEST PRACTICES
+--------------------------------------------------
+
+While optimizing performance, also improve technical SEO and best practices only if they do not change the visual design.
+
+Review and improve:
+- title tags
+- meta descriptions
+- heading structure
+- semantic HTML
+- image alt text
+- schema markup if missing
+- robots.txt
+- sitemap
+- canonical tags if needed
+
+--------------------------------------------------
+DO NOT CHANGE
+--------------------------------------------------
+
+Do not:
+- redesign sections
+- change the homepage structure
+- change the visual hierarchy unless needed for performance/accessibility
+- replace the branding
+- rewrite the core marketing message unnecessarily
+
+--------------------------------------------------
+FINAL DELIVERABLE
+--------------------------------------------------
+
+After completing the optimization pass:
+
+1. Summarize exactly what was changed
+2. Explain what was done to fix cache lifetime issues
+3. Explain what was done to improve mobile performance
+4. Identify any third-party assets that still limit PageSpeed
+5. Estimate which Lighthouse/PageSpeed categories should improve
+6. Keep the final site looking visually the same as before
