@@ -2,12 +2,38 @@ import { motion, type Variants } from "framer-motion";
 import { Link } from "wouter";
 import { Phone, ArrowRight, MapPin } from "lucide-react";
 import { SeoHead } from "@/components/SeoHead";
-import { cityList } from "@/data/cityData";
+import { saltLakeCountyCities, utahCountyCities } from "@/data/cityData";
+import type { CityData } from "@/data/cityData";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
   visible: (i = 0) => ({ opacity: 1, y: 0, transition: { duration: 0.5, delay: i * 0.08, ease: "easeOut" } }),
 } as unknown as Variants;
+
+function CityCard({ city }: { city: CityData }) {
+  return (
+    <Link
+      href={`/service-areas/${city.slug}`}
+      className="block bg-white rounded-2xl border border-border p-6 hover:border-accent/40 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 h-full group"
+    >
+      <div className="flex items-center gap-3 mb-3">
+        <div className="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center group-hover:bg-accent transition-colors">
+          <MapPin className="w-5 h-5 text-accent group-hover:text-white transition-colors" />
+        </div>
+        <div>
+          <h3 className="font-bold text-primary text-lg">{city.name}</h3>
+          {city.slug === "lehi" && (
+            <span className="text-[10px] font-bold text-accent bg-accent/10 rounded-full px-2 py-0.5">Home Base</span>
+          )}
+        </div>
+      </div>
+      <p className="text-sm text-muted-foreground mb-3">Drywall Repair in {city.name}</p>
+      <span className="text-accent text-sm font-semibold inline-flex items-center gap-1">
+        View Service Area <ArrowRight className="w-3.5 h-3.5" />
+      </span>
+    </Link>
+  );
+}
 
 export default function ServiceAreas() {
   return (
@@ -46,31 +72,32 @@ export default function ServiceAreas() {
             </motion.div>
           </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {cityList.map((city, idx) => (
-              <motion.div key={city.slug} custom={idx} variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }}>
-                <Link
-                  href={`/service-areas/${city.slug}`}
-                  className="block bg-white rounded-2xl border border-border p-6 hover:border-accent/40 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 h-full group"
-                >
-                  <div className="flex items-center gap-3 mb-3">
-                    <div className="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center group-hover:bg-accent transition-colors">
-                      <MapPin className="w-5 h-5 text-accent group-hover:text-white transition-colors" />
-                    </div>
-                    <div>
-                      <h3 className="font-bold text-primary text-lg">{city.name}</h3>
-                      {city.slug === "lehi" && (
-                        <span className="text-[10px] font-bold text-accent bg-accent/10 rounded-full px-2 py-0.5">Home Base</span>
-                      )}
-                    </div>
-                  </div>
-                  <p className="text-sm text-muted-foreground mb-3">Drywall Repair in {city.name}</p>
-                  <span className="text-accent text-sm font-semibold inline-flex items-center gap-1">
-                    View Service Area <ArrowRight className="w-3.5 h-3.5" />
-                  </span>
-                </Link>
-              </motion.div>
-            ))}
+          <div className="mb-16">
+            <motion.h3 variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} className="font-display text-2xl font-bold text-primary mb-6 flex items-center gap-3">
+              <span className="w-2 h-8 bg-accent rounded-full inline-block"></span>
+              Salt Lake County
+            </motion.h3>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              {saltLakeCountyCities.map((city, idx) => (
+                <motion.div key={city.slug} custom={idx} variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }}>
+                  <CityCard city={city} />
+                </motion.div>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <motion.h3 variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} className="font-display text-2xl font-bold text-primary mb-6 flex items-center gap-3">
+              <span className="w-2 h-8 bg-accent rounded-full inline-block"></span>
+              Utah County
+            </motion.h3>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              {utahCountyCities.map((city, idx) => (
+                <motion.div key={city.slug} custom={idx} variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }}>
+                  <CityCard city={city} />
+                </motion.div>
+              ))}
+            </div>
           </div>
         </div>
       </section>

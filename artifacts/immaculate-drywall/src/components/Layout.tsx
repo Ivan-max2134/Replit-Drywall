@@ -3,19 +3,7 @@ import { Phone, Mail, MapPin, Instagram, Facebook, Menu, X, ChevronDown } from "
 import { useState, useEffect } from "react";
 import { CookieNotice } from "@/components/CookieNotice";
 
-const serviceAreaCities = [
-  { name: "Salt Lake City", slug: "salt-lake-city" },
-  { name: "West Valley City", slug: "west-valley-city" },
-  { name: "Sandy", slug: "sandy" },
-  { name: "Draper", slug: "draper" },
-  { name: "South Jordan", slug: "south-jordan" },
-  { name: "Riverton", slug: "riverton" },
-  { name: "Herriman", slug: "herriman" },
-  { name: "Taylorsville", slug: "taylorsville" },
-  { name: "Murray", slug: "murray" },
-  { name: "Midvale", slug: "midvale" },
-  { name: "Lehi", slug: "lehi" },
-];
+import { tier1Cities } from "@/data/cityData";
 
 function MobileCallBar() {
   return (
@@ -90,7 +78,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
               </Link>
               <div className="hidden group-hover:block absolute top-full left-1/2 -translate-x-1/2 pt-2 w-56 z-50">
                 <div className="bg-white rounded-xl shadow-xl border border-border/50 py-2">
-                  {serviceAreaCities.map((city) => (
+                  {tier1Cities.map((city) => (
                     <Link
                       key={city.slug}
                       href={`/service-areas/${city.slug}`}
@@ -99,6 +87,14 @@ export function Layout({ children }: { children: React.ReactNode }) {
                       {city.name}
                     </Link>
                   ))}
+                  <div className="border-t border-border/50 mt-1 pt-1">
+                    <Link
+                      href="/service-areas"
+                      className="block px-4 py-2 text-sm font-semibold text-accent hover:bg-muted/50 transition-colors"
+                    >
+                      View All Service Areas →
+                    </Link>
+                  </div>
                 </div>
               </div>
             </div>
@@ -134,7 +130,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
             <Link href="/gallery" onClick={() => setMobileMenuOpen(false)} className="text-sm font-semibold text-foreground/80">Gallery</Link>
             <Link href="/service-areas" onClick={() => setMobileMenuOpen(false)} className="text-sm font-semibold text-foreground/80">Service Areas</Link>
             <div className="pl-4 flex flex-col gap-3">
-              {serviceAreaCities.map((city) => (
+              {tier1Cities.map((city) => (
                 <Link
                   key={city.slug}
                   href={`/service-areas/${city.slug}`}
@@ -144,6 +140,13 @@ export function Layout({ children }: { children: React.ReactNode }) {
                   {city.name}
                 </Link>
               ))}
+              <Link
+                href="/service-areas"
+                onClick={() => setMobileMenuOpen(false)}
+                className="text-xs font-semibold text-accent hover:text-primary transition-colors"
+              >
+                View All Service Areas →
+              </Link>
             </div>
             <Link href="/about" onClick={() => setMobileMenuOpen(false)} className="text-sm font-semibold text-foreground/80">
               About Us
@@ -219,7 +222,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
               <ul className="space-y-4 text-white/80">
                 <li className="flex items-start gap-3">
                   <Phone className="w-5 h-5 text-accent shrink-0 mt-0.5" />
-                  <span>(720) 885-2838<br/>Mon-Sat: 8am - 6pm</span>
+                  <span>(720) 885-2838<br/>Mon-Sat: 8am - 8pm</span>
                 </li>
                 <li className="flex items-start gap-3">
                   <Mail className="w-5 h-5 text-accent shrink-0 mt-0.5" />
@@ -236,14 +239,18 @@ export function Layout({ children }: { children: React.ReactNode }) {
           <div className="border-t border-white/10 pt-8 mb-8">
             <p className="text-sm text-white/60 mb-3 font-semibold">Drywall Repair Service Areas:</p>
             <p className="text-sm text-white/50 leading-relaxed">
-              {serviceAreaCities.map((city, i) => (
+              {tier1Cities.map((city, i) => (
                 <span key={city.slug}>
                   <Link href={`/service-areas/${city.slug}`} className="hover:text-white transition-colors">
                     {city.name}
                   </Link>
-                  {i < serviceAreaCities.length - 1 && <span className="mx-1.5">|</span>}
+                  {i < tier1Cities.length - 1 && <span className="mx-1.5">|</span>}
                 </span>
               ))}
+              <span className="mx-1.5">|</span>
+              <Link href="/service-areas" className="hover:text-white transition-colors font-semibold">
+                View All →
+              </Link>
             </p>
           </div>
           
