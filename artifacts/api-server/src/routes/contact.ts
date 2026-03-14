@@ -96,6 +96,10 @@ function buildEmailHtml(data: z.infer<typeof contactSchema>, submittedAt: string
   `;
 }
 
+// SETUP: Email requires a Gmail App Password stored as Replit Secret GMAIL_APP_PASSWORD.
+// 1. Go to myaccount.google.com → Security → 2-Step Verification (enable if needed)
+// 2. Go to myaccount.google.com/apppasswords → create "Immaculate Website"
+// 3. Copy the 16-char password and add as Replit Secret: GMAIL_APP_PASSWORD
 async function sendQuoteEmail(data: z.infer<typeof contactSchema>): Promise<void> {
   const gmailPassword = process.env.GMAIL_APP_PASSWORD;
   if (!gmailPassword) {
