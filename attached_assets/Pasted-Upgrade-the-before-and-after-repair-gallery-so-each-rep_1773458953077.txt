@@ -1,0 +1,72 @@
+Upgrade the before-and-after repair gallery so each repair example feels more polished, trustworthy, and visually premium without becoming bulky or text-heavy.
+
+Do not redesign the overall website style. Keep the current branding, typography, spacing, and visual language consistent.
+
+Gallery card improvements:
+
+1. For each before-and-after repair example, create a clean mini project card layout that includes:
+- a small badge above the image
+- the before/after slider image
+- a compact repair summary below the image
+
+2. Add a small pill-shaped badge above each repair image in the same visual style as the existing small badge text used elsewhere on the site, such as the “Licensed and Insured” / “Utah’s Drywall Specialists” style.
+This badge should feel subtle, clean, and premium.
+
+Suggested badge styles:
+- Real Repair Example
+- Actual Repair Project
+- Real Repairs
+
+3. Add a small text badge that slightly overlays the upper corner of the repair image.
+Use this exact text:
+Real Repairs. Real Results.
+
+This overlay should be small, tasteful, and easy to read without covering too much of the image.
+It should feel like a premium label, not a large banner.
+
+4. Below each image, add a compact repair description area.
+This should not feel bulky or oversized.
+Keep it tight, elegant, and easy to scan.
+
+Structure the repair summary like this:
+- Repair title
+- Damage
+- Repair
+- Time
+
+Example:
+Drywall Hole Repair – Salt Lake City
+Damage: Door knob hole in interior wall
+Repair: Patched, blended, and texture matched
+Time: Completed in one visit
+
+Design requirements for the repair summary:
+- keep text concise
+- use small, clean typography
+- avoid large paragraphs
+- maintain strong spacing and readability
+- make the text feel visually balanced with the image
+
+5. Add a filterable gallery navigation above the repair gallery so users can sort examples by repair type.
+
+Include filter options such as:
+- All Repairs
+- Hole Repairs
+- Crack Repairs
+- Ceiling Repairs
+- Water Damage
+
+The filter UI should feel clean, modern, and mobile-friendly.
+Use small pill buttons or tabs that match the website style.
+
+6. Ensure the gallery looks excellent on mobile.
+The layout should remain polished, compact, and easy to scroll.
+Do not let the text become oversized or crowded on phones.
+
+7. Keep the image as the main focus.
+The supporting text should strengthen trust and SEO without overpowering the visual result.
+
+8. If possible, make the repair cards reusable so new uploaded before/after pairs can use the same format automatically.
+
+Final goal:
+Make the before-and-after gallery feel like a premium portfolio of real repair projects, with strong trust-building details, subtle badges, compact repair descriptions, and filterable organization by repair type.
