@@ -460,70 +460,6 @@ function ReviewsSection() {
   );
 }
 
-function AreasWeServeSection() {
-  const cities = [
-    { name: "Lehi", badge: "Home Base" },
-    { name: "American Fork" },
-    { name: "Saratoga Springs" },
-    { name: "Eagle Mountain" },
-    { name: "Pleasant Grove" },
-    { name: "Orem" },
-    { name: "Provo" },
-    { name: "Draper" },
-    { name: "Bluffdale" },
-    { name: "Riverton" },
-    { name: "South Jordan" },
-    { name: "Herriman" },
-    { name: "West Jordan" },
-    { name: "Sandy" },
-    { name: "Salt Lake City" },
-  ];
-
-  return (
-    <section id="service-areas" className="py-24 bg-white">
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
-        <div className="grid lg:grid-cols-2 gap-14 items-start">
-          <div>
-            <motion.p variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} className="text-accent font-bold uppercase tracking-widest text-xs mb-3">Service Areas</motion.p>
-            <motion.h2 variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={1} className="font-display text-3xl md:text-4xl lg:text-5xl font-extrabold text-primary mb-5">Proudly Serving Homeowners Across Utah County & Salt Lake County</motion.h2>
-            <motion.p variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={2} className="text-muted-foreground text-lg leading-relaxed mb-8">
-              Based in Lehi, we're centrally located to serve homeowners throughout the valley quickly. If you don't see your city below, give us a call — we likely cover your area.
-            </motion.p>
-            <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={3} className="flex flex-col sm:flex-row gap-3">
-              <Link href="/contact" className="inline-flex justify-center items-center gap-2 px-7 py-3.5 rounded-xl font-bold bg-accent text-white shadow-lg shadow-accent/25 hover:-translate-y-0.5 transition-all text-sm">
-                Request an Estimate
-              </Link>
-              <a href="tel:+17208852838" className="inline-flex justify-center items-center gap-2 px-7 py-3.5 rounded-xl font-bold border-2 border-border text-primary hover:border-accent hover:text-accent transition-all text-sm">
-                <Phone className="w-4 h-4" /> Call Now
-              </a>
-            </motion.div>
-          </div>
-
-          <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={2}>
-            <div className="flex flex-wrap gap-3">
-              {cities.map((city, idx) => (
-                <motion.div
-                  key={idx}
-                  custom={idx}
-                  variants={fadeUp}
-                  initial="hidden"
-                  whileInView="visible"
-                  viewport={{ once: true }}
-                >
-                  <span className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-semibold border transition-all ${city.badge ? "bg-accent text-white border-accent" : "bg-muted/50 text-primary border-border hover:border-accent hover:text-accent"}`}>
-                    <MapPin className="w-3.5 h-3.5" /> {city.name}
-                    {city.badge && <span className="text-[10px] font-bold bg-white/20 rounded-full px-1.5 py-0.5 ml-0.5">{city.badge}</span>}
-                  </span>
-                </motion.div>
-              ))}
-            </div>
-          </motion.div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 function CTASection() {
   return (
     <section className="py-24 bg-accent relative overflow-hidden">
@@ -578,7 +514,6 @@ export default function Home() {
       <ProcessSection />
       <WhyChooseUsSection />
       <ReviewsSection />
-      <AreasWeServeSection />
       <CTASection />
     </div>
   );
