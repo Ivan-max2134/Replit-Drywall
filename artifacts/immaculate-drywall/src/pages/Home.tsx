@@ -166,6 +166,7 @@ function HeroSection() {
             <BeforeAfterSlider
               before={heroBefore}
               after={heroAfter}
+              objectPosition="top"
             />
           </div>
         </div>
