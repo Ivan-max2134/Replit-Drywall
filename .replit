@@ -1,40 +1,42 @@
 modules = ["nodejs-24", "postgresql-16"]
 
-[[artifacts]]
-id = "artifacts/api-server"
+  [[artifacts]]
+  id = "artifacts/api-server"
 
-[[artifacts]]
-id = "artifacts/mockup-sandbox"
+  [[artifacts]]
+  id = "artifacts/mockup-sandbox"
 
-[deployment]
-router = "application"
-deploymentTarget = "autoscale"
+  [deployment]
+  router = "application"
+  deploymentTarget = "autoscale"
+  run = ["node", "artifacts/api-server/dist/index.cjs"]
 
-[deployment.build]
-args = ["sh", "-c", "pnpm install --frozen-lockfile && pnpm run build"]
+  [deployment.build]
+  args = ["sh", "-c", "pnpm install --frozen-lockfile && pnpm run build"]
 
-[deployment.postBuild]
-args = ["pnpm", "store", "prune"]
-env = { "CI" = "true" }
+  [deployment.postBuild]
+  args = ["pnpm", "store", "prune"]
+  env = { "CI" = "true" }
 
-[workflows]
-runButton = "Project"
+  [workflows]
+  runButton = "Project"
 
-[agent]
-stack = "PNPM_WORKSPACE"
-expertMode = true
+  [agent]
+  stack = "PNPM_WORKSPACE"
+  expertMode = true
 
-[postMerge]
-path = "scripts/post-merge.sh"
-timeoutMs = 20000
+  [postMerge]
+  path = "scripts/post-merge.sh"
+  timeoutMs = 20000
 
-[userenv]
+  [userenv]
 
-[userenv.shared]
-GOOGLE_PLACE_ID = "ChIJY1lEhr2Qs6kRNJNdvzVF1wI"
+  [userenv.shared]
+  GOOGLE_PLACE_ID = "ChIJY1lEhr2Qs6kRNJNdvzVF1wI"
 
-[nix]
-channel = "stable-25_05"
+  [nix]
+  channel = "stable-25_05"
 
-[objectStorage]
-defaultBucketID = "replit-objstore-1b754a37-6984-417f-a713-9000c3481372"
+  [objectStorage]
+  defaultBucketID = "replit-objstore-1b754a37-6984-417f-a713-9000c3481372"
+  

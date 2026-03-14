@@ -1,7 +1,11 @@
+import path from "path";
 import express, { type Express, type Request, type Response, type NextFunction } from "express";
 import cors from "cors";
 import helmet from "helmet";
 import { rateLimit } from "express-rate-limit";
+
+const isProduction = process.env["NODE_ENV"] === "production";
+const STATIC_DIR = path.resolve(process.cwd(), "artifacts", "immaculate-drywall", "dist", "public");
 
 const app: Express = express();
 
@@ -61,6 +65,17 @@ app.use(express.urlencoded({ extended: true, limit: "50kb" }));
 // ── Routes ──────────────────────────────────────────────────────────────────
 import router from "./routes/index.js";
 app.use("/api", router);
+
+if (isProduction) {
+  app.use(express.static(STATIC_DIR, { maxAge: "1y", immutable: true, index: false }));
+
+  app.use((req: Request, res: Response, next: NextFunction) => {
+    if (req.path.startsWith("/api")) {
+      return next();
+    }
+    res.sendFile(path.join(STATIC_DIR, "index.html"));
+  });
+}
 
 // ── 404 handler ─────────────────────────────────────────────────────────────
 app.use((_req: Request, res: Response) => {
