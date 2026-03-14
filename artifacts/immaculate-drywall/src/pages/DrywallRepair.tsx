@@ -198,7 +198,7 @@ export default function DrywallRepair() {
             {cityLinks.map((city) => (
               <Link
                 key={city.slug}
-                href="/service-areas"
+                href={`/service-areas/${city.slug}`}
                 className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-muted/50 border border-border text-sm font-medium text-foreground/80 hover:border-accent hover:text-accent hover:bg-accent/5 transition-all"
               >
                 <MapPin className="w-3.5 h-3.5" />

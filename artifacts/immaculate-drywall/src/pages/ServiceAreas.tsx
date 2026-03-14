@@ -1,86 +1,95 @@
 import { motion, type Variants } from "framer-motion";
 import { Link } from "wouter";
-import { Phone, MapPin } from "lucide-react";
+import { Phone, ArrowRight, MapPin } from "lucide-react";
 import { SeoHead } from "@/components/SeoHead";
+import { cityList } from "@/data/cityData";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
   visible: (i = 0) => ({ opacity: 1, y: 0, transition: { duration: 0.5, delay: i * 0.08, ease: "easeOut" } }),
 } as unknown as Variants;
 
-const cities = [
-  { name: "Lehi", badge: "Home Base" },
-  { name: "American Fork" },
-  { name: "Saratoga Springs" },
-  { name: "Eagle Mountain" },
-  { name: "Pleasant Grove" },
-  { name: "Orem" },
-  { name: "Provo" },
-  { name: "Draper" },
-  { name: "Bluffdale" },
-  { name: "Riverton" },
-  { name: "South Jordan" },
-  { name: "Herriman" },
-  { name: "West Jordan" },
-  { name: "Sandy" },
-  { name: "Salt Lake City" },
-];
-
 export default function ServiceAreas() {
   return (
     <div className="min-h-screen bg-background">
       <SeoHead
-        title="Service Areas | Utah County & Salt Lake County | Immaculate Drywall Repair"
-        description="Immaculate Drywall Repair serves homeowners across Utah County and Salt Lake County, including Lehi, Draper, Sandy, Provo, Orem, South Jordan, and more. Free estimates — call (720) 885-2838."
+        title="Drywall Repair Service Areas in Utah | Immaculate Drywall Repair LLC"
+        description="Immaculate Drywall Repair serves homeowners across Utah County and Salt Lake County. Drywall repair in Salt Lake City, Sandy, Draper, South Jordan, Lehi, and more. Free estimates — (720) 885-2838."
+        canonical="https://immaculatedrywallrepair.com/service-areas"
       />
 
       <div className="bg-primary py-16 md:py-24 border-b border-border/50 relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
           <p className="text-accent font-bold uppercase tracking-widest text-xs mb-3">Service Areas</p>
-          <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-extrabold text-white mb-6 tracking-tight">Areas We Serve</h1>
-          <p className="text-lg md:text-xl text-white/80 max-w-2xl mx-auto">
-            Based in Lehi, we're centrally located to serve homeowners throughout the valley quickly.
+          <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-extrabold text-white mb-6 tracking-tight">
+            Drywall Repair Service Areas in Utah
+          </h1>
+          <p className="text-lg md:text-xl text-white/80 max-w-3xl mx-auto">
+            Based in Lehi, Immaculate Drywall Repair serves homeowners throughout Utah County and Salt Lake County with same-day drywall repair, texture matching, and interior painting.
           </p>
         </div>
       </div>
 
-      <section className="py-24 bg-muted/30">
+      <section className="py-20 md:py-28">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
-          <div className="grid lg:grid-cols-2 gap-14 items-start">
-            <div>
-              <motion.h2 variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={1} className="font-display text-3xl md:text-4xl lg:text-5xl font-extrabold text-primary mb-5">Proudly Serving Homeowners Across Utah County & Salt Lake County</motion.h2>
-              <motion.p variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={2} className="text-muted-foreground text-lg leading-relaxed mb-8">
-                Based in Lehi, we're centrally located to serve homeowners throughout the valley quickly. If you don't see your city below, give us a call — we likely cover your area.
-              </motion.p>
-              <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={3} className="flex flex-col sm:flex-row gap-3">
-                <Link href="/contact" className="inline-flex justify-center items-center gap-2 px-7 py-3.5 rounded-xl font-bold bg-accent text-white shadow-lg shadow-accent/25 hover:-translate-y-0.5 transition-all text-sm">
-                  Request an Estimate
-                </Link>
-                <a href="tel:+17208852838" className="inline-flex justify-center items-center gap-2 px-7 py-3.5 rounded-xl font-bold border-2 border-border text-primary hover:border-accent hover:text-accent transition-all text-sm">
-                  <Phone className="w-4 h-4" /> Call Now
-                </a>
-              </motion.div>
-            </div>
-
-            <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={2}>
-              <div className="flex flex-wrap gap-3">
-                {cities.map((city, idx) => (
-                  <motion.div
-                    key={idx}
-                    custom={idx}
-                    variants={fadeUp}
-                    initial="hidden"
-                    whileInView="visible"
-                    viewport={{ once: true }}
-                  >
-                    <span className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-semibold border transition-all ${city.badge ? "bg-accent text-white border-accent" : "bg-muted/50 text-primary border-border hover:border-accent hover:text-accent"}`}>
-                      <MapPin className="w-3.5 h-3.5" /> {city.name}
-                      {city.badge && <span className="text-[10px] font-bold bg-white/20 rounded-full px-1.5 py-0.5 ml-0.5">{city.badge}</span>}
-                    </span>
-                  </motion.div>
-                ))}
-              </div>
+          <div className="max-w-3xl mx-auto text-center mb-14">
+            <motion.h2 variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} className="font-display text-3xl md:text-4xl font-extrabold text-primary mb-5">
+              Proudly Serving Homeowners Across the Valley
+            </motion.h2>
+            <motion.p variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={1} className="text-muted-foreground text-lg leading-relaxed">
+              From our home base in Lehi, we provide professional drywall repair to communities throughout Utah County and Salt Lake County. Click your city below to learn more about our services in your area — or give us a call if your city isn't listed. We likely cover it.
+            </motion.p>
+            <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={2} className="mt-6">
+              <Link href="/drywall-repair" className="inline-flex items-center gap-2 text-accent font-bold hover:text-primary transition-colors">
+                View all drywall repair services <ArrowRight className="w-4 h-4" />
+              </Link>
             </motion.div>
+          </div>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {cityList.map((city, idx) => (
+              <motion.div key={city.slug} custom={idx} variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }}>
+                <Link
+                  href={`/service-areas/${city.slug}`}
+                  className="block bg-white rounded-2xl border border-border p-6 hover:border-accent/40 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 h-full group"
+                >
+                  <div className="flex items-center gap-3 mb-3">
+                    <div className="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center group-hover:bg-accent transition-colors">
+                      <MapPin className="w-5 h-5 text-accent group-hover:text-white transition-colors" />
+                    </div>
+                    <div>
+                      <h3 className="font-bold text-primary text-lg">{city.name}</h3>
+                      {city.slug === "lehi" && (
+                        <span className="text-[10px] font-bold text-accent bg-accent/10 rounded-full px-2 py-0.5">Home Base</span>
+                      )}
+                    </div>
+                  </div>
+                  <p className="text-sm text-muted-foreground mb-3">Drywall Repair in {city.name}</p>
+                  <span className="text-accent text-sm font-semibold inline-flex items-center gap-1">
+                    View Service Area <ArrowRight className="w-3.5 h-3.5" />
+                  </span>
+                </Link>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="py-16 bg-accent">
+        <div className="max-w-4xl mx-auto px-5 sm:px-8 lg:px-10 text-center">
+          <h2 className="font-display text-3xl md:text-4xl font-bold text-white mb-4">
+            Don't See Your City?
+          </h2>
+          <p className="text-white/80 text-lg mb-8 max-w-2xl mx-auto">
+            We serve homeowners throughout the valley. If your city isn't listed, give us a call — we likely cover your area. Free estimates for all drywall repair projects.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Link href="/contact" className="inline-flex justify-center items-center gap-2 px-8 py-4 rounded-xl font-bold bg-white text-accent shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all">
+              Get Free Estimate <ArrowRight className="w-4 h-4" />
+            </Link>
+            <a href="tel:+17208852838" className="inline-flex justify-center items-center gap-2 px-8 py-4 rounded-xl font-bold border-2 border-white text-white hover:bg-white/10 transition-all">
+              <Phone className="w-4 h-4" /> (720) 885-2838
+            </a>
           </div>
         </div>
       </section>
