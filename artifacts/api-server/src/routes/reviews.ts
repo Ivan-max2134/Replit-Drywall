@@ -70,10 +70,16 @@ async function searchPlaceId(apiKey: string): Promise<string | null> {
 
 async function fetchGoogleReviews(): Promise<CachedReviewsData | null> {
   const apiKey = process.env["GOOGLE_PLACES_API_KEY"];
-  if (!apiKey) return null;
+  if (!apiKey) {
+    console.warn("[Reviews] GOOGLE_PLACES_API_KEY not set — skipping live fetch");
+    return null;
+  }
 
-  const placeId = process.env["GOOGLE_PLACE_ID"] || await searchPlaceId(apiKey);
-  if (!placeId) return null;
+  const placeId = process.env["GOOGLE_PLACE_ID"];
+  if (!placeId) {
+    console.warn("[Reviews] GOOGLE_PLACE_ID not set — skipping live fetch (set this secret to enable Google Reviews)");
+    return null;
+  }
 
   const url = `https://places.googleapis.com/v1/places/${encodeURIComponent(placeId)}`;
   const response = await fetch(url, {

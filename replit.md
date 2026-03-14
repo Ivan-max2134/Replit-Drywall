@@ -7,7 +7,22 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 ## Artifacts
 
 - **Immaculate Drywall Repair** (`artifacts/immaculate-drywall`) — Contractor marketing website with React + Vite, TailwindCSS, Framer Motion, react-helmet-async. Pages: Home (`/`), About (`/about`), Contact (`/contact`), FAQ (`/faq`), Services (`/services`), Drywall Repair hub (`/drywall-repair`), 5 service sub-pages (`/drywall-hole-repair`, `/ceiling-drywall-repair`, `/drywall-crack-repair`, `/water-damage-drywall-repair`, `/same-day-drywall-repair`), Service Areas hub (`/service-areas`), 11 city landing pages (`/service-areas/:city` — salt-lake-city, west-valley-city, sandy, draper, south-jordan, riverton, herriman, taylorsville, murray, midvale, lehi). City pages use shared `CityPage.tsx` template driven by `src/data/cityData.ts` with unique localized content per city. Owner: Ivan Johnson, Phone: (720) 885-2838, Email: immaculate.drywall.llc@gmail.com, Location: Lehi, UT, Service areas: Utah County & Salt Lake County. SEO: SeoHead component (per-page meta tags + canonical URLs via react-helmet-async), LocalBusiness + FAQPage JSON-LD schema, SEO-optimized index.html. Conversion: FAQ accordion (8 Q&As), Areas We Serve (11 cities), sticky mobile call bar, enhanced contact form (city select, repair type, timeline, preferred contact method serialized into description field). Desktop nav: Drywall Repair → /drywall-repair | Gallery | Service Areas (hover dropdown with 11 city links) | About Us | Contact | Get Free Estimate. Footer has "Drywall Repair Service Areas:" text-link strip with all 11 city links. FAQ removed from nav but page still exists at /faq. Google Review URL is a placeholder search link (owner must replace with real Google Business URL).
-- **API Server** (`artifacts/api-server`) — Express 5 backend serving `/api/*`
+- **API Server** (`artifacts/api-server`) — Express 5 backend serving `/api/*`. Routes: `GET /api/reviews` (live Google reviews, 24h cache), `POST /api/contact`, gallery/storage routes.
+
+## Google Reviews Integration Setup
+
+`GET /api/reviews` fetches live reviews from the Google Business listing via the Places API (New). Two Replit secrets are required:
+
+| Secret | Description |
+|---|---|
+| `GOOGLE_PLACES_API_KEY` | Google Cloud API key with **Places API (New)** enabled. Set to **No application restrictions** (server-side only; never sent to browser). |
+| `GOOGLE_PLACE_ID` | The verified Place ID for the business. Current value: `ChIJY1lEhr2Qs6kRNJNdvzVF1wI` ("Immaculate Contracting", Lehi UT). |
+
+To find the Place ID: go to [Google Place ID Finder](https://developers.google.com/maps/documentation/javascript/examples/places-placeid-finder) and search for the business.
+
+If either secret is missing, the reviews endpoint returns `{ source: "none" }` and the frontend falls back to the hardcoded placeholder reviews — no crash.
+
+The "Leave Us a Review" CTA in `Home.tsx` links directly to `https://search.google.com/local/writereview?placeid=ChIJY1lEhr2Qs6kRNJNdvzVF1wI`. Update this if the Place ID changes.
 
 ## Security Architecture
 
