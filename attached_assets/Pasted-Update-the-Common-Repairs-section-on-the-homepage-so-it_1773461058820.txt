@@ -1,0 +1,85 @@
+Update the Common Repairs section on the homepage so it functions as a stronger internal-linking and conversion section.
+
+Do not redesign the overall style of the section. Keep the existing visual layout, card style, spacing, and branding consistent with the rest of the website.
+
+Main goal
+
+Turn the Common Repairs cards into clickable repair-intent cards that guide users to the most relevant service pages in the main Drywall Repair section.
+
+Structure update
+
+Use the existing Common Repairs section and update the cards so that the most important repair types link to the related service pages.
+
+Map the strongest cards to these service pages:
+	•	Hole in Wall Repair → link to Drywall Hole Repair
+	•	Water Damage Repair → link to Water Damage Drywall Repair
+	•	Settling Crack Repair → link to Drywall Crack Repair
+	•	Ceiling Repair or Ceiling Damage → link to Ceiling Drywall Repair
+	•	Fast / Same-Day Repair or similar repair card → link to Same-Day Drywall Repair
+
+If needed, rename the card titles slightly so they sound more natural to homeowners while still matching the service pages clearly.
+
+Extra cards
+
+Because the Common Repairs section has more cards than the number of main service pages, keep 3 additional cards that are highly relevant to homeowners and fit the section well.
+
+Use the strongest remaining options from these:
+	•	nail pops
+	•	bad previous patches
+	•	dents and gouges
+	•	paint touch-up after repair
+
+For these extra cards:
+	•	keep them in the Common Repairs section
+	•	write a short helpful description
+	•	link them to the most relevant existing service page rather than creating weak or unnecessary new pages
+
+Recommended mapping:
+	•	Nail Pops → link to Drywall Crack Repair or main Drywall Repair page
+	•	Bad Previous Patches → link to main Drywall Repair page
+	•	Dents and Gouges → link to Drywall Hole Repair
+	•	Paint Touch-Up After Repair → link to main Drywall Repair page
+
+Choose the best 3 of these based on which fit the current section and customer intent best.
+
+Card behavior
+
+Make each Common Repairs card clickable.
+
+Requirements:
+	•	clicking a card should take the user to the most relevant service page
+	•	maintain mobile-friendly tap behavior
+	•	preserve the current card design and hover/tap styling unless a very light enhancement improves usability
+	•	do not make the cards look cluttered
+
+Card content
+
+For each card:
+	•	keep the title concise
+	•	add a brief description underneath
+	•	make the description homeowner-friendly and easy to scan
+	•	make the text useful without becoming too long
+
+SEO purpose
+
+This section should strengthen internal linking between the homepage and the main drywall repair service pages.
+
+Make sure the linked service pages benefit from:
+	•	clear anchor intent
+	•	relevant repair language
+	•	better user navigation
+
+Design protection
+
+Do not redesign the homepage.
+Do not change the overall card layout style unless a small improvement is needed for clickable usability.
+Keep the section visually clean, modern, and mobile-friendly.
+
+Final result
+
+The Common Repairs section should:
+	•	feel more useful to homeowners
+	•	better reflect the actual repair services offered
+	•	send users to the correct drywall repair pages
+	•	improve internal linking and SEO
+	•	stay visually polished and easy to use on mobile
