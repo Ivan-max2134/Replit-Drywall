@@ -215,6 +215,8 @@ router.post(
         });
         if (crmResult.success) {
           console.log(`[FormanAI] Lead #${inserted!.id} sent successfully`);
+        } else {
+          console.error(`[FormanAI] Lead #${inserted!.id} failed — check logs above`);
         }
       } catch (crmErr) {
         console.error(`[FormanAI] Unexpected error for lead #${inserted!.id}:`, crmErr);
