@@ -24,6 +24,8 @@ export interface GalleryDisplayItem {
 
 export const CATEGORY_FILTERS = [
   { key: "all", label: "All Work" },
+  { key: "before-after", label: "Before & After" },
+  { key: "finished", label: "Finished Projects" },
   { key: "hole", label: "Hole Repairs" },
   { key: "crack", label: "Crack Repairs" },
   { key: "ceiling", label: "Ceiling Repairs" },

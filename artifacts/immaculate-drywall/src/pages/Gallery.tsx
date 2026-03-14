@@ -2,10 +2,16 @@ import { useState, useEffect } from "react";
 import { motion, type Variants } from "framer-motion";
 import { Link } from "wouter";
 import {
-  Sparkles, MapPin, Phone, ArrowRight, X,
+  Sparkles, MapPin, Phone, ArrowRight,
 } from "lucide-react";
 import { BeforeAfterSlider } from "@/components/ui/BeforeAfterSlider";
 import { SeoHead } from "@/components/SeoHead";
+import {
+  Dialog,
+  DialogContent,
+  DialogTitle,
+  DialogDescription,
+} from "@/components/ui/dialog";
 import {
   staticGalleryItems,
   CATEGORY_FILTERS,
@@ -114,44 +120,32 @@ function FinishedProjectCard({ item, onClick }: { item: GalleryDisplayItem; onCl
   );
 }
 
-function Lightbox({ item, onClose }: { item: GalleryDisplayItem; onClose: () => void }) {
-  useEffect(() => {
-    const handleKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-    };
-    window.addEventListener("keydown", handleKey);
-    return () => window.removeEventListener("keydown", handleKey);
-  }, [onClose]);
+function LightboxDialog({ item, onClose }: { item: GalleryDisplayItem | null; onClose: () => void }) {
+  if (!item) return null;
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-8" onClick={onClose}>
-      <div className="absolute inset-0 bg-black/80 backdrop-blur-sm" />
-      <div className="relative max-w-4xl w-full max-h-[90vh] flex flex-col" onClick={(e) => e.stopPropagation()}>
-        <button
-          onClick={onClose}
-          className="absolute -top-2 -right-2 z-10 w-10 h-10 bg-white rounded-full shadow-lg flex items-center justify-center text-primary hover:bg-muted transition-colors"
-          aria-label="Close lightbox"
-        >
-          <X className="w-5 h-5" />
-        </button>
+    <Dialog open={!!item} onOpenChange={(open) => { if (!open) onClose(); }}>
+      <DialogContent className="max-w-4xl p-2 sm:p-4 bg-background/95 backdrop-blur-sm border-border/50">
+        <DialogTitle className="sr-only">{item.title}</DialogTitle>
+        <DialogDescription className="sr-only">Finished drywall repair photo: {item.title} in {item.location}</DialogDescription>
         <img
           src={item.after}
           alt={`${item.title} — finished result`}
-          className="w-full max-h-[70vh] object-contain rounded-2xl"
+          className="w-full max-h-[75vh] object-contain rounded-xl"
         />
-        <div className="mt-4 text-center">
-          <p className="text-white font-bold text-lg">{item.title}</p>
-          <span className="text-white/70 text-sm flex items-center justify-center gap-1 mt-1">
+        <div className="text-center pb-2">
+          <p className="font-bold text-lg text-primary">{item.title}</p>
+          <span className="text-muted-foreground text-sm flex items-center justify-center gap-1 mt-1">
             <MapPin className="w-3.5 h-3.5" /> {item.location}
           </span>
           {item.category && CATEGORY_LABEL_MAP[item.category] && (
-            <span className="inline-block mt-2 px-3 py-1 rounded-full bg-accent/20 text-accent text-xs font-semibold">
+            <span className="inline-block mt-2 px-3 py-1 rounded-full bg-accent/10 text-accent text-xs font-semibold border border-accent/20">
               {CATEGORY_LABEL_MAP[item.category]}
             </span>
           )}
         </div>
-      </div>
-    </div>
+      </DialogContent>
+    </Dialog>
   );
 }
 
@@ -180,7 +174,10 @@ export default function Gallery() {
       .catch(() => {});
   }, []);
 
-  const filteredItems = activeFilter === "all"
+  const showBeforeAfter = activeFilter !== "finished";
+  const showFinished = activeFilter !== "before-after";
+
+  const filteredItems = activeFilter === "all" || activeFilter === "before-after" || activeFilter === "finished"
     ? galleryItems
     : galleryItems.filter((item) => item.category === activeFilter);
 
@@ -192,7 +189,7 @@ export default function Gallery() {
         canonical="https://immaculatedrywallrepair.com/gallery"
       />
 
-      {lightboxItem && <Lightbox item={lightboxItem} onClose={() => setLightboxItem(null)} />}
+      <LightboxDialog item={lightboxItem} onClose={() => setLightboxItem(null)} />
 
       <div className="bg-primary py-16 md:py-24 border-b border-border/50 relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
@@ -208,86 +205,90 @@ export default function Gallery() {
         </div>
       </div>
 
-      <section className="py-14 md:py-24">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-10">
-            <h2 className="text-accent font-bold uppercase tracking-wider text-sm mb-2">Before & After</h2>
-            <h3 className="font-display text-3xl md:text-4xl font-bold text-primary mb-4">See the Transformation</h3>
-            <p className="text-muted-foreground text-lg">
-              Drag the slider to reveal the before and after on each project. Every repair includes texture matching and paint — completed in a single visit.
-            </p>
-          </div>
+      <div className="flex flex-wrap justify-center gap-2 py-6 px-4 bg-background border-b border-border/30 sticky top-0 z-20">
+        {CATEGORY_FILTERS.map((f) => (
+          <button
+            key={f.key}
+            onClick={() => setActiveFilter(f.key)}
+            className={`px-4 py-2 rounded-full text-sm font-semibold transition-all duration-200 ${
+              activeFilter === f.key
+                ? "bg-accent text-white shadow-md"
+                : "bg-muted/60 text-muted-foreground border border-border hover:border-accent/40 hover:text-accent"
+            }`}
+          >
+            {f.label}
+          </button>
+        ))}
+      </div>
 
-          <div className="flex flex-wrap justify-center gap-2 mb-10">
-            {CATEGORY_FILTERS.map((f) => (
-              <button
-                key={f.key}
-                onClick={() => setActiveFilter(f.key)}
-                className={`px-4 py-2 rounded-full text-sm font-semibold transition-all duration-200 ${
-                  activeFilter === f.key
-                    ? "bg-accent text-white shadow-md"
-                    : "bg-muted/60 text-muted-foreground border border-border hover:border-accent/40 hover:text-accent"
-                }`}
-              >
-                {f.label}
-              </button>
-            ))}
-          </div>
+      {showBeforeAfter && (
+        <section className="py-14 md:py-24">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center max-w-2xl mx-auto mb-10">
+              <h2 className="text-accent font-bold uppercase tracking-wider text-sm mb-2">Before & After</h2>
+              <h3 className="font-display text-3xl md:text-4xl font-bold text-primary mb-4">See the Transformation</h3>
+              <p className="text-muted-foreground text-lg">
+                Drag the slider to reveal the before and after on each project. Every repair includes texture matching and paint — completed in a single visit.
+              </p>
+            </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {filteredItems.map((item, idx) => (
-              <motion.div
-                key={`${item.title}-${idx}`}
-                initial={{ opacity: 0, scale: 0.95 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ delay: idx * 0.1 }}
-              >
-                <GalleryCard item={item} />
-              </motion.div>
-            ))}
-          </div>
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {filteredItems.map((item, idx) => (
+                <motion.div
+                  key={`${item.title}-${idx}`}
+                  initial={{ opacity: 0, scale: 0.95 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: idx * 0.1 }}
+                >
+                  <GalleryCard item={item} />
+                </motion.div>
+              ))}
+            </div>
 
-          {filteredItems.length === 0 && (
-            <p className="text-center text-muted-foreground py-12">No repairs found in this category yet.</p>
-          )}
+            {filteredItems.length === 0 && (
+              <p className="text-center text-muted-foreground py-12">No repairs found in this category yet.</p>
+            )}
 
-          <div className="mt-10 flex flex-wrap justify-center gap-3">
-            <p className="w-full text-center text-sm text-muted-foreground mb-1">See related repair services:</p>
-            {SERVICE_LINKS.map((link) => (
-              <Link key={link.href} href={link.href} className="text-xs font-semibold text-accent hover:text-primary transition-colors underline underline-offset-2">
-                {link.label}
-              </Link>
-            ))}
+            <div className="mt-10 flex flex-wrap justify-center gap-3">
+              <p className="w-full text-center text-sm text-muted-foreground mb-1">See related repair services:</p>
+              {SERVICE_LINKS.map((link) => (
+                <Link key={link.href} href={link.href} className="text-xs font-semibold text-accent hover:text-primary transition-colors underline underline-offset-2">
+                  {link.label}
+                </Link>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
-      <section className="py-14 md:py-24 bg-muted/30 border-t border-border/50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-10">
-            <h2 className="text-accent font-bold uppercase tracking-wider text-sm mb-2">Finished Projects</h2>
-            <h3 className="font-display text-3xl md:text-4xl font-bold text-primary mb-4">Completed Results</h3>
-            <p className="text-muted-foreground text-lg">
-              Browse finished drywall repairs from homes across Utah County and Salt Lake County. Tap any photo for a closer look.
-            </p>
-          </div>
+      {showFinished && (
+        <section className="py-14 md:py-24 bg-muted/30 border-t border-border/50">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center max-w-2xl mx-auto mb-10">
+              <h2 className="text-accent font-bold uppercase tracking-wider text-sm mb-2">Finished Projects</h2>
+              <h3 className="font-display text-3xl md:text-4xl font-bold text-primary mb-4">Completed Results</h3>
+              <p className="text-muted-foreground text-lg">
+                Browse finished drywall repairs from homes across Utah County and Salt Lake County. Tap any photo for a closer look.
+              </p>
+            </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {galleryItems.map((item, idx) => (
-              <motion.div
-                key={`finished-${item.title}-${idx}`}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: idx * 0.08 }}
-              >
-                <FinishedProjectCard item={item} onClick={() => setLightboxItem(item)} />
-              </motion.div>
-            ))}
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              {filteredItems.map((item, idx) => (
+                <motion.div
+                  key={`finished-${item.title}-${idx}`}
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: idx * 0.08 }}
+                >
+                  <FinishedProjectCard item={item} onClick={() => setLightboxItem(item)} />
+                </motion.div>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       <section className="py-14 md:py-20 bg-background">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
