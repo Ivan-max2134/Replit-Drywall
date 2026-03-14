@@ -266,8 +266,8 @@ function CommonProblemsSection() {
 
 const staticGalleryItems: GalleryDisplayItem[] = [
   {
-    before: `${import.meta.env.BASE_URL}images/gallery-1-before.png`,
-    after: `${import.meta.env.BASE_URL}images/gallery-1-after.png`,
+    before: `${import.meta.env.BASE_URL}images/gallery-1-before.webp`,
+    after: `${import.meta.env.BASE_URL}images/gallery-1-after.webp`,
     title: "Ceiling Water Damage Repair",
     location: "Lehi, UT",
     category: "water-damage",
@@ -276,8 +276,8 @@ const staticGalleryItems: GalleryDisplayItem[] = [
     completionTime: "4 hours",
   },
   {
-    before: `${import.meta.env.BASE_URL}images/gallery-2-before.png`,
-    after: `${import.meta.env.BASE_URL}images/gallery-2-after.png`,
+    before: `${import.meta.env.BASE_URL}images/gallery-2-before.webp`,
+    after: `${import.meta.env.BASE_URL}images/gallery-2-after.webp`,
     title: "Structural Crack Repair",
     location: "Draper, UT",
     category: "crack",
@@ -286,8 +286,8 @@ const staticGalleryItems: GalleryDisplayItem[] = [
     completionTime: "2 hours",
   },
   {
-    before: `${import.meta.env.BASE_URL}images/gallery-3-before.png`,
-    after: `${import.meta.env.BASE_URL}images/gallery-3-after.png`,
+    before: `${import.meta.env.BASE_URL}images/gallery-3-before.webp`,
+    after: `${import.meta.env.BASE_URL}images/gallery-3-after.webp`,
     title: "Expert Texture Matching",
     location: "South Jordan, UT",
     category: "hole",
