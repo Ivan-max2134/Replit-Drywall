@@ -28,9 +28,9 @@ export default function CityPage() {
   if (!city) return <NotFound />;
 
   const cityFaqs = [
-    { question: `How much does drywall repair cost in ${city.name}?`, answer: `Our minimum service call is $100, and most ${city.name} projects are priced per job based on the scope of work. We provide free estimates — in person, by phone, or by sending us a photo of the damage.` },
-    { question: `Do you offer same-day drywall repair in ${city.name}?`, answer: `Yes — same-day service is available Monday through Saturday for most standard repairs in ${city.name}. We complete the repair, texture matching, and paint in a single visit.` },
-    { question: `What drywall services do you offer in ${city.name}?`, answer: `We handle all drywall repair needs in ${city.name}: hole repair, ceiling repair, crack repair, water damage restoration, texture matching, and interior painting. Every repair includes texture matching and paint.` },
+    { question: `Do you offer drywall repair in ${city.name}?`, answer: `Yes — we serve ${city.name} and the surrounding area. Our service covers all of Utah County and Salt Lake County. Most ${city.name} repairs are completed same-day with texture matching and paint included.` },
+    { question: `How quickly can you respond to drywall repair jobs in ${city.name}?`, answer: `We typically schedule ${city.name} repairs within a few days, and many jobs can be booked same-day depending on availability. Call or text (720) 885-2838 for current scheduling.` },
+    { question: `What types of drywall damage do you commonly repair in ${city.name}?`, answer: `In ${city.name}, we frequently repair holes from doorknobs and furniture, settling cracks near windows, water-damaged ceilings, nail pops, and texture mismatches from previous repairs. Every project includes texture matching and paint.` },
   ];
 
   return (

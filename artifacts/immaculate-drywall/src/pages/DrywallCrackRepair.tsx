@@ -6,9 +6,9 @@ import { SeoHead } from "@/components/SeoHead";
 import { FaqSchema } from "@/components/LocalBusinessSchema";
 
 const pageFaqs = [
-  { question: "Why do drywall cracks keep coming back?", answer: "Recurring cracks usually mean the original repair didn't address the underlying cause — such as settling, truss uplift, or tape failure — or used rigid compound in an area that continues to move. We diagnose the cause first and use flexible compounds where needed to prevent recurrence." },
-  { question: "Are drywall cracks a sign of structural damage?", answer: "Not always. Most drywall cracks are caused by normal house settling, temperature changes, or tape failure — not structural issues. However, wide diagonal cracks near windows and doors can indicate foundation movement. We assess every crack before recommending a repair approach." },
-  { question: "How do you repair cracks differently from DIY methods?", answer: "DIY crack fixes usually just skim over the surface with spackle, which cracks again quickly. We cut out failed tape, re-tape with fiberglass mesh or paper tape, use flexible compounds for movement-prone areas, then texture match and paint for an invisible, long-lasting result." },
+  { question: "What causes drywall cracks in Utah homes?", answer: "Utah's clay-heavy soils, wide seasonal temperature swings, and new construction settling are the primary causes. Hairline cracks at seams indicate normal settling or tape failure. Diagonal cracks near windows and doors often signal structural movement. Each type requires a different repair method." },
+  { question: "Why do drywall cracks keep coming back after repair?", answer: "Recurring cracks usually mean the original repair didn't address the underlying cause or used rigid compound in an area that continues to move. We diagnose the cause first and use flexible compounds where needed so the repair absorbs future shifts without re-cracking." },
+  { question: "Should I worry about a crack in my drywall?", answer: "Most drywall cracks are cosmetic — caused by normal settling, temperature changes, or tape failure. However, wide diagonal cracks near windows and doors can indicate foundation movement. We assess every crack and let you know if it's cosmetic or something to investigate further." },
 ];
 
 const fadeUp = {

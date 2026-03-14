@@ -6,9 +6,9 @@ import { SeoHead } from "@/components/SeoHead";
 import { FaqSchema } from "@/components/LocalBusinessSchema";
 
 const pageFaqs = [
-  { question: "Can you just paint over a water stain?", answer: "We don't recommend it. Painting over a water stain hides the damage but doesn't fix the compromised drywall underneath. Weakened drywall can harbor mold and continue to deteriorate. We remove all damaged material, apply stain-blocking primer, and finish properly." },
-  { question: "Do I need to fix the leak before you repair the drywall?", answer: "Yes. We always verify the water source has been stopped before beginning any drywall repair. If you need a plumber or roofer, we're happy to recommend trusted professionals in the area." },
-  { question: "How quickly should water-damaged drywall be repaired?", answer: "As soon as the source is stopped. The longer water-damaged drywall sits, the greater the risk of mold growth and further structural weakening. We offer same-day service for most water damage repairs once the source has been addressed." },
+  { question: "How soon should water-damaged drywall be repaired to prevent mold?", answer: "As soon as the water source is stopped. Mold can begin growing within 24-48 hours in wet drywall. The longer compromised material stays in place, the greater the risk of mold spreading behind the wall. We offer same-day service once the source has been addressed." },
+  { question: "Do you repair water damage on both walls and ceilings?", answer: "Yes — we handle water damage restoration on walls and ceilings. Ceiling water damage is especially common from roof leaks and burst pipes. We remove all compromised material, install new drywall where needed, match texture, and apply stain-blocking primer and paint." },
+  { question: "Why shouldn't I just paint over a water stain on my ceiling?", answer: "Painting over a water stain hides the visible evidence but doesn't address the compromised drywall underneath. Weakened gypsum core can harbor mold, sag over time, and eventually fail. Proper repair means removing the damaged material and restoring the surface correctly." },
 ];
 
 const fadeUp = {

@@ -6,10 +6,10 @@ import { SeoHead } from "@/components/SeoHead";
 import { FaqSchema } from "@/components/LocalBusinessSchema";
 
 const pageFaqs = [
-  { question: "What drywall repair services do you offer?", answer: "We offer drywall hole repair, ceiling repair, crack repair, water damage restoration, texture matching, and same-day repair. Every service includes texture matching and paint so the repair disappears completely." },
-  { question: "How much does drywall repair cost in Utah?", answer: "Our minimum service call is $100. Most jobs are priced per project based on the scope of work. We provide free estimates — in person, by phone, or by photo — so you know exactly what to expect." },
-  { question: "Can you complete drywall repair in one day?", answer: "Yes — most standard repairs are completed same-day, including texture matching and paint. Our efficient workflow and fast-setting compounds allow us to finish in a single visit." },
-  { question: "Do you match existing wall texture?", answer: "Absolutely. We match all common Utah textures — orange peel, knockdown, smooth, skip trowel, and more — using professional techniques so the repair blends seamlessly with your existing walls." },
+  { question: "What does your drywall repair process look like?", answer: "Every project starts with a free estimate. We then protect the surrounding area, complete the repair, match your existing wall texture, and apply color-matched paint — often completing the entire process in a single same-day visit." },
+  { question: "How long does a typical drywall repair take?", answer: "Most standard repairs — including holes, cracks, and ceiling patches — are completed in a single visit. We arrive in the morning and the repair, texture, and paint are finished by the afternoon." },
+  { question: "What's included in every drywall repair?", answer: "Every repair includes a free estimate, professional drywall work, precision texture matching to your existing finish, and color-matched interior paint. We also protect and clean up the job site before we leave." },
+  { question: "Do I need to provide the paint for my repair?", answer: "No — we handle paint matching as part of the repair. If you have leftover paint from the original job, it can help with a perfect match. Otherwise, we color-match on site to blend the repaired area seamlessly." },
 ];
 
 const fadeUp = {

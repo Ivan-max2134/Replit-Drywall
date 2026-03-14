@@ -6,9 +6,9 @@ import { SeoHead } from "@/components/SeoHead";
 import { FaqSchema } from "@/components/LocalBusinessSchema";
 
 const pageFaqs = [
-  { question: "How can you finish drywall repair in one day?", answer: "We use fast-setting compounds, efficient sanding techniques, and spray-applied texture matching. Ivan Johnson's 10+ years of experience means multiple coats can be applied and dried in the time most contractors finish one. The full process — patch, texture, paint — is completed before we leave." },
-  { question: "What types of repairs can be done same-day?", answer: "Most standard repairs qualify: holes of any size, crack repairs, nail pops, water stain restoration (once the source is stopped), ceiling patches, and texture matching. Larger full-room restorations may require a planned timeline." },
-  { question: "Is same-day repair available on weekends?", answer: "Same-day service is available Monday through Saturday. Call or text us at (720) 885-2838 to check availability for your preferred day." },
+  { question: "Do you also paint the wall during the same-day visit?", answer: "Yes — every same-day repair includes texture matching and color-matched paint. We complete the full cycle — patch, tape, sand, texture, and paint — before we leave. You won't need to schedule a separate painting appointment." },
+  { question: "How do you schedule a same-day drywall repair?", answer: "Call or text us at (720) 885-2838 or submit a request through our contact form. Same-day service is available Monday through Saturday. We recommend morning bookings for the best availability." },
+  { question: "What types of repairs qualify for same-day completion?", answer: "Most standard repairs qualify: holes of any size, crack repairs, nail pops, water stain restoration (once the source is stopped), ceiling patches, and texture matching. Larger full-room restorations may require a planned timeline, which we'll discuss during your estimate." },
 ];
 
 const fadeUp = {

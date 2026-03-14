@@ -6,9 +6,9 @@ import { SeoHead } from "@/components/SeoHead";
 import { FaqSchema } from "@/components/LocalBusinessSchema";
 
 const pageFaqs = [
-  { question: "How much does it cost to fix a hole in drywall?", answer: "Small holes start at our $100 minimum service call. Larger repairs are priced per project. We provide free estimates — in person, by phone, or by sending us a photo of the damage." },
-  { question: "Can a large hole in drywall be repaired?", answer: "Yes — we repair holes of any size, from small doorknob dings to full-sheet replacements. Larger holes get proper backing, new drywall, taped seams, and multiple coats of compound before texture and paint." },
-  { question: "Will the repaired area match the rest of my wall?", answer: "That's our specialty. Every hole repair includes precision texture matching and color-matched paint so the patch blends seamlessly with the surrounding wall. Most people can't find where the repair was done." },
+  { question: "Can a large hole in drywall be repaired, or do I need to replace the whole wall?", answer: "Almost never do you need a full wall replacement. We repair holes of any size — from small doorknob dings to full-sheet replacements. Larger holes get proper backing, new drywall, taped seams, and multiple coats of compound. Only extreme full-wall damage requires replacement." },
+  { question: "Can you fix a hole in drywall the same day, even for large holes?", answer: "Yes — most hole repairs, including large ones, are completed same-day. We use fast-setting compounds and efficient techniques to patch, texture match, and paint in a single visit. Very large multi-hole projects may occasionally require a follow-up." },
+  { question: "Why do DIY drywall hole patches often look bad?", answer: "DIY patches usually fail because of improper backing, too little compound, skipping the sanding steps, or not matching the wall texture. Our multi-step process — proper backing, multiple compound coats, precision sanding, texture matching, and paint — produces invisible results." },
 ];
 
 const fadeUp = {
