@@ -154,6 +154,7 @@ router.get("/gallery", async (req: Request, res: Response) => {
           .select()
           .from(galleryPhotosTable)
           .where(eq(galleryPhotosTable.isHero, true))
+          .orderBy(desc(galleryPhotosTable.createdAt))
           .limit(1)
       : await query;
 
