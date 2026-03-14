@@ -22,6 +22,38 @@ import {
 } from "@/data/galleryData";
 import { fadeUp, getReducedVariants } from "@/lib/animations";
 
+function ImageGallerySchema({ items }: { items: GalleryDisplayItem[] }) {
+  const schema = items.map((item) => ({
+    "@context": "https://schema.org",
+    "@type": "ImageObject",
+    name: item.title,
+    description: [item.damageDescription, item.repairDescription].filter(Boolean).join(" — "),
+    contentUrl: `https://immaculatedrywallrepair.com${item.after.replace(import.meta.env.BASE_URL, "/")}`,
+    thumbnailUrl: `https://immaculatedrywallrepair.com${item.before.replace(import.meta.env.BASE_URL, "/")}`,
+    representativeOfPage: false,
+    contentLocation: {
+      "@type": "Place",
+      name: item.location,
+      address: {
+        "@type": "PostalAddress",
+        addressRegion: "UT",
+        addressCountry: "US",
+      },
+    },
+    about: {
+      "@type": "HomeAndConstructionBusiness",
+      name: "Immaculate Drywall Repair LLC",
+    },
+  }));
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+    />
+  );
+}
+
 function GalleryCard({ item }: { item: GalleryDisplayItem }) {
   const hasDetails = item.damageDescription || item.repairDescription || item.completionTime;
 
@@ -39,7 +71,7 @@ function GalleryCard({ item }: { item: GalleryDisplayItem }) {
       </div>
 
       <div className="relative">
-        <BeforeAfterSlider before={item.before} after={item.after} aspectRatio="4/3" beforeAlt={`${item.title} — before drywall repair`} afterAlt={`${item.title} — after professional repair`} />
+        <BeforeAfterSlider before={item.before} after={item.after} aspectRatio="4/3" beforeAlt={item.beforeAlt || `${item.title} — before drywall repair`} afterAlt={item.afterAlt || `${item.title} — after professional repair`} />
         <div className="absolute bottom-3 left-3 bg-black/50 backdrop-blur-sm text-white text-[10px] font-semibold px-2.5 py-1 rounded-full z-10 pointer-events-none tracking-wide">
           Real Repairs. Real Results.
         </div>
@@ -92,7 +124,7 @@ function FinishedProjectCard({ item, onClick }: { item: GalleryDisplayItem; onCl
         )}
         <img
           src={item.after}
-          alt={`${item.title} — finished result`}
+          alt={item.afterAlt || `${item.title} — finished result`}
           loading="lazy"
           decoding="async"
           width={600}
@@ -135,7 +167,7 @@ function LightboxDialog({ item, onClose }: { item: GalleryDisplayItem | null; on
         <DialogDescription className="sr-only">Finished drywall repair photo: {item.title} in {item.location}</DialogDescription>
         <img
           src={item.after}
-          alt={`${item.title} — finished result`}
+          alt={item.afterAlt || `${item.title} — finished result`}
           loading="lazy"
           decoding="async"
           width={1200}
@@ -163,13 +195,14 @@ const SERVICE_LINKS = [
   { label: "Crack Repair", href: "/drywall-crack-repair" },
   { label: "Ceiling Repair", href: "/ceiling-drywall-repair" },
   { label: "Water Damage", href: "/water-damage-drywall-repair" },
+  { label: "Texture Matching", href: "/drywall-texture-matching" },
   { label: "Same-Day Service", href: "/same-day-drywall-repair" },
 ];
 
 export default function Gallery() {
   const prefersReducedMotion = useReducedMotion();
   const variants = getReducedVariants(prefersReducedMotion);
-  const [galleryItems, setGalleryItems] = useState<GalleryDisplayItem[]>(staticGalleryItems);
+  const [apiItems, setApiItems] = useState<GalleryDisplayItem[]>([]);
   const [activeFilter, setActiveFilter] = useState<string>("all");
   const [lightboxItem, setLightboxItem] = useState<GalleryDisplayItem | null>(null);
 
@@ -179,11 +212,13 @@ export default function Gallery() {
       .then((data) => {
         const items = data?.items as GalleryApiItem[] | undefined;
         if (items && items.length > 0) {
-          setGalleryItems(mapApiItemsToDisplay(items));
+          setApiItems(mapApiItemsToDisplay(items));
         }
       })
       .catch(() => {});
   }, []);
+
+  const galleryItems = [...staticGalleryItems, ...apiItems];
 
   const showBeforeAfter = activeFilter !== "finished" && (activeFilter === "before-after" || galleryItems.some(item => item.before !== item.after));
   const showFinished = activeFilter !== "before-after";
@@ -206,9 +241,10 @@ export default function Gallery() {
     <div className="min-h-screen bg-background">
       <SeoHead
         title="Drywall Repair Gallery | Before & After Photos | Immaculate Drywall Repair"
-        description="See real before-and-after drywall repair photos from homes across Utah. Hole patches, crack repairs, ceiling restoration, water damage fixes — all with texture matching and same-day paint."
+        description="Before and after drywall repair photos from real projects in Utah County and Salt Lake County. See hole repairs, ceiling repairs, crack repairs, and texture matching examples. Serving Lehi, Orem, Sandy, and more."
         canonical="https://immaculatedrywallrepair.com/gallery"
       />
+      <ImageGallerySchema items={staticGalleryItems} />
 
       <LightboxDialog item={lightboxItem} onClose={() => setLightboxItem(null)} />
 

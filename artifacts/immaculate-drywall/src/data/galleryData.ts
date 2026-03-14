@@ -17,6 +17,8 @@ export interface GalleryDisplayItem {
   title: string;
   location: string;
   category?: string;
+  beforeAlt?: string;
+  afterAlt?: string;
   damageDescription?: string;
   repairDescription?: string;
   completionTime?: string;
@@ -30,6 +32,7 @@ export const CATEGORY_FILTERS = [
   { key: "crack", label: "Crack Repairs" },
   { key: "ceiling", label: "Ceiling Repairs" },
   { key: "water-damage", label: "Water Damage" },
+  { key: "texture-matching", label: "Texture Matching" },
 ] as const;
 
 export const CATEGORY_LABEL_MAP: Record<string, string> = {
@@ -37,38 +40,57 @@ export const CATEGORY_LABEL_MAP: Record<string, string> = {
   crack: "Crack Repair",
   ceiling: "Ceiling Repair",
   "water-damage": "Water Damage",
+  "texture-matching": "Texture Matching",
 };
 
 export const staticGalleryItems: GalleryDisplayItem[] = [
   {
-    before: `${import.meta.env.BASE_URL}images/gallery-1-before.webp`,
-    after: `${import.meta.env.BASE_URL}images/gallery-1-after.webp`,
-    title: "Ceiling Water Damage Repair",
-    location: "Lehi, UT",
-    category: "water-damage",
-    damageDescription: "Ceiling bubbling & staining from roof leak",
-    repairDescription: "Cut out damaged drywall, replaced, taped, textured & painted",
-    completionTime: "4 hours",
-  },
-  {
-    before: `${import.meta.env.BASE_URL}images/gallery-2-before.webp`,
-    after: `${import.meta.env.BASE_URL}images/gallery-2-after.webp`,
-    title: "Structural Crack Repair",
-    location: "Draper, UT",
-    category: "crack",
-    damageDescription: "Settling crack running 3 ft across wall",
-    repairDescription: "V-grooved, mesh-taped, skimmed & blended",
-    completionTime: "2 hours",
-  },
-  {
-    before: `${import.meta.env.BASE_URL}images/gallery-3-before.webp`,
-    after: `${import.meta.env.BASE_URL}images/gallery-3-after.webp`,
-    title: "Expert Texture Matching",
-    location: "South Jordan, UT",
+    before: `${import.meta.env.BASE_URL}images/drywall-hole-repair-before-lehi-utah.webp`,
+    after: `${import.meta.env.BASE_URL}images/drywall-hole-repair-after-lehi-utah.webp`,
+    title: "Drywall Hole Repair — Doorknob Punch-Through",
+    location: "Lehi, Utah County",
     category: "hole",
-    damageDescription: "6-inch hole from doorknob impact",
-    repairDescription: "Patched, taped, texture-matched & painted",
-    completionTime: "1.5 hours",
+    beforeAlt: "drywall hole repair before patching in Lehi Utah",
+    afterAlt: "drywall hole repair after patching in Lehi Utah — seamless finish",
+    damageDescription: "Doorknob punch-through, roughly 4 inches across, in bedroom wall",
+    repairDescription: "California patch, mesh tape, two coats of compound, knockdown texture matched, painted to blend",
+    completionTime: "2 hours, same-day",
+  },
+  {
+    before: `${import.meta.env.BASE_URL}images/ceiling-drywall-repair-before-salt-lake-county-utah.webp`,
+    after: `${import.meta.env.BASE_URL}images/ceiling-drywall-repair-after-salt-lake-county-utah.webp`,
+    title: "Ceiling Drywall Repair — Water Stain & Bubbling",
+    location: "Sandy, Salt Lake County",
+    category: "ceiling",
+    beforeAlt: "ceiling drywall repair before — water stain and bubbling from roof leak in Salt Lake County Utah",
+    afterAlt: "ceiling drywall repair after — smooth restored ceiling with texture and paint in Salt Lake County Utah",
+    damageDescription: "Ceiling bubbling and dark water staining from a slow roof leak, approx. 2×3 ft section",
+    repairDescription: "Damaged drywall cut out, new sheet installed, taped and floated, orange peel texture resprayed, painted ceiling white",
+    completionTime: "3.5 hours, same-day",
+  },
+  {
+    before: `${import.meta.env.BASE_URL}images/drywall-crack-repair-before-utah-county.webp`,
+    after: `${import.meta.env.BASE_URL}images/drywall-crack-repair-after-utah-county.webp`,
+    title: "Drywall Crack Repair — Settling Stress Crack",
+    location: "Orem, Utah County",
+    category: "crack",
+    beforeAlt: "drywall crack repair before — diagonal settling crack at window corner in Orem Utah County",
+    afterAlt: "drywall crack repair after — crack fully repaired with texture matching in Utah County Utah",
+    damageDescription: "Diagonal stress crack running 18 inches from upper window corner, common foundation settling",
+    repairDescription: "V-grooved, fiberglass mesh tape embedded, skim coated, feathered edges, knockdown texture matched, painted",
+    completionTime: "1.5 hours, same-day",
+  },
+  {
+    before: `${import.meta.env.BASE_URL}images/texture-matching-repair-before-utah-county.webp`,
+    after: `${import.meta.env.BASE_URL}images/texture-matching-repair-after-utah-county.webp`,
+    title: "Drywall Texture Matching — Knockdown Finish",
+    location: "American Fork, Utah County",
+    category: "texture-matching",
+    beforeAlt: "drywall texture matching before — visible patch area with mismatched texture in Utah County Utah",
+    afterAlt: "drywall texture matching after — seamless knockdown texture matched invisibly in Utah County Utah",
+    damageDescription: "Repaired patch area clearly visible — texture and sheen different from surrounding wall",
+    repairDescription: "Re-floated patch edges, applied knockdown texture to blend into 6-foot radius, painted to match",
+    completionTime: "2 hours, same-day",
   },
 ];
 

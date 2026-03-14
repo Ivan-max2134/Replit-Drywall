@@ -1,0 +1,45 @@
+Fix the “Reduce unused JavaScript” PageSpeed issue for the current website.
+
+Do not redesign the site or change any visual layout, branding, styling, copy, or user-facing behavior.
+This is a technical performance optimization only.
+
+PageSpeed flagged these JavaScript bundles for unused code:
+- /assets/vendor-ui-BJaqCSOV.js — 108.1 KiB, est savings 92.4 KiB
+- /assets/index-Cr36hc0K.js — 353.5 KiB, est savings 74.0 KiB
+- /assets/vendor-motion-9xbt1yg_.js — 116.7 KiB, est savings 65.8 KiB
+- /assets/vendor-qu….js — 26.5 KiB, est savings 24.1 KiB
+
+The goal is to significantly reduce unused JavaScript and lower the amount of JS downloaded, parsed, and executed on initial load, especially on mobile.
+
+Requirements:
+
+1. Audit the codebase and identify why these bundles are so large.
+
+2. Remove dead code, unused imports, unused components, and unused library features.
+
+3. Reduce vendor-ui bundle size by importing only the specific UI components actually used.
+   Avoid broad imports that pull in large parts of the library unnecessarily.
+
+4. Reduce vendor-motion bundle size by limiting Framer Motion usage to only elements that truly need animation.
+   Remove or replace low-value animations if they require significant JS.
+
+5. Review the main index bundle and move non-critical logic out of the initial load path.
+
+6. Code-split and lazy-load below-the-fold sections and non-critical interactive components.
+
+7. Defer non-essential scripts so the initial render requires less JavaScript.
+
+8. Avoid hydrating components that do not actually need client-side interactivity if the current stack allows that safely.
+
+9. Reduce JavaScript execution cost, not just file size.
+
+10. Preserve the exact current look and behavior of the site.
+
+11. Do not break forms, navigation, image interactions, or any working features.
+
+After making the changes, explain:
+- which libraries or components were contributing most to unused JS
+- what was removed, split, deferred, or lazy-loaded
+- whether vendor-ui and vendor-motion were reduced
+- how the main index bundle was reduced
+- what remaining JS is still necessary and why
