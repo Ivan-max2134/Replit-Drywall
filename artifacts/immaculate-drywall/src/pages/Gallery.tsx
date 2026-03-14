@@ -20,7 +20,7 @@ import {
   type GalleryDisplayItem,
   type GalleryApiItem,
 } from "@/data/galleryData";
-import { fadeUp, noMotion } from "@/lib/animations";
+import { fadeUp, getReducedVariants } from "@/lib/animations";
 
 function GalleryCard({ item }: { item: GalleryDisplayItem }) {
   const hasDetails = item.damageDescription || item.repairDescription || item.completionTime;
@@ -159,7 +159,7 @@ const SERVICE_LINKS = [
 
 export default function Gallery() {
   const prefersReducedMotion = useReducedMotion();
-  const variants = prefersReducedMotion ? noMotion : fadeUp;
+  const variants = getReducedVariants(prefersReducedMotion);
   const [galleryItems, setGalleryItems] = useState<GalleryDisplayItem[]>(staticGalleryItems);
   const [activeFilter, setActiveFilter] = useState<string>("all");
   const [lightboxItem, setLightboxItem] = useState<GalleryDisplayItem | null>(null);

@@ -6,7 +6,7 @@ import {
   MessageSquare, Award, CheckCircle2, Star,
 } from "lucide-react";
 import { BeforeAfterSlider } from "@/components/ui/BeforeAfterSlider";
-import { fadeUp, noMotion, noMotionContainer } from "@/lib/animations";
+import { fadeUp, getReducedVariants, noMotionContainer } from "@/lib/animations";
 
 export function HeroSection() {
   const prefersReducedMotion = useReducedMotion();
@@ -14,7 +14,7 @@ export function HeroSection() {
   const staticAfter = `${import.meta.env.BASE_URL}images/hero-after.webp`;
   const [heroBefore, setHeroBefore] = useState(staticBefore);
   const [heroAfter, setHeroAfter] = useState(staticAfter);
-  const variants = prefersReducedMotion ? noMotion : fadeUp;
+  const variants = getReducedVariants(prefersReducedMotion);
   const containerVariants = prefersReducedMotion ? noMotionContainer : { visible: { transition: { staggerChildren: 0.1 } } };
 
   useEffect(() => {
