@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { Link } from "wouter";
 import {
   Sparkles, MapPin, Phone, ArrowRight,
@@ -20,7 +20,7 @@ import {
   type GalleryDisplayItem,
   type GalleryApiItem,
 } from "@/data/galleryData";
-import { fadeUp } from "@/lib/animations";
+import { fadeUp, noMotion } from "@/lib/animations";
 
 function GalleryCard({ item }: { item: GalleryDisplayItem }) {
   const hasDetails = item.damageDescription || item.repairDescription || item.completionTime;
@@ -158,6 +158,8 @@ const SERVICE_LINKS = [
 ];
 
 export default function Gallery() {
+  const prefersReducedMotion = useReducedMotion();
+  const variants = prefersReducedMotion ? noMotion : fadeUp;
   const [galleryItems, setGalleryItems] = useState<GalleryDisplayItem[]>(staticGalleryItems);
   const [activeFilter, setActiveFilter] = useState<string>("all");
   const [lightboxItem, setLightboxItem] = useState<GalleryDisplayItem | null>(null);
@@ -203,13 +205,13 @@ export default function Gallery() {
 
       <div className="bg-primary py-16 md:py-24 border-b border-border/50 relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-          <motion.p variants={fadeUp} initial="hidden" animate="visible" className="text-accent font-bold uppercase tracking-widest text-xs mb-3">
+          <motion.p variants={variants} initial="hidden" animate="visible" className="text-accent font-bold uppercase tracking-widest text-xs mb-3">
             Real Repairs · Real Results · Actual Project Examples
           </motion.p>
-          <motion.h1 variants={fadeUp} initial="hidden" animate="visible" custom={1} className="font-display text-4xl md:text-5xl lg:text-6xl font-extrabold text-white mb-6 tracking-tight">
+          <motion.h1 variants={variants} initial="hidden" animate="visible" custom={1} className="font-display text-4xl md:text-5xl lg:text-6xl font-extrabold text-white mb-6 tracking-tight">
             Drywall Repair Gallery
           </motion.h1>
-          <motion.p variants={fadeUp} initial="hidden" animate="visible" custom={2} className="text-lg md:text-xl text-white/80 max-w-3xl mx-auto">
+          <motion.p variants={variants} initial="hidden" animate="visible" custom={2} className="text-lg md:text-xl text-white/80 max-w-3xl mx-auto">
             Every photo below is a real project completed by our team for Utah homeowners. Slide to see the transformation, or browse finished results to see the quality of our work.
           </motion.p>
         </div>
@@ -246,10 +248,10 @@ export default function Gallery() {
               {beforeAfterItems.map((item, idx) => (
                 <motion.div
                   key={`${item.title}-${idx}`}
-                  initial={{ opacity: 0, scale: 0.95 }}
+                  initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.95 }}
                   whileInView={{ opacity: 1, scale: 1 }}
                   viewport={{ once: true }}
-                  transition={{ delay: idx * 0.1 }}
+                  transition={prefersReducedMotion ? { duration: 0 } : { delay: idx * 0.1 }}
                 >
                   <GalleryCard item={item} />
                 </motion.div>
@@ -287,10 +289,10 @@ export default function Gallery() {
               {filteredItems.map((item, idx) => (
                 <motion.div
                   key={`finished-${item.title}-${idx}`}
-                  initial={{ opacity: 0, y: 16 }}
+                  initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{ delay: idx * 0.08 }}
+                  transition={prefersReducedMotion ? { duration: 0 } : { delay: idx * 0.08 }}
                 >
                   <FinishedProjectCard item={item} onClick={() => setLightboxItem(item)} />
                 </motion.div>

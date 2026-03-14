@@ -7,9 +7,10 @@ interface BeforeAfterSliderProps {
   beforeAlt?: string;
   afterAlt?: string;
   aspectRatio?: "16/9" | "4/3";
+  priority?: boolean;
 }
 
-export function BeforeAfterSlider({ before, after, beforeAlt = "Before repair", afterAlt = "After repair", aspectRatio = "16/9" }: BeforeAfterSliderProps) {
+export function BeforeAfterSlider({ before, after, beforeAlt = "Before repair", afterAlt = "After repair", aspectRatio = "16/9", priority = false }: BeforeAfterSliderProps) {
   const [sliderPos, setSliderPos] = useState(50);
   const [isDragging, setIsDragging] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -46,10 +47,14 @@ export function BeforeAfterSlider({ before, after, beforeAlt = "Before repair", 
   }, [isDragging]);
 
   const aspectClass = aspectRatio === "16/9" ? "aspect-[4/3] md:aspect-[16/9]" : "aspect-[4/3]";
+  const imgLoading = priority ? "eager" : "lazy";
+  const imgFetchPriority = priority ? "high" : undefined;
 
   return (
     <div 
       ref={containerRef}
+      role="group"
+      aria-label={`Before and after comparison: ${beforeAlt} vs ${afterAlt}`}
       className={`relative w-full ${aspectClass} overflow-hidden rounded-2xl shadow-2xl border border-border/50 select-none group touch-none`}
       onMouseMove={(e) => isDragging && handleMove(e.clientX)}
       onTouchMove={(e) => {
@@ -62,7 +67,8 @@ export function BeforeAfterSlider({ before, after, beforeAlt = "Before repair", 
       <img 
         src={after} 
         alt={afterAlt}
-        loading="lazy"
+        loading={imgLoading}
+        fetchPriority={imgFetchPriority}
         width={800}
         height={aspectRatio === "16/9" ? 450 : 600}
         className="absolute inset-0 w-full h-full object-cover pointer-events-none" 
@@ -71,7 +77,8 @@ export function BeforeAfterSlider({ before, after, beforeAlt = "Before repair", 
       <img
         src={before}
         alt={beforeAlt}
-        loading="lazy"
+        loading={imgLoading}
+        fetchPriority={imgFetchPriority}
         width={800}
         height={aspectRatio === "16/9" ? 450 : 600}
         className="absolute inset-0 w-full h-full object-cover pointer-events-none"
@@ -90,6 +97,7 @@ export function BeforeAfterSlider({ before, after, beforeAlt = "Before repair", 
           aria-valuenow={Math.round(sliderPos)}
           aria-valuemin={0}
           aria-valuemax={100}
+          aria-valuetext={`Showing ${Math.round(sliderPos)}% before image`}
           onKeyDown={handleKeyDown}
           onMouseDown={(e) => {
             e.preventDefault();
@@ -104,10 +112,11 @@ export function BeforeAfterSlider({ before, after, beforeAlt = "Before repair", 
         </div>
       </div>
       
-      <div className="absolute top-4 left-4 bg-black/60 backdrop-blur-md text-white text-xs font-bold px-4 py-2 rounded-full tracking-wider z-10 pointer-events-none transition-opacity duration-300 opacity-0 group-hover:opacity-100 shadow-md">
+      <span className="sr-only">Before image: {beforeAlt}. After image: {afterAlt}. Use the slider to compare.</span>
+      <div className="absolute top-4 left-4 bg-black/60 backdrop-blur-md text-white text-xs font-bold px-4 py-2 rounded-full tracking-wider z-10 pointer-events-none transition-opacity duration-300 opacity-0 group-hover:opacity-100 shadow-md" aria-hidden="true">
         BEFORE
       </div>
-      <div className="absolute top-4 right-4 bg-accent/90 backdrop-blur-md text-white text-xs font-bold px-4 py-2 rounded-full tracking-wider z-10 pointer-events-none transition-opacity duration-300 opacity-0 group-hover:opacity-100 shadow-md">
+      <div className="absolute top-4 right-4 bg-accent/90 backdrop-blur-md text-white text-xs font-bold px-4 py-2 rounded-full tracking-wider z-10 pointer-events-none transition-opacity duration-300 opacity-0 group-hover:opacity-100 shadow-md" aria-hidden="true">
         AFTER
       </div>
     </div>

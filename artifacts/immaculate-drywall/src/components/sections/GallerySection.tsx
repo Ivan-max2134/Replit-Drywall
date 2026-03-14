@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { Link } from "wouter";
 import { Sparkles, MapPin, ArrowRight } from "lucide-react";
 import { BeforeAfterSlider } from "@/components/ui/BeforeAfterSlider";
@@ -54,6 +54,7 @@ function GalleryPreviewCard({ item }: { item: GalleryDisplayItem }) {
 }
 
 export function GallerySection() {
+  const prefersReducedMotion = useReducedMotion();
   const previewItems = staticGalleryItems.slice(0, 3);
 
   return (
@@ -69,10 +70,10 @@ export function GallerySection() {
           {previewItems.map((item, idx) => (
             <motion.div
               key={`${item.title}-${idx}`}
-              initial={{ opacity: 0, scale: 0.95 }}
+              initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.95 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
-              transition={{ delay: idx * 0.15 }}
+              transition={prefersReducedMotion ? { duration: 0 } : { delay: idx * 0.15 }}
             >
               <GalleryPreviewCard item={item} />
             </motion.div>

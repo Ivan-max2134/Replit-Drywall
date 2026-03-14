@@ -38,7 +38,7 @@ export function Navbar() {
         </div>
       </div>
 
-      <nav className={`sticky top-0 z-50 transition-all duration-300 ${isScrolled ? 'bg-background/95 backdrop-blur-lg shadow-md py-3' : 'bg-background py-5 border-b border-border/50'}`}>
+      <nav aria-label="Main navigation" className={`sticky top-0 z-50 transition-all duration-300 ${isScrolled ? 'bg-background/95 backdrop-blur-lg shadow-md py-3' : 'bg-background py-5 border-b border-border/50'}`}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
           <Link href="/" className="flex flex-col">
             <span className="font-display font-extrabold text-xl md:text-2xl text-primary tracking-tight leading-none">
