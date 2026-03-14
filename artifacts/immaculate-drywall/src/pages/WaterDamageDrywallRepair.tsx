@@ -22,6 +22,7 @@ export default function WaterDamageDrywallRepair() {
       <SeoHead
         title="Water Damage Drywall Repair | Leak & Moisture Damage Repair"
         description="Repair water damaged drywall after leaks or flooding. Remove damaged drywall and restore walls and ceilings with professional repairs."
+        canonical="https://immaculatedrywallrepair.com/water-damage-drywall-repair"
       />
       <FaqSchema faqs={pageFaqs} />
 

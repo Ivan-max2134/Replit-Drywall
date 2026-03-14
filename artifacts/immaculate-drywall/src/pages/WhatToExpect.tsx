@@ -68,6 +68,7 @@ export default function WhatToExpect() {
       <SeoHead
         title="What to Expect During Your Drywall Repair | Immaculate Drywall Repair"
         description="Learn what happens during a professional drywall repair. Understand the process, timelines, texture matching, and our 3-month workmanship warranty."
+        canonical="https://immaculatedrywallrepair.com/what-to-expect"
       />
 
       <div className="bg-primary py-16 md:py-24 border-b border-border/50 relative overflow-hidden">

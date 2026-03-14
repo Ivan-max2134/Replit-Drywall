@@ -50,6 +50,7 @@ export default function Services() {
       <SeoHead
         title="Drywall Repair Services | Utah County & Salt Lake County | Immaculate Drywall Repair"
         description="Professional drywall repair services in Utah County & Salt Lake County. Hole repair, ceiling repair, water damage repair, texture matching, interior painting, and patch repair. Free estimates — call (720) 885-2838."
+        canonical="https://immaculatedrywallrepair.com/services"
       />
 
       <section className="py-12 md:py-28 bg-white">

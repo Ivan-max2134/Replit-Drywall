@@ -70,6 +70,7 @@ export default function DrywallRepair() {
       <SeoHead
         title="Drywall Repair Near Me | Professional Wall & Ceiling Repair"
         description="Expert drywall repair including holes, cracks, ceilings, and water damage. Fast, professional drywall repair with seamless texture matching."
+        canonical="https://immaculatedrywallrepair.com/drywall-repair"
       />
       <FaqSchema faqs={pageFaqs} />
 

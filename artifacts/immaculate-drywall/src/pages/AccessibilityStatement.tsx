@@ -8,6 +8,7 @@ export default function AccessibilityStatement() {
       <SeoHead
         title="Accessibility Statement | Immaculate Drywall Repair LLC"
         description="Accessibility commitment for the Immaculate Drywall Repair LLC website. Learn about our efforts to provide an accessible experience for all users."
+        canonical="https://immaculatedrywallrepair.com/accessibility"
       />
       <Helmet>
         <meta name="robots" content="noindex, nofollow" />

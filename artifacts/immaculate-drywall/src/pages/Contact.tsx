@@ -149,6 +149,7 @@ export default function Contact() {
       <SeoHead
         title="Get a Free Drywall Repair Estimate | Lehi, Utah | Immaculate Drywall Repair"
         description="Request a free drywall repair estimate in Utah County and Salt Lake County. Same-day service available. Call (720) 885-2838 or fill out our quick quote form."
+        canonical="https://immaculatedrywallrepair.com/contact"
       />
 
       <div className="bg-primary py-16 md:py-24 border-b border-border/50 relative overflow-hidden">

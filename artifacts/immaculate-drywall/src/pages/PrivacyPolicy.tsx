@@ -8,6 +8,7 @@ export default function PrivacyPolicy() {
       <SeoHead
         title="Privacy Policy | Immaculate Drywall Repair LLC"
         description="Privacy policy for Immaculate Drywall Repair LLC. Learn how we collect, use, and protect your personal information."
+        canonical="https://immaculatedrywallrepair.com/privacy-policy"
       />
       <Helmet>
         <meta name="robots" content="noindex, nofollow" />

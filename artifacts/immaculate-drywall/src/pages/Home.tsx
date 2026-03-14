@@ -667,6 +667,7 @@ export default function Home() {
       <SeoHead
         title="Drywall Repair Salt Lake City | Immaculate Drywall Repair"
         description="Professional drywall repair in Salt Lake City and surrounding areas. Hole repair, ceiling repair, water damage repair, and same-day drywall service."
+        canonical="https://immaculatedrywallrepair.com/"
       />
       <LocalBusinessSchema />
       <HeroSection />

@@ -89,6 +89,7 @@ export default function FAQ() {
       <SeoHead
         title="FAQ | Common Drywall Repair Questions | Immaculate Drywall Repair LLC"
         description="Answers to frequently asked questions about drywall repair in Utah. Learn about pricing, same-day service, texture matching, and more from Immaculate Drywall Repair LLC."
+        canonical="https://immaculatedrywallrepair.com/faq"
       />
       <FaqSchema faqs={allFaqs} />
 

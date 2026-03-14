@@ -22,6 +22,7 @@ export default function DrywallCrackRepair() {
       <SeoHead
         title="Drywall Crack Repair | Wall Crack Repair Experts"
         description="Professional drywall crack repair for settling cracks, stress cracks, and damaged walls. Clean repairs that restore your wall's appearance."
+        canonical="https://immaculatedrywallrepair.com/drywall-crack-repair"
       />
       <FaqSchema faqs={pageFaqs} />
 

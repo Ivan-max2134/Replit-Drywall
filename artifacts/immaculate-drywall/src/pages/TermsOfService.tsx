@@ -8,6 +8,7 @@ export default function TermsOfService() {
       <SeoHead
         title="Terms of Service | Immaculate Drywall Repair LLC"
         description="Terms of service for the Immaculate Drywall Repair LLC website. Review acceptable use, disclaimers, and limitations of liability."
+        canonical="https://immaculatedrywallrepair.com/terms-of-service"
       />
       <Helmet>
         <meta name="robots" content="noindex, nofollow" />

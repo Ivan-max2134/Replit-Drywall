@@ -8,6 +8,7 @@ export default function ServiceRepairDisclaimer() {
       <SeoHead
         title="Service & Repair Disclaimer | Immaculate Drywall Repair LLC"
         description="Service and repair disclaimer for Immaculate Drywall Repair LLC. Learn about our estimate policies, texture and paint matching limitations, and workmanship warranty."
+        canonical="https://immaculatedrywallrepair.com/service-repair-disclaimer"
       />
       <Helmet>
         <meta name="robots" content="noindex, nofollow" />

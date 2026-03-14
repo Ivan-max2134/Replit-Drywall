@@ -22,6 +22,7 @@ export default function CeilingDrywallRepair() {
       <SeoHead
         title="Ceiling Drywall Repair | Fix Ceiling Holes and Damage"
         description="Expert ceiling drywall repair for cracks, holes, and water damage. Professional repairs that blend perfectly with your ceiling texture."
+        canonical="https://immaculatedrywallrepair.com/ceiling-drywall-repair"
       />
       <FaqSchema faqs={pageFaqs} />
 

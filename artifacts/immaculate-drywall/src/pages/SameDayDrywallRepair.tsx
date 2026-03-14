@@ -22,6 +22,7 @@ export default function SameDayDrywallRepair() {
       <SeoHead
         title="Same Day Drywall Repair | Fast Wall Repair Service"
         description="Need drywall repair today? Fast same-day drywall repair services for holes, cracks, and damaged walls."
+        canonical="https://immaculatedrywallrepair.com/same-day-drywall-repair"
       />
       <FaqSchema faqs={pageFaqs} />
 

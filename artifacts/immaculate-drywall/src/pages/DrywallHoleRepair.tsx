@@ -22,6 +22,7 @@ export default function DrywallHoleRepair() {
       <SeoHead
         title="Drywall Hole Repair | Fix Holes in Walls Professionally"
         description="Professional drywall hole repair for small and large wall damage. Seamless patching and texture matching that restores your walls perfectly."
+        canonical="https://immaculatedrywallrepair.com/drywall-hole-repair"
       />
       <FaqSchema faqs={pageFaqs} />
 
