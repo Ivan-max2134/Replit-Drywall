@@ -10,10 +10,12 @@ import { fadeUp, getReducedVariants, noMotionContainer } from "@/lib/animations"
 
 export function HeroSection() {
   const prefersReducedMotion = useReducedMotion();
-  const staticBefore = `${import.meta.env.BASE_URL}images/hero-before.webp`;
-  const staticAfter = `${import.meta.env.BASE_URL}images/hero-after.webp`;
+  const base = import.meta.env.BASE_URL;
+  const staticBefore = `${base}images/hero-before.webp`;
+  const staticAfter = `${base}images/hero-after.webp`;
   const [heroBefore, setHeroBefore] = useState(staticBefore);
   const [heroAfter, setHeroAfter] = useState(staticAfter);
+  const [useStaticImages, setUseStaticImages] = useState(true);
   const variants = getReducedVariants(prefersReducedMotion);
   const containerVariants = prefersReducedMotion ? noMotionContainer : { visible: { transition: { staggerChildren: 0.1 } } };
 
@@ -25,10 +27,19 @@ export function HeroSection() {
         if (item?.beforeUrl && item?.afterUrl) {
           setHeroBefore(item.beforeUrl);
           setHeroAfter(item.afterUrl);
+          setUseStaticImages(false);
         }
       })
       .catch(() => {});
   }, []);
+
+  const afterSrcSet = useStaticImages
+    ? `${base}images/hero-after-480.webp 480w, ${base}images/hero-after.webp 950w`
+    : undefined;
+  const beforeSrcSet = useStaticImages
+    ? `${base}images/hero-before-480.webp 480w, ${base}images/hero-before.webp 660w`
+    : undefined;
+  const heroSizes = "(max-width: 640px) 480px, 800px";
 
   return (
     <section className="relative min-h-[90vh] flex items-center pt-10 pb-20 md:pt-16 md:pb-28 overflow-hidden">
@@ -57,7 +68,7 @@ export function HeroSection() {
               Professional drywall repair, texture matching, and interior painting. Same-day repair and paint completion available for most projects.
             </motion.p>
 
-            <motion.p variants={variants} className="text-sm font-medium text-foreground/50 mb-10 flex items-center gap-1.5">
+            <motion.p variants={variants} className="text-sm font-medium text-foreground/70 mb-10 flex items-center gap-1.5">
               <MapPin className="w-3.5 h-3.5 text-accent" />
               Serving Lehi, Utah County, Salt Lake County, and surrounding areas
             </motion.p>
@@ -109,6 +120,9 @@ export function HeroSection() {
                 after={heroAfter}
                 beforeAlt="Damaged drywall before professional repair"
                 afterAlt="Flawless wall after Immaculate Drywall Repair restoration"
+                beforeSrcSet={beforeSrcSet}
+                afterSrcSet={afterSrcSet}
+                imageSizes={heroSizes}
                 priority
               />
             </div>
@@ -132,6 +146,9 @@ export function HeroSection() {
               after={heroAfter}
               beforeAlt="Damaged drywall before professional repair"
               afterAlt="Flawless wall after Immaculate Drywall Repair restoration"
+              beforeSrcSet={beforeSrcSet}
+              afterSrcSet={afterSrcSet}
+              imageSizes={heroSizes}
               priority
             />
           </div>

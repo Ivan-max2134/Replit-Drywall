@@ -1,5 +1,6 @@
 import path from "path";
 import express, { type Express, type Request, type Response, type NextFunction } from "express";
+import compression from "compression";
 import cors from "cors";
 import helmet from "helmet";
 import { rateLimit } from "express-rate-limit";
@@ -58,6 +59,8 @@ const globalLimiter = rateLimit({
 });
 
 app.use(globalLimiter);
+
+app.use(compression());
 
 app.use(express.json({ limit: "50kb" }));
 app.use(express.urlencoded({ extended: true, limit: "50kb" }));

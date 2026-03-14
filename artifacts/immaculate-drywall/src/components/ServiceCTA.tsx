@@ -22,7 +22,7 @@ export function ServiceCTA({ title, description, showServiceAreasLink = true }: 
           </a>
         </div>
         {showServiceAreasLink && (
-          <p className="text-white/60 text-sm mt-6">
+          <p className="text-white/80 text-sm mt-6">
             <Link href="/service-areas" className="underline hover:text-white transition-colors">View all service areas</Link> we cover across Utah County and Salt Lake County.
           </p>
         )}

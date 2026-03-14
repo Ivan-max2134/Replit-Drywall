@@ -1,0 +1,150 @@
+The Immaculate Drywall Repair website is visually finalized.
+
+IMPORTANT:
+Do not redesign the site.
+Do not change branding, layout, typography, spacing, colors, or section structure.
+Do not rewrite the marketing content.
+
+The goal is to significantly improve MOBILE PageSpeed performance while keeping the site visually identical.
+
+Implement advanced front-end performance optimizations including:
+
+1. partial hydration (reducing unnecessary JavaScript execution)
+2. critical CSS extraction
+3. JavaScript bundle reduction
+4. lazy loading below-the-fold content
+
+These changes should improve:
+- LCP
+- FCP
+- Total Blocking Time
+- main-thread execution
+- render-blocking resources
+
+==================================================
+1. PARTIAL HYDRATION (REDUCE JS EXECUTION)
+==================================================
+
+Audit the page and identify which components actually require JavaScript.
+
+Convert non-interactive sections into static HTML where possible.
+
+The following sections should render as static HTML and not hydrate with JavaScript:
+
+• hero section
+• services section
+• gallery layout
+• service area content
+• testimonials if static
+• footer
+
+These should render immediately without client-side JavaScript execution.
+
+==================================================
+2. LIMIT JAVASCRIPT TO INTERACTIVE COMPONENTS
+==================================================
+
+JavaScript should only load for components that require interactivity such as:
+
+• contact form
+• mobile navigation toggle
+• image sliders (if used)
+• small UI interactions
+
+Lazy-load these interactive components.
+
+Avoid hydrating the entire page.
+
+==================================================
+3. REDUCE MAIN JAVASCRIPT BUNDLE
+==================================================
+
+The main bundle currently contains large files such as:
+
+/assets/index-Cr36hc0K.js
+/assets/vendor-ui-BJaqCSOV.js
+/assets/vendor-motion-9xbt1yg_.js
+
+Reduce bundle size by:
+
+• removing unused imports
+• trimming UI libraries
+• reducing Framer Motion usage
+• loading animation libraries only where needed
+• code-splitting large bundles
+• lazy-loading below-the-fold sections
+• deferring non-critical scripts
+
+Ensure the initial JS bundle required for first paint is minimal.
+
+==================================================
+4. CRITICAL CSS EXTRACTION
+==================================================
+
+PageSpeed identified render blocking CSS:
+
+/assets/index-Dkj0giij.css
+
+Implement Critical CSS extraction so the browser can render above-the-fold content immediately.
+
+Steps:
+
+• identify CSS required for above-the-fold content
+• inline critical CSS directly in the HTML <head>
+• defer loading of the remaining stylesheet
+• ensure the site renders correctly without flash of unstyled content
+
+Above-the-fold styles should include:
+
+• hero section
+• navigation
+• primary typography
+• layout structure
+• initial spacing
+
+All other styles can load after the initial render.
+
+==================================================
+5. LAZY LOAD BELOW-THE-FOLD SECTIONS
+==================================================
+
+Improve performance by delaying loading of non-critical content.
+
+Lazy load sections such as:
+
+• image galleries
+• testimonials
+• secondary content sections
+
+Ensure these sections load after the initial viewport render.
+
+==================================================
+6. PRESERVE VISUAL APPEARANCE
+==================================================
+
+The final site must look exactly the same.
+
+Do not:
+
+• redesign sections
+• alter spacing systems
+• change typography hierarchy
+• change branding colors
+• change the layout
+
+Only optimize technical performance.
+
+==================================================
+7. FINAL RESULT
+==================================================
+
+After completing these optimizations:
+
+Explain:
+
+• which sections were converted to static HTML
+• how the JavaScript bundle size was reduced
+• how critical CSS was extracted and applied
+• how render blocking resources were removed
+• how lazy loading was implemented
+• the estimated reduction in JS execution and main-thread work

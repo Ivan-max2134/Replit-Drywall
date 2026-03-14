@@ -69,8 +69,8 @@ export function Footer() {
         </div>
 
         <nav aria-label="Service areas" className="border-t border-white/10 pt-8 mb-8">
-          <p className="text-sm text-white/60 mb-3 font-semibold">Drywall Repair Service Areas:</p>
-          <p className="text-sm text-white/50 leading-relaxed">
+          <p className="text-sm text-white/80 mb-3 font-semibold">Drywall Repair Service Areas:</p>
+          <p className="text-sm text-white/70 leading-relaxed">
             {tier1Cities.map((city, i) => (
               <span key={city.slug}>
                 <Link href={`/service-areas/${city.slug}`} className="hover:text-white transition-colors">
@@ -86,7 +86,7 @@ export function Footer() {
           </p>
         </nav>
         
-        <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-white/50">
+        <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-white/70">
           <p>&copy; {new Date().getFullYear()} Immaculate Drywall Repair LLC. All rights reserved.</p>
           <nav aria-label="Legal" className="flex flex-wrap gap-6 mt-4 md:mt-0">
             <Link href="/privacy-policy" className="hover:text-white transition-colors">Privacy Policy</Link>

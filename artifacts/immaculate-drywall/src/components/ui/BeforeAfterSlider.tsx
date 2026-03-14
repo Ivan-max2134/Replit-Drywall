@@ -8,9 +8,12 @@ interface BeforeAfterSliderProps {
   afterAlt?: string;
   aspectRatio?: "16/9" | "4/3";
   priority?: boolean;
+  beforeSrcSet?: string;
+  afterSrcSet?: string;
+  imageSizes?: string;
 }
 
-export function BeforeAfterSlider({ before, after, beforeAlt = "Before repair", afterAlt = "After repair", aspectRatio = "16/9", priority = false }: BeforeAfterSliderProps) {
+export function BeforeAfterSlider({ before, after, beforeAlt = "Before repair", afterAlt = "After repair", aspectRatio = "16/9", priority = false, beforeSrcSet, afterSrcSet, imageSizes }: BeforeAfterSliderProps) {
   const [sliderPos, setSliderPos] = useState(50);
   const [isDragging, setIsDragging] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -66,6 +69,8 @@ export function BeforeAfterSlider({ before, after, beforeAlt = "Before repair", 
     >
       <img 
         src={after} 
+        srcSet={afterSrcSet}
+        sizes={imageSizes}
         alt={afterAlt}
         loading={imgLoading}
         fetchPriority={imgFetchPriority}
@@ -76,6 +81,8 @@ export function BeforeAfterSlider({ before, after, beforeAlt = "Before repair", 
       
       <img
         src={before}
+        srcSet={beforeSrcSet}
+        sizes={imageSizes}
         alt={beforeAlt}
         loading={imgLoading}
         fetchPriority={imgFetchPriority}

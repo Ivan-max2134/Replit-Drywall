@@ -45,7 +45,7 @@ export function CookieNotice() {
         </button>
         <button
           onClick={dismiss}
-          className="absolute top-2 right-2 sm:static p-1 text-white/50 hover:text-white transition-colors"
+          className="absolute top-2 right-2 sm:static p-1 text-white/70 hover:text-white transition-colors"
           aria-label="Dismiss cookie notice"
         >
           <X className="w-4 h-4" />

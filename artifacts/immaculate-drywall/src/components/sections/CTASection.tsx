@@ -13,7 +13,7 @@ export function CTASection() {
       <div className="absolute bottom-0 left-0 w-[400px] h-[400px] border-[30px] border-white/8 rounded-full -translate-x-1/3 translate-y-1/3 -z-0" />
 
       <div className="max-w-4xl mx-auto px-5 text-center relative z-10">
-        <motion.p variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} className="text-white/60 font-bold uppercase tracking-widest text-xs mb-4">Get Started Today</motion.p>
+        <motion.p variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} className="text-white/80 font-bold uppercase tracking-widest text-xs mb-4">Get Started Today</motion.p>
         <motion.h2 variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={1} className="font-display text-3xl md:text-5xl font-extrabold text-white mb-5 leading-tight">
           Ready to fix those walls?
         </motion.h2>

@@ -162,7 +162,7 @@ export function ReviewsSection() {
                   <p className="text-foreground/80 text-sm leading-relaxed mb-6 flex-grow">"{review.text}"</p>
                   <div className="flex items-center gap-3 pt-4 border-t border-border/60">
                     {review.photoUrl ? (
-                      <img src={review.photoUrl} alt={`Photo of ${review.author}`} width={36} height={36} className="w-9 h-9 rounded-full object-cover shrink-0" referrerPolicy="no-referrer" />
+                      <img src={review.photoUrl} alt={`Photo of ${review.author}`} width={36} height={36} loading="lazy" className="w-9 h-9 rounded-full object-cover shrink-0" referrerPolicy="no-referrer" />
                     ) : (
                       <div className="w-9 h-9 rounded-full bg-accent/10 flex items-center justify-center shrink-0">
                         <span className="text-accent font-bold text-sm">{review.author[0]}</span>

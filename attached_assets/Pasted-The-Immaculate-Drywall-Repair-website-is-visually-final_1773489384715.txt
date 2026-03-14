@@ -1,0 +1,214 @@
+The Immaculate Drywall Repair website is visually finalized.
+
+IMPORTANT:
+Do not redesign the site.
+Do not change the branding, layout, typography, color palette, or section structure.
+Do not rewrite the marketing content.
+Only implement technical improvements to improve MOBILE PageSpeed Insights performance and accessibility.
+
+The goal is to fix the specific issues reported by Google PageSpeed Insights while keeping the site looking exactly the same.
+
+==================================================
+PRIMARY PAGE SPEED ISSUES TO FIX
+==================================================
+
+1. Use efficient cache lifetimes
+2. Reduce unused JavaScript
+3. Avoid long main-thread tasks
+4. Reduce render-blocking resources
+5. Improve image delivery
+6. Enable compression
+7. Fix accessibility contrast issues
+
+==================================================
+1. IMPLEMENT PROPER CACHE LIFETIMES
+==================================================
+
+PageSpeed shows that first-party assets currently have no cache lifetime configured.
+
+Apply long-lived cache headers for versioned assets in:
+
+/assets/
+/fonts/
+/images/
+
+Examples of flagged files:
+
+/assets/index-Cr36hc0K.js
+/assets/vendor-ui-BJaqCSOV.js
+/assets/vendor-motion-9xbt1yg_.js
+/assets/index-Dkj0giij.css
+/fonts/inter-latin.woff2
+/fonts/montserrat-latin.woff2
+/images/*.webp
+
+Implement proper caching:
+
+Static versioned assets:
+Cache-Control: public, max-age=31536000, immutable
+
+HTML documents:
+Use shorter cache lifetime appropriate for page updates.
+
+Ensure the build/deployment setup supports cache busting via hashed filenames.
+
+==================================================
+2. REDUCE UNUSED JAVASCRIPT
+==================================================
+
+PageSpeed identified large unused JavaScript in these bundles:
+
+/assets/index-Cr36hc0K.js (353 KB)
+/assets/vendor-ui-BJaqCSOV.js (108 KB)
+/assets/vendor-motion-9xbt1yg_.js (117 KB)
+/assets/vendor-qu…js
+
+Optimize these bundles by:
+
+• removing dead imports
+• removing unused UI components
+• reducing vendor-ui dependency footprint
+• reducing Framer Motion usage where unnecessary
+• lazy-loading non-critical components
+• code splitting sections below the fold
+• deferring non-essential scripts
+• simplifying animation logic while preserving visual appearance
+
+Goal:
+Reduce the weight of vendor-ui and vendor-motion significantly.
+
+==================================================
+3. FIX LONG MAIN THREAD TASK
+==================================================
+
+PageSpeed detected long execution from:
+
+/assets/index-Cr36hc0K.js
+
+Improve main-thread performance by:
+
+• splitting large JS bundles
+• reducing hydration cost
+• deferring non-critical scripts
+• lazy-loading below-the-fold components
+• reducing heavy runtime logic
+
+Ensure the initial page render executes minimal JS.
+
+==================================================
+4. REDUCE RENDER BLOCKING CSS
+==================================================
+
+PageSpeed flagged:
+
+/assets/index-Dkj0giij.css (94 KB)
+
+Optimize CSS delivery by:
+
+• removing unused CSS
+• minimizing the CSS bundle
+• ensuring only critical styles load immediately
+• deferring non-critical styles where safe
+• keeping the visual design unchanged
+
+==================================================
+5. ENABLE COMPRESSION
+==================================================
+
+PageSpeed indicates document compression is not enabled.
+
+Enable text compression for:
+
+HTML
+CSS
+JavaScript
+JSON
+
+Ensure the hosting environment serves compressed responses where supported.
+
+==================================================
+6. OPTIMIZE HERO IMAGE DELIVERY
+==================================================
+
+The hero image:
+
+/images/hero-after.webp
+
+Is slightly larger than required.
+
+Implement responsive image delivery using:
+
+srcset
+sizes
+
+Serve smaller image variants for mobile while maintaining quality.
+
+Ensure the hero image remains:
+
+loading="eager"
+fetchpriority="high"
+
+==================================================
+7. REDUCE THIRD PARTY IMAGE IMPACT
+==================================================
+
+PageSpeed shows weight from:
+
+Google profile images (lh3.googleusercontent.com)
+
+If these images are used for testimonials or reviews:
+
+• lazy-load them
+• reduce their impact on initial page load
+• ensure they are not blocking rendering
+
+==================================================
+8. FIX ACCESSIBILITY CONTRAST ISSUES
+==================================================
+
+PageSpeed flagged low contrast text for:
+
+Licensed & Insured · Utah's Drywall Specialists
+
+Serving Lehi, Utah County, Salt Lake County, and surrounding areas
+
+DRYWALL REPAIR label text
+
+Footer links and privacy policy
+
+Cookie notice text
+
+Fix contrast by slightly adjusting text opacity or color values while preserving the existing design style.
+
+Do not redesign these components.
+
+==================================================
+9. KEEP DESIGN IDENTICAL
+==================================================
+
+Do not change:
+
+• layout
+• section order
+• typography hierarchy
+• branding colors
+• spacing system
+• visual style
+
+Only implement technical improvements.
+
+==================================================
+10. FINAL RESULT
+==================================================
+
+After completing optimization:
+
+Explain:
+• what was changed for caching
+• how JavaScript bundles were reduced
+• how render-blocking CSS was improved
+• how compression was enabled
+• how image delivery was improved
+• which third-party resources still impact PageSpeed
+
+Ensure the final site looks visually identical but performs better on mobile.
