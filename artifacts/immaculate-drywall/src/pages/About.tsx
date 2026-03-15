@@ -212,6 +212,7 @@ export default function About() {
                   </Link>
                   <a 
                     href="tel:+17208852838"
+                    aria-label="Call Immaculate Drywall Repair at (720) 885-2838"
                     className="inline-flex justify-center items-center px-8 py-4 rounded-xl font-bold border-2 border-white/30 text-white hover:bg-white/10 transition-colors text-lg"
                   >
                     <Phone className="w-5 h-5 mr-2" /> Call (720) 885-2838

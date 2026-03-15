@@ -56,7 +56,7 @@ export function Footer() {
             <ul className="space-y-4 text-white/80">
               <li className="flex items-start gap-3">
                 <Phone className="w-5 h-5 text-accent shrink-0 mt-0.5" />
-                <span><a href="tel:+17208852838" className="hover:text-white transition-colors">(720) 885-2838</a><br/>Mon-Sat: 8am - 8pm</span>
+                <span><a href="tel:+17208852838" aria-label="Call Immaculate Drywall Repair at (720) 885-2838" className="hover:text-white transition-colors">(720) 885-2838</a><br/>Mon-Sat: 8am - 8pm</span>
               </li>
               <li className="flex items-start gap-3">
                 <Mail className="w-5 h-5 text-accent shrink-0 mt-0.5" />

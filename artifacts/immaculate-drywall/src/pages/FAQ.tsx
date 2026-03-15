@@ -137,7 +137,7 @@ export default function FAQ() {
           <m.div variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={3} className="mt-14 bg-white rounded-2xl border border-border p-8 text-center">
             <p className="text-muted-foreground mb-6">Still have questions? We're happy to help.</p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-6">
-              <a href="tel:+17208852838" className="inline-flex items-center gap-2 text-accent font-bold hover:text-primary transition-colors">
+              <a href="tel:+17208852838" aria-label="Call Immaculate Drywall Repair at (720) 885-2838" className="inline-flex items-center gap-2 text-accent font-bold hover:text-primary transition-colors">
                 <Phone className="w-4 h-4" /> Call (720) 885-2838
               </a>
               <span className="hidden sm:inline text-border">|</span>

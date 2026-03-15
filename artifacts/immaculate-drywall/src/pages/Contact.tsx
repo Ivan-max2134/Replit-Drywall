@@ -274,7 +274,7 @@ function ContactInner() {
               </ul>
               <div className="mt-6 pt-4 border-t border-white/10">
                 <p className="text-sm text-white/60 mb-3">Prefer to call or text?</p>
-                <a href="tel:+17208852838" className="inline-flex items-center gap-2 bg-accent text-white font-bold px-5 py-3 rounded-xl hover:bg-accent/90 transition-colors w-full justify-center">
+                <a href="tel:+17208852838" aria-label="Call Immaculate Drywall Repair at (720) 885-2838" className="inline-flex items-center gap-2 bg-accent text-white font-bold px-5 py-3 rounded-xl hover:bg-accent/90 transition-colors w-full justify-center">
                   <Phone className="w-4 h-4" /> Call (720) 885-2838
                 </a>
               </div>
