@@ -54,9 +54,9 @@ export function HeroSection() {
 
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 w-full">
         <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
-          <div>
+          <div className="min-w-0">
             <div
-              className="hero-item inline-flex items-center gap-2 px-3 sm:px-4 py-2 rounded-full bg-accent/5 text-accent font-semibold text-xs sm:text-sm mb-8 border border-accent/20 tracking-wide whitespace-nowrap"
+              className="hero-item inline-flex items-center gap-2 px-3 sm:px-4 py-2 rounded-full bg-accent/5 text-accent font-semibold text-xs sm:text-sm mb-8 border border-accent/20 tracking-wide sm:whitespace-nowrap"
               style={{ "--hero-delay": "0s" } as React.CSSProperties}
             >
               <Shield className="w-4 h-4 shrink-0" /> <span>Licensed & Insured · Utah's Drywall Specialists</span>
@@ -66,8 +66,8 @@ export function HeroSection() {
               className="hero-item font-display font-extrabold tracking-tight leading-[1.05] text-primary mb-6"
               style={{ "--hero-delay": "0.1s" } as React.CSSProperties}
             >
-              <span className="block text-5xl sm:text-6xl lg:text-7xl">IMMACULATE</span>
-              <span className="block text-4xl sm:text-5xl lg:text-6xl text-accent">Drywall Repair</span>
+              <span className="block text-4xl sm:text-6xl lg:text-7xl">IMMACULATE</span>
+              <span className="block text-3xl sm:text-5xl lg:text-6xl text-accent">Drywall Repair</span>
             </h1>
 
             <p
