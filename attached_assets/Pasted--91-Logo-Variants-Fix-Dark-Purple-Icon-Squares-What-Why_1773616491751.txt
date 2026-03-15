@@ -1,0 +1,24 @@
+#91 - Logo Variants: Fix Dark + Purple + Icon Squares
+What & Why
+The existing dark logo uses a plain text "I" inside the icon box, while the light logo uses a proper geometric 3-bar "I" mark (top horizontal bar + vertical stem + bottom horizontal bar). The user wants the dark version fixed to match the light version's icon style, plus four new logo variants added to the canvas.
+
+Done looks like
+Dark logo updated: the icon box shows the same 3-rectangle geometric I mark (top bar + stem + bottom bar) instead of a plain text character
+Two purple variants on canvas (dark background + light background), using purple accent (~#7C3AED) instead of the current blue (#1e6fd9)
+Two standalone icon-only squares on canvas: just the square mark with the geometric I, no company name text — one on white background, one on navy background
+All new variants labelled clearly on the canvas next to the existing light/dark logos
+All variants use the same geometric I mark (3 rectangles, consistent proportions)
+Out of scope
+Changing the website navbar logo
+Changing any site code or colors
+Redesigning the overall logo layout
+Tasks
+Fix dark logo SVG/PNG — Update .canvas/assets/logo-dark.svg to replace the <text>I</text> element with the same 3-rectangle geometric I mark used in the light version, scaled to the dark box size. Re-export as PNG and update the canvas image.
+
+Create purple light logo — Clone the light SVG, swap the blue accent (#1e6fd9) and the dark fill (#1a3860) for purple equivalents (~#7C3AED / #2D1B69), export PNG, place on canvas with label.
+
+Create purple dark logo — Clone the fixed dark SVG, swap blue/navy for purple, export PNG, place on canvas with label.
+
+Create icon-only light square — Just the square icon mark (no text, no company name) on a white background, using navy/blue colors. Export PNG, place on canvas with label.
+
+Create icon-only dark square — Just the square icon mark (no text) on a navy background, using white/blue colors. Export PNG, place on canvas with label.

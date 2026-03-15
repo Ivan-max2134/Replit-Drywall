@@ -1,7 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 180" width="740" height="180">
   <rect width="740" height="180" rx="16" fill="#1a3860"/>
   <rect x="18" y="18" width="144" height="144" rx="26" fill="#1a3860" stroke="#1e6fd9" stroke-width="2.5"/>
-  <text x="90" y="122" text-anchor="middle" font-family="Montserrat, 'Helvetica Neue', Arial, sans-serif" font-weight="800" font-size="100" fill="#ffffff">I</text>
+  <rect x="54" y="37" width="72" height="12" rx="3" fill="#ffffff"/>
+  <rect x="78" y="49" width="24" height="82" fill="#ffffff"/>
+  <rect x="54" y="131" width="72" height="12" rx="3" fill="#ffffff"/>
   <text x="186" y="82" font-family="Montserrat, 'Helvetica Neue', Arial, sans-serif" font-weight="800" font-size="48" fill="#ffffff" letter-spacing="3">IMMACULATE</text>
   <rect x="186" y="94" width="520" height="2" rx="1" fill="#1e6fd9" opacity="0.5"/>
   <text x="186" y="136" font-family="Montserrat, 'Helvetica Neue', Arial, sans-serif" font-weight="700" font-size="26" fill="#1e6fd9" letter-spacing="7">DRYWALL REPAIR</text>
