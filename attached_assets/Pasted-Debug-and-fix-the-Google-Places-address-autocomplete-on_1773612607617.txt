@@ -1,0 +1,100 @@
+Debug and fix the Google Places address autocomplete on my EXISTING form for immaculatedrywallrepair.com.
+
+CURRENT ISSUE
+We previously added Google Places autocomplete to the existing property address field on my form, but it is not behaving correctly.
+When I click into the property address field and start typing numbers or an address, Google suggestions are NOT appearing as expected.
+
+GOAL
+Find out exactly why the autocomplete suggestions are not showing, then fix the implementation so the existing property address field properly shows Google-recommended addresses while typing.
+
+IMPORTANT RULES
+1. Audit and debug first before changing anything.
+2. Do NOT create a new form.
+3. Do NOT redesign the form.
+4. Do NOT add a visible map or map preview.
+5. Do NOT remove existing working form functionality.
+6. Only fix and harden the current autocomplete implementation on the EXISTING property address field.
+7. Keep the existing styling and layout intact unless a tiny adjustment is needed for the dropdown to display properly.
+8. After fixing, verify it works on desktop and mobile.
+
+DEBUG CHECKLIST
+Inspect the current implementation and check all of the following:
+
+A. FIELD ATTACHMENT
+- Confirm autocomplete is attaching to the correct existing property address input
+- Confirm the selector/ID/class still matches the live form
+- Check whether the form or input is rendered dynamically after page load
+- If the field is rendered after load, rework initialization timing so autocomplete attaches correctly
+
+B. GOOGLE LIBRARY LOADING
+- Confirm the Google Maps JavaScript / Places library is actually loading successfully
+- Confirm there are no console errors
+- Confirm the correct library is requested for Places Autocomplete
+- Confirm the script is not blocked by CSP, ad blockers, async timing issues, or bad import usage
+
+C. API KEY / GOOGLE CLOUD CONFIG
+- Check whether the API key is present and wired correctly
+- Check whether the key is restricted too tightly or incorrectly
+- Check whether the correct APIs are enabled in Google Cloud
+- Confirm the implementation is using the proper API/library for address suggestions
+- If needed, improve logging or developer messaging so the failure reason is obvious
+
+D. FORM / FRONTEND CONFLICTS
+- Check whether browser autofill, another autocomplete library, custom input masking, or form scripts are interfering
+- Check whether the input is disabled, overlayed, duplicated, or replaced by framework re-renders
+- Check whether the Google dropdown is appearing behind other elements because of z-index / overflow / positioning issues
+- Check whether a parent container has overflow hidden or another CSS rule that hides the dropdown
+
+E. PLACE RESULT HANDLING
+- Confirm autocomplete is configured for address suggestions
+- Confirm selection handling is wired properly
+- Confirm city/state/zip autofill still works if those fields exist
+- Confirm it does not break when only one address field exists
+
+F. MOBILE / RESPONSIVENESS
+- Confirm suggestions display properly on mobile
+- Confirm tapping suggestions works
+- Confirm no layout container is clipping the dropdown
+
+WHAT I WANT FIXED
+Make the property address field on the EXISTING form behave like this:
+- user clicks into the property address field
+- user starts typing address numbers/street
+- Google suggestions appear in a dropdown
+- user taps/clicks one
+- the field fills correctly
+- if city/state/zip fields already exist, fill those too
+- no map appears anywhere
+
+IMPLEMENTATION REQUIREMENTS
+- Use the existing form only
+- Do not duplicate fields
+- Do not add demo Google components
+- Do not use gmp-map, markers, or any map display UI
+- Keep the implementation production-ready and clean
+- If initialization timing is the problem, fix it robustly
+- If z-index/overflow is the problem, fix it cleanly without ugly UI side effects
+- If the API key/config is the problem, identify exactly what needs manual correction in Google Cloud
+
+ADD DEBUGGING
+Temporarily add useful developer-safe logging during the fix so the root cause is identifiable, then keep only clean essential logic after confirming the issue is solved.
+
+FINAL VERIFICATION
+Before finishing, verify all of the following:
+1. no new form was created
+2. no map is visible
+3. autocomplete is attached to the real existing property address field
+4. suggestions appear while typing
+5. selecting a suggestion fills the address properly
+6. city/state/zip populate if those fields exist
+7. dropdown is not hidden behind other elements
+8. form submission still works
+9. mobile behavior works cleanly
+
+FINAL REPORT
+After fixing, report:
+- root cause of why suggestions were not appearing
+- exact files changed
+- exact field/input autocomplete was attached to
+- whether the issue was script loading, selector mismatch, API config, CSS/z-index, timing, or something else
+- whether any manual Google Cloud changes are still required
