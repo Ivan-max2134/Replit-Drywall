@@ -5,7 +5,7 @@ export default function TermsOfService() {
   return (
     <div className="min-h-screen bg-background">
       <SeoHead
-        title="Terms of Service | Immaculate Drywall Repair – Lehi, Utah"
+        title="Terms of Service | Immaculate Drywall Repair – Lehi, Utah County"
         description="Terms of service for the Immaculate Drywall Repair website. Review acceptable use, disclaimers, and limitations of liability."
         canonical="https://immaculatedrywallrepair.com/terms-of-service"
       />

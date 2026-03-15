@@ -6,7 +6,7 @@ export default function CookiePolicy() {
   return (
     <div className="min-h-screen bg-background">
       <SeoHead
-        title="Cookie Policy | Immaculate Drywall Repair – Lehi, Utah"
+        title="Cookie Policy | Immaculate Drywall Repair – Lehi, Utah County"
         description="Learn about the cookies used on the Immaculate Drywall Repair website, how to manage your preferences, and your choices regarding cookie usage."
         canonical="https://immaculatedrywallrepair.com/cookie-policy"
       />

@@ -6,7 +6,7 @@ export default function PrivacyRequest() {
   return (
     <div className="min-h-screen bg-background">
       <SeoHead
-        title="Privacy Request | Immaculate Drywall Repair – Lehi, Utah"
+        title="Privacy Data Request | Immaculate Drywall Repair – Lehi, Utah"
         description="Submit a privacy request to access, correct, or delete your personal data held by Immaculate Drywall Repair."
         canonical="https://immaculatedrywallrepair.com/privacy-request"
       />

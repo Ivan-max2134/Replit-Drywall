@@ -69,7 +69,7 @@ export default function DrywallRepairCost() {
   return (
     <div className="min-h-screen bg-background">
       <SeoHead
-        title="Drywall Repair Cost Guide | Immaculate Drywall Repair"
+        title="Drywall Repair Cost Guide Utah | Pricing | Immaculate Drywall"
         description="How much does drywall repair cost? See our pricing guide for small, medium, and large repairs. $100 minimum service call. Free estimates for all drywall repair projects in Utah."
         canonical="https://immaculatedrywallrepair.com/drywall-repair-cost"
       />

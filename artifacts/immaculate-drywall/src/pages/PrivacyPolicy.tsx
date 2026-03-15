@@ -5,7 +5,7 @@ export default function PrivacyPolicy() {
   return (
     <div className="min-h-screen bg-background">
       <SeoHead
-        title="Privacy Policy | Immaculate Drywall Repair – Lehi, Utah"
+        title="Privacy Policy | Immaculate Drywall Repair – Lehi, Utah County"
         description="Privacy policy for Immaculate Drywall Repair. Learn how we collect, use, and protect your personal information."
         canonical="https://immaculatedrywallrepair.com/privacy-policy"
       />
