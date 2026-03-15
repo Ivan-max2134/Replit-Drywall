@@ -22,7 +22,7 @@ export default function WaterDamageDrywallRepair() {
   return (
     <div className="min-h-screen bg-background">
       <SeoHead
-        title="Water Damage Drywall Repair Utah | Leak & Moisture Fix"
+        title="Water Damage Drywall Repair Utah | Leak & Moisture Restoration"
         description="Repair water damaged drywall after leaks or flooding. Remove damaged drywall and restore walls and ceilings with professional repairs."
         canonical="https://immaculatedrywallrepair.com/water-damage-drywall-repair"
       />

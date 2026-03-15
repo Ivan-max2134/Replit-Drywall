@@ -8,7 +8,7 @@ export default function About() {
   return (
     <div className="min-h-screen bg-background">
       <SeoHead
-        title="About Immaculate Drywall Repair | Lehi, Utah"
+        title="About Immaculate Drywall Repair | 3rd Generation Craftsman, Lehi UT"
         description="Meet Ivan Johnson, owner of Immaculate Drywall Repair. 3rd generation drywaller with 10+ years experience based in Lehi, Utah. Licensed & insured. Same-day drywall repair available."
         canonical="https://immaculatedrywallrepair.com/about"
       />

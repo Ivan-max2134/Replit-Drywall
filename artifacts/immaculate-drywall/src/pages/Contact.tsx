@@ -177,7 +177,7 @@ function ContactInner() {
   return (
     <div className="min-h-screen bg-background pb-24">
       <SeoHead
-        title="Free Drywall Repair Estimate | Utah County & SLC"
+        title="Free Drywall Repair Estimate | Utah County & Salt Lake County"
         description="Request a free drywall repair estimate in Utah County and Salt Lake County. Same-day service available. Call (720) 885-2838 or fill out our quick quote form."
         canonical="https://immaculatedrywallrepair.com/contact"
       />

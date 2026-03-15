@@ -5,7 +5,7 @@ export default function ServiceRepairDisclaimer() {
   return (
     <div className="min-h-screen bg-background">
       <SeoHead
-        title="Service & Repair Disclaimer | Immaculate Drywall Repair"
+        title="Service & Repair Disclaimer | Immaculate Drywall Repair – Utah"
         description="Service and repair disclaimer for Immaculate Drywall Repair. Learn about our estimate policies, texture and paint matching limitations, and workmanship warranty."
         canonical="https://immaculatedrywallrepair.com/service-repair-disclaimer"
       />

@@ -5,7 +5,7 @@ export default function AccessibilityStatement() {
   return (
     <div className="min-h-screen bg-background">
       <SeoHead
-        title="Accessibility Statement | Immaculate Drywall Repair"
+        title="Accessibility Statement | Immaculate Drywall Repair – Lehi, UT"
         description="Accessibility commitment for the Immaculate Drywall Repair website. Learn about our efforts to provide an accessible experience for all users."
         canonical="https://immaculatedrywallrepair.com/accessibility"
       />

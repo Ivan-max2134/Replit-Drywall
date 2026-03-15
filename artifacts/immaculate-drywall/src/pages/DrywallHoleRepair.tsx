@@ -22,7 +22,7 @@ export default function DrywallHoleRepair() {
   return (
     <div className="min-h-screen bg-background">
       <SeoHead
-        title="Drywall Hole Repair Utah | Professional Wall Fixes"
+        title="Drywall Hole Repair Utah | Professional Patching & Texture Match"
         description="Professional drywall hole repair for small and large wall damage. Seamless patching and texture matching that restores your walls perfectly."
         canonical="https://immaculatedrywallrepair.com/drywall-hole-repair"
       />

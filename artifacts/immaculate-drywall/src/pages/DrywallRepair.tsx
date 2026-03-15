@@ -56,7 +56,7 @@ export default function DrywallRepair() {
   return (
     <div className="min-h-screen bg-background">
       <SeoHead
-        title="Drywall Repair Utah | Wall & Ceiling Repair Experts"
+        title="Drywall Repair Utah | Professional Wall & Ceiling Repair Experts"
         description="Expert drywall repair including holes, cracks, ceilings, and water damage. Fast, professional drywall repair with seamless texture matching."
         canonical="https://immaculatedrywallrepair.com/drywall-repair"
       />

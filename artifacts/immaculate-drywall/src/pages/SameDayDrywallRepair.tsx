@@ -22,7 +22,7 @@ export default function SameDayDrywallRepair() {
   return (
     <div className="min-h-screen bg-background">
       <SeoHead
-        title="Same-Day Drywall Repair Utah | One-Visit Service"
+        title="Same-Day Drywall Repair Utah | One-Visit Service, Lehi Based"
         description="Need drywall repair today? Fast same-day drywall repair services for holes, cracks, and damaged walls."
         canonical="https://immaculatedrywallrepair.com/same-day-drywall-repair"
       />

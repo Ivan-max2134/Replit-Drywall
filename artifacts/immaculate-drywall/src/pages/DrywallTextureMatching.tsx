@@ -76,7 +76,7 @@ export default function DrywallTextureMatching() {
   return (
     <div className="min-h-screen bg-background">
       <SeoHead
-        title="Drywall Texture Matching Utah | Knockdown & More"
+        title="Drywall Texture Matching Utah | Knockdown, Orange Peel & Smooth"
         description="Professional drywall texture matching in Utah County and Salt Lake County. We match knockdown, orange peel, smooth, skip trowel, and any other wall texture perfectly. Call (720) 885-2838."
         canonical="https://immaculatedrywallrepair.com/drywall-texture-matching"
       />

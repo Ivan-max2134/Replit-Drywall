@@ -22,7 +22,7 @@ export default function DrywallCrackRepair() {
   return (
     <div className="min-h-screen bg-background">
       <SeoHead
-        title="Drywall Crack Repair in Utah | Wall Crack Experts"
+        title="Drywall Crack Repair in Utah | Settling & Stress Crack Experts"
         description="Professional drywall crack repair for settling cracks, stress cracks, and damaged walls. Clean repairs that restore your wall's appearance."
         canonical="https://immaculatedrywallrepair.com/drywall-crack-repair"
       />

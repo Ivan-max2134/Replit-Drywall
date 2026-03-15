@@ -240,7 +240,7 @@ export default function Gallery() {
   return (
     <div className="min-h-screen bg-background">
       <SeoHead
-        title="Drywall Repair Gallery | Before & After Photos"
+        title="Drywall Repair Gallery | Before & After Photos | Utah Projects"
         description="Before and after drywall repair photos from real projects in Utah County and Salt Lake County. See hole repairs, ceiling repairs, crack repairs, and texture matching examples. Serving Lehi, Orem, Sandy, and more."
         canonical="https://immaculatedrywallrepair.com/gallery"
       />
