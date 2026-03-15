@@ -202,13 +202,59 @@ function buildHeadTags(route, data) {
   ].join("\n    ");
 }
 
-function buildPrerenderedContent(data) {
-  return [
-    `<h1>${escapeHtml(data.h1)}</h1>`,
-    `<p>${escapeHtml(data.description)}</p>`,
-    `<p>Immaculate Drywall Repair — Professional drywall repair in Utah County and Salt Lake County. Call <a href="tel:+17208852838">(720) 885-2838</a> for a free estimate.</p>`,
-    `<nav><a href="/">Home</a> | <a href="/drywall-repair">Drywall Repair</a> | <a href="/contact">Get Estimate</a> | <a href="/service-areas">Service Areas</a></nav>`,
-  ].join("\n");
+function buildPrerenderedContent(route, data) {
+  const cityLinks = Object.entries(cityNames).slice(0, 12).map(
+    ([slug, name]) => `<a href="/service-areas/${slug}">${escapeHtml(name)}</a>`
+  ).join(" | ");
+
+  const serviceLinks = [
+    { href: "/drywall-repair", text: "Drywall Repair" },
+    { href: "/drywall-hole-repair", text: "Hole Repair" },
+    { href: "/ceiling-drywall-repair", text: "Ceiling Repair" },
+    { href: "/drywall-crack-repair", text: "Crack Repair" },
+    { href: "/water-damage-drywall-repair", text: "Water Damage Repair" },
+    { href: "/same-day-drywall-repair", text: "Same-Day Repair" },
+    { href: "/drywall-texture-matching", text: "Texture Matching" },
+    { href: "/drywall-repair-cost", text: "Repair Cost Guide" },
+  ].map(l => `<a href="${l.href}">${l.text}</a>`).join(" | ");
+
+  return `<div style="max-width:960px;margin:0 auto;padding:2rem 1rem;font-family:system-ui,sans-serif">
+  <header>
+    <a href="/" style="font-weight:800;font-size:1.5rem;text-decoration:none;color:#0B203C">IMMACULATE</a>
+    <span style="display:block;font-size:0.75rem;font-weight:700;color:#1D6ED7;letter-spacing:0.2em;text-transform:uppercase">Drywall Repair</span>
+    <nav style="margin-top:1rem;font-size:0.875rem">
+      <a href="/drywall-repair">Drywall Repair</a> |
+      <a href="/gallery">Gallery</a> |
+      <a href="/service-areas">Service Areas</a> |
+      <a href="/about">About Us</a> |
+      <a href="/contact">Contact</a>
+    </nav>
+  </header>
+  <main style="margin-top:2rem">
+    <h1 style="font-size:2rem;font-weight:800;color:#0B203C">${escapeHtml(data.h1)}</h1>
+    <p style="font-size:1.125rem;color:#555;margin-top:1rem">${escapeHtml(data.description)}</p>
+    <p style="margin-top:1.5rem">
+      <strong>Call for a free estimate:</strong>
+      <a href="tel:+17208852838" style="color:#1D6ED7;font-weight:700">(720) 885-2838</a>
+    </p>
+    <p style="margin-top:0.5rem">
+      <a href="/contact" style="color:#1D6ED7;font-weight:700">Request a Free Estimate Online →</a>
+    </p>
+    <section style="margin-top:2rem">
+      <h2 style="font-size:1.25rem;font-weight:700;color:#0B203C">Our Services</h2>
+      <p style="font-size:0.875rem;margin-top:0.5rem">${serviceLinks}</p>
+    </section>
+    <section style="margin-top:1.5rem">
+      <h2 style="font-size:1.25rem;font-weight:700;color:#0B203C">Service Areas</h2>
+      <p style="font-size:0.875rem;margin-top:0.5rem">${cityLinks} | <a href="/service-areas">View All →</a></p>
+    </section>
+  </main>
+  <footer style="margin-top:3rem;padding-top:1.5rem;border-top:1px solid #ddd;font-size:0.75rem;color:#666">
+    <p>Immaculate Drywall Repair — Professional drywall repair in Utah County and Salt Lake County.</p>
+    <p>Based in Lehi, Utah. Licensed &amp; Insured. <a href="tel:+17208852838">(720) 885-2838</a></p>
+    <p style="margin-top:0.5rem">© ${new Date().getFullYear()} Immaculate Drywall LLC. All rights reserved.</p>
+  </footer>
+</div>`;
 }
 
 async function prerender() {
@@ -262,10 +308,10 @@ async function prerender() {
       `    ${ogUrlTag}\n    ${canonicalTag}\n  </head>`
     );
 
-    const prerenderedContent = buildPrerenderedContent(data);
+    const prerenderedContent = buildPrerenderedContent(route, data);
     page = page.replace(
       '<div id="root"></div>',
-      `<div id="root"></div>\n    <noscript>${prerenderedContent}</noscript>`
+      `<div id="root">${prerenderedContent}</div>`
     );
 
     const filePath = route === "/"

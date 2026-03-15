@@ -400,8 +400,9 @@ function ContactInner() {
                           name="cityOther"
                           render={({ field }) => (
                             <FormItem>
+                              <FormLabel className="sr-only">Your City</FormLabel>
                               <FormControl>
-                                <Input placeholder="Enter your city" className="h-12 bg-muted/50 border-border" {...field} />
+                                <Input placeholder="Enter your city" aria-label="Enter your city" className="h-12 bg-muted/50 border-border" {...field} />
                               </FormControl>
                               <FormMessage />
                             </FormItem>
@@ -441,8 +442,9 @@ function ContactInner() {
                           name="repairTypeOther"
                           render={({ field }) => (
                             <FormItem>
+                              <FormLabel className="sr-only">Describe the Repair</FormLabel>
                               <FormControl>
-                                <Input placeholder="Describe the repair needed" className="h-12 bg-muted/50 border-border" {...field} />
+                                <Input placeholder="Describe the repair needed" aria-label="Describe the repair needed" className="h-12 bg-muted/50 border-border" {...field} />
                               </FormControl>
                               <FormMessage />
                             </FormItem>
