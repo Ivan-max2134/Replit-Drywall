@@ -1,0 +1,111 @@
+Integrate Google Places address autocomplete into my EXISTING “Get Estimate” form on immaculatedrywallrepair.com.
+
+IMPORTANT GOAL
+Do NOT create a new form.
+Do NOT redesign the form.
+Do NOT add a visible map.
+Do NOT add a map preview, pin, split layout, sandbox demo UI, or any extra Google Maps visual components.
+
+The only goal is:
+Add Google address autocomplete functionality to the existing address field in my current Get Estimate form so users can start typing their address and select a real Google-suggested address.
+
+WHAT I WANT THE USER EXPERIENCE TO BE
+- Customer goes to the existing Get Estimate form
+- Customer clicks into the address field
+- As they type, Google suggests real addresses
+- Customer selects their address from the dropdown
+- The form then autofills the related address fields if those fields exist in the current form, such as:
+  - street address
+  - city
+  - state
+  - zip code
+  - country
+- No visible map should appear anywhere
+- No Google demo interface should appear
+- The form should stay visually consistent with the current website design
+
+CRITICAL INSTRUCTIONS
+1. Audit the current codebase first and find the EXISTING Get Estimate form.
+2. Integrate autocomplete into the existing form only.
+3. Reuse the current address input if one already exists.
+4. If the current form has separate fields for city, state, zip, etc., populate them automatically after address selection.
+5. If the current form only has one address field, then only enhance that one field with autocomplete and do not force extra UI.
+6. Do not break current form submission behavior.
+7. Do not change current styling unless required for proper dropdown display.
+8. Do not add unnecessary packages if the existing stack can support a clean implementation.
+9. Make sure this works on desktop and mobile.
+10. Make sure browser autofill does not conflict badly with Google autocomplete.
+11. Keep this implementation production-ready and clean.
+
+REMOVE / DO NOT USE
+Do not use or recreate any of the following from the Google sandbox demo:
+- gmp-map
+- gmp-advanced-marker
+- gmpx-split-layout
+- visible map containers
+- CTA button from the demo
+- demo layout wrappers
+- any code that renders or recenters a map
+- any code that places a pin or marker
+- any unnecessary Google extended component UI
+
+IMPLEMENTATION REQUIREMENTS
+- Use Google Places Autocomplete only
+- Limit suggestions to physical street addresses where appropriate
+- Parse the selected place result and map the values into the current form fields if those fields exist
+- Ensure dropdown appears correctly over the form UI
+- Keep labels/placeholders intact unless necessary
+- Preserve accessibility as much as possible
+- Do not create duplicate address inputs
+
+ADDRESS FIELD MAPPING
+If these fields already exist in the current form, map the selected place into them:
+- street address → street_number + route
+- city → locality
+- state → administrative_area_level_1
+- zip → postal_code
+- country → country
+
+If field names or IDs differ, inspect the current form and wire the mapping to the actual existing field names/IDs in the project.
+
+API KEY / SECURITY REQUIREMENTS
+- Do NOT hardcode the Google Maps / Places API key directly in frontend source files if avoidable
+- Move the key into the project’s environment variable setup if the stack supports it cleanly
+- If the frontend must access the key, implement it the safest practical way for this stack
+- Make sure the key is intended for Google Places / Maps JavaScript usage
+- Do not expose secrets unnecessarily
+
+EXPECTED OUTPUT
+Make the code changes directly in the existing project and then report:
+1. which existing form you found
+2. which file(s) were edited
+3. which field(s) autocomplete was attached to
+4. which fields are auto-populated after selection
+5. whether any styling adjustments were needed
+6. whether the API key setup was improved
+7. anything that still requires manual setup in Google Cloud
+
+REFERENCE BEHAVIOR
+I already tested Google’s sandbox starter code, but I do NOT want that demo embedded as-is.
+I only want the useful behavior from it:
+- address autocomplete
+- optional autofill of existing address-related fields
+
+I do NOT want:
+- map preview
+- marker
+- split layout
+- demo CTA button
+- Google sample page structure
+
+FINAL VERIFICATION
+Before finishing, verify all of the following:
+- no new duplicate form was created
+- no map is visible on the page
+- existing Get Estimate form still submits correctly
+- autocomplete works on the existing address field
+- city/state/zip populate correctly if those fields exist
+- mobile behavior is clean
+- styling still matches the site
+
+Use the minimum necessary code changes to add this feature cleanly into the current live form.
