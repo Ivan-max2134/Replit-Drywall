@@ -1,0 +1,460 @@
+Perform a full legal, privacy, accessibility, consent, and technical compliance audit of this website codebase and live implementation for immaculatedrywallrepair.com, then make only the necessary changes to bring it into a strong business-website compliance standard for a U.S.-based contractor / home-service company.
+
+CRITICAL EXECUTION RULES
+1. FIRST audit everything before changing anything.
+2. If a required item is already fully present and properly implemented, leave it alone.
+3. If a required item exists but is incomplete, improve it instead of replacing it.
+4. If a required item is missing, add it cleanly and professionally.
+5. Do not break design, branding, SEO, forms, analytics architecture, or current conversion flow.
+6. Preserve existing legal pages if they already exist, but upgrade them if needed.
+7. Avoid duplicates. Do not create duplicate cookie banners, duplicate legal pages, duplicate routes, duplicate consent systems, or overlapping scripts.
+8. Search the existing codebase first for anything related to legal/compliance before making edits.
+9. Keep all copy professional, homeowner-friendly, and aligned with a Utah-based drywall repair business.
+10. Use environment variables for configurable settings where appropriate.
+11. Prefer production-ready implementations over placeholders whenever feasible.
+12. Keep all additions accessible, mobile friendly, and visually consistent with the current branding.
+13. Do not add fake or superficial compliance elements. If something is implemented, it must function correctly.
+14. After changes, output a clear compliance report showing:
+   - what was already compliant
+   - what was partially compliant
+   - what was missing
+   - what was added or updated
+   - any items that still require human legal review
+15. Also list exact files, components, routes, scripts, and backend handlers changed.
+
+====================================
+PRE-AUDIT SEARCH REQUIREMENT
+====================================
+
+Before making any edits, search the entire codebase for all existing implementations or references related to:
+- cookie
+- consent
+- privacy
+- accessibility
+- ADA
+- WCAG
+- TCPA
+- SMS
+- terms
+- disclaimer
+- copyright
+- legal
+- policy
+- data request
+- privacy request
+- robots
+- sitemap
+- canonical
+- noindex
+- security headers
+- analytics
+- Google Analytics
+- Google Ads
+- Meta Pixel
+- tracking
+- form submission
+- quote form
+- contact form
+
+If any of these are already present:
+- review them first
+- determine whether they are complete, partial, duplicated, or broken
+- upgrade rather than replace whenever possible
+- avoid creating overlapping or conflicting systems
+
+====================================
+PHASE 1 — FULL AUDIT BEFORE MAKING CHANGES
+====================================
+
+Scan the full codebase and live site behavior for all of the following:
+
+A. COOKIE CONSENT / TRACKING COMPLIANCE
+- Check whether a cookie consent banner already exists
+- Check whether it:
+  - appears on first visit
+  - allows Accept All / Reject Non-Essential / Manage Preferences
+  - blocks non-essential cookies/scripts before consent where technically applicable
+  - stores consent choice
+  - allows reopening cookie preferences later
+  - links to Privacy Policy and Cookie Policy
+- Detect whether the site uses or is prepared to use:
+  - Google Analytics
+  - Google Ads
+  - Meta Pixel
+  - call tracking
+  - embedded maps/videos
+  - other analytics/marketing scripts
+- Determine whether scripts are currently firing before consent
+- Determine whether any scripts are duplicated, hardcoded incorrectly, or loaded too early
+
+B. PRIVACY / LEGAL PAGE COVERAGE
+Check whether these pages exist and whether they are sufficiently complete:
+- Privacy Policy
+- Terms of Service / Terms and Conditions
+- Cookie Policy
+- Accessibility Statement
+- Service Disclaimer
+- Data Request / Privacy Rights page
+- Copyright / Intellectual Property notice
+- any Contact / Business Information disclosure page or footer disclosure
+
+C. FORM / LEAD CAPTURE COMPLIANCE
+Audit every form, including:
+- quote request forms
+- contact forms
+- popup forms
+- mobile forms
+- hidden forms
+- callback/request forms
+- any multi-step forms
+
+Check for:
+- consent language near form submission
+- SMS/TCPA disclosure if phone number is collected and texting may occur
+- privacy policy acknowledgment
+- checkbox behavior where needed
+- proper labeling for accessibility
+- required vs optional field logic
+- backend capture of consent fields
+- storage of timestamp / consent version if feasible
+- spam prevention
+- validation
+- whether optional fields are incorrectly required
+
+D. ADA / ACCESSIBILITY TECHNICAL COMPLIANCE
+Run a practical accessibility review aligned with WCAG 2.1 AA / 2.2 AA best practices:
+- semantic heading structure
+- landmarks and regions
+- alt text on informative images
+- decorative images excluded correctly
+- form labels and error states
+- keyboard navigation
+- visible focus states
+- skip-to-content link
+- color contrast
+- ARIA usage only where appropriate
+- button/link naming clarity
+- modal accessibility
+- mobile accessibility
+- reduced motion support if relevant
+- screen-reader-friendly nav/menu behavior
+
+E. BUSINESS DISCLOSURE / COPYRIGHT
+Check whether the site clearly shows:
+- business name
+- contact phone
+- contact email if available
+- service area
+- copyright notice in footer
+- year auto-updating or current year display
+- ownership language for site content
+
+F. DATA RIGHTS / PRIVACY REQUEST HANDLING
+Check if the site provides a clear way for users to:
+- request access to their personal data
+- request deletion of their personal data
+- ask privacy questions
+- contact the business regarding privacy concerns
+
+G. ROBOTS / INDEXING TRANSPARENCY / SEO TECHNICALS
+Check for:
+- robots.txt
+- sitemap.xml
+- canonical tags
+- proper indexing behavior
+- no accidental noindex on important pages
+- legal pages indexability as appropriate
+- whether robots.txt is valid and not blocking important pages/assets
+
+H. SECURITY / BASIC TRUST COMPLIANCE
+Check for:
+- HTTPS usage assumptions in frontend links
+- secure form submission
+- rel attributes on external links where appropriate
+- input sanitization patterns if form handlers are in this repo
+- rate limiting / spam prevention / honeypot / captcha where appropriate
+- security headers if controlled in app layer:
+  - Content-Security-Policy
+  - X-Content-Type-Options
+  - Referrer-Policy
+  - Permissions-Policy
+  - Strict-Transport-Security where appropriate
+- cookie security flags where applicable
+- absence of exposed secrets in client code
+- absence of debug or placeholder legal text in production
+
+====================================
+PHASE 2 — IMPLEMENT OR IMPROVE WHAT IS NEEDED
+====================================
+
+If anything is missing or incomplete, implement the following.
+
+------------------------------------
+1. COOKIE CONSENT BANNER
+------------------------------------
+
+Create or improve a cookie consent system so that it is clear, professional, and legally safer for a business marketing site.
+
+REQUIREMENTS:
+- Banner shows on first visit for new users
+- Must include:
+  - Accept All
+  - Reject Non-Essential
+  - Manage Preferences
+- Preferences modal must allow categories such as:
+  - Strictly Necessary (always active)
+  - Analytics
+  - Marketing
+  - Functional/Preferences (if applicable)
+- Do not allow strictly necessary cookies to be turned off if required for site operation
+- Store consent choice in a durable, documented way
+- Add a persistent footer or legal-page link to “Cookie Preferences” so the user can reopen settings anytime
+- Link banner/modal to:
+  - Privacy Policy
+  - Cookie Policy
+- If scripts like analytics/marketing are present in code, prevent them from loading until valid consent is granted, except strictly necessary scripts
+- Make banner accessible:
+  - keyboard navigable
+  - screen-reader friendly
+  - proper focus handling
+  - readable contrast
+  - mobile friendly
+- Make sure “Reject Non-Essential” is not hidden or harder to use than “Accept All”
+- Do not set deceptive defaults
+- Do not fire marketing or analytics tags until consent is granted when technically applicable
+
+COPY DIRECTION:
+Use clean, trustworthy language such as:
+“We use cookies and similar technologies to improve your experience, analyze site traffic, and support our marketing efforts. You can accept all cookies, reject non-essential cookies, or manage your preferences.”
+
+Do not hardcode misleading consent behavior.
+
+------------------------------------
+2. SMS / TCPA CONSENT LANGUAGE
+------------------------------------
+
+If any form collects a phone number, especially quote/contact/request forms, add or improve TCPA-style consent language.
+
+REQUIREMENTS:
+- Audit whether texting is actually part of lead follow-up. If yes, add disclosure.
+- Add compliant language near the submit button or phone field as appropriate.
+- If there is a checkbox, do not pre-check it.
+- If texting is optional, make the checkbox optional.
+- If texting is operationally part of lead response, include disclosure text and log consent if possible.
+- Ensure consistency across all lead forms.
+
+Suggested baseline language:
+“By submitting this form, you agree to be contacted by Immaculate Drywall Repair by phone, text message, and/or email regarding your request. Consent is not a condition of purchase. Message and data rates may apply. Message frequency varies. Reply STOP to opt out.”
+
+Also include acknowledgment/reference to legal pages where appropriate:
+“You also agree to our Privacy Policy and Terms.”
+
+IMPLEMENTATION DETAILS:
+- Ensure consent text appears on all lead forms consistently
+- Ensure backend submission payload includes a flag for consent text displayed and, if possible, timestamp/version
+- Ensure forms remain conversion-friendly and visually polished
+- If a checkbox is used, capture checkbox value cleanly in the payload
+
+IMPORTANT:
+Do not claim legal guarantees. Implement best-practice language and structure.
+
+------------------------------------
+3. DATA REQUEST / PRIVACY RIGHTS PAGE
+------------------------------------
+
+Create or improve a dedicated page for privacy/data requests.
+
+Suggested route:
+- /privacy-request
+or
+- /data-request
+
+REQUIREMENTS:
+- Explain in simple language that users may request:
+  - access to personal information submitted through the website
+  - deletion of personal information, subject to legal/business recordkeeping exceptions
+  - correction requests or general privacy questions
+- Include:
+  - business contact email for privacy requests
+  - contact form specifically for privacy inquiries if feasible
+  - expected response language that is reasonable and non-promissory
+- Include links to Privacy Policy and Cookie Policy
+- Add page to footer/legal section
+- Make page fully accessible and mobile friendly
+- Keep wording practical and business-friendly
+
+Suggested wording concept:
+“Depending on your location and applicable law, you may have certain privacy rights regarding personal information you provide through this website.”
+
+Do not overpromise legal rights beyond applicable law.
+
+------------------------------------
+4. COPYRIGHT / INTELLECTUAL PROPERTY NOTICE
+------------------------------------
+
+Create or improve sitewide copyright notice.
+
+REQUIREMENTS:
+- Add footer copyright line if missing
+- Use dynamic current year if appropriate
+- Include business/site ownership language, for example:
+  “© [current year] Immaculate Drywall Repair. All rights reserved.”
+- If the site has custom text, branding, graphics, photos, or design assets, include a short statement on a legal page or footer area clarifying that website content is owned or used with permission
+- If there is already a footer copyright line, leave it unless it is incomplete or broken
+- Optionally add a short intellectual property section to Terms if missing
+
+------------------------------------
+5. ADA / ACCESSIBILITY IMPROVEMENTS
+------------------------------------
+
+Perform a real accessibility improvement pass, not just an accessibility statement.
+
+REQUIREMENTS:
+- Add a skip-to-content link if missing
+- Fix heading hierarchy issues
+- Ensure all interactive controls have accessible names
+- Ensure all form fields have labels
+- Ensure error messages are announced/accessibly associated
+- Ensure modals/menus trap focus appropriately if used
+- Ensure keyboard navigation works for nav, forms, banner, and modals
+- Ensure visible focus outlines
+- Improve color contrast where needed without hurting branding
+- Add alt text to meaningful images and empty alt to decorative ones
+- Use semantic HTML first, ARIA second
+- Respect reduced-motion preferences where practical
+
+ACCESSIBILITY STATEMENT:
+- If an accessibility page already exists, review and improve only if needed
+- If not present, create one and include:
+  - commitment to accessibility
+  - goal to improve usability for all visitors
+  - method for reporting issues
+  - contact information
+
+IMPORTANT:
+Do not install fake accessibility overlay widgets as a substitute for actual accessibility fixes unless already present and business explicitly wants to keep one. Actual code-level improvements are preferred.
+
+------------------------------------
+6. ROBOTS / INDEXING TRANSPARENCY
+------------------------------------
+
+Audit and implement technical transparency items.
+
+REQUIREMENTS:
+- Ensure robots.txt exists
+- Ensure sitemap.xml exists and is valid
+- Ensure robots.txt references sitemap.xml if appropriate
+- Ensure important pages are not accidentally blocked
+- Ensure legal pages are available to users and crawlable unless there is a strong SEO reason not to
+- Check canonical tags on major pages
+- Remove accidental noindex/nofollow issues from primary pages
+- Preserve SEO strength
+
+If robots.txt is missing, create a clean version.
+If sitemap generation already exists, keep it.
+If broken, fix it.
+
+------------------------------------
+7. SECURITY / TRUST HARDENING
+------------------------------------
+
+Where app-layer control exists, implement reasonable protections:
+- sanitize form inputs
+- validate email/phone inputs safely
+- add spam prevention (honeypot and/or captcha if needed, but avoid hurting conversions too much)
+- set useful security headers if supported by framework/hosting
+- ensure external links use safe rel attributes where appropriate
+- avoid exposing secrets in frontend
+- ensure no debug or placeholder legal text is live
+- ensure consent and legal links are not broken
+
+------------------------------------
+8. BUSINESS DISCLOSURE IMPROVEMENTS
+------------------------------------
+
+Ensure the footer or contact/legal area clearly includes:
+- business name
+- phone number
+- email if available
+- service area / location context if already part of brand messaging
+- links to all legal pages
+
+Do not clutter the design. Make it clean, trustworthy, and conversion-friendly.
+
+====================================
+PHASE 3 — FORM SUBMISSION PAYLOAD / CONSENT TRACKING
+====================================
+
+Audit every lead form submission path and make sure the submitted payload includes, where feasible and cleanly implementable:
+- page/source URL
+- timestamp
+- consent text version shown to the user
+- whether SMS/phone/email consent language was displayed
+- optional checkbox value if used
+- form name/source identifier
+- UTM parameters or referrer if already captured elsewhere in the stack
+
+IMPORTANT:
+- Do this only if it can be implemented cleanly without breaking current form delivery
+- Do not overengineer
+- Do not create fragile logic
+- Keep backend handling organized and secure
+
+====================================
+PHASE 4 — PRESERVE DESIGN / UX
+====================================
+
+All additions must match the site’s current branding and visual style.
+This is a contractor service website, so the compliance UX should feel:
+- professional
+- trustworthy
+- premium but simple
+- easy for homeowners to understand
+- unobtrusive but legally meaningful
+
+Do not add ugly generic legal widgets.
+Do not tank conversion rate.
+Do not add excessive popups.
+Do not clutter forms unnecessarily.
+Keep the site polished.
+
+====================================
+PHASE 5 — FINAL REPORT
+====================================
+
+After implementation, provide a structured report with sections:
+
+1. Existing items kept as-is
+2. Existing items upgraded
+3. Newly added items
+4. Accessibility fixes made
+5. Form consent / TCPA fixes made
+6. Cookie consent changes made
+7. Robots / sitemap / indexing fixes made
+8. Security hardening changes made
+9. Remaining recommended manual legal review items
+10. Exact files, routes, components, handlers, middleware, and config files changed
+
+Also include:
+- whether analytics or marketing scripts were found
+- whether those scripts were blocked until consent where applicable
+- whether any duplicate legal/compliance systems were found and removed or consolidated
+- whether every phone-collecting form now contains consistent consent language
+
+====================================
+SPECIFIC SUCCESS CRITERIA
+====================================
+
+The site should end this sweep with:
+- a functioning cookie consent banner with preferences and consent persistence
+- non-essential tracking blocked until consent where applicable
+- clear SMS/TCPA disclosure on forms that collect phone numbers
+- a data request/privacy rights page linked in the footer
+- a clean copyright notice and ownership language
+- practical ADA/WCAG improvements in actual code
+- working robots.txt and sitemap references
+- intact SEO, branding, and conversion flow
+- preservation of anything already correctly implemented
+- no duplicate banners, pages, or conflicting consent systems
+
+Now perform the audit first, then implement only what is necessary.
