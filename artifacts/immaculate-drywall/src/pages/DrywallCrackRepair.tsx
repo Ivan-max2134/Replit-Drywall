@@ -3,6 +3,8 @@ import { Link } from "wouter";
 import { CheckCircle2 } from "lucide-react";
 import { SeoHead } from "@/components/SeoHead";
 import { FaqSchema } from "@/components/LocalBusinessSchema";
+import { AreasWeServe } from "@/components/AreasWeServe";
+import { ServiceSchema } from "@/components/ServiceSchema";
 import { PageHero } from "@/components/PageHero";
 import { ServiceCTA } from "@/components/ServiceCTA";
 import { ServiceFaqs } from "@/components/ServiceFaqs";
@@ -20,11 +22,16 @@ export default function DrywallCrackRepair() {
   return (
     <div className="min-h-screen bg-background">
       <SeoHead
-        title="Drywall Crack Repair | Wall Crack Repair Experts"
+        title="Drywall Crack Repair in Utah | Wall Crack Experts"
         description="Professional drywall crack repair for settling cracks, stress cracks, and damaged walls. Clean repairs that restore your wall's appearance."
         canonical="https://immaculatedrywallrepair.com/drywall-crack-repair"
       />
       <FaqSchema faqs={pageFaqs} />
+      <ServiceSchema
+        serviceName="Drywall Crack Repair"
+        serviceDescription="Professional drywall crack repair for settling cracks, stress cracks, and seam failures. Root cause analysis and flexible compounds prevent recurrence. Serving Utah County and Salt Lake County."
+        serviceUrl="https://immaculatedrywallrepair.com/drywall-crack-repair"
+      />
 
       <PageHero
         eyebrow="Drywall Repair Services"
@@ -121,6 +128,8 @@ export default function DrywallCrackRepair() {
       </section>
 
       <ServiceFaqs title="Crack Repair FAQs" faqs={pageFaqs} />
+
+      <AreasWeServe />
 
       <ServiceCTA
         title="Cracks in Your Walls or Ceiling?"

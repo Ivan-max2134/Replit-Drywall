@@ -3,6 +3,8 @@ import { Link } from "wouter";
 import { ArrowRight, CheckCircle2, AlertTriangle } from "lucide-react";
 import { SeoHead } from "@/components/SeoHead";
 import { FaqSchema } from "@/components/LocalBusinessSchema";
+import { AreasWeServe } from "@/components/AreasWeServe";
+import { ServiceSchema } from "@/components/ServiceSchema";
 import { PageHero } from "@/components/PageHero";
 import { ServiceCTA } from "@/components/ServiceCTA";
 import { ServiceFaqs } from "@/components/ServiceFaqs";
@@ -20,11 +22,16 @@ export default function WaterDamageDrywallRepair() {
   return (
     <div className="min-h-screen bg-background">
       <SeoHead
-        title="Water Damage Drywall Repair | Leak & Moisture Damage Repair"
+        title="Water Damage Drywall Repair Utah | Leak & Moisture Fix"
         description="Repair water damaged drywall after leaks or flooding. Remove damaged drywall and restore walls and ceilings with professional repairs."
         canonical="https://immaculatedrywallrepair.com/water-damage-drywall-repair"
       />
       <FaqSchema faqs={pageFaqs} />
+      <ServiceSchema
+        serviceName="Water Damage Drywall Repair"
+        serviceDescription="Repair water damaged drywall after leaks or flooding. Full removal of compromised material, mold-resistant replacement, texture matching, and same-day service in Utah."
+        serviceUrl="https://immaculatedrywallrepair.com/water-damage-drywall-repair"
+      />
 
       <PageHero
         eyebrow="Drywall Repair Services"
@@ -136,6 +143,8 @@ export default function WaterDamageDrywallRepair() {
       </section>
 
       <ServiceFaqs title="Water Damage FAQs" faqs={pageFaqs} />
+
+      <AreasWeServe />
 
       <ServiceCTA
         title="Water Damage on Your Walls or Ceiling?"

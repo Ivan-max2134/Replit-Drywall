@@ -1,9 +1,11 @@
 import { m, useReducedMotion } from "framer-motion";
 import { Link } from "wouter";
-import { Phone, ArrowRight, CheckCircle2, MapPin, Shield, Clock, Sparkles, CircleDollarSign } from "lucide-react";
+import { Phone, ArrowRight, CheckCircle2, Shield, Clock, Sparkles, CircleDollarSign } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { SeoHead } from "@/components/SeoHead";
 import { FaqSchema } from "@/components/LocalBusinessSchema";
+import { AreasWeServe } from "@/components/AreasWeServe";
+import { ServiceSchema } from "@/components/ServiceSchema";
 import { PageHero } from "@/components/PageHero";
 import { fadeUp, getReducedVariants } from "@/lib/animations";
 
@@ -47,19 +49,6 @@ const services = [
   },
 ];
 
-const cityLinks = [
-  { name: "Salt Lake City", slug: "salt-lake-city" },
-  { name: "West Valley City", slug: "west-valley-city" },
-  { name: "Sandy", slug: "sandy" },
-  { name: "Draper", slug: "draper" },
-  { name: "South Jordan", slug: "south-jordan" },
-  { name: "Riverton", slug: "riverton" },
-  { name: "Herriman", slug: "herriman" },
-  { name: "Taylorsville", slug: "taylorsville" },
-  { name: "Murray", slug: "murray" },
-  { name: "Midvale", slug: "midvale" },
-  { name: "Lehi", slug: "lehi" },
-];
 
 export default function DrywallRepair() {
   const prefersReducedMotion = useReducedMotion();
@@ -67,11 +56,16 @@ export default function DrywallRepair() {
   return (
     <div className="min-h-screen bg-background">
       <SeoHead
-        title="Drywall Repair Near Me | Professional Wall & Ceiling Repair"
+        title="Drywall Repair Utah | Wall & Ceiling Repair Experts"
         description="Expert drywall repair including holes, cracks, ceilings, and water damage. Fast, professional drywall repair with seamless texture matching."
         canonical="https://immaculatedrywallrepair.com/drywall-repair"
       />
       <FaqSchema faqs={pageFaqs} />
+      <ServiceSchema
+        serviceName="Drywall Repair"
+        serviceDescription="Expert drywall repair including holes, cracks, ceilings, and water damage. Fast, professional drywall repair with seamless texture matching and paint in Utah County and Salt Lake County."
+        serviceUrl="https://immaculatedrywallrepair.com/drywall-repair"
+      />
 
       <PageHero
         eyebrow="Professional Drywall Services"
@@ -192,36 +186,7 @@ export default function DrywallRepair() {
         </div>
       </section>
 
-      <section className="py-12 md:py-20 bg-background">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
-          <m.div variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} className="text-center mb-12">
-            <p className="text-accent font-bold uppercase tracking-widest text-xs mb-3">Service Areas</p>
-            <h2 className="font-display text-3xl md:text-4xl font-extrabold text-primary mb-5">
-              Serving Homeowners Across Utah
-            </h2>
-            <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-              Based in Lehi, we provide professional drywall repair throughout Utah County and Salt Lake County. If you don't see your city, give us a call — we likely cover your area.
-            </p>
-          </m.div>
-          <m.div variants={variants} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={2} className="flex flex-wrap justify-center gap-3 mb-8">
-            {cityLinks.map((city) => (
-              <Link
-                key={city.slug}
-                href={`/service-areas/${city.slug}`}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-muted/50 border border-border text-sm font-medium text-foreground/80 hover:border-accent hover:text-accent hover:bg-accent/5 transition-colors"
-              >
-                <MapPin className="w-3.5 h-3.5" />
-                {city.name}
-              </Link>
-            ))}
-          </m.div>
-          <div className="text-center">
-            <Link href="/service-areas" className="inline-flex items-center gap-2 text-accent font-bold hover:text-primary transition-colors">
-              View all service areas <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-        </div>
-      </section>
+      <AreasWeServe />
 
       <section className="py-12 md:py-20 bg-background">
         <div className="max-w-3xl mx-auto px-5 sm:px-8 lg:px-10">

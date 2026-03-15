@@ -3,6 +3,8 @@ import { Link } from "wouter";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { SeoHead } from "@/components/SeoHead";
 import { FaqSchema } from "@/components/LocalBusinessSchema";
+import { AreasWeServe } from "@/components/AreasWeServe";
+import { ServiceSchema } from "@/components/ServiceSchema";
 import { PageHero } from "@/components/PageHero";
 import { ServiceCTA } from "@/components/ServiceCTA";
 import { ServiceFaqs } from "@/components/ServiceFaqs";
@@ -20,11 +22,16 @@ export default function CeilingDrywallRepair() {
   return (
     <div className="min-h-screen bg-background">
       <SeoHead
-        title="Ceiling Drywall Repair | Fix Ceiling Holes and Damage"
+        title="Ceiling Drywall Repair Utah | Fix Cracks & Damage"
         description="Expert ceiling drywall repair for cracks, holes, and water damage. Professional repairs that blend perfectly with your ceiling texture."
         canonical="https://immaculatedrywallrepair.com/ceiling-drywall-repair"
       />
       <FaqSchema faqs={pageFaqs} />
+      <ServiceSchema
+        serviceName="Ceiling Drywall Repair"
+        serviceDescription="Expert ceiling drywall repair for cracks, holes, water stains, and sagging panels. Professional texture matching and same-day service in Utah County and Salt Lake County."
+        serviceUrl="https://immaculatedrywallrepair.com/ceiling-drywall-repair"
+      />
 
       <PageHero
         eyebrow="Drywall Repair Services"
@@ -125,6 +132,8 @@ export default function CeilingDrywallRepair() {
       </section>
 
       <ServiceFaqs title="Ceiling Repair FAQs" faqs={pageFaqs} />
+
+      <AreasWeServe />
 
       <ServiceCTA
         title="Ceiling Damage? We Can Fix It."

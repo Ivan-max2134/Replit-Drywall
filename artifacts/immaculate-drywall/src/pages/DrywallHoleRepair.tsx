@@ -3,6 +3,8 @@ import { Link } from "wouter";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { SeoHead } from "@/components/SeoHead";
 import { FaqSchema } from "@/components/LocalBusinessSchema";
+import { AreasWeServe } from "@/components/AreasWeServe";
+import { ServiceSchema } from "@/components/ServiceSchema";
 import { PageHero } from "@/components/PageHero";
 import { ServiceCTA } from "@/components/ServiceCTA";
 import { ServiceFaqs } from "@/components/ServiceFaqs";
@@ -20,11 +22,16 @@ export default function DrywallHoleRepair() {
   return (
     <div className="min-h-screen bg-background">
       <SeoHead
-        title="Drywall Hole Repair | Fix Holes in Walls Professionally"
+        title="Drywall Hole Repair Utah | Professional Wall Fixes"
         description="Professional drywall hole repair for small and large wall damage. Seamless patching and texture matching that restores your walls perfectly."
         canonical="https://immaculatedrywallrepair.com/drywall-hole-repair"
       />
       <FaqSchema faqs={pageFaqs} />
+      <ServiceSchema
+        serviceName="Drywall Hole Repair"
+        serviceDescription="Professional drywall hole repair for small and large wall damage. Seamless patching, texture matching, and paint that restores your walls perfectly. Same-day service in Utah."
+        serviceUrl="https://immaculatedrywallrepair.com/drywall-hole-repair"
+      />
 
       <PageHero
         eyebrow="Drywall Repair Services"
@@ -125,6 +132,8 @@ export default function DrywallHoleRepair() {
       </section>
 
       <ServiceFaqs title="Hole Repair FAQs" faqs={pageFaqs} />
+
+      <AreasWeServe />
 
       <ServiceCTA
         title="Need a Drywall Hole Fixed?"

@@ -3,6 +3,8 @@ import { Link } from "wouter";
 import { ArrowRight, CheckCircle2, Phone } from "lucide-react";
 import { SeoHead } from "@/components/SeoHead";
 import { FaqSchema } from "@/components/LocalBusinessSchema";
+import { AreasWeServe } from "@/components/AreasWeServe";
+import { ServiceSchema } from "@/components/ServiceSchema";
 import { PageHero } from "@/components/PageHero";
 import { ServiceCTA } from "@/components/ServiceCTA";
 import { ServiceFaqs } from "@/components/ServiceFaqs";
@@ -74,11 +76,16 @@ export default function DrywallTextureMatching() {
   return (
     <div className="min-h-screen bg-background">
       <SeoHead
-        title="Drywall Texture Matching | Knockdown, Orange Peel & More | Utah County"
+        title="Drywall Texture Matching Utah | Knockdown & More"
         description="Professional drywall texture matching in Utah County and Salt Lake County. We match knockdown, orange peel, smooth, skip trowel, and any other wall texture perfectly. Call (720) 885-2838."
         canonical="https://immaculatedrywallrepair.com/drywall-texture-matching"
       />
       <FaqSchema faqs={pageFaqs} />
+      <ServiceSchema
+        serviceName="Drywall Texture Matching"
+        serviceDescription="Professional drywall texture matching in Utah. We replicate knockdown, orange peel, smooth, skip trowel, and any wall texture perfectly. Same-day completion."
+        serviceUrl="https://immaculatedrywallrepair.com/drywall-texture-matching"
+      />
 
       <PageHero
         eyebrow="Drywall Repair Services"
@@ -197,6 +204,8 @@ export default function DrywallTextureMatching() {
       </section>
 
       <ServiceFaqs title="Texture Matching FAQ" faqs={pageFaqs} />
+
+      <AreasWeServe />
 
       <ServiceCTA
         title="Need a Texture Match in Utah County or Salt Lake County?"

@@ -3,6 +3,8 @@ import { Link } from "wouter";
 import { CheckCircle2, Clock } from "lucide-react";
 import { SeoHead } from "@/components/SeoHead";
 import { FaqSchema } from "@/components/LocalBusinessSchema";
+import { AreasWeServe } from "@/components/AreasWeServe";
+import { ServiceSchema } from "@/components/ServiceSchema";
 import { PageHero } from "@/components/PageHero";
 import { ServiceCTA } from "@/components/ServiceCTA";
 import { ServiceFaqs } from "@/components/ServiceFaqs";
@@ -20,11 +22,16 @@ export default function SameDayDrywallRepair() {
   return (
     <div className="min-h-screen bg-background">
       <SeoHead
-        title="Same Day Drywall Repair | Fast Wall Repair Service"
+        title="Same-Day Drywall Repair Utah | One-Visit Service"
         description="Need drywall repair today? Fast same-day drywall repair services for holes, cracks, and damaged walls."
         canonical="https://immaculatedrywallrepair.com/same-day-drywall-repair"
       />
       <FaqSchema faqs={pageFaqs} />
+      <ServiceSchema
+        serviceName="Same-Day Drywall Repair"
+        serviceDescription="Fast same-day drywall repair in Utah. Repair, texture matching, and paint completed in a single visit. Available Monday through Saturday in Utah County and Salt Lake County."
+        serviceUrl="https://immaculatedrywallrepair.com/same-day-drywall-repair"
+      />
 
       <PageHero
         eyebrow="Drywall Repair Services"
@@ -133,6 +140,8 @@ export default function SameDayDrywallRepair() {
       </section>
 
       <ServiceFaqs title="Same-Day Repair FAQs" faqs={pageFaqs} />
+
+      <AreasWeServe />
 
       <ServiceCTA
         title="Get It Fixed Today"
