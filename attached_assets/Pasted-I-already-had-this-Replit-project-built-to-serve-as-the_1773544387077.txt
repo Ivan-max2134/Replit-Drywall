@@ -1,0 +1,97 @@
+I already had this Replit project built to serve as the backend for my AI phone receptionist system for Immaculate Drywall Repair.
+
+This app was originally created to support:
+- Retell AI for phone conversations
+- Twilio for phone routing
+- Replit for hosting and backend logic
+- lead capture, transcript handling, summaries, and structured intake data
+
+So do NOT rebuild the project from scratch.
+
+Instead, inspect the existing codebase and integrate the Retell webhook support cleanly into the current architecture.
+
+My goal right now:
+I need the exact public webhook URL from this Replit app that I should paste into Retell’s agent-level webhook settings so Retell can send post-call data, extracted lead fields, summaries, transcripts, and call event data into this app.
+
+Please do the following:
+
+1. Inspect the current project structure and identify:
+   - the active backend/server entry file
+   - the routing structure
+   - whether Express is already being used
+   - how deployment/public URLs are handled in this Replit project
+
+2. Add or confirm these routes inside the existing backend:
+   - GET /health
+   - POST /webhooks/retell/call-ended
+   - POST /webhooks/retell/call-updated
+
+3. Make the Retell webhook handlers production-minded and clean:
+   - accept JSON payloads from Retell
+   - return a fast 200 OK response
+   - log incoming webhook payloads in a clean readable way for development
+   - safely handle missing or partial fields
+   - prepare the code so the lead data can later be forwarded into my CRM
+   - do not overcomplicate the implementation
+
+4. From the incoming Retell payload, extract and normalize these fields if available:
+   - first_name
+   - last_name
+   - full_name
+   - phone_number
+   - phone_confirmed
+   - city
+   - service_requested
+   - service_name_spoken
+   - service_name_normalized
+   - project_description
+   - project_description_raw
+   - desired_timeline
+   - preferred_contact_method
+   - email
+   - call_summary
+   - call_transcript
+   - call_status
+   - spam_flag
+   - caller_id_number
+
+5. Save webhook data in the simplest clean temporary storage already compatible with this app:
+   - use the project’s current storage approach if one already exists
+   - otherwise use a local JSON store or SQLite
+   - keep it easy to replace later with a real database or CRM sync
+
+6. Then tell me very clearly:
+   - the exact public webhook URL I should paste into Retell
+   - whether I should use /webhooks/retell/call-ended as the main webhook URL
+   - whether this app must be deployed first before that URL will work
+   - whether this project already has a public deployment URL
+   - which files you created or modified
+
+7. If there is already existing lead capture or webhook logic in the codebase, do not duplicate it.
+   Reuse and extend it cleanly.
+
+8. If environment variables are needed, list exactly which ones I need to set in Replit.
+
+Important context:
+This project was originally created for an AI receptionist named Claire for Immaculate Drywall Repair.
+The system is supposed to:
+- answer inbound calls
+- identify the drywall-related service needed
+- collect name, city, phone number, timeline, and contact preference
+- optionally collect email
+- save the transcript, lead summary, and structured lead data
+- later pass that data into my CRM
+
+Important instructions:
+- do not rebuild the whole app
+- do not create fluff
+- do not create duplicate server files
+- work with the existing codebase
+- keep the webhook integration clean, minimal, and production-minded
+
+At the end, show me:
+1. the exact public webhook URL to paste into Retell
+2. the exact route I should use in Retell
+3. whether I need to deploy first
+4. the exact files changed
+5. a sample Retell webhook payload I can use for testing
