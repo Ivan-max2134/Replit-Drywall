@@ -1,4 +1,5 @@
 import { Router, type IRouter } from "express";
+import { requireAdminToken } from "../../middlewares/adminAuth.js";
 import { getLeads } from "../services/leadService.js";
 
 const router: IRouter = Router();
@@ -24,7 +25,7 @@ function statusBadge(status: string): string {
   return `<span style="display:inline-block;padding:2px 8px;border-radius:12px;font-size:12px;font-weight:600;color:#fff;background:${color}">${escapeHtml(status)}</span>`;
 }
 
-router.get("/admin/leads", async (_req, res) => {
+router.get("/admin/leads", requireAdminToken, async (_req, res) => {
   try {
     const leads = await getLeads();
 

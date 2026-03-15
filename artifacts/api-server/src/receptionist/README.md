@@ -26,9 +26,9 @@ artifacts/api-server/src/receptionist/
 | `POST` | `/api/receptionist/webhooks/retell/call-ended` | Retell call-ended webhook (signature-validated) |
 | `POST` | `/api/receptionist/webhooks/retell/call-updated` | Retell call-updated webhook (signature-validated) |
 | `POST` | `/api/receptionist/leads` | Manually create a lead (for testing) |
-| `GET` | `/api/receptionist/leads` | List all leads (optional `?status=qualified`) |
-| `GET` | `/api/receptionist/leads/:id` | Get a single lead by ID |
-| `GET` | `/api/receptionist/admin/leads` | Admin HTML page showing all leads |
+| `GET` | `/api/receptionist/leads` | List all leads (optional `?status=qualified`) — requires admin token |
+| `GET` | `/api/receptionist/leads/:id` | Get a single lead by ID — requires admin token |
+| `GET` | `/api/receptionist/admin/leads` | Admin HTML page showing all leads — requires admin token |
 | `GET` | `/api/receptionist/prompt` | View Claire's current system prompt |
 
 ## Setup Guide

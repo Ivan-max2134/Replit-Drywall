@@ -39,7 +39,7 @@ export function validateLead(lead: LeadInput): ValidationResult {
 
   let callStatus: CallStatus = "qualified";
 
-  if (lead.spamFlag) {
+  if (lead.spamFlag || lead.callStatus === "spam") {
     callStatus = "spam";
   } else if (lead.callStatus === "human_requested") {
     callStatus = "human_requested";
