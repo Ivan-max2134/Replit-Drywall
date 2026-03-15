@@ -30,18 +30,19 @@ The contact form on `/contact` includes Google Places address autocomplete on th
 
 | Secret | Description |
 |---|---|
-| `VITE_GOOGLE_MAPS_API_KEY` | Google Cloud API key with **Maps JavaScript API** + **Places API** enabled. Restrict by HTTP referrer to `https://immaculatedrywallrepair.com/*` (and `https://*.replit.dev/*` for development). This key is exposed to the browser — use referrer restrictions, not IP restrictions. |
+| `VITE_GOOGLE_MAPS_API_KEY` | Google Cloud API key with **Maps JavaScript API** + **Places API** enabled. Restrict by HTTP referrer to `https://immaculatedrywallrepair.com/*`. This key is exposed to the browser — use referrer restrictions, not IP restrictions. |
 
 **Setup in Google Cloud Console:**
 1. Go to APIs & Services → Credentials
 2. Create a new API key (or use an existing one)
 3. Enable **Maps JavaScript API** and **Places API** on the project
-4. Add HTTP referrer restrictions: `https://immaculatedrywallrepair.com/*` and `https://*.replit.dev/*`
-5. Store the key as `VITE_GOOGLE_MAPS_API_KEY` in Replit Secrets
+4. Add HTTP referrer restriction: `https://immaculatedrywallrepair.com/*`
+5. (Optional for dev) Add `https://*.replit.dev/*` as an additional referrer, or use a separate dev-only key
+6. Store the key as `VITE_GOOGLE_MAPS_API_KEY` in Replit Secrets
 
 If the secret is missing, the address field falls back to a plain text input with no errors.
 
-The CSP (Content Security Policy) in `artifacts/api-server/src/app.ts` allows `https://maps.googleapis.com` in `scriptSrc` and `connectSrc` for this feature.
+The CSP (Content Security Policy) in `artifacts/api-server/src/app.ts` allows `https://maps.googleapis.com` and `https://maps.gstatic.com` in `scriptSrc` and `connectSrc` for this feature.
 
 ## Security Architecture
 
