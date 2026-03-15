@@ -14,9 +14,18 @@ const app: Express = express();
 
 app.set("trust proxy", 1);
 
-// ── Security Headers (Helmet) ───────────────────────────────────────────────
-// Sets X-Content-Type-Options, X-Frame-Options, X-XSS-Protection,
-// Strict-Transport-Security, Referrer-Policy, and more.
+app.use(
+  compression({
+    threshold: 512,
+    level: 6,
+    brotli: {
+      params: {
+        [zlibConstants.BROTLI_PARAM_QUALITY]: 5,
+      },
+    },
+  }),
+);
+
 app.use(
   helmet({
     contentSecurityPolicy: {
@@ -35,8 +44,6 @@ app.use(
   })
 );
 
-// ── CORS ────────────────────────────────────────────────────────────────────
-// Restrict to the same origin in production; allow all in development.
 const allowedOrigins = process.env["NODE_ENV"] === "production"
   ? (process.env["REPLIT_DOMAINS"] ?? "").split(",").map((d) => `https://${d.trim()}`)
   : true;
@@ -50,8 +57,6 @@ app.use(
   })
 );
 
-// ── Global Rate Limiter ─────────────────────────────────────────────────────
-// 100 requests per 15 minutes per IP across all /api routes.
 const globalLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   max: 100,
@@ -61,24 +66,6 @@ const globalLimiter = rateLimit({
 });
 
 app.use(globalLimiter);
-
-// ── Compression ─────────────────────────────────────────────────────────────
-// Brotli (br) is preferred where the client signals support; gzip is the
-// fallback.  Both are applied to all compressible text responses ≥ 512 bytes:
-// text/html, text/css, application/javascript, application/json, image/svg+xml,
-// application/xml, text/plain, and any other type deemed compressible by the
-// `compressible` package that backs this middleware.
-app.use(
-  compression({
-    threshold: 512,
-    level: 6,
-    brotli: {
-      params: {
-        [zlibConstants.BROTLI_PARAM_QUALITY]: 5,
-      },
-    },
-  }),
-);
 
 import { captureRawBody } from "./receptionist/middleware/retellAuth.js";
 
