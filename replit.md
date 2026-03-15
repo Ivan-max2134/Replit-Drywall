@@ -7,7 +7,7 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 ## Artifacts
 
 - **Immaculate Drywall Repair** (`artifacts/immaculate-drywall`) — Contractor marketing website with React + Vite, TailwindCSS, Framer Motion, react-helmet-async. Pages: Home (`/`), About (`/about`), Contact (`/contact`), FAQ (`/faq`), Services (`/services`), Drywall Repair hub (`/drywall-repair`), 5 service sub-pages (`/drywall-hole-repair`, `/ceiling-drywall-repair`, `/drywall-crack-repair`, `/water-damage-drywall-repair`, `/same-day-drywall-repair`), Service Areas hub (`/service-areas`), 11 city landing pages (`/service-areas/:city` — salt-lake-city, west-valley-city, sandy, draper, south-jordan, riverton, herriman, taylorsville, murray, midvale, lehi), Blog (`/blog`) + article pages (`/blog/:slug`). City pages use shared `CityPage.tsx` template driven by `src/data/cityData.ts` with unique localized content per city. Blog system: data-driven registry in `src/data/blogPosts.ts`; article content in `src/content/blog/`; first article: "Cost to Repair Drywall in Utah (2026 Homeowner Guide)" at `/blog/cost-to-repair-drywall-in-utah`. Future articles require only a new content component + one entry in blogPosts.ts. Blog pages include Article + BreadcrumbList JSON-LD schema, `og:type=article`, and `article:published_time` meta. Owner: Ivan Johnson, Phone: (720) 885-2838, Email: immaculate.drywall.llc@gmail.com, Location: Lehi, UT, Service areas: Utah County & Salt Lake County. SEO: SeoHead component (per-page meta tags + canonical URLs via react-helmet-async, configurable `ogType`), LocalBusiness + FAQPage JSON-LD schema, SEO-optimized index.html. Conversion: FAQ accordion (8 Q&As), Areas We Serve (11 cities), sticky mobile call bar, enhanced contact form (city select, repair type, timeline, preferred contact method serialized into description field). Desktop nav: Drywall Repair → /drywall-repair | Gallery | Service Areas (hover dropdown with 11 city links) | About Us | Contact | Get Free Estimate. Footer has "Drywall Repair Service Areas:" text-link strip with all 11 city links + Blog link under Resources. FAQ removed from nav but page still exists at /faq. Google Review URL is a placeholder search link (owner must replace with real Google Business URL).
-- **API Server** (`artifacts/api-server`) — Express 5 backend serving `/api/*`. Routes: `GET /api/reviews` (live Google reviews, 24h cache), `POST /api/contact`, gallery/storage routes. In production, also serves the frontend SPA static files from `artifacts/immaculate-drywall/dist/public/` with SPA fallback (all non-API routes serve `index.html`). Uses gzip compression middleware (`compression` package) for all responses.
+- **API Server** (`artifacts/api-server`) — Express 5 backend serving `/api/*`. Routes: `GET /api/reviews` (live Google reviews, 24h cache), `POST /api/contact`, gallery/storage routes, and the AI phone receptionist module at `/api/receptionist/*`. In production, also serves the frontend SPA static files from `artifacts/immaculate-drywall/dist/public/` with SPA fallback (all non-API routes serve `index.html`). Uses gzip compression middleware (`compression` package) for all responses.
 
 ## Google Reviews Integration Setup
 
@@ -44,6 +44,7 @@ The "Leave Us a Review" CTA in `Home.tsx` links directly to `https://search.goog
 ### Database
 - `contacts` table — stores name, phone, email, description, IP address, timestamp
 - `gallery_photos` table — stores before/after image pairs with title, location, hero flag, sort order
+- `phone_leads` table — AI receptionist leads: lead_id (uuid PK), caller info, service classification, timeline, contact method, call transcript, call summary, call_status (qualified/partial/spam/human_requested/abandoned), spam_flag, retell_call_id
 - IP address logged for abuse tracking
 
 ### Object Storage
@@ -60,6 +61,21 @@ The "Leave Us a Review" CTA in `Home.tsx` links directly to `https://search.goog
 - Timeout: 5 seconds; idempotency key: DB submission ID sent as `X-Idempotency-Key` header
 - CRM failure is logged but never surfaces to end users or blocks the form response
 - Payload includes: source, leadType, submissionId, submittedAt, contact (name/phone/email/address/city), project (type/description/timeline), meta (contactMethod/referralSource), notes
+
+### AI Phone Receptionist (Claire)
+- **Module location**: `artifacts/api-server/src/receptionist/` — all routes mounted at `/api/receptionist/*`
+- **Retell webhook**: `POST /api/receptionist/webhooks/retell/call-ended` — receives Retell call-ended payloads, validates HMAC-SHA256 signature via `RETELL_API_KEY`, extracts and normalizes lead fields, saves to DB
+- **Webhook signature validation**: `x-retell-signature` header validated against `RETELL_API_KEY` using HMAC-SHA256 with timing-safe comparison
+- **Leads API**: `POST /api/receptionist/leads` (manual create for testing), `GET /api/receptionist/leads` (list, optional `?status=` filter), `GET /api/receptionist/leads/:id` (single lead)
+- **Admin page**: `GET /api/receptionist/admin/leads` — server-rendered HTML table with status badges and stats
+- **Prompt endpoint**: `GET /api/receptionist/prompt` — returns Claire's full system prompt (copy into Retell dashboard)
+- **Service classifier**: Maps caller descriptions to 10 normalized service slugs using keyword scoring in `utils/serviceClassifier.ts`
+- **Lead validation**: Required fields checked; partial leads saved with `callStatus: "partial"`, never discarded
+- **Database**: `phone_leads` table in shared PostgreSQL via `lib/db/src/schema/phone-leads.ts`
+- **Env var**: `RETELL_API_KEY` (required for webhook validation; if missing, webhooks return 500)
+- **Config**: `config/agent.ts` — business name, bot name, service categories, timeline options, contact methods
+- **Prompt**: `prompts/claire.ts` — complete Claire system prompt for Retell AI (greeting, 10-step call flow, behavior rules, service matching, closing)
+- **Future extensions**: CRM push, SMS/email notifications, calendar booking — architecture supports all without major rewrites
 
 ### Frontend
 - Admin page (`/admin`) requires password login; token stored in `sessionStorage` (cleared on tab close)
