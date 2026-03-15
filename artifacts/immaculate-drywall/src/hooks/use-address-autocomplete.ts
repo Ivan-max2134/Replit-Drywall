@@ -1,4 +1,5 @@
 import { useEffect, useRef, useCallback } from "react";
+import { setOptions, importLibrary } from "@googlemaps/js-api-loader";
 
 const API_KEY = import.meta.env.VITE_GOOGLE_MAPS_API_KEY as string | undefined;
 
@@ -11,28 +12,13 @@ export interface AddressComponents {
 
 type OnPlaceSelected = (components: AddressComponents) => void;
 
-let loaderPromise: Promise<void> | null = null;
+let configured = false;
 
-function loadGoogleMapsApi(): Promise<void> {
-  if (loaderPromise) return loaderPromise;
-  if (typeof google !== "undefined" && google.maps?.places) {
-    return Promise.resolve();
+function ensureConfigured() {
+  if (!configured) {
+    setOptions({ key: API_KEY! });
+    configured = true;
   }
-
-  loaderPromise = new Promise((resolve, reject) => {
-    const script = document.createElement("script");
-    script.src = `https://maps.googleapis.com/maps/api/js?key=${API_KEY}&libraries=places`;
-    script.async = true;
-    script.defer = true;
-    script.onload = () => resolve();
-    script.onerror = () => {
-      loaderPromise = null;
-      reject(new Error("Failed to load Google Maps API"));
-    };
-    document.head.appendChild(script);
-  });
-
-  return loaderPromise;
 }
 
 function extractComponent(
@@ -66,7 +52,8 @@ export function useAddressAutocomplete(
 
     let cancelled = false;
 
-    loadGoogleMapsApi()
+    ensureConfigured();
+    importLibrary("places")
       .then(() => {
         if (cancelled || !inputRef.current) return;
 
