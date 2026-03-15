@@ -1,10 +1,11 @@
-import { useState } from "react";
+import { useState, useRef, useCallback } from "react";
 import { Link } from "wouter";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { useSubmitContact } from "@/hooks/use-contact";
+import { useAddressAutocomplete } from "@/hooks/use-address-autocomplete";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -119,6 +120,30 @@ function ContactInner() {
   const repairTypeValue = useWatch({ control: form.control, name: "repairType" });
 
   const mutation = useSubmitContact();
+
+  const addressInputRef = useRef<HTMLInputElement>(null);
+
+  const handlePlaceSelected = useCallback(
+    (components: { streetAddress: string; city: string; state: string; postalCode: string }) => {
+      form.setValue("address", components.streetAddress, { shouldValidate: true });
+
+      if (components.city) {
+        const match = serviceAreas.find(
+          (sa) => sa.toLowerCase() === components.city.toLowerCase()
+        );
+        if (match) {
+          form.setValue("city", match, { shouldValidate: true });
+          form.setValue("cityOther", "");
+        } else {
+          form.setValue("city", "Other", { shouldValidate: true });
+          form.setValue("cityOther", components.city, { shouldValidate: true });
+        }
+      }
+    },
+    [form]
+  );
+
+  useAddressAutocomplete(addressInputRef, handlePlaceSelected);
 
   const [honeypot, setHoneypot] = useState("");
 
@@ -331,7 +356,16 @@ function ContactInner() {
                         <FormItem>
                           <FormLabel className="text-foreground font-semibold">Property Address</FormLabel>
                           <FormControl>
-                            <Input placeholder="123 Main St" className="h-12 bg-muted/50 border-border" {...field} />
+                            <Input
+                              placeholder="123 Main St"
+                              className="h-12 bg-muted/50 border-border"
+                              autoComplete="off"
+                              {...field}
+                              ref={(el) => {
+                                field.ref(el);
+                                (addressInputRef as React.MutableRefObject<HTMLInputElement | null>).current = el;
+                              }}
+                            />
                           </FormControl>
                           <FormMessage />
                         </FormItem>
