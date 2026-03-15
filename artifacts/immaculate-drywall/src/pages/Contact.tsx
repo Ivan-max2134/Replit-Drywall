@@ -133,7 +133,7 @@ function ContactInner() {
         );
         if (match) {
           form.setValue("city", match, { shouldValidate: true });
-          form.setValue("cityOther", "");
+          form.setValue("cityOther", "", { shouldValidate: true });
         } else {
           form.setValue("city", "Other", { shouldValidate: true });
           form.setValue("cityOther", components.city, { shouldValidate: true });
