@@ -40,6 +40,15 @@ router.get("/admin/leads", requireAdminToken, async (_req, res) => {
               minute: "2-digit",
             })
           : "—";
+        const detailId = `detail-${lead.leadId}`;
+        const email = lead.email ? escapeHtml(lead.email) : "—";
+        const transcript = lead.callTranscript
+          ? escapeHtml(lead.callTranscript.slice(0, 500))
+          : "No transcript";
+        const summary = lead.callSummary
+          ? escapeHtml(lead.callSummary)
+          : "No summary";
+
         return `<tr>
           <td>${escapeHtml(lead.fullName || lead.firstName || "—")}</td>
           <td>${escapeHtml(lead.phoneNumber || "—")}</td>
@@ -49,7 +58,22 @@ router.get("/admin/leads", requireAdminToken, async (_req, res) => {
           <td>${escapeHtml(lead.preferredContactMethod || "—")}</td>
           <td>${statusBadge(lead.callStatus)}</td>
           <td>${created}</td>
-          <td><a href="/api/receptionist/leads/${lead.leadId}" style="color:#3b82f6">View</a></td>
+          <td><button onclick="document.getElementById('${detailId}').style.display=document.getElementById('${detailId}').style.display==='none'?'table-row':'none'" style="color:#3b82f6;background:none;border:none;cursor:pointer;font-size:14px">Details</button></td>
+        </tr>
+        <tr id="${detailId}" style="display:none">
+          <td colspan="9" style="background:#f8fafc;padding:16px">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:800px">
+              <div><strong>Email:</strong> ${email}</div>
+              <div><strong>Caller ID:</strong> ${escapeHtml(lead.callerIdNumber || "—")}</div>
+              <div><strong>Phone Confirmed:</strong> ${lead.phoneConfirmed ? "Yes" : "No"}</div>
+              <div><strong>Lead Source:</strong> ${escapeHtml(lead.leadSource)}</div>
+              <div><strong>Spam:</strong> ${lead.spamFlag ? "Yes" : "No"}</div>
+              <div><strong>Retell Call ID:</strong> ${escapeHtml(lead.retellCallId || "—")}</div>
+            </div>
+            <div style="margin-top:12px"><strong>Project Description:</strong><br><span style="white-space:pre-wrap">${escapeHtml(lead.projectDescriptionRaw || "—")}</span></div>
+            <div style="margin-top:12px"><strong>Summary:</strong><br><pre style="white-space:pre-wrap;font-family:inherit;margin:4px 0">${summary}</pre></div>
+            <div style="margin-top:12px"><strong>Transcript:</strong><br><pre style="white-space:pre-wrap;font-family:inherit;margin:4px 0;max-height:200px;overflow-y:auto">${transcript}</pre></div>
+          </td>
         </tr>`;
       })
       .join("");

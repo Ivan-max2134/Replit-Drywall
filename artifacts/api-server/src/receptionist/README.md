@@ -67,11 +67,18 @@ Set these in Replit Secrets:
 
 ### 4. Test Without Phone
 
-You can test the lead pipeline without Retell/Twilio by posting to the manual lead endpoint:
+Lead API endpoints and the admin page require an admin token (same `ADMIN_SECRET` used for gallery admin). First, get a token:
 
 ```bash
+# Get an admin token
+TOKEN=$(curl -s -X POST https://your-domain.com/api/admin/auth \
+  -H "Content-Type: application/json" \
+  -d '{"password":"YOUR_ADMIN_SECRET"}' | jq -r '.token')
+
+# Create a test lead
 curl -X POST https://your-domain.com/api/receptionist/leads \
   -H "Content-Type: application/json" \
+  -H "Authorization: Bearer $TOKEN" \
   -d '{
     "firstName": "John",
     "lastName": "Smith",
@@ -81,7 +88,13 @@ curl -X POST https://your-domain.com/api/receptionist/leads \
     "desiredTimeline": "asap",
     "preferredContactMethod": "text"
   }'
+
+# List all leads
+curl -s https://your-domain.com/api/receptionist/leads \
+  -H "Authorization: Bearer $TOKEN"
 ```
+
+Note: The admin HTML page at `/api/receptionist/admin/leads` also requires the admin token. Access it programmatically or use a browser extension to add the Authorization header.
 
 ## What to Edit First
 
