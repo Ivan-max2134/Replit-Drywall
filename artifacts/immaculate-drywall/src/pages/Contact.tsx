@@ -222,7 +222,7 @@ function ContactInner() {
                   </div>
                   <div>
                     <h4 className="font-bold text-foreground">Email</h4>
-                    <p className="text-muted-foreground mt-1 mb-2 break-all">immaculate.drywall.llc@gmail.com</p>
+                    <p className="text-muted-foreground mt-1 mb-2 text-sm">immaculate.drywall.llc@gmail.com</p>
                     <a href="mailto:immaculate.drywall.llc@gmail.com" className="text-accent font-medium text-sm hover:underline">Send an email</a>
                   </div>
                 </div>

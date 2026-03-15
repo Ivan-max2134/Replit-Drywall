@@ -60,7 +60,7 @@ export function Footer() {
               </li>
               <li className="flex items-start gap-3">
                 <Mail className="w-5 h-5 text-accent shrink-0 mt-0.5" />
-                <a href="mailto:immaculate.drywall.llc@gmail.com" className="hover:text-white transition-colors">immaculate.drywall.llc@gmail.com</a>
+                <a href="mailto:immaculate.drywall.llc@gmail.com" className="hover:text-white transition-colors text-sm">immaculate.drywall.llc@gmail.com</a>
               </li>
               <li className="flex items-start gap-3">
                 <MapPin className="w-5 h-5 text-accent shrink-0 mt-0.5" />

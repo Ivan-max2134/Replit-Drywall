@@ -68,7 +68,7 @@ export function Navbar() {
             <a href="tel:+17208852838" className="flex items-center gap-2 hover:text-accent-foreground/80 transition-colors">
               <Phone className="w-3.5 h-3.5"/> (720) 885-2838
             </a>
-            <a href="mailto:immaculate.drywall.llc@gmail.com" className="flex items-center gap-2 hover:text-accent-foreground/80 transition-colors">
+            <a href="mailto:immaculate.drywall.llc@gmail.com" className="flex items-center gap-2 hover:text-accent-foreground/80 transition-colors text-[11px]">
               <Mail className="w-3.5 h-3.5"/> immaculate.drywall.llc@gmail.com
             </a>
           </div>
