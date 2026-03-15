@@ -2,7 +2,7 @@ import { renderToString } from "react-dom/server";
 import { HelmetProvider, HelmetServerState } from "react-helmet-async";
 import { Router as WouterRouter, Switch, Route } from "wouter";
 import { LazyMotion, MotionConfig, domAnimation } from "framer-motion";
-import { Layout } from "@/components/Layout";
+import { LayoutSSR } from "@/components/LayoutSSR";
 import { useSyncExternalStore } from "react";
 
 import Home from "@/pages/Home";
@@ -32,6 +32,11 @@ import BlogPost from "@/pages/BlogPost";
 import CookiePolicy from "@/pages/CookiePolicy";
 import PrivacyRequest from "@/pages/PrivacyRequest";
 import NotFound from "@/pages/not-found";
+import { cityData } from "@/data/cityData";
+import { blogPosts } from "@/data/blogPosts";
+
+export const citySlugs = Object.keys(cityData);
+export const blogSlugs = blogPosts.map((p) => p.slug);
 
 interface RenderResult {
   html: string;
@@ -58,7 +63,7 @@ export function render(url: string): RenderResult {
       <LazyMotion features={domAnimation}>
         <MotionConfig reducedMotion="user">
           <WouterRouter hook={staticLocationHook(url)}>
-            <Layout>
+            <LayoutSSR>
               <Switch>
                 <Route path="/" component={Home} />
                 <Route path="/services" component={Services} />
@@ -90,7 +95,7 @@ export function render(url: string): RenderResult {
                 <Route path="/privacy-request" component={PrivacyRequest} />
                 <Route component={NotFound} />
               </Switch>
-            </Layout>
+            </LayoutSSR>
           </WouterRouter>
         </MotionConfig>
       </LazyMotion>

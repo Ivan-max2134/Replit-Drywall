@@ -8,16 +8,7 @@ const ROOT = path.resolve(__dirname, "..");
 const DIST_PUBLIC = path.join(ROOT, "dist", "public");
 const DIST_SSR = path.join(ROOT, "dist", "ssr");
 
-const citySlugs = [
-  "salt-lake-city", "west-valley-city", "sandy", "draper", "south-jordan",
-  "riverton", "herriman", "taylorsville", "murray", "midvale", "lehi",
-  "west-jordan", "cottonwood-heights", "holladay", "millcreek", "bluffdale",
-  "magna", "kearns", "american-fork", "pleasant-grove", "lindon", "orem",
-  "provo", "saratoga-springs", "eagle-mountain", "highland", "alpine",
-  "cedar-hills", "vineyard", "spanish-fork", "springville", "mapleton",
-];
-
-const routes = [
+const staticRoutes = [
   "/",
   "/services",
   "/drywall-repair",
@@ -41,11 +32,8 @@ const routes = [
   "/drywall-repair-lehi",
   "/drywall-repair-salt-lake-city",
   "/drywall-repair-utah-county",
-  "/blog",
-  "/blog/cost-to-repair-drywall-in-utah",
   "/cookie-policy",
   "/privacy-request",
-  ...citySlugs.map((slug) => `/service-areas/${slug}`),
 ];
 
 const HEAD_TAG_RE = /^(<title>[^<]*<\/title>|<meta\s[^>]*\/>|<link\s[^>]*\/>|<script\s[^<]*<\/script>)/;
@@ -66,7 +54,16 @@ function extractHeadTags(html) {
 
 async function prerender() {
   const require = createRequire(import.meta.url);
-  const { render } = require(path.join(DIST_SSR, "entry-ssr.js"));
+  const ssrModule = require(path.join(DIST_SSR, "entry-ssr.js"));
+  const { render, citySlugs, blogSlugs } = ssrModule;
+
+  const routes = [
+    ...staticRoutes,
+    "/blog",
+    ...blogSlugs.map((slug) => `/blog/${slug}`),
+    ...citySlugs.map((slug) => `/service-areas/${slug}`),
+  ];
+
   const template = fs.readFileSync(path.join(DIST_PUBLIC, "index.html"), "utf-8");
   let succeeded = 0;
   let failed = 0;
