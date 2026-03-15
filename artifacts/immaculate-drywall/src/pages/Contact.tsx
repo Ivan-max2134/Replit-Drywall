@@ -359,7 +359,7 @@ function ContactInner() {
                             <Input
                               placeholder="123 Main St"
                               className="h-12 bg-muted/50 border-border"
-                              autoComplete="off"
+                              autoComplete="new-password"
                               {...field}
                               ref={(el) => {
                                 field.ref(el);

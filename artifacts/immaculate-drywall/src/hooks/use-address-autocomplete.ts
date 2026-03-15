@@ -48,7 +48,11 @@ export function useAddressAutocomplete(
   }, []);
 
   useEffect(() => {
-    if (!API_KEY || !inputRef.current) return;
+    if (!API_KEY) {
+      console.warn("[AddressAutocomplete] VITE_GOOGLE_MAPS_API_KEY is not set — autocomplete disabled.");
+      return;
+    }
+    if (!inputRef.current) return;
 
     let cancelled = false;
 
@@ -79,7 +83,9 @@ export function useAddressAutocomplete(
           callbackRef.current({ streetAddress, city, state, postalCode });
         });
       })
-      .catch(() => {});
+      .catch((err) => {
+        console.error("[AddressAutocomplete] Failed to load Google Places library:", err);
+      });
 
     return () => {
       cancelled = true;
