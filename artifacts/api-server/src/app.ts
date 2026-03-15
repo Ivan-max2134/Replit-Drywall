@@ -79,7 +79,12 @@ app.use(
   }),
 );
 
-app.use(express.json({ limit: "50kb" }));
+import { captureRawBody } from "./receptionist/middleware/retellAuth.js";
+
+app.use(express.json({
+  limit: "50kb",
+  verify: captureRawBody,
+}));
 app.use(express.urlencoded({ extended: true, limit: "50kb" }));
 
 // ── Routes ──────────────────────────────────────────────────────────────────
