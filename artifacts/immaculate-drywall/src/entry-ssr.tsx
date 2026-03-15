@@ -51,7 +51,7 @@ function staticLocationHook(staticPath: string) {
       () => staticPath,
     );
     const navigate = () => {};
-    return [path, navigate] as const;
+    return [path, navigate] as [string, () => void];
   };
 }
 
