@@ -142,7 +142,7 @@ export function CookieNotice() {
               onClick={rejectNonEssential}
               className="flex-1 px-4 py-2.5 text-sm font-semibold rounded-xl border border-border text-foreground hover:bg-gray-50 transition-colors"
             >
-              Reject All
+              Reject Non-Essential
             </button>
             <button
               onClick={savePreferences}
