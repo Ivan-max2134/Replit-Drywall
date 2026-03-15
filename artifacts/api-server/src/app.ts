@@ -1,3 +1,4 @@
+import fs from "fs";
 import path from "path";
 import { constants as zlibConstants } from "zlib";
 import express, { type Express, type Request, type Response, type NextFunction } from "express";
@@ -120,6 +121,14 @@ if (isProduction) {
     }
     res.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
     res.setHeader("Pragma", "no-cache");
+
+    if (req.path !== "/") {
+      const sanitized = path.normalize(req.path).replace(/^(\.\.[/\\])+/, "");
+      const resolved = path.resolve(STATIC_DIR, sanitized.replace(/^\//, ""), "index.html");
+      if (resolved.startsWith(STATIC_DIR + path.sep) && fs.existsSync(resolved)) {
+        return res.sendFile(resolved);
+      }
+    }
     res.sendFile(path.join(STATIC_DIR, "index.html"));
   });
 }

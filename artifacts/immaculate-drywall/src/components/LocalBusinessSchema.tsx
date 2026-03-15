@@ -65,6 +65,44 @@ interface FaqItem {
   answer: string;
 }
 
+interface HowToStep {
+  name: string;
+  text: string;
+}
+
+export function HowToSchema({
+  name,
+  description,
+  steps,
+  totalTime,
+}: {
+  name: string;
+  description: string;
+  steps: HowToStep[];
+  totalTime?: string;
+}) {
+  const schema: Record<string, unknown> = {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    name,
+    description,
+    step: steps.map((s, i) => ({
+      "@type": "HowToStep",
+      position: i + 1,
+      name: s.name,
+      text: s.text,
+    })),
+  };
+  if (totalTime) schema.totalTime = totalTime;
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+    />
+  );
+}
+
 export function FaqSchema({ faqs }: { faqs: FaqItem[] }) {
   const schema = {
     "@context": "https://schema.org",

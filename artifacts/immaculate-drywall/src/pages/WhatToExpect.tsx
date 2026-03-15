@@ -2,6 +2,7 @@ import { m, useReducedMotion } from "framer-motion";
 import { Link } from "wouter";
 import { Phone, ArrowRight, CheckCircle2, Clock, Shield, Paintbrush, ClipboardList, Sparkles, HardHat, Home } from "lucide-react";
 import { SeoHead } from "@/components/SeoHead";
+import { HowToSchema } from "@/components/LocalBusinessSchema";
 import { fadeUp, getReducedVariants } from "@/lib/animations";
 
 const steps = [
@@ -67,6 +68,20 @@ export default function WhatToExpect() {
         title="What to Expect During Your Drywall Repair | Immaculate Drywall Repair"
         description="Learn what happens during a professional drywall repair. Understand the process, timelines, texture matching, and our 3-month workmanship warranty."
         canonical="https://immaculatedrywallrepair.com/what-to-expect"
+      />
+      <HowToSchema
+        name="How to Get Professional Drywall Repair"
+        description="Step-by-step guide to getting professional drywall repair in Utah County and Salt Lake County. From free estimate to flawless finish — most jobs completed in a single visit."
+        totalTime="PT4H"
+        steps={[
+          { name: "Request a Free Estimate", text: "Call, text (720) 885-2838, or fill out the online form. Send photos of the damage for a quick quote, or schedule an in-person assessment. We respond within a few hours during business hours." },
+          { name: "Schedule the Repair", text: "Once you approve the estimate, we schedule the repair at a time that works for you. Same-day and next-day appointments are available for most repairs. We confirm the date and provide a time window." },
+          { name: "Surface Preparation", text: "Our technician arrives on time, protects your floors and furniture with drop cloths, and prepares the damaged area. This includes removing loose material, cleaning the surface, and ensuring proper adhesion for the repair." },
+          { name: "Drywall Patch or Board Replacement", text: "Depending on the damage, we patch small holes with setting compound or cut and install new drywall sections for larger areas. All patches are secured, taped, and reinforced for long-term durability." },
+          { name: "Compound Application and Sanding", text: "Multiple coats of joint compound are applied and sanded smooth between coats. We feather edges to create an invisible transition between the repair and the surrounding wall surface." },
+          { name: "Texture Matching", text: "We recreate your existing wall or ceiling texture — knockdown, orange peel, smooth, or popcorn — by hand to blend seamlessly with the surrounding surface. Texture is applied and allowed to set before painting." },
+          { name: "Paint and Final Inspection", text: "Color-matched paint is applied to the repaired area. We do a final walk-through with you, clean up the work area, and make sure you are completely satisfied. Your walls look flawless — like the damage never happened." },
+        ]}
       />
 
       <div className="bg-primary py-16 md:py-24 border-b border-border/50 relative overflow-hidden">
