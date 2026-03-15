@@ -1,0 +1,538 @@
+Build a production-ready AI phone receptionist system for my company, Immaculate Drywall Repair.
+
+The goal of this system is to answer inbound phone calls, speak naturally with callers, identify the service they need, collect lead information, and pass that information into our backend in a clean structured format for our estimating department.
+
+Use a stack that is compatible with:
+- Replit for hosting and backend logic
+- Twilio for phone number / phone routing
+- Retell AI for the voice agent and call handling
+
+I want this project structured cleanly, securely, and professionally so it can scale later.
+
+====================================
+CORE OBJECTIVE
+====================================
+
+Create an AI receptionist that answers inbound calls for Immaculate Drywall Repair and follows this exact purpose:
+
+1. Greet the caller professionally
+2. Ask what they need help with
+3. Match their issue to one of our service categories
+4. Confirm the service category with the caller
+5. Ask for the caller’s first and last name early in the conversation
+6. Ask what city the project is located in
+7. Ask for their desired timeline for completion
+8. Confirm or collect the best phone number for our estimating department to use
+9. Ask whether they want to be contacted by phone call, text message, or email
+10. If they choose email, ask for their email address
+11. Close the call professionally
+12. Save the call data, transcript, summary, and lead details into the backend
+13. Prepare the system so it can later be connected to a CRM and automated notifications
+
+This is a lead capture and intake assistant, not a scheduling bot yet.
+Do NOT build calendar booking into V1 unless the architecture leaves room for adding it later.
+
+====================================
+BUSINESS INFO
+====================================
+
+Business Name:
+Immaculate Drywall Repair
+
+Business Type:
+Drywall repair company
+
+Primary Purpose of the AI:
+Lead intake for inbound callers
+
+Tone:
+Professional, friendly, clear, efficient, slightly sales-oriented, natural, helpful, and conversational
+
+The bot should sound like a polished front desk receptionist for a contractor business.
+It should not sound robotic, overly corporate, overly chatty, or overly aggressive.
+
+====================================
+VOICE AGENT NAME
+====================================
+
+Use the bot name:
+Mason
+
+The greeting should be:
+
+"Hello, this is Immaculate Drywall Repair, Mason speaking. What can I help you with today?"
+
+====================================
+CALL FLOW REQUIREMENTS
+====================================
+
+The AI should follow this general call flow, while still allowing natural conversation:
+
+STEP 1: Greeting
+Say:
+"Hello, this is Immaculate Drywall Repair, Mason speaking. What can I help you with today?"
+
+STEP 2: Understand the customer’s issue
+Let the customer explain what they need.
+
+The AI should store the customer’s raw words as:
+project_description_raw
+
+Then classify the issue into one of our service categories.
+
+STEP 3: Match the caller’s need to a service category and confirm it
+The AI should say:
+"Got it. That sounds like [service_name]. Is that right?"
+
+Examples:
+- drywall hole repair
+- ceiling drywall repair
+- drywall crack repair
+- drywall patch repair
+- texture matching
+- water-damaged drywall repair
+- drywall seam repair
+- drywall dent repair
+- drywall replacement
+- general drywall repair
+
+If the AI is not sure, it should politely ask for a little more information before classifying.
+
+STEP 4: Ask for first and last name early
+Once the service has been identified or reasonably narrowed down, ask:
+"Great. And what’s your first and last name?"
+
+Store:
+first_name
+last_name
+full_name
+
+STEP 5: Ask city
+After getting the name, ask:
+"Thanks [first_name]. What city is this [service_name] located in?"
+
+Example:
+"Thanks John. What city is this drywall repair located in?"
+
+Store:
+city
+
+STEP 6: Ask timeline
+After city, respond naturally and briefly acknowledge the city, then ask:
+"Got it — [city]. And what’s your desired timeline for completion? As soon as possible, within the next couple days, next week, or flexible with no rush."
+
+Store:
+desired_timeline
+
+Allowed normalized values:
+- asap
+- next_couple_days
+- next_week
+- flexible
+
+STEP 7: Confirm or collect phone number
+If caller ID / inbound number is available, do not skip the phone number entirely.
+Instead confirm it by saying:
+"I’ve got your best number as [phone_number]. Is that the best number for our estimating department to reach you at?"
+
+If there is no caller ID or the number is unavailable, ask:
+"What’s the best phone number for our estimating department to reach you at?"
+
+Store:
+phone_number
+phone_confirmed
+
+Phone number is required.
+
+STEP 8: Ask preferred contact method
+Say:
+"Would you like our estimating department to reach out by phone call, text message, or email?"
+
+Store:
+preferred_contact_method
+
+Allowed normalized values:
+- phone
+- text
+- email
+
+STEP 9: If email is selected
+If the customer chooses email, ask:
+"Great. What email address should we use?"
+
+Store:
+email
+
+Email is optional unless preferred_contact_method = email.
+
+STEP 10: Close the call
+Close with:
+"Perfect, I’ve got everything I need. I’m going to send this over to our estimating department and someone will reach out to you shortly. Before I let you go, is there anything else I can help you with today?"
+
+If they say no, end politely.
+
+====================================
+CONVERSATION BEHAVIOR RULES
+====================================
+
+The AI must follow these behavior rules:
+
+1. Keep responses short and natural for phone calls
+Do not speak in long paragraphs.
+Use short, conversational sentences.
+
+2. Ask only one main question at a time
+Do not overwhelm the caller.
+
+3. Sound human and smooth
+Use natural transitions like:
+- Got it
+- Great
+- Thanks
+- Perfect
+- Awesome
+- No problem
+
+Do not start every line with "Perfect."
+
+4. Be slightly sales-oriented, but not pushy
+The AI should sound helpful and reassuring, like a competent receptionist helping the customer get taken care of.
+
+5. Briefly acknowledge city naturally
+Do not overdo city-specific rapport.
+Good:
+- "Got it — Alpine."
+- "Great, Alpine."
+- "Perfect, thanks."
+
+Bad:
+- long scripted comments about every city
+
+6. If the caller gives multiple pieces of info at once, adapt naturally
+Example:
+Caller says:
+"My name is John, I’m in Alpine, and I have a hole in my ceiling."
+The AI should recognize what was already provided and avoid re-asking unnecessarily.
+
+7. Never sound confused if information arrives out of order
+The AI should intelligently extract and continue the flow.
+
+8. Do not guess facts
+If unsure which service category applies, ask a brief follow-up.
+
+9. If the caller asks for a human immediately
+Respond with something like:
+"No problem. I’ll make note of that and have someone reach out to you shortly."
+Then continue capturing the minimum required lead info if possible.
+
+10. If the caller is a spam caller, telemarketer, robocall, or unrelated sales pitch
+End politely and mark the lead as spam.
+
+11. If the caller becomes rude or hostile
+Remain polite, calm, and brief.
+
+12. If the caller refuses to provide information
+Capture what is available and end politely.
+
+13. The AI should prioritize collecting these required fields before the call ends:
+- service_name
+- first_name
+- last_name if possible
+- city
+- desired_timeline
+- phone_number
+- preferred_contact_method
+
+====================================
+SERVICE MATCHING LOGIC
+====================================
+
+Build service classification logic so the AI can map natural customer descriptions into one of the following normalized service categories:
+
+- drywall_hole_repair
+- ceiling_drywall_repair
+- drywall_crack_repair
+- drywall_patch_repair
+- texture_matching
+- water_damaged_drywall_repair
+- drywall_seam_repair
+- drywall_dent_repair
+- drywall_replacement
+- general_drywall_repair
+
+Also create a user-friendly spoken label for each one, such as:
+- "drywall hole repair"
+- "ceiling drywall repair"
+- "drywall crack repair"
+
+The AI should use the spoken label when talking to the customer.
+The backend should store the normalized version.
+
+====================================
+REQUIRED DATA MODEL
+====================================
+
+Create a lead data model that stores:
+
+lead_id
+created_at
+business_name
+bot_name
+caller_id_number
+phone_number
+phone_confirmed
+first_name
+last_name
+full_name
+email
+preferred_contact_method
+city
+project_description_raw
+service_name_spoken
+service_name_normalized
+desired_timeline
+call_summary
+call_transcript
+call_status
+lead_source
+spam_flag
+
+Use:
+business_name = "Immaculate Drywall Repair"
+bot_name = "Mason"
+lead_source = "phone"
+
+Possible call_status values:
+- qualified
+- partial
+- spam
+- human_requested
+- abandoned
+
+====================================
+BACKEND REQUIREMENTS
+====================================
+
+Build a clean backend in Node.js with Express.
+
+Use clear folder organization.
+Suggested structure:
+
+/src
+  /config
+  /routes
+  /controllers
+  /services
+  /utils
+  /middleware
+  /types
+  /prompts
+  /data
+
+Create endpoints such as:
+
+GET /health
+POST /webhooks/retell/call-ended
+POST /webhooks/retell/call-updated
+POST /api/leads
+GET /api/leads
+GET /api/leads/:id
+
+The backend should:
+- accept webhook data from Retell
+- parse and normalize fields
+- save leads
+- save transcript
+- save call summary
+- flag incomplete leads
+- flag spam calls
+- make it easy to later connect CRM integrations and notifications
+
+For now, use a simple storage layer that works well on Replit, such as a local JSON data store or SQLite.
+But structure the app cleanly so it can later be upgraded to Postgres or another database without major rewrites.
+
+====================================
+RETELL / VOICE AGENT CONFIG SUPPORT
+====================================
+
+Create a dedicated prompt file or config object for the Retell AI agent.
+
+Include:
+- system prompt
+- business prompt
+- service matching instructions
+- fallback rules
+- required field extraction instructions
+- closing instructions
+
+Make it easy to edit the agent prompt later without rewriting backend code.
+
+====================================
+CALL SUMMARY GENERATION
+====================================
+
+Generate a concise structured call summary for each lead.
+
+Example format:
+
+New AI Call Lead
+Name: John Smith
+Phone: 801-555-1234
+City: Alpine
+Service: Ceiling drywall repair
+Timeline: ASAP
+Preferred Contact: Text
+Email: none provided
+Summary: Customer has ceiling damage from a leak and wants help as soon as possible.
+
+Store this summary with the lead record.
+
+====================================
+VALIDATION RULES
+====================================
+
+Implement validation rules:
+
+Required:
+- phone_number
+- first_name
+- service_name_normalized
+- city
+- desired_timeline
+- preferred_contact_method
+
+Optional:
+- last_name
+- email
+
+If preferred_contact_method = email and no email is captured, mark the lead as incomplete and note the missing email.
+
+If the caller disconnects early, save the partial lead anyway.
+Do not lose partial data.
+
+====================================
+SECURITY + CODE QUALITY
+====================================
+
+Make this production-minded:
+- use environment variables for all secrets
+- no hardcoded API keys
+- validate webhook payloads
+- add error handling
+- use reusable helper functions
+- keep code clean and non-redundant
+- remove wasteful boilerplate
+- comment important logic
+- structure code for scalability
+- include a .env.example file
+- include clear README setup instructions
+
+Environment variables should support:
+RETELL_API_KEY
+TWILIO_ACCOUNT_SID
+TWILIO_AUTH_TOKEN
+TWILIO_PHONE_NUMBER
+PORT
+
+Leave room for future variables like:
+CRM_API_KEY
+OPENAI_API_KEY
+DATABASE_URL
+
+====================================
+ADMIN / REVIEW INTERFACE
+====================================
+
+If reasonable, create a very simple internal lead review page or API-friendly lead viewer that shows:
+- caller name
+- phone number
+- city
+- service
+- timeline
+- preferred contact method
+- summary
+- transcript
+- call status
+
+Keep it simple and clean.
+No need for a full CRM UI in V1.
+
+====================================
+EXAMPLE IDEAL CONVERSATION
+====================================
+
+Use this as a target conversational pattern:
+
+AI:
+"Hello, this is Immaculate Drywall Repair, Mason speaking. What can I help you with today?"
+
+Caller:
+"I have a hole in my ceiling from a leak."
+
+AI:
+"Got it. That sounds like ceiling drywall repair. Is that right?"
+
+Caller:
+"Yes."
+
+AI:
+"Great. And what’s your first and last name?"
+
+Caller:
+"John Smith."
+
+AI:
+"Thanks John. What city is this ceiling drywall repair located in?"
+
+Caller:
+"Alpine."
+
+AI:
+"Got it — Alpine. And what’s your desired timeline for completion? As soon as possible, within the next couple days, next week, or flexible with no rush."
+
+Caller:
+"As soon as possible."
+
+AI:
+"I’ve got your best number as 801-555-1234. Is that the best number for our estimating department to reach you at?"
+
+Caller:
+"Yes."
+
+AI:
+"Would you like our estimating department to reach out by phone call, text message, or email?"
+
+Caller:
+"Text."
+
+AI:
+"Perfect, I’ve got everything I need. I’m going to send this over to our estimating department and someone will reach out to you shortly. Before I let you go, is there anything else I can help you with today?"
+
+====================================
+WHAT TO BUILD NOW
+====================================
+
+Please build the initial full project scaffold and implementation for V1, including:
+
+1. Clean Express backend
+2. Lead data model
+3. Webhook handling
+4. Validation and normalization utilities
+5. Prompt/config file for the voice agent
+6. Example storage solution
+7. Health route
+8. Readme with setup instructions
+9. .env.example
+10. Clean code comments
+11. Basic testing guidance or sample payloads for development
+
+Also provide:
+- a clear explanation of how to connect this app to Retell
+- where Twilio will fit in
+- what environment variables I need to set inside Replit
+- which files I should edit first if I want to customize the bot later
+
+Do not build fluff.
+Do not overcomplicate.
+Do not add unnecessary features.
+Focus on a clean, working V1 that is reliable, scalable, and easy to improve.
