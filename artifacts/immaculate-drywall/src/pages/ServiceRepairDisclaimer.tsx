@@ -1,5 +1,4 @@
 import { Link } from "wouter";
-import { Helmet } from "react-helmet-async";
 import { SeoHead } from "@/components/SeoHead";
 
 export default function ServiceRepairDisclaimer() {
@@ -10,9 +9,6 @@ export default function ServiceRepairDisclaimer() {
         description="Service and repair disclaimer for Immaculate Drywall Repair. Learn about our estimate policies, texture and paint matching limitations, and workmanship warranty."
         canonical="https://immaculatedrywallrepair.com/service-repair-disclaimer"
       />
-      <Helmet>
-        <meta name="robots" content="noindex, nofollow" />
-      </Helmet>
 
       <div className="bg-primary py-12 md:py-16 border-b border-border/50">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">

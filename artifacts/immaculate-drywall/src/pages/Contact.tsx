@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "wouter";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -521,6 +522,12 @@ function ContactInner() {
                       <ArrowRight className="w-5 h-5 text-accent shrink-0 ml-auto" />
                     </a>
                   </div>
+
+                  <p className="text-xs text-muted-foreground leading-relaxed">
+                    By submitting this form, you consent to be contacted by Immaculate Drywall Repair by phone, text message, and/or email regarding your request. Consent is not a condition of purchase. Message and data rates may apply. Reply STOP to opt out. View our{" "}
+                    <Link href="/privacy-policy" className="text-accent underline hover:text-accent/80">Privacy Policy</Link>{" "}and{" "}
+                    <Link href="/terms-of-service" className="text-accent underline hover:text-accent/80">Terms of Service</Link>.
+                  </p>
 
                   <Button 
                     type="submit" 

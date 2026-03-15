@@ -1,5 +1,4 @@
 import { Link } from "wouter";
-import { Helmet } from "react-helmet-async";
 import { SeoHead } from "@/components/SeoHead";
 
 export default function TermsOfService() {
@@ -10,9 +9,6 @@ export default function TermsOfService() {
         description="Terms of service for the Immaculate Drywall Repair website. Review acceptable use, disclaimers, and limitations of liability."
         canonical="https://immaculatedrywallrepair.com/terms-of-service"
       />
-      <Helmet>
-        <meta name="robots" content="noindex, nofollow" />
-      </Helmet>
 
       <div className="bg-primary py-12 md:py-16 border-b border-border/50">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">

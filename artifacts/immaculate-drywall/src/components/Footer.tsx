@@ -1,6 +1,7 @@
 import { Link } from "wouter";
 import { Phone, Mail, MapPin, Instagram, Facebook } from "lucide-react";
 import { tier1Cities } from "@/data/cityData";
+import { openCookiePreferences } from "@/components/CookieNotice";
 
 export function Footer() {
   return (
@@ -101,6 +102,8 @@ export function Footer() {
             <Link href="/terms-of-service" className="hover:text-white transition-colors">Terms of Service</Link>
             <Link href="/accessibility" className="hover:text-white transition-colors">Accessibility</Link>
             <Link href="/service-repair-disclaimer" className="hover:text-white transition-colors">Service Disclaimer</Link>
+            <Link href="/privacy-request" className="hover:text-white transition-colors">Privacy Request</Link>
+            <button onClick={openCookiePreferences} className="hover:text-white transition-colors">Cookie Preferences</button>
           </nav>
         </div>
       </div>
