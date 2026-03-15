@@ -1,4 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="96" fill="#1e3a5f"/>
-  <text x="256" y="380" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="bold" font-size="360" fill="#c59a4a">I</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160">
+  <rect width="160" height="160" rx="12" fill="#ffffff"/>
+  <rect x="12" y="12" width="136" height="136" rx="24" fill="#1a3860" stroke="#1e6fd9" stroke-width="2.5"/>
+  <rect x="46" y="30" width="68" height="11" rx="3" fill="#ffffff"/>
+  <rect x="69" y="41" width="22" height="78" fill="#ffffff"/>
+  <rect x="46" y="119" width="68" height="11" rx="3" fill="#ffffff"/>
 </svg>
