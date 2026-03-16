@@ -52,7 +52,7 @@ app.use(
   cors({
     origin: allowedOrigins,
     methods: ["GET", "POST", "DELETE", "OPTIONS"],
-    allowedHeaders: ["Content-Type", "X-Api-Key", "Authorization"],
+    allowedHeaders: ["Content-Type", "X-Api-Key", "Authorization", "x-vapi-secret"],
     credentials: false,
   })
 );

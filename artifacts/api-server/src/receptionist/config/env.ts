@@ -19,9 +19,16 @@ export function getOptionalEnv(name: string): string | undefined {
   return optionalEnv(name);
 }
 
+export function getVapiWebhookSecret(): string | undefined {
+  return optionalEnv("VAPI_WEBHOOK_SECRET");
+}
+
 export const envConfig = {
   get retellApiKey() {
     return getRetellApiKey();
+  },
+  get vapiWebhookSecret() {
+    return getVapiWebhookSecret();
   },
   get twilioAccountSid() {
     return optionalEnv("TWILIO_ACCOUNT_SID");
