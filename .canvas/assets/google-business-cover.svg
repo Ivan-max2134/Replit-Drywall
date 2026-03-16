@@ -8,14 +8,14 @@
   <rect width="1332" height="750" fill="url(#bg)"/>
   <rect x="0" y="0" width="1332" height="4" fill="#1e6fd9" opacity="0.8"/>
   <rect x="0" y="746" width="1332" height="4" fill="#1e6fd9" opacity="0.8"/>
-  <rect x="90" y="160" width="220" height="220" rx="40" fill="#1a3860" stroke="#1e6fd9" stroke-width="4"/>
-  <rect x="134" y="190" width="132" height="20" rx="5" fill="#ffffff"/>
-  <rect x="178" y="210" width="44" height="130" fill="#ffffff"/>
-  <rect x="134" y="340" width="132" height="20" rx="5" fill="#ffffff"/>
-  <text x="370" y="255" font-family="Montserrat, 'Helvetica Neue', Arial, sans-serif" font-weight="800" font-size="72" fill="#ffffff" letter-spacing="4">IMMACULATE</text>
-  <rect x="370" y="275" width="820" height="3" rx="1.5" fill="#1e6fd9" opacity="0.6"/>
-  <text x="370" y="340" font-family="Montserrat, 'Helvetica Neue', Arial, sans-serif" font-weight="700" font-size="38" fill="#1e6fd9" letter-spacing="10">DRYWALL REPAIR</text>
-  <text x="370" y="420" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-weight="400" font-size="30" fill="#8fa3bf" letter-spacing="1">Flawless Walls. Done Right.</text>
+  <rect x="80" y="130" width="290" height="290" rx="50" fill="#1a3860" stroke="#1e6fd9" stroke-width="4.5"/>
+  <rect x="132" y="166" width="186" height="26" rx="6" fill="#ffffff"/>
+  <rect x="194" y="192" width="62" height="166" fill="#ffffff"/>
+  <rect x="132" y="358" width="186" height="26" rx="6" fill="#ffffff"/>
+  <text x="430" y="255" font-family="Montserrat, 'Helvetica Neue', Arial, sans-serif" font-weight="800" font-size="72" fill="#ffffff" letter-spacing="4">IMMACULATE</text>
+  <rect x="430" y="275" width="800" height="3" rx="1.5" fill="#1e6fd9" opacity="0.6"/>
+  <text x="430" y="340" font-family="Montserrat, 'Helvetica Neue', Arial, sans-serif" font-weight="700" font-size="38" fill="#1e6fd9" letter-spacing="10">DRYWALL REPAIR</text>
+  <text x="430" y="420" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-weight="400" font-size="30" fill="#8fa3bf" letter-spacing="1">Flawless Walls. Done Right.</text>
   <rect x="90" y="540" width="1152" height="1" fill="#1e6fd9" opacity="0.25"/>
   <text x="90" y="600" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-weight="600" font-size="26" fill="#ffffff" letter-spacing="1">(720) 885-2838</text>
   <text x="90" y="650" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-weight="400" font-size="22" fill="#8fa3bf" letter-spacing="1">Serving Utah County &amp; Salt Lake County</text>
