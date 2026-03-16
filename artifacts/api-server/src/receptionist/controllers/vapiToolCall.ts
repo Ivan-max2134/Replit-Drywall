@@ -36,7 +36,7 @@ export async function handleVapiToolCall(req: Request, res: Response): Promise<v
 
     if (messageType !== "tool-calls") {
       console.log(`[VAPI] Received non-tool-call message type: ${messageType}`);
-      res.status(200).json({ success: true });
+      res.status(200).json({ results: [] });
       return;
     }
 
@@ -57,15 +57,20 @@ export async function handleVapiToolCall(req: Request, res: Response): Promise<v
         results.push({ toolCallId, result });
       } else {
         console.warn(`[VAPI] Unknown tool name: ${toolName}`);
-        results.push({ toolCallId, result: `Tool "${toolName}" not recognized` });
+        results.push({ toolCallId, result: "Tool not recognized" });
       }
     }
 
     res.status(200).json({ results });
   } catch (err) {
     console.error("[VAPI] Error processing tool-call webhook:", err);
+    const toolCalls = (req.body as VapiToolCallPayload)?.message?.toolCallList ?? [];
+    const errorResults = toolCalls.map((tc) => ({
+      toolCallId: tc.id ?? "unknown",
+      result: "Internal error — lead not saved",
+    }));
     res.status(500).json({
-      results: [{ toolCallId: "unknown", result: "Internal error — lead not saved" }],
+      results: errorResults.length > 0 ? errorResults : [{ toolCallId: "unknown", result: "Internal error — lead not saved" }],
     });
   }
 }
