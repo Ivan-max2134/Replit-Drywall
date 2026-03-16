@@ -1,9 +1,9 @@
 import type { Request, Response, NextFunction } from "express";
 import crypto from "crypto";
-import { getOptionalEnv } from "../config/env.js";
+import { getVapiWebhookSecret } from "../config/env.js";
 
 export function vapiWebhookAuth(req: Request, res: Response, next: NextFunction): void {
-  const secret = getOptionalEnv("VAPI_WEBHOOK_SECRET");
+  const secret = getVapiWebhookSecret();
 
   if (!secret) {
     console.warn("[VAPI] VAPI_WEBHOOK_SECRET not set — skipping auth (dev mode)");
