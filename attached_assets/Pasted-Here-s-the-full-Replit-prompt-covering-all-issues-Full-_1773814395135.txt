@@ -1,0 +1,82 @@
+Here's the full Replit prompt covering all issues:
+
+Full Site Audit Fixes — SEO, SSR, Navigation, and Conversion
+Please fix all of the following issues found on this website. Work through them in order of priority.
+
+FIX 1 — Server-Side Rendering / Pre-rendering (CRITICAL)
+Every page on this site currently renders identical homepage content in the raw HTML. Subpages like /contact, /gallery, /drywall-repair, and all /service-areas/* pages show no page-specific content until JavaScript loads. This means Google cannot index them.
+Fix this by ensuring every route is either:
+
+Pre-rendered at build time (static generation) so each page's HTML contains its actual content, OR
+Server-side rendered so the correct page content is in the HTML response before JS loads
+
+After the fix, if I curl https://immaculatedrywallrepair.com/gallery the raw HTML response must contain gallery-specific content, not homepage hero content. Same for every other route.
+
+FIX 2 — Unique Title Tags and Meta Descriptions Per Page (CRITICAL)
+Every page currently shares the same <title> tag:
+"Drywall Repair in Utah County & Salt Lake City | Immaculate Drywall"
+Give each page a unique, descriptive title and meta description. Use this mapping:
+PageTitleMeta Description/Drywall Repair Utah County & Salt Lake City | Immaculate DrywallProfessional drywall repair, texture matching & interior painting. Same-day service available. Serving Utah County & Salt Lake County. Free estimates./drywall-repairDrywall Repair Services | Immaculate Drywall UtahExpert drywall repair for holes, cracks, water damage & more. Texture matching specialists serving Utah County and Salt Lake City./galleryBefore & After Gallery | Immaculate Drywall Repair UtahSee our drywall repair and texture matching results. Real before and after photos from jobs across Utah County and Salt Lake County./contactGet a Free Estimate | Immaculate Drywall RepairContact Immaculate Drywall Repair for a free estimate. Serving Lehi, Utah County, and Salt Lake County. Call or text us today./aboutAbout Us | Immaculate Drywall Repair Utah10+ years of drywall repair experience. Licensed and insured. Serving homeowners across Utah County and Salt Lake County./service-areasDrywall Repair Service Areas | Utah County & Salt Lake CityImmaculate Drywall Repair serves Salt Lake City, Provo, Orem, Lehi, Sandy, South Jordan, West Jordan, Draper, American Fork, and more./service-areas/[city]Drywall Repair in [City], Utah | Immaculate DrywallProfessional drywall repair in [City], Utah. Same-day service, free estimates, licensed and insured./faqDrywall Repair FAQ | Immaculate Drywall UtahCommon questions about drywall repair, texture matching, pricing, and what to expect from Immaculate Drywall Repair.
+
+FIX 3 — Navigation Hydration Bug
+On subpages like /gallery and /contact, the navigation items "Services" and "Service Areas" render as plain unlinked text with no dropdown or href. On the homepage they work correctly as dropdown menus with links.
+Find the navigation component and fix the hydration/rendering issue so the nav is fully functional and linked on ALL pages, not just the homepage. The nav must be consistent sitewide.
+
+FIX 4 — Hide SMS Button on Desktop
+The "Text Us a Photo" button uses an sms: link which does nothing useful on desktop browsers. Fix it like this:
+css.sms-button {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .sms-button {
+    display: inline-flex;
+  }
+}
+Apply whichever class or selector targets the "Text Us a Photo" button/link.
+
+FIX 5 — Add Structured Data (Schema Markup) to Homepage
+Add the following JSON-LD schema to the <head> of the homepage to help Google understand the business:
+html<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "Immaculate Drywall Repair",
+  "description": "Professional drywall repair, texture matching, and interior painting serving Utah County and Salt Lake County.",
+  "url": "https://immaculatedrywallrepair.com",
+  "telephone": "+17208852838",
+  "email": "immaculate.drywall.llc@gmail.com",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Lehi",
+    "addressRegion": "UT",
+    "addressCountry": "US"
+  },
+  "areaServed": [
+    "Salt Lake City", "Utah County", "Salt Lake County",
+    "Lehi", "Provo", "Orem", "Sandy", "South Jordan",
+    "Draper", "West Jordan", "American Fork", "West Valley City"
+  ],
+  "openingHours": "Mo-Sa 08:00-20:00",
+  "priceRange": "$$",
+  "sameAs": []
+}
+</script>
+
+FIX 6 — Add Canonical Tags to Every Page
+Add a <link rel="canonical"> tag to every page pointing to its own URL, to prevent duplicate content issues. Example:
+html<!-- On homepage -->
+<link rel="canonical" href="https://immaculatedrywallrepair.com/" />
+
+<!-- On /gallery -->
+<link rel="canonical" href="https://immaculatedrywallrepair.com/gallery" />
+Make this dynamic so each page automatically generates its own canonical URL.
+
+After all fixes, confirm:
+
+curl-ing each major page returns page-specific HTML content
+Each page has a unique <title> and <meta name="description">
+Navigation is fully functional on all pages
+Schema JSON-LD is present in homepage <head>
+Canonical tags exist on all pages
+SMS button is hidden on desktop
