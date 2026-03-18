@@ -68,19 +68,20 @@ export default function ServicePage() {
       <div className="bg-primary py-16 md:py-24 border-b border-border/50 relative overflow-hidden">
         <div className="absolute top-0 right-0 w-[700px] h-[700px] border-[80px] border-white/5 rounded-full translate-x-1/3 -translate-y-1/3 pointer-events-none" />
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 relative z-10">
-          <m.p
+          <m.nav
             variants={variants}
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
-            className="text-accent font-bold uppercase tracking-widest text-xs mb-3"
+            aria-label="Breadcrumb"
+            className="text-accent font-bold uppercase tracking-widest text-xs mb-3 flex flex-wrap items-center gap-1"
           >
-            <Link href="/services" className="hover:text-accent/80 transition-colors">
-              Services
-            </Link>
-            {" · "}
-            {category.title.toUpperCase()}
-          </m.p>
+            <Link href="/" className="hover:text-accent/80 transition-colors">Home</Link>
+            <span className="text-white/40">·</span>
+            <Link href="/services" className="hover:text-accent/80 transition-colors">Services</Link>
+            <span className="text-white/40">·</span>
+            <span className="text-white/70">{category.title.toUpperCase()}</span>
+          </m.nav>
           <m.h1
             variants={variants}
             initial="hidden"
@@ -180,21 +181,29 @@ export default function ServicePage() {
                   <h3 className="font-display text-xl font-bold text-primary mb-2">
                     {mainSvc.title}
                   </h3>
-                  <p className="text-muted-foreground text-sm leading-relaxed mb-5">
+                  <p className="text-muted-foreground text-sm leading-relaxed mb-4">
                     {mainSvc.shortDescription}
                   </p>
                   {subSvcs.length > 0 && (
-                    <div className="flex flex-wrap gap-2">
-                      {subSvcs.map((sub) => (
-                        <Link
-                          key={sub.slug}
-                          href={`/services/${categorySlug}/${sub.slug}`}
-                          className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-accent/8 border border-accent/20 text-accent text-xs font-semibold hover:bg-accent hover:text-white transition-colors"
-                        >
-                          {sub.title} <ArrowRight className="w-3 h-3" />
-                        </Link>
-                      ))}
-                    </div>
+                    <>
+                      <div className="flex flex-wrap gap-2 mb-4">
+                        {subSvcs.map((sub) => (
+                          <Link
+                            key={sub.slug}
+                            href={`/services/${categorySlug}/${sub.slug}`}
+                            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-accent/8 border border-accent/20 text-accent text-xs font-semibold hover:bg-accent hover:text-white transition-colors"
+                          >
+                            {sub.title} <ArrowRight className="w-3 h-3" />
+                          </Link>
+                        ))}
+                      </div>
+                      <Link
+                        href={`/services/${categorySlug}/${subSvcs[0].slug}`}
+                        className="inline-flex items-center gap-1.5 text-accent text-sm font-bold hover:text-primary transition-colors"
+                      >
+                        Learn more <ArrowRight className="w-3.5 h-3.5" />
+                      </Link>
+                    </>
                   )}
                 </m.div>
               );
