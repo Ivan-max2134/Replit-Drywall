@@ -164,55 +164,39 @@ export default function ServicePage() {
             </p>
           </m.div>
 
-          <div className="space-y-16">
+          <div className="grid sm:grid-cols-2 gap-6">
             {mainServices.map((mainSvc, mIdx) => {
               const subSvcs = getSubServicesByParent(mainSvc.slug);
               return (
-                <div key={mainSvc.slug}>
-                  <m.div
-                    variants={variants}
-                    initial="hidden"
-                    whileInView="visible"
-                    viewport={{ once: true }}
-                    custom={mIdx}
-                    className="mb-6"
-                  >
-                    <h3 className="font-display text-2xl font-bold text-primary mb-2">
-                      {mainSvc.title}
-                    </h3>
-                    <p className="text-muted-foreground">{mainSvc.shortDescription}</p>
-                  </m.div>
-
+                <m.div
+                  key={mainSvc.slug}
+                  custom={mIdx}
+                  variants={variants}
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={{ once: true }}
+                  className="bg-white rounded-2xl border border-border p-7 hover:border-accent/30 hover:shadow-md transition-all duration-300"
+                >
+                  <h3 className="font-display text-xl font-bold text-primary mb-2">
+                    {mainSvc.title}
+                  </h3>
+                  <p className="text-muted-foreground text-sm leading-relaxed mb-5">
+                    {mainSvc.shortDescription}
+                  </p>
                   {subSvcs.length > 0 && (
-                    <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-                      {subSvcs.map((sub, sIdx) => (
-                        <m.div
+                    <div className="flex flex-wrap gap-2">
+                      {subSvcs.map((sub) => (
+                        <Link
                           key={sub.slug}
-                          custom={sIdx}
-                          variants={variants}
-                          initial="hidden"
-                          whileInView="visible"
-                          viewport={{ once: true }}
+                          href={`/services/${categorySlug}/${sub.slug}`}
+                          className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-accent/8 border border-accent/20 text-accent text-xs font-semibold hover:bg-accent hover:text-white transition-colors"
                         >
-                          <Link
-                            href={`/services/${categorySlug}/${sub.slug}`}
-                            className="block bg-white rounded-2xl border border-border p-6 hover:border-accent/40 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 h-full group"
-                          >
-                            <h4 className="font-bold text-primary mb-2 group-hover:text-accent transition-colors">
-                              {sub.title}
-                            </h4>
-                            <p className="text-sm text-muted-foreground leading-relaxed mb-4">
-                              {sub.fullDescription.slice(0, 110).trim()}…
-                            </p>
-                            <span className="text-accent text-sm font-semibold inline-flex items-center gap-1">
-                              Learn more <ArrowRight className="w-3.5 h-3.5" />
-                            </span>
-                          </Link>
-                        </m.div>
+                          {sub.title} <ArrowRight className="w-3 h-3" />
+                        </Link>
                       ))}
                     </div>
                   )}
-                </div>
+                </m.div>
               );
             })}
           </div>

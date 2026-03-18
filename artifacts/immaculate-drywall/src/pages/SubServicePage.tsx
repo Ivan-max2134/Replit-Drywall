@@ -10,21 +10,11 @@ import {
   getSubServicesByParent,
   subServices,
 } from "@/data/services";
+import { cityData } from "@/data/cityData";
 import NotFound from "@/pages/not-found";
 import { getReducedVariants } from "@/lib/animations";
 
-const TOP_CITIES = [
-  { name: "Salt Lake City", slug: "salt-lake-city" },
-  { name: "Lehi", slug: "lehi" },
-  { name: "Provo", slug: "provo" },
-  { name: "Orem", slug: "orem" },
-  { name: "Sandy", slug: "sandy" },
-  { name: "Draper", slug: "draper" },
-  { name: "South Jordan", slug: "south-jordan" },
-  { name: "Riverton", slug: "riverton" },
-  { name: "American Fork", slug: "american-fork" },
-  { name: "Saratoga Springs", slug: "saratoga-springs" },
-];
+const ALL_CITIES = Object.values(cityData).map((c) => ({ name: c.name, slug: c.slug }));
 
 export default function SubServicePage() {
   const prefersReducedMotion = useReducedMotion();
@@ -43,6 +33,7 @@ export default function SubServicePage() {
   const relatedSubs = getSubServicesByParent(sub.parentSlug).filter((s) => s.slug !== subSlug);
 
   const canonicalUrl = `https://immaculatedrywallrepair.com/services/${categorySlug}/${subSlug}`;
+  const categoryUrl = `https://immaculatedrywallrepair.com/services/${categorySlug}`;
 
   const combinedSchema = {
     "@context": "https://schema.org",
@@ -73,10 +64,30 @@ export default function SubServicePage() {
       {
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: "https://immaculatedrywallrepair.com/" },
-          { "@type": "ListItem", position: 2, name: "Services", item: "https://immaculatedrywallrepair.com/services" },
-          { "@type": "ListItem", position: 3, name: category.title, item: `https://immaculatedrywallrepair.com/services/${categorySlug}` },
-          { "@type": "ListItem", position: 4, name: sub.title, item: canonicalUrl },
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: "https://immaculatedrywallrepair.com/",
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: category.title,
+            item: categoryUrl,
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: parentService?.title ?? category.title,
+            item: categoryUrl,
+          },
+          {
+            "@type": "ListItem",
+            position: 4,
+            name: sub.title,
+            item: canonicalUrl,
+          },
         ],
       },
       {
@@ -111,21 +122,23 @@ export default function SubServicePage() {
             whileInView="visible"
             viewport={{ once: true }}
             aria-label="Breadcrumb"
-            className="text-accent font-bold uppercase tracking-widest text-xs mb-3 flex flex-wrap items-center gap-1"
+            className="font-bold uppercase tracking-widest text-xs mb-3 flex flex-wrap items-center gap-1"
           >
-            <Link href="/" className="hover:text-accent/80 transition-colors">Home</Link>
+            <Link href="/" className="text-accent hover:text-accent/80 transition-colors">Home</Link>
             <span className="text-white/40">·</span>
-            <Link href="/services" className="hover:text-accent/80 transition-colors">Services</Link>
-            <span className="text-white/40">·</span>
-            <Link href={`/services/${categorySlug}`} className="hover:text-accent/80 transition-colors">
-              {category.title.toUpperCase()}
+            <Link href={`/services/${categorySlug}`} className="text-accent hover:text-accent/80 transition-colors">
+              {category.title}
             </Link>
             {parentService && (
               <>
                 <span className="text-white/40">·</span>
-                <span className="text-white/60">{parentService.title.toUpperCase()}</span>
+                <Link href={`/services/${categorySlug}`} className="text-accent hover:text-accent/80 transition-colors">
+                  {parentService.title}
+                </Link>
               </>
             )}
+            <span className="text-white/40">·</span>
+            <span className="text-white/70">{sub.title}</span>
           </m.nav>
           <m.h1
             variants={variants}
@@ -339,7 +352,7 @@ export default function SubServicePage() {
         </section>
       )}
 
-      <section className="py-12 bg-background border-t border-border">
+      <section className="py-14 md:py-20 bg-background border-t border-border">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
           <m.div
             variants={variants}
@@ -352,11 +365,14 @@ export default function SubServicePage() {
               {sub.title} Near You
             </h2>
             <p className="text-muted-foreground text-sm">
-              Serving homeowners throughout Utah County and Salt Lake County.
+              Serving homeowners throughout Utah County and Salt Lake County.{" "}
+              <Link href="/service-areas" className="text-accent font-semibold hover:text-primary transition-colors">
+                View all service areas →
+              </Link>
             </p>
           </m.div>
-          <div className="flex flex-wrap justify-center gap-3 mb-6">
-            {TOP_CITIES.map((city, i) => (
+          <div className="flex flex-wrap justify-center gap-2.5">
+            {ALL_CITIES.map((city, i) => (
               <m.div
                 key={city.slug}
                 custom={i}
@@ -367,20 +383,12 @@ export default function SubServicePage() {
               >
                 <Link
                   href={`/service-areas/${city.slug}`}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-border text-sm font-medium text-primary hover:border-accent/40 hover:text-accent transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-border text-sm font-medium text-primary hover:border-accent/40 hover:text-accent transition-colors"
                 >
-                  <MapPin className="w-3.5 h-3.5 text-accent" /> {city.name}
+                  <MapPin className="w-3 h-3 text-accent" /> {city.name}
                 </Link>
               </m.div>
             ))}
-          </div>
-          <div className="text-center">
-            <Link
-              href="/service-areas"
-              className="inline-flex items-center gap-2 text-accent font-semibold hover:text-primary transition-colors text-sm"
-            >
-              View all service areas <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
           </div>
         </div>
       </section>
