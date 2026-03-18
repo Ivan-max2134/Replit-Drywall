@@ -55,13 +55,15 @@ function extractHeadTags(html) {
 async function prerender() {
   const require = createRequire(import.meta.url);
   const ssrModule = require(path.join(DIST_SSR, "entry-ssr.js"));
-  const { render, citySlugs, blogSlugs } = ssrModule;
+  const { render, citySlugs, blogSlugs, categoryServiceSlugs, subServiceRoutes } = ssrModule;
 
   const routes = [
     ...staticRoutes,
     "/blog",
     ...blogSlugs.map((slug) => `/blog/${slug}`),
     ...citySlugs.map((slug) => `/service-areas/${slug}`),
+    ...categoryServiceSlugs.map((slug) => `/services/${slug}`),
+    ...subServiceRoutes.map(({ categorySlug, subSlug }) => `/services/${categorySlug}/${subSlug}`),
   ];
 
   const template = fs.readFileSync(path.join(DIST_PUBLIC, "index.html"), "utf-8");

@@ -37,6 +37,8 @@ const Blog = lazy(() => import("@/pages/Blog"));
 const BlogPost = lazy(() => import("@/pages/BlogPost"));
 const CookiePolicy = lazy(() => import("@/pages/CookiePolicy"));
 const PrivacyRequest = lazy(() => import("@/pages/PrivacyRequest"));
+const ServicePage = lazy(() => import("@/pages/ServicePage"));
+const SubServicePage = lazy(() => import("@/pages/SubServicePage"));
 const NotFound = lazy(() => import("@/pages/not-found"));
 
 function PageFallback() {
@@ -81,6 +83,8 @@ function Router() {
           <Route path="/cookie-policy" component={CookiePolicy} />
           <Route path="/privacy-request" component={PrivacyRequest} />
           <Route path="/admin" component={AdminGallery} />
+          <Route path="/services/:category/:subService" component={SubServicePage} />
+          <Route path="/services/:category" component={ServicePage} />
           <Route component={NotFound} />
         </Switch>
       </Suspense>

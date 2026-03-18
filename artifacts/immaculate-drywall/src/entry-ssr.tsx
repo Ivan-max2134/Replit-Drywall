@@ -31,12 +31,20 @@ import Blog from "@/pages/Blog";
 import BlogPost from "@/pages/BlogPost";
 import CookiePolicy from "@/pages/CookiePolicy";
 import PrivacyRequest from "@/pages/PrivacyRequest";
+import ServicePage from "@/pages/ServicePage";
+import SubServicePage from "@/pages/SubServicePage";
 import NotFound from "@/pages/not-found";
 import { cityData } from "@/data/cityData";
 import { blogPosts } from "@/data/blogPosts";
+import { serviceCategories, subServices } from "@/data/services";
 
 export const citySlugs = Object.keys(cityData);
 export const blogSlugs = blogPosts.map((p) => p.slug);
+export const categoryServiceSlugs = serviceCategories.map((c) => c.slug);
+export const subServiceRoutes = subServices.map((s) => ({
+  categorySlug: s.categorySlug,
+  subSlug: s.slug,
+}));
 
 interface RenderResult {
   html: string;
@@ -93,6 +101,8 @@ export function render(url: string): RenderResult {
                 <Route path="/blog/:slug" component={BlogPost} />
                 <Route path="/cookie-policy" component={CookiePolicy} />
                 <Route path="/privacy-request" component={PrivacyRequest} />
+                <Route path="/services/:category/:subService" component={SubServicePage} />
+                <Route path="/services/:category" component={ServicePage} />
                 <Route component={NotFound} />
               </Switch>
             </LayoutSSR>
