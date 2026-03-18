@@ -3,13 +3,22 @@ import { Phone, Mail, MapPin, Instagram, Facebook } from "lucide-react";
 import { tier1Cities } from "@/data/cityData";
 import { openCookiePreferences } from "@/components/CookieNotice";
 
+const footerServiceAreaCities = [
+  { name: "Salt Lake City", slug: "salt-lake-city" },
+  { name: "Provo", slug: "provo" },
+  { name: "Orem", slug: "orem" },
+  { name: "Lehi", slug: "lehi" },
+  { name: "Sandy", slug: "sandy" },
+  { name: "South Jordan", slug: "south-jordan" },
+];
+
 export function Footer() {
   return (
     <footer className="bg-primary text-primary-foreground pt-16 pb-24 md:pb-8">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-10 mb-12">
-          {/* Brand col — spans 2 */}
-          <div className="lg:col-span-2">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-10 mb-12">
+          {/* Brand col — spans 2 on xl */}
+          <div className="sm:col-span-2 lg:col-span-3 xl:col-span-2">
             <Link href="/" className="flex flex-col mb-6 inline-block" aria-label="Immaculate Drywall Repair — Home">
               <span className="font-display font-extrabold text-2xl text-white tracking-tight leading-none">
                 IMMACULATE
@@ -59,17 +68,25 @@ export function Footer() {
             </ul>
           </nav>
 
-          {/* Resources */}
-          <nav aria-label="Resources">
-            <h3 className="font-display font-bold text-lg mb-6">Resources</h3>
+          {/* Service Areas column */}
+          <nav aria-label="Service areas by city">
+            <h3 className="font-display font-bold text-lg mb-6">Service Areas</h3>
             <ul className="space-y-4 text-white/80">
-              <li><Link href="/what-to-expect" className="hover:text-white transition-colors">What to Expect</Link></li>
-              <li><Link href="/faq" className="hover:text-white transition-colors">FAQ</Link></li>
-              <li><Link href="/service-repair-disclaimer" className="hover:text-white transition-colors">Service Disclaimer</Link></li>
-              <li><Link href="/blog" className="hover:text-white transition-colors">Blog</Link></li>
+              {footerServiceAreaCities.map((city) => (
+                <li key={city.slug}>
+                  <Link href={`/service-areas/${city.slug}`} className="hover:text-white transition-colors">
+                    {city.name}
+                  </Link>
+                </li>
+              ))}
+              <li>
+                <Link href="/service-areas" className="hover:text-white transition-colors font-semibold text-accent">
+                  View All Locations →
+                </Link>
+              </li>
             </ul>
           </nav>
-          
+
           {/* Contact Info */}
           <div>
             <h3 className="font-display font-bold text-lg mb-6">Contact Info</h3>
@@ -94,7 +111,7 @@ export function Footer() {
           </div>
         </div>
 
-        <nav aria-label="Service areas" className="border-t border-white/10 pt-8 mb-8">
+        <nav aria-label="All drywall repair service areas" className="border-t border-white/10 pt-8 mb-8">
           <p className="text-sm text-white/80 mb-3 font-semibold">Drywall Repair Service Areas:</p>
           <p className="text-sm text-white/70 leading-relaxed">
             {tier1Cities.map((city, i) => (
