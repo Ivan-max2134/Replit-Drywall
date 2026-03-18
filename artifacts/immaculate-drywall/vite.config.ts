@@ -40,13 +40,15 @@ export default defineConfig({
     tailwindcss(),
     cssPreloadFirst(),
     VitePWA({
-      registerType: "autoUpdate",
+      registerType: "prompt",
       injectRegister: "auto",
       manifest: false,
       workbox: {
         globPatterns: ["assets/**/*.{js,css}", "fonts/**/*.woff2"],
         navigateFallback: null,
         cleanupOutdatedCaches: true,
+        skipWaiting: false,
+        clientsClaim: false,
         runtimeCaching: [
           {
             urlPattern: /\/images\/.+\.webp$/,

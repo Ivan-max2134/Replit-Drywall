@@ -11,17 +11,26 @@ function useInViewOnce(margin = "0px 0px -80px 0px") {
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+    const show = () => setInView(true);
+    if (!("IntersectionObserver" in window)) {
+      show();
+      return;
+    }
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          setInView(true);
+          show();
           observer.disconnect();
         }
       },
       { rootMargin: margin }
     );
     observer.observe(el);
-    return () => observer.disconnect();
+    const fallback = window.setTimeout(show, 2000);
+    return () => {
+      observer.disconnect();
+      window.clearTimeout(fallback);
+    };
   }, [margin]);
   return { ref, inView };
 }
