@@ -29,7 +29,7 @@ export function CTASection() {
           </Link>
           <a
             href="sms:+17208852838"
-            className="inline-flex justify-center items-center gap-2 px-8 py-4 rounded-xl font-bold border-2 border-white/30 text-white hover:bg-white/10 transition-colors duration-300 text-base"
+            className="md:hidden inline-flex justify-center items-center gap-2 px-8 py-4 rounded-xl font-bold border-2 border-white/30 text-white hover:bg-white/10 transition-colors duration-300 text-base"
           >
             <MessageSquare className="w-4 h-4" /> Text Us a Photo
           </a>

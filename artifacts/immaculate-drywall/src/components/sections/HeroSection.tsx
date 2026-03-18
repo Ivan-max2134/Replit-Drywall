@@ -97,7 +97,7 @@ export function HeroSection() {
               </Link>
               <a
                 href="sms:+17208852838"
-                className="inline-flex justify-center items-center gap-2 px-7 py-4 rounded-xl font-bold border-2 border-primary/20 text-primary hover:border-accent hover:text-accent hover:bg-accent/5 transition-colors duration-200 text-base"
+                className="md:hidden inline-flex justify-center items-center gap-2 px-7 py-4 rounded-xl font-bold border-2 border-primary/20 text-primary hover:border-accent hover:text-accent hover:bg-accent/5 transition-colors duration-200 text-base"
               >
                 <MessageSquare className="w-4 h-4" /> Text Us a Photo
               </a>

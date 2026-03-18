@@ -114,7 +114,7 @@ export default function DrywallTextureMatching() {
               <div className="mt-8 flex flex-col gap-3">
                 <a
                   href="sms:+17208852838"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-bold bg-accent text-white hover:bg-accent/90 transition-colors w-fit"
+                  className="md:hidden inline-flex items-center gap-2 px-6 py-3 rounded-xl font-bold bg-accent text-white hover:bg-accent/90 transition-colors w-fit"
                 >
                   Text us a photo for a fast estimate
                 </a>

@@ -57,7 +57,7 @@ export default function DrywallRepairLocation() {
               <div className="mt-8 flex flex-col sm:flex-row gap-3">
                 <a
                   href="sms:+17208852838"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-bold bg-accent text-white hover:bg-accent/90 transition-colors"
+                  className="md:hidden inline-flex items-center gap-2 px-6 py-3 rounded-xl font-bold bg-accent text-white hover:bg-accent/90 transition-colors"
                 >
                   <MessageSquare className="w-4 h-4" /> Text us a photo for a fast estimate
                 </a>
@@ -139,7 +139,7 @@ export default function DrywallRepairLocation() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a
               href="sms:+17208852838"
-              className="inline-flex justify-center items-center gap-2 px-8 py-4 rounded-xl font-bold bg-white text-accent shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-transform"
+              className="md:hidden inline-flex justify-center items-center gap-2 px-8 py-4 rounded-xl font-bold bg-white text-accent shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-transform"
             >
               <MessageSquare className="w-4 h-4" /> Text Us a Photo
             </a>
