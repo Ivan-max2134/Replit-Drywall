@@ -126,7 +126,7 @@ export function HeroSection() {
           </div>
 
           <div
-            className="hero-image relative hidden lg:block"
+            className="hero-image relative"
             style={{ "--hero-delay": "0.2s" } as React.CSSProperties}
           >
             <div className="absolute inset-6 bg-accent/10 rounded-3xl blur-3xl -z-10" />
@@ -142,7 +142,7 @@ export function HeroSection() {
                 priority
               />
             </div>
-            <div className="absolute -bottom-5 -right-5 bg-white rounded-2xl shadow-xl border border-border p-4 flex items-center gap-3">
+            <div className="absolute -bottom-5 -right-5 bg-white rounded-2xl shadow-xl border border-border p-4 hidden lg:flex items-center gap-3">
               <div className="w-12 h-12 bg-accent rounded-xl flex items-center justify-center shrink-0">
                 <Star className="w-6 h-6 text-white fill-white" />
               </div>
@@ -154,19 +154,6 @@ export function HeroSection() {
                 <p className="text-[11px] text-muted-foreground">Utah Homeowners</p>
               </div>
             </div>
-          </div>
-
-          <div className="lg:hidden rounded-2xl overflow-hidden shadow-xl ring-1 ring-black/10">
-            <BeforeAfterSlider
-              before={heroBefore}
-              after={heroAfter}
-              beforeAlt="Damaged drywall before professional repair"
-              afterAlt="Flawless wall after Immaculate Drywall Repair restoration"
-              beforeSrcSet={beforeSrcSet}
-              afterSrcSet={afterSrcSet}
-              imageSizes={heroSizes}
-              priority
-            />
           </div>
         </div>
       </div>
