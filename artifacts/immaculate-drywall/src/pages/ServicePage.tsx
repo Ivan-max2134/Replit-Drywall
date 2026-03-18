@@ -1,6 +1,6 @@
 import { m, useReducedMotion } from "framer-motion";
 import { Link, useParams } from "wouter";
-import { ArrowRight, CheckCircle2, Phone } from "lucide-react";
+import { ArrowRight, CheckCircle2, MapPin, Phone } from "lucide-react";
 import { SeoHead } from "@/components/SeoHead";
 import { ServiceSchema } from "@/components/ServiceSchema";
 import { FaqSchema } from "@/components/LocalBusinessSchema";
@@ -11,7 +11,7 @@ import {
   getSubServicesByParent,
 } from "@/data/services";
 import NotFound from "@/pages/not-found";
-import { fadeUp, getReducedVariants } from "@/lib/animations";
+import { getReducedVariants } from "@/lib/animations";
 
 function categoryMetaDescription(slug: string, title: string): string {
   const descriptions: Record<string, string> = {
@@ -26,6 +26,17 @@ function categoryMetaDescription(slug: string, title: string): string {
   };
   return descriptions[slug] ?? `${title} services in Utah County and Salt Lake County. Immaculate Drywall Repair — free estimates, same-day service. Call (720) 885-2838.`;
 }
+
+const TOP_CITIES = [
+  { name: "Salt Lake City", slug: "salt-lake-city" },
+  { name: "Lehi", slug: "lehi" },
+  { name: "Provo", slug: "provo" },
+  { name: "Orem", slug: "orem" },
+  { name: "Sandy", slug: "sandy" },
+  { name: "Draper", slug: "draper" },
+  { name: "South Jordan", slug: "south-jordan" },
+  { name: "American Fork", slug: "american-fork" },
+];
 
 export default function ServicePage() {
   const prefersReducedMotion = useReducedMotion();
@@ -43,7 +54,7 @@ export default function ServicePage() {
   return (
     <div className="min-h-screen bg-background">
       <SeoHead
-        title={`${category.title} Services Utah | Immaculate Drywall Repair`}
+        title={`${category.title} in Utah County & Salt Lake City | Immaculate Drywall`}
         description={metaDesc}
         canonical={canonicalUrl}
       />
@@ -115,6 +126,26 @@ export default function ServicePage() {
         </div>
       </div>
 
+      <div className="bg-muted/50 border-b border-border py-4">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div className="flex items-center gap-2 text-sm text-muted-foreground">
+            <MapPin className="w-4 h-4 text-accent shrink-0" />
+            <span>
+              Serving all of{" "}
+              <Link href="/service-areas" className="text-accent font-semibold hover:text-primary transition-colors">
+                Utah County &amp; Salt Lake County
+              </Link>
+            </span>
+          </div>
+          <Link
+            href="/service-areas"
+            className="inline-flex items-center gap-1 text-sm text-accent font-semibold hover:text-primary transition-colors"
+          >
+            View all service areas <ArrowRight className="w-3.5 h-3.5" />
+          </Link>
+        </div>
+      </div>
+
       <section className="py-14 md:py-24">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
           <m.div
@@ -171,7 +202,7 @@ export default function ServicePage() {
                               {sub.title}
                             </h4>
                             <p className="text-sm text-muted-foreground leading-relaxed mb-4">
-                              {sub.metaDescription.split(".")[0].replace(/^[^a-z]*/i, "").trim() || sub.fullDescription.slice(0, 100) + "…"}
+                              {sub.fullDescription.slice(0, 110).trim()}…
                             </p>
                             <span className="text-accent text-sm font-semibold inline-flex items-center gap-1">
                               Learn more <ArrowRight className="w-3.5 h-3.5" />
@@ -281,6 +312,58 @@ export default function ServicePage() {
               Start Step 1 — Get a Free Estimate <ArrowRight className="w-4 h-4" />
             </Link>
           </m.div>
+        </div>
+      </section>
+
+      <section className="py-12 bg-muted/30 border-t border-border">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+          <m.div
+            variants={variants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            className="text-center mb-8"
+          >
+            <h2 className="font-display text-2xl font-bold text-primary mb-2">
+              {category.title} Near You
+            </h2>
+            <p className="text-muted-foreground text-sm">
+              We serve homeowners across Utah County and Salt Lake County.
+            </p>
+          </m.div>
+          <div className="flex flex-wrap justify-center gap-3">
+            {TOP_CITIES.map((city, i) => (
+              <m.div
+                key={city.slug}
+                custom={i}
+                variants={variants}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true }}
+              >
+                <Link
+                  href={`/service-areas/${city.slug}`}
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-border text-sm font-medium text-primary hover:border-accent/40 hover:text-accent transition-colors"
+                >
+                  <MapPin className="w-3.5 h-3.5 text-accent" /> {city.name}
+                </Link>
+              </m.div>
+            ))}
+            <m.div
+              custom={TOP_CITIES.length}
+              variants={variants}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+            >
+              <Link
+                href="/service-areas"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-accent text-white text-sm font-bold hover:bg-accent/90 transition-colors"
+              >
+                All areas <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </m.div>
+          </div>
         </div>
       </section>
 

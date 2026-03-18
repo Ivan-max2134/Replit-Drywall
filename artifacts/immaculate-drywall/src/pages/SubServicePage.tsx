@@ -1,14 +1,30 @@
 import { m, useReducedMotion } from "framer-motion";
 import { Link, useParams } from "wouter";
-import { ArrowRight, CheckCircle2, Phone } from "lucide-react";
+import { ArrowRight, CheckCircle2, MapPin, Phone } from "lucide-react";
 import { SeoHead } from "@/components/SeoHead";
-import { ServiceSchema } from "@/components/ServiceSchema";
 import { ServiceFaqs } from "@/components/ServiceFaqs";
-import { FaqSchema } from "@/components/LocalBusinessSchema";
 import { CTASection } from "@/components/sections/CTASection";
-import { getCategoryBySlug, subServices } from "@/data/services";
+import {
+  getCategoryBySlug,
+  getMainServiceBySlug,
+  getSubServicesByParent,
+  subServices,
+} from "@/data/services";
 import NotFound from "@/pages/not-found";
 import { getReducedVariants } from "@/lib/animations";
+
+const TOP_CITIES = [
+  { name: "Salt Lake City", slug: "salt-lake-city" },
+  { name: "Lehi", slug: "lehi" },
+  { name: "Provo", slug: "provo" },
+  { name: "Orem", slug: "orem" },
+  { name: "Sandy", slug: "sandy" },
+  { name: "Draper", slug: "draper" },
+  { name: "South Jordan", slug: "south-jordan" },
+  { name: "Riverton", slug: "riverton" },
+  { name: "American Fork", slug: "american-fork" },
+  { name: "Saratoga Springs", slug: "saratoga-springs" },
+];
 
 export default function SubServicePage() {
   const prefersReducedMotion = useReducedMotion();
@@ -23,7 +39,56 @@ export default function SubServicePage() {
 
   if (!category || !sub) return <NotFound />;
 
+  const parentService = getMainServiceBySlug(sub.parentSlug);
+  const relatedSubs = getSubServicesByParent(sub.parentSlug).filter((s) => s.slug !== subSlug);
+
   const canonicalUrl = `https://immaculatedrywallrepair.com/services/${categorySlug}/${subSlug}`;
+
+  const combinedSchema = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Service",
+        name: sub.title,
+        description: sub.metaDescription,
+        url: canonicalUrl,
+        provider: {
+          "@type": ["LocalBusiness", "HomeAndConstructionBusiness"],
+          "@id": "#business",
+          name: "Immaculate Drywall Repair",
+          telephone: "+1-720-885-2838",
+          address: {
+            "@type": "PostalAddress",
+            addressLocality: "Lehi",
+            addressRegion: "UT",
+            addressCountry: "US",
+          },
+        },
+        areaServed: [
+          { "@type": "AdministrativeArea", name: "Utah County, Utah" },
+          { "@type": "AdministrativeArea", name: "Salt Lake County, Utah" },
+        ],
+        serviceType: sub.title,
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: "https://immaculatedrywallrepair.com/" },
+          { "@type": "ListItem", position: 2, name: "Services", item: "https://immaculatedrywallrepair.com/services" },
+          { "@type": "ListItem", position: 3, name: category.title, item: `https://immaculatedrywallrepair.com/services/${categorySlug}` },
+          { "@type": "ListItem", position: 4, name: sub.title, item: canonicalUrl },
+        ],
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: sub.faqs.map((faq) => ({
+          "@type": "Question",
+          name: faq.question,
+          acceptedAnswer: { "@type": "Answer", text: faq.answer },
+        })),
+      },
+    ],
+  };
 
   return (
     <div className="min-h-screen bg-background">
@@ -32,31 +97,36 @@ export default function SubServicePage() {
         description={sub.metaDescription}
         canonical={canonicalUrl}
       />
-      <ServiceSchema
-        serviceName={sub.title}
-        serviceDescription={sub.metaDescription}
-        serviceUrl={canonicalUrl}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(combinedSchema) }}
       />
-      <FaqSchema faqs={sub.faqs} />
 
       <div className="bg-primary py-16 md:py-24 border-b border-border/50 relative overflow-hidden">
         <div className="absolute top-0 right-0 w-[700px] h-[700px] border-[80px] border-white/5 rounded-full translate-x-1/3 -translate-y-1/3 pointer-events-none" />
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 relative z-10">
-          <m.p
+          <m.nav
             variants={variants}
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
-            className="text-accent font-bold uppercase tracking-widest text-xs mb-3"
+            aria-label="Breadcrumb"
+            className="text-accent font-bold uppercase tracking-widest text-xs mb-3 flex flex-wrap items-center gap-1"
           >
-            <Link href="/services" className="hover:text-accent/80 transition-colors">
-              Services
-            </Link>
-            {" · "}
+            <Link href="/" className="hover:text-accent/80 transition-colors">Home</Link>
+            <span className="text-white/40">·</span>
+            <Link href="/services" className="hover:text-accent/80 transition-colors">Services</Link>
+            <span className="text-white/40">·</span>
             <Link href={`/services/${categorySlug}`} className="hover:text-accent/80 transition-colors">
               {category.title.toUpperCase()}
             </Link>
-          </m.p>
+            {parentService && (
+              <>
+                <span className="text-white/40">·</span>
+                <span className="text-white/60">{parentService.title.toUpperCase()}</span>
+              </>
+            )}
+          </m.nav>
           <m.h1
             variants={variants}
             initial="hidden"
@@ -221,7 +291,101 @@ export default function SubServicePage() {
 
       <ServiceFaqs title={`${sub.title} — Frequently Asked Questions`} faqs={sub.faqs} />
 
-      <section className="py-10 bg-muted/30">
+      {relatedSubs.length > 0 && (
+        <section className="py-12 md:py-20 bg-muted/30">
+          <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+            <m.div
+              variants={variants}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              className="mb-8"
+            >
+              <h2 className="font-display text-2xl font-bold text-primary mb-2">
+                Related {parentService?.title ?? category.title} Services
+              </h2>
+              <p className="text-muted-foreground text-sm">
+                Other services in the same category you may need.
+              </p>
+            </m.div>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              {relatedSubs.map((related, i) => (
+                <m.div
+                  key={related.slug}
+                  custom={i}
+                  variants={variants}
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={{ once: true }}
+                >
+                  <Link
+                    href={`/services/${categorySlug}/${related.slug}`}
+                    className="block bg-white rounded-2xl border border-border p-5 hover:border-accent/40 hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 group"
+                  >
+                    <h3 className="font-bold text-primary mb-1 group-hover:text-accent transition-colors text-sm">
+                      {related.title}
+                    </h3>
+                    <p className="text-xs text-muted-foreground leading-relaxed mb-3">
+                      {related.metaDescription.split(".")[0]}.
+                    </p>
+                    <span className="text-accent text-xs font-semibold inline-flex items-center gap-1">
+                      Learn more <ArrowRight className="w-3 h-3" />
+                    </span>
+                  </Link>
+                </m.div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      <section className="py-12 bg-background border-t border-border">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+          <m.div
+            variants={variants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            className="text-center mb-8"
+          >
+            <h2 className="font-display text-2xl font-bold text-primary mb-2">
+              {sub.title} Near You
+            </h2>
+            <p className="text-muted-foreground text-sm">
+              Serving homeowners throughout Utah County and Salt Lake County.
+            </p>
+          </m.div>
+          <div className="flex flex-wrap justify-center gap-3 mb-6">
+            {TOP_CITIES.map((city, i) => (
+              <m.div
+                key={city.slug}
+                custom={i}
+                variants={variants}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true }}
+              >
+                <Link
+                  href={`/service-areas/${city.slug}`}
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-border text-sm font-medium text-primary hover:border-accent/40 hover:text-accent transition-colors"
+                >
+                  <MapPin className="w-3.5 h-3.5 text-accent" /> {city.name}
+                </Link>
+              </m.div>
+            ))}
+          </div>
+          <div className="text-center">
+            <Link
+              href="/service-areas"
+              className="inline-flex items-center gap-2 text-accent font-semibold hover:text-primary transition-colors text-sm"
+            >
+              View all service areas <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="py-10 bg-muted/30 border-t border-border">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
           <div className="flex flex-wrap gap-4 items-center justify-between">
             <div>
