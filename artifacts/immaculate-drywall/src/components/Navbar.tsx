@@ -2,6 +2,7 @@ import { Link, useLocation } from "wouter";
 import { Phone, Mail, MapPin, Menu, X, ChevronDown } from "lucide-react";
 import { useState, useEffect, useRef, useCallback, useId } from "react";
 import { navCities } from "@/data/navCities";
+import { serviceCategories as allServiceCategories } from "@/data/services";
 import {
   Accordion,
   AccordionItem,
@@ -9,13 +10,19 @@ import {
   AccordionContent,
 } from "@/components/ui/accordion";
 
-// The 4 service categories shown in the single Services dropdown
-const serviceCategories = [
-  { label: "Drywall Repair", href: "/services/drywall-repair" },
-  { label: "Texture & Finishing", href: "/services/texture-finishing" },
-  { label: "Installation", href: "/services/drywall-installation" },
-  { label: "Painting", href: "/services/painting" },
-];
+// Tab display labels for the nav (shorter than full category titles)
+const navTabLabels: Record<string, string> = {
+  "drywall-repair": "Drywall Repair",
+  "texture-finishing": "Texture & Finishing",
+  "drywall-installation": "Installation",
+  "painting": "Painting",
+};
+
+// Derive nav items from canonical services data
+const serviceNavItems = allServiceCategories.map((cat) => ({
+  label: navTabLabels[cat.slug] ?? cat.title,
+  href: `/services/${cat.slug}`,
+}));
 
 const serviceAreaCities = navCities;
 
@@ -23,19 +30,18 @@ const serviceAreaCities = navCities;
 
 interface DesktopDropdownProps {
   label: string;
-  menuId?: string;
   menuLabel?: string;
   children: (close: () => void, handleItemKeyDown: (e: React.KeyboardEvent<HTMLElement>, idx: number) => void) => React.ReactNode;
-  triggerHref?: string;
 }
 
-function DesktopDropdown({ label, menuLabel, children, triggerHref }: DesktopDropdownProps) {
+function DesktopDropdown({ label, menuLabel, children }: DesktopDropdownProps) {
   const [open, setOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
-  const triggerRef = useRef<HTMLAnchorElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
   const id = useId();
 
   const close = useCallback(() => setOpen(false), []);
+  const toggle = useCallback(() => setOpen((v) => !v), []);
 
   useEffect(() => {
     if (!open) return;
@@ -61,8 +67,8 @@ function DesktopDropdown({ label, menuLabel, children, triggerHref }: DesktopDro
     };
   }, [open, close]);
 
-  const handleTriggerKeyDown = (e: React.KeyboardEvent<HTMLAnchorElement>) => {
-    if (e.key === "Enter" || e.key === " " || e.key === "ArrowDown") {
+  const handleTriggerKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>) => {
+    if (e.key === "ArrowDown") {
       e.preventDefault();
       setOpen(true);
       setTimeout(() => {
@@ -87,15 +93,15 @@ function DesktopDropdown({ label, menuLabel, children, triggerHref }: DesktopDro
 
   return (
     <div ref={containerRef} className="relative">
-      <Link
+      <button
         ref={triggerRef}
-        href={triggerHref ?? "#"}
+        type="button"
         aria-haspopup="menu"
         aria-expanded={open}
         aria-controls={open ? id : undefined}
+        onClick={toggle}
         onMouseEnter={() => setOpen(true)}
         onMouseLeave={() => setOpen(false)}
-        onFocus={() => setOpen(true)}
         onKeyDown={handleTriggerKeyDown}
         className="text-sm font-semibold text-foreground/80 hover:text-accent transition-colors flex items-center gap-1 cursor-pointer"
       >
@@ -104,7 +110,7 @@ function DesktopDropdown({ label, menuLabel, children, triggerHref }: DesktopDro
           className={`w-3.5 h-3.5 transition-transform ${open ? "rotate-180" : ""}`}
           aria-hidden="true"
         />
-      </Link>
+      </button>
 
       {open && (
         <div
@@ -225,10 +231,10 @@ export function Navbar() {
           {/* Desktop nav */}
           <div className="hidden md:flex items-center space-x-6 lg:space-x-8">
             {/* Single Services dropdown */}
-            <DesktopDropdown label="Services" menuLabel="Services" triggerHref="/services">
+            <DesktopDropdown label="Services" menuLabel="Services">
               {(close, handleItemKeyDown) => (
                 <>
-                  {serviceCategories.map((cat, idx) => (
+                  {serviceNavItems.map((cat, idx) => (
                     <Link
                       key={cat.href}
                       href={cat.href}
@@ -246,7 +252,7 @@ export function Navbar() {
                       href="/services"
                       role="menuitem"
                       tabIndex={0}
-                      onKeyDown={(e) => handleItemKeyDown(e, serviceCategories.length)}
+                      onKeyDown={(e) => handleItemKeyDown(e, serviceNavItems.length)}
                       onClick={close}
                       className="block px-4 py-2 text-sm font-semibold text-accent hover:bg-muted/50 transition-colors focus:outline-none focus:bg-muted/50"
                     >
@@ -260,7 +266,7 @@ export function Navbar() {
             <Link href="/gallery" className="text-sm font-semibold text-foreground/80 hover:text-accent transition-colors">Gallery</Link>
 
             {/* Service Areas dropdown */}
-            <DesktopDropdown label="Service Areas" menuLabel="Service Areas" triggerHref="/service-areas">
+            <DesktopDropdown label="Service Areas" menuLabel="Service Areas">
               {(close, handleItemKeyDown) => (
                 <>
                   {serviceAreaCities.map((city, idx) => (
@@ -335,7 +341,7 @@ export function Navbar() {
                 </AccordionTrigger>
                 <AccordionContent>
                   <div className="pl-2 flex flex-col gap-2 pb-2">
-                    {serviceCategories.map((cat) => (
+                    {serviceNavItems.map((cat) => (
                       <Link
                         key={cat.href}
                         href={cat.href}
