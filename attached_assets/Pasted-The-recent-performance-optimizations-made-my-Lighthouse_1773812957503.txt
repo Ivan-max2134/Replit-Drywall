@@ -1,0 +1,89 @@
+The recent performance optimizations made my Lighthouse mobile score worse instead of better.
+
+I do NOT want more generic optimizations. I want a proper performance regression analysis and targeted fixes.
+
+Your job is to diagnose exactly what went wrong and fix only the highest-impact issues.
+
+STEP 1 — REGRESSION ANALYSIS
+Audit the current codebase and identify which of these changes may have hurt performance or had little to no benefit:
+- custom JavaScript bundle splitting
+- content-visibility: auto usage
+- hero image preload / fetchpriority changes
+- preconnect → dns-prefetch change
+- any other performance-related modifications
+
+For each one:
+- explain whether it helped, did nothing, or likely hurt performance
+- explain WHY (in terms of LCP, main-thread work, request count, etc.)
+
+STEP 2 — IDENTIFY REAL BOTTLENECKS
+Focus specifically on the homepage and identify the biggest actual performance issues:
+- Largest Contentful Paint (LCP)
+- Total Blocking Time (TBT)
+- JavaScript bundle size and execution time
+- number of requests
+- render-blocking resources
+- image sizes and formats
+- hydration / client-side rendering cost
+- third-party scripts (maps, analytics, etc.)
+
+Be specific. Do not guess.
+
+STEP 3 — CLEAN FIX STRATEGY
+Based on real bottlenecks, implement ONLY high-impact fixes:
+
+Priority order:
+1. Optimize hero image (this is critical for LCP)
+   - compress properly
+   - serve correct size
+   - use modern formats (WebP or AVIF)
+   - ensure it's not oversized for mobile
+
+2. Reduce homepage JavaScript
+   - remove unused code
+   - lazy-load non-critical components
+   - ensure Contact page libraries are NOT loaded on homepage
+   - reduce hydration cost where possible
+
+3. Improve main-thread performance
+   - eliminate heavy blocking scripts
+   - break up long tasks
+   - reduce unnecessary re-renders
+
+4. Fix loading strategy
+   - defer non-critical JS
+   - ensure no unnecessary render-blocking resources
+   - simplify dependency chains (do NOT over-split bundles)
+
+5. Optimize images globally
+   - lazy-load below-the-fold images
+   - properly size all images
+   - avoid large unused images
+
+6. Review content-visibility usage
+   - remove or adjust if misapplied
+   - ensure it does not interfere with layout or rendering
+
+STEP 4 — REVERT IF NEEDED
+If any previous optimization is likely hurting performance:
+- revert it
+- replace it with a better approach
+
+STEP 5 — OUTPUT
+After changes, provide:
+- list of changes made
+- which previous changes were harmful vs helpful
+- which fixes had the biggest expected impact
+- what Lighthouse metrics should improve (LCP, TBT, etc.)
+- all files modified
+
+IMPORTANT RULES:
+- Do NOT stack random optimizations
+- Diagnose first, then fix
+- Focus on real performance wins, not micro-optimizations
+- Preserve design and functionality
+- Keep SEO intact
+- Keep accessibility fixes (color contrast)
+
+Goal:
+Increase mobile Lighthouse score by improving real-world performance, not just checking boxes.
