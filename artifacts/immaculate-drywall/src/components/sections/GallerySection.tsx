@@ -1,23 +1,60 @@
+import { useRef, useState, useEffect } from "react";
 import { m, useReducedMotion } from "framer-motion";
 import { Link } from "wouter";
 import { Sparkles, MapPin, ArrowRight } from "lucide-react";
 import { BeforeAfterSlider } from "@/components/ui/BeforeAfterSlider";
 import { homepagePreviewItems, type GalleryDisplayItem } from "@/data/galleryData";
 
+function useInViewOnce(margin = "0px 0px -80px 0px") {
+  const ref = useRef<HTMLDivElement>(null);
+  const [inView, setInView] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setInView(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: margin }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [margin]);
+  return { ref, inView };
+}
+
 function GalleryPreviewCard({ item }: { item: GalleryDisplayItem }) {
+  const { ref, inView } = useInViewOnce();
   const hasDetails = item.damageDescription || item.repairDescription || item.completionTime;
 
   return (
-    <div className="flex flex-col gap-3">
+    <div className="flex flex-col gap-3" ref={ref}>
       <span className="inline-flex self-start items-center gap-1.5 px-3 py-1 rounded-full bg-accent/5 text-accent text-xs font-semibold border border-accent/20">
         <Sparkles className="w-3 h-3" /> Real Repair Example
       </span>
 
       <div className="relative">
-        <BeforeAfterSlider before={item.before} after={item.after} aspectRatio="4/3" beforeAlt={item.beforeAlt || `${item.title} — before drywall repair`} afterAlt={item.afterAlt || `${item.title} — after professional repair`} />
-        <div className="absolute bottom-3 left-3 bg-black/50 backdrop-blur-sm text-white text-[10px] font-semibold px-2.5 py-1 rounded-full z-10 pointer-events-none tracking-wide">
-          Real Repairs. Real Results.
-        </div>
+        {inView ? (
+          <>
+            <BeforeAfterSlider
+              before={item.before}
+              after={item.after}
+              aspectRatio="4/3"
+              beforeAlt={item.beforeAlt || `${item.title} — before drywall repair`}
+              afterAlt={item.afterAlt || `${item.title} — after professional repair`}
+              beforeSrcSet={item.beforeSrcSet}
+              imageSizes={item.imageSizes}
+            />
+            <div className="absolute bottom-3 left-3 bg-black/50 backdrop-blur-sm text-white text-[10px] font-semibold px-2.5 py-1 rounded-full z-10 pointer-events-none tracking-wide">
+              Real Repairs. Real Results.
+            </div>
+          </>
+        ) : (
+          <div className="aspect-[4/3] rounded-2xl skeleton" aria-hidden="true" />
+        )}
       </div>
 
       <div className="text-center">

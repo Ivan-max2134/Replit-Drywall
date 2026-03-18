@@ -14,6 +14,8 @@ export interface GalleryApiItem {
 export interface GalleryDisplayItem {
   before: string;
   after: string;
+  beforeSrcSet?: string;
+  imageSizes?: string;
   title: string;
   location: string;
   category?: string;
@@ -43,10 +45,14 @@ export const CATEGORY_LABEL_MAP: Record<string, string> = {
   "texture-matching": "Texture Matching",
 };
 
+const GALLERY_SIZES = "(max-width: 767px) calc(100vw - 2rem), (max-width: 1023px) calc(50vw - 2rem), calc(33vw - 2rem)";
+
 export const staticGalleryItems: GalleryDisplayItem[] = [
   {
     before: `${import.meta.env.BASE_URL}images/drywall-hole-repair-before-lehi-utah.webp`,
     after: `${import.meta.env.BASE_URL}images/drywall-hole-repair-after-lehi-utah.webp`,
+    beforeSrcSet: `${import.meta.env.BASE_URL}images/drywall-hole-repair-before-lehi-utah-480.webp 480w, ${import.meta.env.BASE_URL}images/drywall-hole-repair-before-lehi-utah.webp 800w`,
+    imageSizes: GALLERY_SIZES,
     title: "Drywall Hole Repair — Doorknob Punch-Through",
     location: "Lehi, Utah County",
     category: "hole",
@@ -59,6 +65,8 @@ export const staticGalleryItems: GalleryDisplayItem[] = [
   {
     before: `${import.meta.env.BASE_URL}images/ceiling-drywall-repair-before-salt-lake-county-utah.webp`,
     after: `${import.meta.env.BASE_URL}images/ceiling-drywall-repair-after-salt-lake-county-utah.webp`,
+    beforeSrcSet: `${import.meta.env.BASE_URL}images/ceiling-drywall-repair-before-salt-lake-county-utah-480.webp 480w, ${import.meta.env.BASE_URL}images/ceiling-drywall-repair-before-salt-lake-county-utah.webp 800w`,
+    imageSizes: GALLERY_SIZES,
     title: "Ceiling Drywall Repair — Water Stain & Bubbling",
     location: "Sandy, Salt Lake County",
     category: "ceiling",
@@ -71,6 +79,8 @@ export const staticGalleryItems: GalleryDisplayItem[] = [
   {
     before: `${import.meta.env.BASE_URL}images/drywall-crack-repair-before-utah-county.webp`,
     after: `${import.meta.env.BASE_URL}images/drywall-crack-repair-after-utah-county.webp`,
+    beforeSrcSet: `${import.meta.env.BASE_URL}images/drywall-crack-repair-before-utah-county-480.webp 480w, ${import.meta.env.BASE_URL}images/drywall-crack-repair-before-utah-county.webp 800w`,
+    imageSizes: GALLERY_SIZES,
     title: "Drywall Crack Repair — Settling Stress Crack",
     location: "Orem, Utah County",
     category: "crack",
@@ -83,6 +93,8 @@ export const staticGalleryItems: GalleryDisplayItem[] = [
   {
     before: `${import.meta.env.BASE_URL}images/texture-matching-repair-before-utah-county.webp`,
     after: `${import.meta.env.BASE_URL}images/texture-matching-repair-after-utah-county.webp`,
+    beforeSrcSet: `${import.meta.env.BASE_URL}images/texture-matching-repair-before-utah-county-480.webp 480w, ${import.meta.env.BASE_URL}images/texture-matching-repair-before-utah-county.webp 800w`,
+    imageSizes: GALLERY_SIZES,
     title: "Drywall Texture Matching — Knockdown Finish",
     location: "American Fork, Utah County",
     category: "texture-matching",
@@ -98,6 +110,8 @@ export const homepagePreviewItems: GalleryDisplayItem[] = [
   {
     before: `${import.meta.env.BASE_URL}images/gallery-1-before.webp`,
     after: `${import.meta.env.BASE_URL}images/gallery-1-after.webp`,
+    beforeSrcSet: `${import.meta.env.BASE_URL}images/gallery-1-before-480.webp 480w, ${import.meta.env.BASE_URL}images/gallery-1-before.webp 800w`,
+    imageSizes: GALLERY_SIZES,
     title: "Ceiling Water Damage Repair",
     location: "Lehi, UT",
     category: "water-damage",
@@ -110,6 +124,8 @@ export const homepagePreviewItems: GalleryDisplayItem[] = [
   {
     before: `${import.meta.env.BASE_URL}images/gallery-2-before.webp`,
     after: `${import.meta.env.BASE_URL}images/gallery-2-after.webp`,
+    beforeSrcSet: `${import.meta.env.BASE_URL}images/gallery-2-before-480.webp 480w, ${import.meta.env.BASE_URL}images/gallery-2-before.webp 800w`,
+    imageSizes: GALLERY_SIZES,
     title: "Structural Crack Repair",
     location: "Draper, UT",
     category: "crack",
@@ -122,6 +138,8 @@ export const homepagePreviewItems: GalleryDisplayItem[] = [
   {
     before: `${import.meta.env.BASE_URL}images/gallery-3-before.webp`,
     after: `${import.meta.env.BASE_URL}images/gallery-3-after.webp`,
+    beforeSrcSet: `${import.meta.env.BASE_URL}images/gallery-3-before-480.webp 480w, ${import.meta.env.BASE_URL}images/gallery-3-before.webp 800w`,
+    imageSizes: GALLERY_SIZES,
     title: "Expert Texture Matching",
     location: "South Jordan, UT",
     category: "hole",

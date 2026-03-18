@@ -71,7 +71,7 @@ function GalleryCard({ item }: { item: GalleryDisplayItem }) {
       </div>
 
       <div className="relative">
-        <BeforeAfterSlider before={item.before} after={item.after} aspectRatio="4/3" beforeAlt={item.beforeAlt || `${item.title} — before drywall repair`} afterAlt={item.afterAlt || `${item.title} — after professional repair`} />
+        <BeforeAfterSlider before={item.before} after={item.after} aspectRatio="4/3" beforeAlt={item.beforeAlt || `${item.title} — before drywall repair`} afterAlt={item.afterAlt || `${item.title} — after professional repair`} beforeSrcSet={item.beforeSrcSet} imageSizes={item.imageSizes} />
         <div className="absolute bottom-3 left-3 bg-black/50 backdrop-blur-sm text-white text-[10px] font-semibold px-2.5 py-1 rounded-full z-10 pointer-events-none tracking-wide">
           Real Repairs. Real Results.
         </div>
