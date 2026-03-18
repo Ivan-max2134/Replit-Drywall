@@ -250,7 +250,7 @@ export default function Gallery() {
 
       <div className="bg-primary py-16 md:py-24 border-b border-border/50 relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-          <m.p variants={variants} initial="hidden" animate="visible" className="text-accent font-bold uppercase tracking-widest text-xs mb-3">
+          <m.p variants={variants} initial="hidden" animate="visible" className="text-[hsl(214,76%,72%)] font-bold uppercase tracking-widest text-xs mb-3">
             Real Repairs · Real Results · Actual Project Examples
           </m.p>
           <m.h1 variants={variants} initial="hidden" animate="visible" custom={1} className="font-display text-4xl md:text-5xl lg:text-6xl font-extrabold text-white mb-6 tracking-tight">

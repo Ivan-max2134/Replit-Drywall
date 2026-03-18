@@ -66,10 +66,48 @@ export default defineConfig({
     emptyOutDir: true,
     rollupOptions: {
       output: {
-        manualChunks: {
-          "vendor-react": ["react", "react-dom", "wouter"],
-          "vendor-utils": ["react-helmet-async"],
-          "vendor-motion": ["framer-motion"],
+        manualChunks(id) {
+          if (id.includes("node_modules")) {
+            // Core React runtime — always needed immediately
+            if (id.includes("/react-dom/") || id.includes("/react/") || id.includes("/wouter/")) {
+              return "vendor-react";
+            }
+            // Framer Motion — lazy-loaded via loadMotionFeatures
+            if (id.includes("/framer-motion/")) {
+              return "vendor-motion";
+            }
+            // Radix UI primitives — used across many UI components; group to avoid many small chunks
+            if (id.includes("@radix-ui/")) {
+              return "vendor-radix";
+            }
+            // Form stack — only used on the Contact page (lazy-loaded)
+            if (
+              id.includes("/react-hook-form/") ||
+              id.includes("/@hookform/") ||
+              id.includes("/zod/")
+            ) {
+              return "vendor-forms";
+            }
+            // Google Maps loader — only used on the Contact page
+            if (id.includes("@googlemaps/")) {
+              return "vendor-maps";
+            }
+            // TanStack Query — only used on the Contact page via the API client
+            if (id.includes("@tanstack/react-query")) {
+              return "vendor-query";
+            }
+            // Remaining shared utilities (helmet, sonner, clsx, etc.)
+            if (
+              id.includes("/react-helmet-async/") ||
+              id.includes("/sonner/") ||
+              id.includes("/clsx/") ||
+              id.includes("/tailwind-merge/") ||
+              id.includes("/class-variance-authority/") ||
+              id.includes("/lucide-react/")
+            ) {
+              return "vendor-utils";
+            }
+          }
         },
       },
     },

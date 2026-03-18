@@ -9,13 +9,13 @@ import { HomepageServicesSection } from "./HomepageServicesSection";
 export default function BelowFoldSections() {
   return (
     <>
-      <CommonProblemsSection />
-      <HomepageServicesSection />
-      <GallerySection />
-      <ProcessSection />
-      <WhyChooseUsSection />
-      <ReviewsSection />
-      <CTASection />
+      <div className="below-fold-section"><CommonProblemsSection /></div>
+      <div className="below-fold-section"><HomepageServicesSection /></div>
+      <div className="below-fold-section"><GallerySection /></div>
+      <div className="below-fold-section"><ProcessSection /></div>
+      <div className="below-fold-section"><WhyChooseUsSection /></div>
+      <div className="below-fold-section"><ReviewsSection /></div>
+      <div className="below-fold-section"><CTASection /></div>
     </>
   );
 }

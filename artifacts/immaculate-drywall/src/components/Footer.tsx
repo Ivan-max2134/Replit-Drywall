@@ -64,7 +64,7 @@ export function Footer() {
               <li><Link href="/services/texture-finishing/knockdown-texture" className="hover:text-white transition-colors">Texture Matching</Link></li>
               <li><Link href="/services/texture-finishing/popcorn-ceiling-removal" className="hover:text-white transition-colors">Popcorn Ceiling Removal</Link></li>
               <li><Link href="/services/painting/interior-wall-painting" className="hover:text-white transition-colors">Interior Painting</Link></li>
-              <li><Link href="/services" className="hover:text-white transition-colors font-semibold text-accent">View All Services →</Link></li>
+              <li><Link href="/services" className="hover:text-white transition-colors font-semibold text-[hsl(214,76%,72%)]">View All Services →</Link></li>
             </ul>
           </nav>
 
@@ -80,7 +80,7 @@ export function Footer() {
                 </li>
               ))}
               <li>
-                <Link href="/service-areas" className="hover:text-white transition-colors font-semibold text-accent">
+                <Link href="/service-areas" className="hover:text-white transition-colors font-semibold text-[hsl(214,76%,72%)]">
                   View All Locations →
                 </Link>
               </li>

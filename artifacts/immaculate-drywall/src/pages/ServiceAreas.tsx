@@ -44,7 +44,7 @@ export default function ServiceAreas() {
 
       <div className="bg-primary py-16 md:py-24 border-b border-border/50 relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-          <p className="text-accent font-bold uppercase tracking-widest text-xs mb-3">Service Areas</p>
+          <p className="text-[hsl(214,76%,72%)] font-bold uppercase tracking-widest text-xs mb-3">Service Areas</p>
           <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-extrabold text-white mb-6 tracking-tight">
             Drywall Repair Service Areas in Utah
           </h1>

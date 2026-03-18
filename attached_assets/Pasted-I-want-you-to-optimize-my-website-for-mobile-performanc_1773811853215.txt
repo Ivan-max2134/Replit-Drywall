@@ -1,0 +1,89 @@
+I want you to optimize my website for mobile performance, SEO, and accessibility based on the following PageSpeed / Lighthouse issues:
+
+1. Use efficient cache lifetimes
+2. Network dependency tree is too heavy
+3. Document request latency
+4. Reduce unused JavaScript
+5. Avoid long main-thread tasks
+6. Background and foreground colors do not have sufficient contrast ratio
+
+Your job is to audit my current codebase and implement fixes directly in the project without breaking the design or functionality.
+
+Goals:
+- Improve mobile performance score
+- Improve load speed
+- Improve accessibility
+- Keep the site visually clean and professional
+- Preserve current layout and branding unless a change is necessary for performance or accessibility
+
+Please do the following:
+
+1. CACHING / STATIC ASSET OPTIMIZATION
+- Configure efficient cache lifetimes for static assets such as images, JS, CSS, fonts, and other public files
+- Add proper cache-control headers where appropriate
+- Ensure long-lived caching for fingerprinted/static build assets
+- Avoid aggressive caching for HTML documents that need freshness
+
+2. NETWORK DEPENDENCY / CRITICAL PATH OPTIMIZATION
+- Audit the dependency tree and remove unnecessary blocking resources
+- Minimize critical request chains
+- Defer or async-load non-critical scripts
+- Reduce the number of render-blocking resources
+- Inline only truly critical CSS if it helps initial render speed
+- Delay loading of non-essential third-party scripts until after initial page load
+
+3. DOCUMENT REQUEST LATENCY
+- Improve initial document response performance where possible
+- Review server and app configuration for unnecessary delays
+- Reduce expensive work happening before first render
+- Optimize framework-level loading patterns
+- Make sure above-the-fold content renders as quickly as possible
+
+4. REDUCE UNUSED JAVASCRIPT
+- Audit all imported libraries, components, and scripts
+- Remove unused packages, imports, and dead code
+- Split large bundles where possible
+- Lazy-load heavy components that are not needed on initial page load
+- Prevent unnecessary hydration or client-side JS if server-rendered/static rendering can handle it better
+
+5. AVOID LONG MAIN-THREAD TASKS
+- Break up heavy client-side work into smaller tasks
+- Reduce expensive re-renders
+- Optimize animations and event listeners
+- Remove unnecessary JS execution during initial load
+- Improve any loops, DOM work, or calculations that may block the main thread
+- Prefer lightweight solutions over heavy libraries where practical
+
+6. ACCESSIBILITY / COLOR CONTRAST
+- Identify all foreground/background color combinations with insufficient contrast
+- Update them to meet accessibility best practices while staying close to the current visual style
+- Preserve branding as much as possible, but prioritize readable text and accessible UI
+- Ensure buttons, links, labels, and important text are all readable on mobile and desktop
+
+7. GENERAL PERFORMANCE IMPROVEMENTS
+- Compress and optimize images
+- Serve properly sized images
+- Use modern image formats where appropriate
+- Add lazy loading for below-the-fold images
+- Review font loading and eliminate unnecessary font weights/styles
+- Prevent layout shifts where possible
+- Make sure the app is mobile-first and performs smoothly on smaller screens
+
+8. SEO SAFETY CHECK
+- Do not remove or break important SEO elements
+- Preserve or improve metadata, headings, semantic structure, and crawlability
+- Keep the site indexable
+- Do not introduce anything that would hurt search performance
+
+Deliverables:
+- Implement the fixes directly in the codebase
+- Show me exactly what files were changed
+- Explain what was improved in plain English
+- Tell me which changes should have the biggest impact on mobile PageSpeed and accessibility
+- Flag anything that needs my approval before changing if it would noticeably affect design or behavior
+
+Important:
+- Do not just describe the fixes — actually make them
+- Be careful not to break existing functionality
+- Prefer the highest-impact fixes first
+- If there are tradeoffs, choose the option that best improves mobile performance without making the site look worse

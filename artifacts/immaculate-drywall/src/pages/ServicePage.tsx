@@ -74,11 +74,11 @@ export default function ServicePage() {
             whileInView="visible"
             viewport={{ once: true }}
             aria-label="Breadcrumb"
-            className="text-accent font-bold uppercase tracking-widest text-xs mb-3 flex flex-wrap items-center gap-1"
+            className="text-[hsl(214,76%,72%)] font-bold uppercase tracking-widest text-xs mb-3 flex flex-wrap items-center gap-1"
           >
-            <Link href="/" className="hover:text-accent/80 transition-colors">Home</Link>
+            <Link href="/" className="hover:text-white transition-colors">Home</Link>
             <span className="text-white/40">·</span>
-            <Link href="/services" className="hover:text-accent/80 transition-colors">Services</Link>
+            <Link href="/services" className="hover:text-white transition-colors">Services</Link>
             <span className="text-white/40">·</span>
             <span className="text-white/70">{category.title.toUpperCase()}</span>
           </m.nav>

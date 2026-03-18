@@ -124,15 +124,15 @@ export default function SubServicePage() {
             aria-label="Breadcrumb"
             className="font-bold uppercase tracking-widest text-xs mb-3 flex flex-wrap items-center gap-1"
           >
-            <Link href="/" className="text-accent hover:text-accent/80 transition-colors">Home</Link>
+            <Link href="/" className="text-[hsl(214,76%,72%)] hover:text-white transition-colors">Home</Link>
             <span className="text-white/40">·</span>
-            <Link href={`/services/${categorySlug}`} className="text-accent hover:text-accent/80 transition-colors">
+            <Link href={`/services/${categorySlug}`} className="text-[hsl(214,76%,72%)] hover:text-white transition-colors">
               {category.title}
             </Link>
             {parentService && (
               <>
                 <span className="text-white/40">·</span>
-                <Link href={`/services/${categorySlug}`} className="text-accent hover:text-accent/80 transition-colors">
+                <Link href={`/services/${categorySlug}`} className="text-[hsl(214,76%,72%)] hover:text-white transition-colors">
                   {parentService.title}
                 </Link>
               </>

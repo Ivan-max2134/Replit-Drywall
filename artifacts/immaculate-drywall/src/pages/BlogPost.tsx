@@ -158,7 +158,7 @@ export default function BlogPost() {
           >
             <ArrowLeft className="w-4 h-4" /> All Articles
           </Link>
-          <p className="text-accent font-bold uppercase tracking-widest text-xs mb-3">
+          <p className="text-[hsl(214,76%,72%)] font-bold uppercase tracking-widest text-xs mb-3">
             Homeowner Guide
           </p>
           <h1 className="font-display text-3xl md:text-4xl lg:text-5xl font-extrabold text-white mb-6 tracking-tight">
