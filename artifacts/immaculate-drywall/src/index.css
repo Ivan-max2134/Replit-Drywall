@@ -340,17 +340,6 @@
 }
 
 @layer utilities {
-  /*
-   * Defer rendering of off-screen sections. The browser skips layout/paint
-   * work for any element with this class until it nears the viewport.
-   * contain-intrinsic-size reserves an estimated height so the scrollbar
-   * doesn't jump when the section is eventually rendered.
-   */
-  .below-fold-section {
-    content-visibility: auto;
-    contain-intrinsic-size: 0 600px;
-  }
-
   input[type="search"]::-webkit-search-cancel-button {
     @apply hidden;
   }
