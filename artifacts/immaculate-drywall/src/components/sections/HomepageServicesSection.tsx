@@ -3,10 +3,19 @@ import { Link } from "wouter";
 import { ArrowRight } from "lucide-react";
 import { m } from "framer-motion";
 import { serviceCategories, mainServices } from "@/data/services";
+import { Card, CardContent, CardFooter, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 
 const variants = {
   hidden: { opacity: 0, y: 20 },
   visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
+};
+
+// Short display labels for tabs as specified in task
+const tabLabels: Record<string, string> = {
+  "drywall-repair": "Drywall Repair",
+  "texture-finishing": "Texture & Finishing",
+  "drywall-installation": "Installation",
+  "painting": "Painting",
 };
 
 export function HomepageServicesSection() {
@@ -60,7 +69,7 @@ export function HomepageServicesSection() {
                   : "bg-white border border-border text-foreground/70 hover:border-accent hover:text-accent"
               }`}
             >
-              {cat.title}
+              {tabLabels[cat.slug] ?? cat.title}
             </button>
           ))}
         </m.div>
@@ -69,7 +78,7 @@ export function HomepageServicesSection() {
         <div
           id={`tab-panel-${activeCategory.slug}`}
           role="tabpanel"
-          aria-label={activeCategory.title}
+          aria-label={tabLabels[activeCategory.slug] ?? activeCategory.title}
         >
           {/* Category description */}
           <m.p
@@ -82,7 +91,7 @@ export function HomepageServicesSection() {
             {activeCategory.shortDescription}
           </m.p>
 
-          {/* Service cards */}
+          {/* Service cards using Card UI component */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
             {activeServices.map((svc, idx) => (
               <m.div
@@ -90,20 +99,28 @@ export function HomepageServicesSection() {
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.35, delay: idx * 0.06 }}
-                className="bg-white rounded-2xl border border-border/50 shadow-sm p-6 flex flex-col hover:shadow-md hover:border-accent/20 transition-all group"
+                className="group"
               >
-                <h3 className="font-display text-lg font-bold text-primary mb-2 group-hover:text-accent transition-colors">
-                  {svc.title}
-                </h3>
-                <p className="text-muted-foreground text-sm leading-relaxed mb-4 flex-1">
-                  {svc.shortDescription}
-                </p>
-                <Link
-                  href={`/services/${svc.categorySlug}`}
-                  className="inline-flex items-center gap-1.5 text-accent text-sm font-bold hover:gap-2.5 transition-all"
-                >
-                  Learn More <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
+                <Card className="h-full flex flex-col hover:shadow-md hover:border-accent/20 transition-all">
+                  <CardHeader className="pb-3">
+                    <CardTitle className="font-display text-lg font-bold text-primary group-hover:text-accent transition-colors">
+                      {svc.title}
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="flex-1 pt-0">
+                    <CardDescription className="text-sm leading-relaxed">
+                      {svc.shortDescription}
+                    </CardDescription>
+                  </CardContent>
+                  <CardFooter className="pt-0">
+                    <Link
+                      href={`/services/${svc.categorySlug}`}
+                      className="inline-flex items-center gap-1.5 text-accent text-sm font-bold hover:gap-2.5 transition-all"
+                    >
+                      Learn More <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
+                  </CardFooter>
+                </Card>
               </m.div>
             ))}
           </div>
@@ -114,7 +131,7 @@ export function HomepageServicesSection() {
               href={`/services/${activeCategory.slug}`}
               className="inline-flex items-center gap-2 px-8 py-3 rounded-full bg-primary text-white font-bold text-sm hover:bg-primary/90 transition-colors shadow-lg"
             >
-              View All {activeCategory.title} Services <ArrowRight className="w-4 h-4" />
+              View All {tabLabels[activeCategory.slug] ?? activeCategory.title} Services <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
         </div>
