@@ -39,7 +39,7 @@ export const serviceCategories: ServiceCategory[] = [
     title: "Drywall Repair",
     shortDescription: "From small nail holes to large damaged sections — invisible repairs on every job.",
     fullDescription:
-      "Immaculate Drywall Repair has completed over 1,000 drywall repair projects across Utah County and Salt Lake County. Whether you're dealing with a doorknob hole, stress cracks, water damage, or a large section of damaged drywall, our third-generation craftsmen deliver repairs that are truly invisible. We match your existing texture perfectly, paint to blend, and leave no trace that any damage ever existed.",
+      "Immaculate Drywall Repair has completed over 1,000 drywall repair projects across Utah County and Salt Lake County. Whether you're dealing with a doorknob hole, stress cracks, water damage, or a large section of damaged drywall, our third-generation craftsmen deliver repairs that are truly invisible — texture matched and paint blended so no one will ever know.",
     features: [
       "Small and large hole patching",
       "Stress and hairline crack repair",
@@ -71,7 +71,7 @@ export const serviceCategories: ServiceCategory[] = [
     title: "Texture & Finishing",
     shortDescription: "Seamless texture matching that makes repairs completely disappear.",
     fullDescription:
-      "Texture matching is one of the most difficult skills in drywall — and it's what Immaculate Drywall Repair is known for. Utah homes come with every texture style imaginable: knockdown, orange peel, skip trowel, hawk and trowel, popcorn, and smooth. We replicate your existing texture so precisely that you'll never know a repair was made. We also offer full skim coat refinishing, popcorn ceiling removal, and smooth wall conversions for homeowners ready to update their space.",
+      "Texture matching is one of the most difficult skills in drywall — and it's what Immaculate Drywall Repair is known for. Utah homes come with every texture style imaginable: knockdown, orange peel, skip trowel, hawk and trowel, popcorn, and smooth — and we replicate your existing texture so precisely that you'll never know a repair was made. We also offer full skim coat refinishing, popcorn ceiling removal, and smooth wall conversions for homeowners ready to update their space.",
     features: [
       "Knockdown texture matching",
       "Orange peel texture application",
@@ -103,7 +103,7 @@ export const serviceCategories: ServiceCategory[] = [
     title: "Drywall Installation",
     shortDescription: "New drywall installation for basements, additions, garages, and full room builds.",
     fullDescription:
-      "When repair isn't enough — whether you're finishing a basement, adding a room, or replacing severely damaged walls — Immaculate Drywall Repair provides full drywall installation services. Our crews hang, tape, mud, and finish to a paint-ready surface, with texture matching to blend into existing rooms. From a single garage wall to a complete basement build-out, we bring the same third-generation craftsmanship to every installation job.",
+      "When repair isn't enough — whether you're finishing a basement, adding a room, or replacing severely damaged walls — Immaculate Drywall Repair provides full drywall installation services. Our crews hang, tape, mud, and finish to a paint-ready surface, with texture matching to blend into existing rooms, bringing the same third-generation craftsmanship to every installation job.",
     features: [
       "Full room drywall hang and finish",
       "Basement drywall installation",
@@ -135,7 +135,7 @@ export const serviceCategories: ServiceCategory[] = [
     title: "Interior Painting",
     shortDescription: "Interior painting and paint touch-up to complete your repair from start to finish.",
     fullDescription:
-      "Most drywall repairs need paint to be truly complete. Immaculate Drywall Repair offers interior painting and expert paint matching so you never have to coordinate a separate painter. We mix to match your existing wall color, feather the painted area to blend seamlessly, and ensure your repair is 100% invisible. Same-day repair and paint completion is available on most projects — one crew, one visit, done.",
+      "Most drywall repairs need paint to be truly complete — and Immaculate Drywall Repair offers interior painting and expert paint matching so you never have to coordinate a separate painter. We mix to match your existing wall color, feather the painted area to blend seamlessly, and ensure your repair is 100% invisible, all in one visit.",
     features: [
       "Paint color matching to existing walls",
       "Post-repair paint touch-up",
@@ -197,7 +197,7 @@ export const subServices: SubService[] = [
     metaTitle: "Small Hole Repair in Utah | Immaculate Drywall Repair",
     metaDescription: "Professional small hole repair in Utah County and Salt Lake County. Nail holes, screw anchors, and drywall dings patched, textured, and painted. Same-day service. Call (720) 885-2838.",
     fullDescription:
-      "Small holes — from picture hooks, door hardware, furniture scrapes, and cable runs — are the most common drywall repair we perform. While the damage looks minor, an improperly filled small hole leaves a visible dimple, shadow, or texture mismatch that catches the eye every time you walk past. We use the correct backing method for each hole size, apply compound in controlled coats, and match your existing texture so the repair disappears completely. Whether it's one nail hole or twenty anchor repairs after a TV mount removal, the result is the same: walls that look like nothing ever happened.",
+      "Small holes — from picture hooks, door hardware, furniture scrapes, and cable runs — are the most common drywall repair we perform. We use the correct backing method for each hole size, apply compound in controlled coats, and match your existing texture so the repair disappears completely. Whether it's one nail hole or twenty anchor repairs after a TV mount removal, you'll never find where the damage was.",
     process: [
       { step: 1, title: "Assess the Damage", description: "We evaluate hole size, wall construction, and surrounding texture to choose the right repair method." },
       { step: 2, title: "Prep & Back", description: "Loose drywall is removed. Holes larger than 1\" receive a backing clip or patch panel for solid support." },
@@ -223,8 +223,8 @@ export const subServices: SubService[] = [
     ],
     faqs: [
       { question: "Can you fix holes left by wall anchors and TV mounts?", answer: "Yes — this is one of our most common calls. TV mounts, curtain rods, and heavy shelving anchors leave multiple holes when removed, and standard spackle often cracks around them. We properly back each hole, apply compound in layers, and texture and paint to match so the wall looks like the mount was never there." },
-      { question: "How long does a small hole repair take?", answer: "Most small hole repairs are completed in a single visit, typically 1–2 hours. That includes the patch, texture, and paint. You'll be left with a dry, finished wall the same day. Larger clusters of holes may take a bit longer, but we always complete the job in one trip." },
-      { question: "Will the repair be visible after painting?", answer: "Not if done correctly. The key is feathering the compound thin enough that there's no raised edge, matching the surrounding texture precisely, and using paint that matches your wall color. That's what separates professional drywall repair from a spackle-and-roll DIY job — the result is genuinely invisible under all lighting conditions." },
+      { question: "How long does a small hole repair take?", answer: "Most small hole repairs are completed in a single visit, typically 1–2 hours. That includes the patch, texture, and paint. Larger clusters of holes may take a bit longer, but we always complete the job in one trip." },
+      { question: "Will the repair be visible after painting?", answer: "Not if done correctly. The key is feathering the compound thin enough that there's no raised edge, matching the surrounding texture precisely, and using paint that matches your wall color — that's what makes professional repair genuinely invisible under all lighting conditions." },
     ],
   },
   {
@@ -235,7 +235,7 @@ export const subServices: SubService[] = [
     metaTitle: "Large Hole Repair in Utah | Immaculate Drywall Repair",
     metaDescription: "Large drywall hole repair in Utah County and Salt Lake County. Doorknob blowouts, punch-through damage, and contractor cutouts patched professionally. Free estimates.",
     fullDescription:
-      "Large holes — typically 6 inches and up — require a different repair approach than small patches. We cut the damaged area to the nearest studs, install new drywall, tape the seams, and finish with compound in multiple coats. This stud-to-stud method creates a repair that is structurally sound, flat, and holds texture as well as the original wall. No matter the cause — a doorknob blowout, contractor access cutout, or accidental punch-through — a large hole repaired by our crew will be genuinely undetectable.",
+      "Large holes — typically 6 inches and up — require a stud-to-stud repair approach: we cut the damaged area to the nearest studs, install new drywall, tape the seams, and finish with compound in multiple coats. No matter the cause — a doorknob blowout, contractor access cutout, or accidental punch-through — this method creates a repair that is structurally sound, flat, and genuinely undetectable.",
     process: [
       { step: 1, title: "Cut to Clean Edges", description: "The damaged area is cut to a clean rectangle between studs, removing all broken or loose drywall." },
       { step: 2, title: "Install Backing", description: "Horizontal blocking or backing boards are secured between studs to support the patch panel edges." },
@@ -260,8 +260,8 @@ export const subServices: SubService[] = [
       "Professional result you can paint over immediately",
     ],
     faqs: [
-      { question: "What counts as a \"large\" hole that needs a professional patch?", answer: "Any hole larger than about 6 inches — roughly the size of a fist — typically needs a stud-to-stud repair rather than a patch kit. This includes doorknob holes that blew through the drywall core, contractor access cuts, and accidental damage from moving furniture. We cut to clean edges and hang new drywall, which gives a flat, solid result that patch kits can't match." },
-      { question: "How long does a large hole repair take?", answer: "Most large hole repairs — cut, hang, tape, texture, and paint — are completed in a single 3–5 hour visit. Very large repairs spanning multiple wall sections may require two visits to allow compound to dry between coats. We always tell you upfront what to expect." },
+      { question: "What counts as a \"large\" hole that needs a professional patch?", answer: "Any hole larger than about 6 inches — roughly the size of a fist — typically needs a stud-to-stud repair rather than a patch kit. We cut to clean edges and hang new drywall, which gives a flat, solid result that patch kits can't match." },
+      { question: "How long does a large hole repair take?", answer: "Most large hole repairs — cut, hang, tape, texture, and paint — are completed in a single 3–5 hour visit. Very large repairs may require two visits to allow compound to dry between coats, and we'll tell you upfront what to expect." },
       { question: "Will you be able to match my texture on a large patch?", answer: "Yes. The stud-to-stud cut method means we have a clean, large surface to work with, which is actually easier to texture match than a small patch with tight edges. We match knockdown, orange peel, skip trowel, smooth, and any other Utah home texture style with precision." },
     ],
   },
@@ -271,9 +271,9 @@ export const subServices: SubService[] = [
     categorySlug: "drywall-repair",
     title: "Doorknob Hole Repair",
     metaTitle: "Doorknob Hole Repair Utah | Immaculate Drywall Repair",
-    metaDescription: "Fast doorknob hole repair in Utah County and Salt Lake County. Patch, texture, and paint completed same-day. Includes door stop installation recommendation. Call (720) 885-2838.",
+    metaDescription: "Fast doorknob hole repair in Utah County and Salt Lake County. Patch, texture, and paint completed same-day. Door stop installation recommendation included. Call (720) 885-2838.",
     fullDescription:
-      "Doorknob holes are among the most common drywall repairs we handle — and one of the most satisfying. A door swung open too hard punches through the drywall core and leaves an irregular hole that spackle can't fix. We cut the damaged section to clean edges, hang a new drywall insert with proper backing, tape the seams, and match the existing texture and paint exactly. The repair is invisible and structurally solid — and we'll also recommend the right door stop to prevent it from happening again.",
+      "A door swung open too hard punches through the drywall core and leaves an irregular hole that spackle can't fix properly. We cut the damaged section to clean edges, hang a new drywall insert with proper backing, tape the seams, and match the existing texture and paint exactly — repair is invisible, structurally solid, and completed same-day. We'll also recommend the right door stop to prevent it from happening again.",
     process: [
       { step: 1, title: "Assess the Impact Zone", description: "We check the extent of damage — sometimes the impact cracks the drywall beyond the visible hole." },
       { step: 2, title: "Cut Clean", description: "The damaged area is cut to a precise rectangle with clean edges for a solid patch." },
@@ -297,9 +297,9 @@ export const subServices: SubService[] = [
       "Priced fairly for a repair this common",
     ],
     faqs: [
-      { question: "Can a doorknob hole be fixed in one visit?", answer: "Yes — almost always. A doorknob hole repair includes cutting clean edges, hanging a new drywall insert, taping the seams, matching texture, and painting. Our crew brings everything needed to complete all of these steps in a single visit. Most doorknob holes are completed in 2–3 hours." },
-      { question: "Should I install a door stop after the repair?", answer: "Absolutely — and we always recommend it. A wall-mounted or floor-mounted door stop prevents the knob from reaching the wall regardless of how hard the door is opened. We'll point out the best placement for your door style. Without a stop, the repair will likely be needed again." },
-      { question: "Is a doorknob hole repair expensive?", answer: "No — it's one of our most affordable repairs. The job is well-scoped, takes a predictable amount of time, and uses a modest amount of material. We price fairly based on scope. Call or text (720) 885-2838 for a free estimate — we can often quote over a photo." },
+      { question: "Can a doorknob hole be fixed in one visit?", answer: "Yes — almost always. A doorknob hole repair includes cutting clean edges, hanging a new drywall insert, taping the seams, matching texture, and painting. Our crew brings everything needed to complete all of these steps in a single visit, typically in 2–3 hours." },
+      { question: "Should I install a door stop after the repair?", answer: "Absolutely — and we always recommend it. A wall-mounted or floor-mounted door stop prevents the knob from reaching the wall regardless of how hard the door is opened. Without a stop, the same repair will likely be needed again." },
+      { question: "Is a doorknob hole repair expensive?", answer: "No — it's one of our most affordable repairs. The job is well-scoped, takes a predictable amount of time, and uses a modest amount of material. Call or text (720) 885-2838 for a free estimate — we can often quote over a photo." },
     ],
   },
   {
@@ -310,7 +310,7 @@ export const subServices: SubService[] = [
     metaTitle: "Nail Pop Repair Utah | Screw Pop Drywall Fix | Immaculate Drywall",
     metaDescription: "Fix nail pops and screw pops in Utah homes. Fasteners set correctly and patched so they never come back. Serving Utah County and Salt Lake County. Call (720) 885-2838.",
     fullDescription:
-      "Nail pops and screw pops are the most common complaint in homes that are 3–10 years old — and in Utah's climate, they're nearly universal. As framing lumber dries and shrinks after construction, it pulls away from fasteners, pushing them through the drywall surface. A simple hammer tap doesn't fix the underlying problem. We set each fastener correctly, add a second screw for security, and apply compound to create a flat, invisible surface. Done right, a nail pop repair is permanent.",
+      "As framing lumber dries and shrinks after construction, it pulls away from fasteners and pushes them through the drywall surface — a normal occurrence in Utah's low-humidity climate for homes 3–10 years old. We set each fastener correctly, add a second screw for a permanent hold, and apply compound in thin feathered coats so the spot is completely invisible. Done right, a nail pop repair never comes back.",
     process: [
       { step: 1, title: "Identify All Pops", description: "We walk the affected walls and ceiling to find every nail and screw pop — not just the obvious ones." },
       { step: 2, title: "Set the Fastener", description: "Each popped nail is driven below the surface. A new drywall screw is added nearby to secure the panel." },
@@ -335,9 +335,9 @@ export const subServices: SubService[] = [
       "Normal and expected for Utah's new construction",
     ],
     faqs: [
-      { question: "Why do my walls have so many nail pops in a relatively new home?", answer: "This is completely normal for Utah homes built in the last 5–15 years. When a house is framed, the lumber still contains moisture. As it dries — especially in Utah's low-humidity climate — it shrinks, pulling away from nails and pushing them outward. The fix is to drive the nail below the surface, add a screw for a permanent hold, and compound over the top. Done correctly, it won't happen again at that location." },
-      { question: "Should I repair all the nail pops at once or one at a time?", answer: "All at once. We batch nail pop repairs and price accordingly — the more we fix in a single visit, the more efficient it is for both of us. We'll walk your entire home, identify every pop, fix them all in one session, and paint everything before we leave. It's far more cost-effective than calling multiple times." },
-      { question: "Will the nail pop come back after you fix it?", answer: "Not if it's done correctly. The key is adding a drywall screw near the popped nail — not just pounding the nail back in. The screw pulls the panel tight to the framing and holds even as the wood continues to dry. We've never had a properly repaired nail pop come back." },
+      { question: "Why do my walls have so many nail pops in a relatively new home?", answer: "This is completely normal for Utah homes built in the last 5–15 years. As framing lumber dries in Utah's low-humidity climate, it shrinks and pulls away from nails, pushing them outward. The fix is to drive the nail below the surface, add a screw for a permanent hold, and compound over the top — and done correctly, it won't happen again at that location." },
+      { question: "Should I repair all the nail pops at once or one at a time?", answer: "All at once. We batch nail pop repairs — the more we fix in a single visit, the more efficient it is for both of us. We'll walk your entire home, identify every pop, fix them all in one session, and paint everything before we leave." },
+      { question: "Will the nail pop come back after you fix it?", answer: "Not if it's done correctly. The key is adding a drywall screw near the popped nail — not just pounding the nail back in. The screw pulls the panel tight to the framing and holds even as the wood continues to dry." },
     ],
   },
 
@@ -350,9 +350,9 @@ export const subServices: SubService[] = [
     metaTitle: "Hairline Crack Repair Utah | Drywall Crack Fix | Immaculate Drywall",
     metaDescription: "Hairline crack repair in Utah County and Salt Lake County. Stress cracks from settling and temperature cycling repaired with flexible compound. Same-day service.",
     fullDescription:
-      "Hairline cracks are thin, surface-level fractures in drywall that often appear at paint seams, around window and door frames, and along ceiling-to-wall joints. In Utah, they're extremely common due to the state's dramatic temperature swings and low humidity, which cause framing and drywall to expand and contract seasonally. We repair hairline cracks using flexible joint compound and proper embedding tape, which allows the repair to flex with the wall rather than re-cracking.",
+      "Hairline cracks are thin, surface-level fractures that commonly appear at paint seams, around window and door frames, and along ceiling-to-wall joints — extremely common in Utah due to the state's dramatic temperature swings and low humidity. We repair hairline cracks using flexible joint compound and fiberglass tape embedded properly into the crack, so the repair flexes with the wall rather than re-cracking with the seasons.",
     process: [
-      { step: 1, title: "Trace & Open", description: "The crack is traced to its full length. We slightly widen the crack with a utility knife to create a clean V-channel for compound to grip." },
+      { step: 1, title: "Trace & Open", description: "The crack is traced to its full length and slightly widened with a utility knife to create a V-channel for compound to grip." },
       { step: 2, title: "Prime the Surface", description: "Dusty crack edges are primed to ensure compound adhesion." },
       { step: 3, title: "Tape & Compound", description: "Fiberglass mesh tape is embedded in compound and feathered over the crack in controlled coats." },
       { step: 4, title: "Sand Flat", description: "After drying, the area is sanded flush with the surrounding wall." },
@@ -374,9 +374,9 @@ export const subServices: SubService[] = [
       "More durable than caulk or surface-only filler",
     ],
     faqs: [
-      { question: "Why do I keep getting hairline cracks in the same places?", answer: "Recurring cracks in the same location indicate ongoing movement — usually from seasonal temperature cycling in Utah's climate, or from a joint that was never properly taped in the original construction. If we see a recurring crack, we open it, properly tape it with fiberglass mesh, and use flexible compound. This addresses the root cause rather than just surfacing over it." },
-      { question: "Are hairline cracks a sign of structural problems?", answer: "Usually not. The vast majority of hairline cracks in drywall are cosmetic — caused by normal settling, temperature expansion, or minor foundation movement that is well within normal tolerances. If a crack is wider than 1/4\", grows over time, or is accompanied by doors or windows that don't close properly, we'll flag it and recommend a structural inspection. But for typical hairline cracks, they're cosmetic and very fixable." },
-      { question: "Can hairline cracks be painted over without repairing them first?", answer: "They can, but the crack will show through the paint and will typically get worse. Paint alone doesn't bridge a crack — it follows the surface and the line remains visible, especially under raking light. Proper repair involves embedding tape and compound so there's a continuous, flexible surface for the paint to adhere to." },
+      { question: "Why do I keep getting hairline cracks in the same places?", answer: "Recurring cracks in the same location indicate ongoing movement — usually from seasonal temperature cycling in Utah's climate, or from a joint that was never properly taped in the original construction. We open the crack, properly tape it with fiberglass mesh, and use flexible compound to address the root cause rather than just surfacing over it." },
+      { question: "Are hairline cracks a sign of structural problems?", answer: "Usually not. The vast majority of hairline cracks are cosmetic — caused by normal settling, temperature expansion, or minor foundation movement within normal tolerances. If a crack is wider than 1/4\", grows over time, or is accompanied by doors that don't close properly, we'll flag it and recommend a structural inspection." },
+      { question: "Can hairline cracks be painted over without repairing them first?", answer: "They can, but the crack will show through the paint and will typically get worse over time. Proper repair involves embedding tape and compound so there's a continuous, flexible surface for the paint to adhere to." },
     ],
   },
   {
@@ -387,7 +387,7 @@ export const subServices: SubService[] = [
     metaTitle: "Stress Crack Repair Utah | Foundation & Settling Cracks | Immaculate Drywall",
     metaDescription: "Stress crack repair in Utah County and Salt Lake County. Diagonal settling cracks near windows and doors repaired with proper tape and flexible compound. Free estimates.",
     fullDescription:
-      "Stress cracks are larger, more pronounced fractures that typically run diagonally from the corners of windows and doors. They're caused by differential settlement — when one part of the foundation moves more than another — and are very common in Utah's newer developments where homes are built on compacting fill soil. Unlike hairline cracks, stress cracks require more material, wider feathering, and sometimes re-taping of the original joint to create a lasting repair that absorbs future movement.",
+      "Stress cracks are larger, more pronounced fractures that typically run diagonally from the corners of windows and doors, caused by differential settlement — very common in Utah's newer developments built on compacting fill soil. Unlike hairline cracks, they require more material, wider feathering, and sometimes re-taping of the original joint to absorb future movement and prevent the crack from returning.",
     process: [
       { step: 1, title: "Evaluate the Cause", description: "We assess whether the crack indicates ongoing movement or past settling that has stabilized." },
       { step: 2, title: "Open & Clean", description: "The crack is cut to a clean channel — any loose compound or failed tape is removed." },
@@ -406,14 +406,14 @@ export const subServices: SubService[] = [
     benefits: [
       "Addresses root cause — not just surface filler",
       "Flexible repair absorbs minor future movement",
-      "Honest assessment — we flag anything that needs structural attention",
+      "Honest assessment — we flag anything needing structural attention",
       "Invisible result even on large stress cracks",
       "Long-lasting repair in Utah's active soil conditions",
     ],
     faqs: [
-      { question: "Should I be worried about diagonal cracks near my windows?", answer: "Diagonal cracks running from window and door corners are a classic sign of differential settlement — one side of the opening moving at a different rate than the other. In Utah's newer developments with compacting fill soil, this is extremely common and typically not a structural concern. However, if the crack is wider than 1/4\" or growing, we recommend having a structural engineer evaluate the foundation before we repair the drywall." },
-      { question: "How do you prevent the stress crack from coming back?", answer: "We use flexible joint compound and embed fiberglass mesh tape, which creates a surface that can flex slightly with the wall rather than fracturing. We also feather the compound wide — sometimes 12–18 inches on each side of the crack — so the transition is gradual and can't be seen. If the underlying movement has stabilized, properly done repairs last indefinitely." },
-      { question: "Do I need to repair stress cracks before selling my home?", answer: "Yes — stress cracks are one of the first things home inspectors and buyers notice. Diagonal cracks near windows and doors often trigger concerns about foundation issues, even when the cause is routine settling. A professional repair before listing eliminates buyer concern and protects your sale price. We work on tight timelines for sellers." },
+      { question: "Should I be worried about diagonal cracks near my windows?", answer: "Diagonal cracks running from window and door corners are a classic sign of differential settlement — common in Utah's newer developments with compacting fill soil. It's typically not a structural concern, but if the crack is wider than 1/4\" or growing, we recommend a structural engineer evaluate the foundation before we repair the drywall." },
+      { question: "How do you prevent the stress crack from coming back?", answer: "We use flexible joint compound and embed fiberglass mesh tape, creating a surface that can flex slightly with the wall. We also feather the compound wide — sometimes 12–18 inches on each side — so the transition is gradual and invisible. If the underlying movement has stabilized, properly done repairs last indefinitely." },
+      { question: "Do I need to repair stress cracks before selling my home?", answer: "Yes — stress cracks are one of the first things home inspectors and buyers notice, and diagonal cracks near windows often trigger concern about foundation issues even when the cause is routine settling. A professional repair before listing eliminates buyer concern and protects your sale price." },
     ],
   },
   {
@@ -424,7 +424,7 @@ export const subServices: SubService[] = [
     metaTitle: "Ceiling Crack Repair Utah | Immaculate Drywall Repair",
     metaDescription: "Ceiling crack repair in Utah County and Salt Lake County. Drywall seam cracks, joint separations, and spider cracks on ceilings repaired invisibly. Call (720) 885-2838.",
     fullDescription:
-      "Ceiling cracks are among the most noticeable drywall defects because they're in your direct line of sight. They range from fine hairline seams along drywall joints to wide separations at the wall-ceiling junction. Ceiling repairs require additional care because gravity works against fresh compound — we use the correct tools, compound formulas, and drying times to ensure a flat, lasting repair that holds up without sagging or cracking again.",
+      "Ceiling cracks are among the most noticeable drywall defects because they're directly in your line of sight, ranging from fine hairline seams at drywall joints to wide separations at the wall-ceiling junction. Ceiling repairs require additional care because gravity works against fresh compound — we use overhead-rated formulas, correct tools, and proper drying times to ensure a flat, lasting repair that holds without sagging or re-cracking.",
     process: [
       { step: 1, title: "Safe Access Setup", description: "We set up scaffolding or staging appropriate to your ceiling height — safety first." },
       { step: 2, title: "Open the Crack", description: "The crack is cleaned and slightly widened so compound has a proper key to grip." },
@@ -448,9 +448,9 @@ export const subServices: SubService[] = [
       "Same-day completion on most ceiling cracks",
     ],
     faqs: [
-      { question: "What causes cracks along ceiling drywall seams?", answer: "Ceiling seam cracks are usually caused by inadequate original taping, seasonal temperature cycling, or minor structural deflection as floor joists above flex under load. In Utah's low-humidity winters, wood framing shrinks, pulling drywall away from joints. The fix is to open the seam, replace the tape if it has failed, and apply fresh compound in thin coats." },
-      { question: "Is a ceiling crack a sign of a serious structural problem?", answer: "Most ceiling cracks are cosmetic — they're at drywall seams and result from normal movement and original installation quality. However, a crack that runs across the middle of a ceiling panel (not along a seam), is accompanied by a visible sag, or widens rapidly over a short period may indicate a structural issue. We'll tell you honestly what we see and recommend next steps." },
-      { question: "Can you match popcorn or textured ceiling finishes?", answer: "Yes. We carry the tools and materials to replicate popcorn (acoustic), orange peel, knockdown, and smooth ceiling finishes. Matching popcorn on older ceilings requires testing material density before application. If the texture can't be matched exactly, we'll tell you upfront and discuss options like removing and refinishing the surrounding area." },
+      { question: "What causes cracks along ceiling drywall seams?", answer: "Ceiling seam cracks are usually caused by inadequate original taping, seasonal temperature cycling, or minor structural deflection as floor joists above flex under load. In Utah's low-humidity winters, wood framing shrinks, pulling drywall away from joints — the fix is to open the seam, replace the tape if it has failed, and apply fresh compound in thin coats." },
+      { question: "Is a ceiling crack a sign of a serious structural problem?", answer: "Most ceiling cracks are cosmetic — they're at drywall seams resulting from normal movement and original installation quality. However, a crack that runs across the middle of a ceiling panel (not along a seam), is accompanied by a visible sag, or widens rapidly may indicate a structural issue, and we'll tell you honestly what we see." },
+      { question: "Can you match popcorn or textured ceiling finishes?", answer: "Yes. We carry the tools and materials to replicate popcorn, orange peel, knockdown, and smooth ceiling finishes. Matching popcorn on older ceilings requires testing material density before application, and if the texture can't be matched exactly we'll discuss options upfront." },
     ],
   },
   {
@@ -461,7 +461,7 @@ export const subServices: SubService[] = [
     metaTitle: "Corner Crack Repair Utah | Drywall Seam Repair | Immaculate Drywall",
     metaDescription: "Corner bead and drywall seam crack repair in Utah County and Salt Lake County. Failing corner bead, seam tape lifting, and butt joint cracks fixed professionally.",
     fullDescription:
-      "Corner cracks — along exterior corners, inside corners, and wall-to-ceiling joints — are caused by either impact damage to corner bead, failing original tape, or ongoing settling movement. A cracked or dented corner bead can't be fixed with compound alone — it needs to be addressed at the source. We replace damaged corner bead, re-tape failing seams, and apply compound to create corners that are sharp, straight, and crack-resistant.",
+      "Corner cracks — along exterior corners, inside corners, and wall-to-ceiling joints — result from impact damage to corner bead, failing original tape, or ongoing settling movement. A cracked or dented corner bead can't be fixed with compound alone: we replace damaged bead, re-tape failing seams, and apply compound to create corners that are sharp, straight, and crack-resistant.",
     process: [
       { step: 1, title: "Diagnose the Source", description: "We determine whether the crack is from a damaged corner bead, failed tape, or ongoing movement." },
       { step: 2, title: "Remove Failing Material", description: "Damaged corner bead or lifted tape is removed back to a solid substrate." },
@@ -485,9 +485,9 @@ export const subServices: SubService[] = [
       "Available for inside and outside corners",
     ],
     faqs: [
-      { question: "Why do corners crack more than the middle of walls?", answer: "Exterior wall corners use metal or vinyl corner bead that is nailed or screwed to the framing. If the bead shifts — from impact, from fasteners loosening, or from settling — the compound over it cracks. Inside corners and wall-ceiling joints use paper or fiberglass tape that can lift if it wasn't properly embedded in the first application. We fix both by removing the failed material and starting fresh." },
-      { question: "Can you make a corner look straight again after impact damage?", answer: "Yes. If an exterior corner was dented by furniture, a vacuum, or general impact, the metal bead beneath may be bent. We remove the damaged section, install new bead, and compound to the original sharp profile. On completion the corner will be arrow-straight and impact-resistant." },
-      { question: "How long does a corner repair take?", answer: "Corner repairs typically take 1–3 hours depending on the length and number of corners affected. If we're replacing a full floor-to-ceiling corner bead, it's toward the higher end. Most corner repairs are completed same-day including texture and paint." },
+      { question: "Why do corners crack more than the middle of walls?", answer: "Exterior wall corners use metal or vinyl corner bead that is nailed or screwed to the framing — if the bead shifts from impact or settling, the compound over it cracks. Inside corners and wall-ceiling joints use paper or fiberglass tape that can lift if it wasn't properly embedded in the original application. We fix both by removing the failed material and starting fresh." },
+      { question: "Can you make a corner look straight again after impact damage?", answer: "Yes. If an exterior corner was dented by furniture or impact, the metal bead beneath may be bent. We remove the damaged section, install new bead, and compound to the original sharp profile — on completion the corner will be arrow-straight." },
+      { question: "How long does a corner repair take?", answer: "Corner repairs typically take 1–3 hours depending on the length and number of corners affected. If we're replacing a full floor-to-ceiling corner bead it's toward the higher end, but most corner repairs are completed same-day including texture and paint." },
     ],
   },
 
@@ -498,12 +498,12 @@ export const subServices: SubService[] = [
     categorySlug: "drywall-repair",
     title: "Water Stain Repair",
     metaTitle: "Water Stain Repair Utah | Ceiling & Wall Water Stains | Immaculate Drywall",
-    metaDescription: "Water stain repair in Utah County and Salt Lake County. Ceiling and wall water stains primed and restored — we check that the source is fixed before we repair.",
+    metaDescription: "Water stain repair in Utah County and Salt Lake County. Ceiling and wall water stains primed and restored — we confirm the source is fixed before we repair.",
     fullDescription:
-      "Water stains on ceilings and walls are more than an eyesore — they indicate that moisture reached the drywall, which can compromise the paper facing and create conditions for mold if not fully addressed. We don't just paint over water stains. We probe the drywall for softness, confirm the leak source has been repaired, apply stain-blocking primer, and restore the texture and paint so the stain is gone completely and the wall is structurally sound.",
+      "Water stains on ceilings and walls indicate that moisture reached the drywall — which can compromise the paper facing and create mold conditions if not fully addressed. We probe the drywall for softness, confirm the leak source has been repaired, apply stain-blocking primer to prevent bleed-through, and restore the texture and paint so the stain is gone completely and the wall is structurally sound.",
     process: [
       { step: 1, title: "Assess the Damage", description: "We probe the stained area to determine if the drywall core or facing is compromised — soft drywall must be replaced, not painted." },
-      { step: 2, title: "Confirm Source is Fixed", description: "We verify the water source (roof, plumbing, HVAC) has been repaired before doing any cosmetic work." },
+      { step: 2, title: "Confirm Source is Fixed", description: "We verify the water source (roof, plumbing, HVAC) has been repaired before any cosmetic work." },
       { step: 3, title: "Stain-Block Prime", description: "A shellac or oil-based stain-blocking primer is applied to seal tannins so the stain doesn't bleed through paint." },
       { step: 4, title: "Compound & Texture", description: "If the surface texture was disturbed by moisture, we repair and re-texture to match the surrounding area." },
       { step: 5, title: "Paint & Match", description: "Color-matched paint is applied and blended — the stain location is indistinguishable from the surrounding wall." },
@@ -521,12 +521,12 @@ export const subServices: SubService[] = [
       "No second-guessing the leak status — we confirm",
       "Protects against mold development from ignored moisture",
       "Single visit for most water stain repairs",
-      "Honest assessment — we won't just cover over wet drywall",
+      "Honest assessment — we won't cover over wet drywall",
     ],
     faqs: [
-      { question: "Can I just paint over a water stain?", answer: "Not with regular paint — the tannins and minerals in water stains bleed through standard latex paint, even after multiple coats. You need a shellac or oil-based stain-blocking primer first. But more importantly, painting over a stain without checking if the drywall is still wet or compromised is a mistake — you can trap moisture and create mold conditions behind the paint." },
-      { question: "How do you know if the drywall needs to be replaced vs. just primed and painted?", answer: "We probe the stained area with a moisture meter and physically press the surface. Drywall that got wet and fully dried out can often be primed and repainted. Drywall that is still soft, crumbling, or shows signs of mold growth must be replaced — there's no safe way to restore compromised drywall board. We always recommend the honest course of action." },
-      { question: "Do I need to have the leak fixed before you come out?", answer: "Yes — always. Repairing a water stain before the source leak is fixed is a waste of money. The stain will return, and the drywall may become compromised again. If you're not sure the leak is fixed, tell us and we can help you coordinate or at least assess whether active moisture is present before we do any cosmetic work." },
+      { question: "Can I just paint over a water stain?", answer: "Not with regular paint — the tannins and minerals in water stains bleed through standard latex paint, even after multiple coats. You need a shellac or oil-based stain-blocking primer first, and more importantly, you need to confirm the drywall isn't still wet or structurally compromised before painting over it." },
+      { question: "How do you know if the drywall needs to be replaced vs. just primed and painted?", answer: "We probe the stained area with a moisture meter and physically press the surface. Drywall that got wet and fully dried out can often be primed and repainted, but drywall that is still soft, crumbling, or shows mold growth must be replaced — we always recommend the honest course of action." },
+      { question: "Do I need to have the leak fixed before you come out?", answer: "Yes — always. Repairing a water stain before the source leak is fixed is a waste of money, because the stain will return and the drywall may become compromised again. If you're not sure the leak is fixed, tell us and we'll assess whether active moisture is present before doing any cosmetic work." },
     ],
   },
   {
@@ -537,7 +537,7 @@ export const subServices: SubService[] = [
     metaTitle: "Flood Cut Drywall Repair Utah | Water Damage Restoration | Immaculate Drywall",
     metaDescription: "Flood cut drywall repair in Utah County and Salt Lake County. Replace drywall removed after flooding or burst pipes — hang, tape, texture, and paint. Call (720) 885-2838.",
     fullDescription:
-      "After a flood, burst pipe, or major water intrusion, remediation companies perform a flood cut — removing drywall 12–24 inches above the water line to expose the framing for drying. Once the structure is dry and cleared, the open walls need to be closed up. We hang new drywall in the flood-cut section, tape and finish the seams, match the existing texture, and paint — restoring your home to its pre-damage condition. We work with insurance timelines and can coordinate directly with adjusters when needed.",
+      "After a flood or burst pipe, remediation companies perform a flood cut — removing drywall 12–24 inches above the water line to expose the framing for drying. Once the structure is cleared, we hang new drywall in the open section, tape and finish the seams, match the existing texture, and paint — restoring your home to its pre-damage condition. We work with insurance timelines and can provide documentation for adjusters when needed.",
     process: [
       { step: 1, title: "Verify Clearance", description: "We confirm the remediation company has cleared the structure as dry before any new drywall is installed." },
       { step: 2, title: "Measure & Cut Panels", description: "New drywall is measured, cut to fit the open section, and screwed to the exposed framing." },
@@ -561,9 +561,9 @@ export const subServices: SubService[] = [
       "Fast scheduling to minimize displacement time",
     ],
     faqs: [
-      { question: "How long after a flood can you repair the drywall?", answer: "We can't install new drywall until the remediation company has cleared the structure as dry — typically 3–7 days after the flood cut, depending on the extent of water damage and drying conditions. Installing drywall over wet framing traps moisture and causes mold. Once cleared, we can usually schedule within 1–3 business days." },
-      { question: "Do you work with insurance companies for flood cut repairs?", answer: "Yes. We're experienced with insurance repair documentation — line items, scope of work descriptions, and photo documentation. We can work directly with your adjuster or restoration coordinator to make the process smoother. We price fairly within insurance scopes and will flag if the scope doesn't cover what's actually needed." },
-      { question: "Can you make the flood cut seam invisible?", answer: "Yes — that's the goal of every repair. The horizontal seam between new and existing drywall is taped, mudded in multiple coats, sanded flat, and then textured and painted to match the surrounding wall. When done correctly, you cannot find the seam in the finished wall — even in strong raking light." },
+      { question: "How long after a flood can you repair the drywall?", answer: "We can't install new drywall until the remediation company has cleared the structure as dry — typically 3–7 days after the flood cut depending on the extent of water damage. Installing drywall over wet framing traps moisture and causes mold, so we wait for the official clearance before scheduling." },
+      { question: "Do you work with insurance companies for flood cut repairs?", answer: "Yes. We're experienced with insurance repair documentation — line items, scope of work descriptions, and photo documentation. We can work directly with your adjuster or restoration coordinator and price fairly within insurance scopes." },
+      { question: "Can you make the flood cut seam invisible?", answer: "Yes — that's the goal. The horizontal seam between new and existing drywall is taped, mudded in multiple coats, sanded flat, textured, and painted to match the surrounding wall. When done correctly, you cannot find the seam in the finished wall even in strong raking light." },
     ],
   },
   {
@@ -574,9 +574,9 @@ export const subServices: SubService[] = [
     metaTitle: "Ceiling Water Damage Repair Utah | Immaculate Drywall",
     metaDescription: "Ceiling water damage repair in Utah County and Salt Lake County. Soft, stained, or sagging ceiling drywall replaced and restored. Texture matched. Call (720) 885-2838.",
     fullDescription:
-      "Ceiling water damage from roof leaks, upstairs plumbing failures, or HVAC condensation lines is one of the most common calls we receive. Wet ceiling drywall loses its structural integrity quickly — it sags, separates from tape, and creates a mold risk if left in place. We remove all compromised ceiling drywall, confirm the moisture source has been addressed, install new board, and restore the ceiling texture and paint to match. Sagging or soft ceiling drywall is never safe to leave in place.",
+      "Ceiling water damage from roof leaks, upstairs plumbing failures, or HVAC condensation lines causes wet drywall to lose structural integrity quickly — it sags, separates from tape, and creates mold risk if left in place. We remove all compromised ceiling drywall, confirm the moisture source has been addressed, install new board, and restore the ceiling texture and paint to match. Sagging or soft ceiling drywall should never be left in place.",
     process: [
-      { step: 1, title: "Assess Extent of Damage", description: "We probe and check the ceiling to determine how far water traveled — damage often extends beyond the visible stain." },
+      { step: 1, title: "Assess Extent of Damage", description: "We probe the ceiling to determine how far water traveled — damage often extends beyond the visible stain." },
       { step: 2, title: "Remove Compromised Drywall", description: "All soft, stained, or mold-affected ceiling drywall is removed — not just the stained face." },
       { step: 3, title: "Hang New Ceiling Board", description: "New 5/8\" ceiling drywall is hung and screwed to joists — properly supported throughout." },
       { step: 4, title: "Tape, Mud & Sand", description: "New seams are taped and mudded in multiple overhead coats with drying time between applications." },
@@ -598,9 +598,9 @@ export const subServices: SubService[] = [
       "Typically completed same-day for standard ceiling sections",
     ],
     faqs: [
-      { question: "Is it safe to leave a water-stained ceiling as-is?", answer: "It depends on whether the drywall is still structurally sound. A stain from a leak that dried out completely, where the drywall is still firm, can often be primed and repainted. But a ceiling that is soft, bubbling, or shows any sign of sagging is a safety concern — wet ceiling drywall can separate from the screws and fall. Don't leave soft ceiling drywall in place." },
-      { question: "How do you match a textured ceiling after replacing a section?", answer: "We start by identifying the existing texture type — smooth, orange peel, knockdown, or popcorn. We then apply the same texture method to the new board and blend the edges so there's no visible transition. Popcorn texture requires testing for material density before applying. For very old or unusual textures, we'll test-spray on a sample piece first." },
-      { question: "What causes ceiling water damage in Utah homes?", answer: "The most common causes in Utah are roof leaks (especially after heavy snow or ice dam events in mountain-adjacent communities), upstairs bathroom plumbing failures, HVAC condensate line clogs, and water heater or hot water supply line leaks from the floor above. We see a spike in ceiling repair calls every spring as snow loads melt." },
+      { question: "Is it safe to leave a water-stained ceiling as-is?", answer: "It depends on whether the drywall is still structurally sound. A stain from a leak that dried out completely, where the drywall is still firm, can often be primed and repainted. But a ceiling that is soft, bubbling, or shows any sign of sagging is a safety concern — wet ceiling drywall can separate from the screws and fall." },
+      { question: "How do you match a textured ceiling after replacing a section?", answer: "We identify the existing texture type — smooth, orange peel, knockdown, or popcorn — then apply the same texture method to the new board and blend the edges so there's no visible transition. For very old or unusual textures, we'll test-spray on a sample piece first." },
+      { question: "What causes ceiling water damage in Utah homes?", answer: "The most common causes are roof leaks after heavy snow or ice dam events, upstairs bathroom plumbing failures, HVAC condensate line clogs, and water heater leaks from the floor above — we see a spike in ceiling repair calls every spring as mountain snow loads melt." },
     ],
   },
   {
@@ -611,7 +611,7 @@ export const subServices: SubService[] = [
     metaTitle: "Mold Damaged Drywall Removal Utah | Immaculate Drywall Repair",
     metaDescription: "Mold-damaged drywall removal and replacement in Utah County and Salt Lake County. Remove, replace, and restore walls with visible mold damage. Call (720) 885-2838.",
     fullDescription:
-      "Mold on drywall cannot be treated — it must be removed. The paper facing of drywall is an ideal food source for mold spores, and once mold growth is established, no amount of bleach or anti-mold paint will stop it. We remove all affected drywall, bag and dispose of it safely, allow the framing to dry fully, and then restore the wall with new drywall, tape, texture, and paint. For extensive mold situations, we coordinate with certified mold remediation professionals before doing the restoration work.",
+      "Mold on drywall cannot be treated — it must be removed, because the paper facing is an ideal food source for mold spores and no amount of bleach or anti-mold paint will stop established growth. We remove all affected drywall, dispose of it safely, allow the framing to dry fully, and then restore the wall with new drywall, tape, texture, and paint. For extensive mold situations, we coordinate with certified remediation professionals before closing up the wall.",
     process: [
       { step: 1, title: "Assess the Extent", description: "We determine the full affected area — mold often extends beyond what's visible on the surface." },
       { step: 2, title: "Safe Removal", description: "Affected drywall is cut out and bagged for disposal — we don't disturb mold unnecessarily." },
@@ -635,9 +635,9 @@ export const subServices: SubService[] = [
       "Honest referral if mold scope exceeds drywall replacement",
     ],
     faqs: [
-      { question: "Can mold on drywall be cleaned rather than removed?", answer: "No — not safely or permanently. Mold penetrates the paper facing and gypsum of drywall. Even after surface cleaning, spores remain embedded in the material and will regrow when conditions permit. The only effective solution is removing the affected drywall entirely and replacing it with new board. We never treat or paint over mold." },
-      { question: "Do you handle the mold remediation or just the drywall replacement?", answer: "We handle the drywall removal and replacement. For small, isolated patches of mold on drywall — a few square feet — we can remove the affected board as part of our normal process. For more extensive mold growth, especially any that has reached the framing or insulation, we'll coordinate with or refer you to a certified mold remediation company to address the structure before we close it up with new drywall." },
-      { question: "What type of drywall do you install in areas that had mold damage?", answer: "In areas prone to moisture — bathrooms, laundry rooms, basements — we install moisture-resistant (green board or purple board) drywall or cement board for tile areas. This doesn't make the wall mold-proof, but it dramatically reduces the risk compared to standard drywall. We also discuss vapor barriers and ventilation improvements as preventive measures." },
+      { question: "Can mold on drywall be cleaned rather than removed?", answer: "No — not safely or permanently. Mold penetrates the paper facing and gypsum of drywall, and even after surface cleaning, spores remain embedded and will regrow when conditions permit. The only effective solution is removing the affected drywall entirely and replacing it with new board." },
+      { question: "Do you handle the mold remediation or just the drywall replacement?", answer: "We handle the drywall removal and replacement. For small, isolated patches of mold on drywall — a few square feet — we can remove the affected board as part of our normal process. For more extensive mold growth that has reached the framing or insulation, we'll coordinate with or refer you to a certified mold remediation company first." },
+      { question: "What type of drywall do you install in areas that had mold damage?", answer: "In areas prone to moisture — bathrooms, laundry rooms, basements — we install moisture-resistant (green board or purple board) drywall or cement board for tile areas. We also discuss vapor barriers and ventilation improvements as preventive measures." },
     ],
   },
 
@@ -650,7 +650,7 @@ export const subServices: SubService[] = [
     metaTitle: "Knockdown Texture Matching Utah | Immaculate Drywall Repair",
     metaDescription: "Knockdown texture matching in Utah County and Salt Lake County. Seamless knockdown texture applied to repaired areas — invisible blend with existing walls. Call (720) 885-2838.",
     fullDescription:
-      "Knockdown texture is one of the most common wall finishes found in Utah homes built between the 1980s and 2010s. Applied by spraying joint compound and then flattening (knocking down) the peaks with a trowel, knockdown comes in a wide range of splatter sizes and trowel pressures — making it one of the harder textures to match. Our crews work exclusively with drywall texture and have matched thousands of knockdown patterns across Utah County and Salt Lake County. We test our application on a sample board before touching your wall.",
+      "Knockdown texture — one of the most common wall finishes in Utah homes built between the 1980s and 2010s — is applied by spraying joint compound and then flattening the peaks with a trowel, and it comes in a wide range of splatter sizes and trowel pressures that make it one of the harder textures to match. Our crews work exclusively with drywall texture and have matched thousands of knockdown patterns across Utah County and Salt Lake County, always testing on a sample board before touching your wall.",
     process: [
       { step: 1, title: "Analyze the Pattern", description: "We study the surrounding knockdown texture — splatter size, trowel angle, and density — to plan our replication." },
       { step: 2, title: "Prime the Patch", description: "The repaired area is primed so compound doesn't dry too fast and the texture matches the existing sheen." },
@@ -674,9 +674,9 @@ export const subServices: SubService[] = [
       "Third-generation texture expertise",
     ],
     faqs: [
-      { question: "Why is knockdown texture so hard to match?", answer: "Knockdown texture varies significantly based on the sprayer pressure, compound consistency, drying time, and how the craftsman applies the trowel. Two walls done the same day by the same crew can look slightly different. Matching an existing knockdown pattern requires replicating all of those variables, which is why we test on a sample board before touching your wall." },
-      { question: "Can you match heavy knockdown texture from the 1980s and 1990s?", answer: "Yes — we see a lot of heavy knockdown in Utah homes from that era. Older knockdown was applied thicker, with larger splatter and deeper trowel impressions than modern application. We carry the right compound formulas and adjust our sprayer settings to replicate the heavier, coarser pattern common in 1980s–90s construction." },
-      { question: "Do I have to repaint the entire wall after a texture match?", answer: "No — and we avoid that whenever possible. We apply paint over just the repaired and re-textured area, feathering outward to blend with the existing paint. If your paint color is a close match, the result is invisible without repainting the full wall. If your paint has faded significantly over time, we'll discuss options upfront." },
+      { question: "Why is knockdown texture so hard to match?", answer: "Knockdown texture varies significantly based on sprayer pressure, compound consistency, drying time, and how the craftsman applies the trowel — two walls done the same day by the same crew can look slightly different. Matching an existing pattern requires replicating all of those variables, which is why we test on a sample board before touching your wall." },
+      { question: "Can you match heavy knockdown texture from the 1980s and 1990s?", answer: "Yes — we see a lot of heavy knockdown in Utah homes from that era. Older knockdown was applied thicker with larger splatter and deeper trowel impressions than modern application, and we carry the right compound formulas and adjust our sprayer settings to replicate the heavier, coarser pattern." },
+      { question: "Do I have to repaint the entire wall after a texture match?", answer: "No — and we avoid that whenever possible. We apply paint over just the repaired and re-textured area, feathering outward to blend with the existing paint. If your paint has faded significantly over time, we'll discuss options upfront." },
     ],
   },
   {
@@ -687,7 +687,7 @@ export const subServices: SubService[] = [
     metaTitle: "Orange Peel Texture Matching Utah | Immaculate Drywall Repair",
     metaDescription: "Orange peel texture matching in Utah County and Salt Lake County. Fine, medium, and heavy orange peel sprayed and matched to your existing walls. Same-day service.",
     fullDescription:
-      "Orange peel texture — named for its resemblance to the skin of an orange — is applied entirely by spray gun without any troweling. The key variables are compound consistency, air pressure, and nozzle size, which produce fine, medium, or heavy orange peel patterns. Getting the match right requires calibrating spray equipment to the existing texture, which is why a patch sprayed by a non-specialist almost always looks noticeably different. Our crews calibrate and test before every orange peel application.",
+      "Orange peel texture — named for its resemblance to the skin of an orange — is applied entirely by spray gun without troweling, with the key variables being compound consistency, air pressure, and nozzle size to produce fine, medium, or heavy patterns. Getting the match right requires calibrating spray equipment to the existing texture, which is why a patch sprayed by a non-specialist almost always looks noticeably different — our crews calibrate and test before every orange peel application.",
     process: [
       { step: 1, title: "Assess Pattern Size", description: "We classify the orange peel as fine, medium, or heavy and note the overall density of the existing texture." },
       { step: 2, title: "Calibrate Equipment", description: "Spray gun pressure and nozzle size are set and tested on a scrap board to match the existing pattern." },
@@ -711,8 +711,8 @@ export const subServices: SubService[] = [
       "Professional result where DIY spray cans always fail",
     ],
     faqs: [
-      { question: "Why does DIY orange peel spray can texture never match?", answer: "Spray can orange peel products apply at a fixed pressure with a fixed compound consistency — the result is almost always a noticeably different pattern from what's on your wall. Your existing texture was applied by a professional with calibrated equipment, specific compound dilution, and consistent spray distance. Matching it requires the same level of equipment control, which is why we test before applying." },
-      { question: "Can orange peel texture be applied to ceilings?", answer: "Yes. Orange peel is very common on ceilings in Utah homes. Ceiling application requires the same calibration as walls, plus adjustments for compound consistency to prevent dripping before it sets. We work overhead with proper staging and use the right compound formula for ceiling applications." },
+      { question: "Why does DIY orange peel spray can texture never match?", answer: "Spray can products apply at a fixed pressure with a fixed compound consistency — the result is almost always a noticeably different pattern from what's on your wall. Matching requires the same calibrated equipment control that was used in the original application, which is why we test before applying to your wall." },
+      { question: "Can orange peel texture be applied to ceilings?", answer: "Yes. Orange peel is very common on ceilings in Utah homes, and ceiling application requires the same calibration as walls, plus adjustments for compound consistency to prevent dripping before it sets. We work overhead with proper staging and the right compound formula." },
       { question: "How long does orange peel texture take to dry before paint?", answer: "Orange peel texture typically dries to the touch within 30–60 minutes in Utah's low-humidity climate and is paintable within 2–4 hours. We monitor the drying condition and apply paint when the texture is fully set so it doesn't deform under the roller." },
     ],
   },
@@ -724,7 +724,7 @@ export const subServices: SubService[] = [
     metaTitle: "Skip Trowel Texture Matching Utah | Immaculate Drywall Repair",
     metaDescription: "Skip trowel texture matching in Utah County and Salt Lake County. Hand-applied skip trowel matched to your existing walls — no visible patch. Call (720) 885-2838.",
     fullDescription:
-      "Skip trowel is a hand-applied texture where joint compound is applied in thin, irregular skips across the wall surface with a curved pool trowel, leaving textured high points and smooth low areas. Because it's applied entirely by hand, no two walls look exactly alike — making it the most challenging texture to match. Our craftsmen are experienced skip trowel applicators who can vary their stroke pressure, compound load, and skip pattern to replicate your existing texture closely enough that the repair is undetectable.",
+      "Skip trowel is a hand-applied texture where joint compound is applied in thin, irregular skips across the wall with a curved trowel, leaving textured high points and smooth low areas — and because it's applied entirely by hand, no two walls look exactly alike. Our craftsmen vary their stroke pressure, compound load, and skip pattern to replicate your existing texture closely enough that the repair is undetectable, even on walls with unusual or highly irregular patterns.",
     process: [
       { step: 1, title: "Study the Pattern", description: "We closely examine the surrounding skip trowel — size of skips, thickness, density, and any directional pattern." },
       { step: 2, title: "Prime the Repair Area", description: "Surface primed to prevent compound from drying too fast at the patch edges." },
@@ -748,9 +748,9 @@ export const subServices: SubService[] = [
       "Honest conversation if pattern is too irregular to match",
     ],
     faqs: [
-      { question: "Can any texture applicator match skip trowel?", answer: "No — skip trowel is one of the most skill-dependent textures in drywall finishing. It's entirely hand-applied, and the result depends on the craftsman's technique, compound load, and trowel angle. Someone who primarily paints or does general repairs may produce a visibly different pattern. Our crews have applied skip trowel on hundreds of Utah homes and can match most patterns with high accuracy." },
-      { question: "What if the skip trowel in my home is an older, heavy pattern?", answer: "Older Utah homes — especially from the 1990s — often have heavier skip trowel with larger, thicker skips and more pronounced high points. These are actually somewhat easier to match than modern light skip trowel because the pattern is more forgiving of slight variation. We adjust our compound load and trowel technique accordingly." },
-      { question: "Do you have to re-texture the entire wall for a skip trowel repair?", answer: "No. For repairs up to about 3 feet in diameter, we can feather the new texture into the existing skip pattern so the transition is invisible. For very large repairs — taking up most of a wall panel — we may recommend re-doing the full panel for the cleanest result, but we'll discuss that with you before proceeding." },
+      { question: "Can any texture applicator match skip trowel?", answer: "No — skip trowel is one of the most skill-dependent textures in drywall finishing. It's entirely hand-applied, and the result depends on the craftsman's technique, compound load, and trowel angle. Our crews have applied skip trowel on hundreds of Utah homes and can match most patterns with high accuracy." },
+      { question: "What if the skip trowel in my home is an older, heavy pattern?", answer: "Older Utah homes — especially from the 1990s — often have heavier skip trowel with larger, thicker skips and more pronounced high points. These are actually somewhat easier to match than modern light skip trowel because the pattern is more forgiving of slight variation, and we adjust our compound load and technique accordingly." },
+      { question: "Do you have to re-texture the entire wall for a skip trowel repair?", answer: "No. For repairs up to about 3 feet in diameter, we can feather the new texture into the existing skip pattern so the transition is invisible. For very large repairs taking up most of a wall panel, we may recommend re-doing the full panel for the cleanest result, and we'll discuss that with you before proceeding." },
     ],
   },
   {
@@ -761,7 +761,7 @@ export const subServices: SubService[] = [
     metaTitle: "Smooth Drywall Finish Utah | Level 5 Finish | Immaculate Drywall Repair",
     metaDescription: "Smooth and flat drywall finish matching in Utah County and Salt Lake County. Level 4 and Level 5 finish repair that blends invisibly with existing smooth walls.",
     fullDescription:
-      "Smooth walls — whether Level 4 or Level 5 — are the most demanding finish to repair because any imperfection is amplified under raking light. There's no texture to hide behind. A smooth wall repair requires skimming the patch area flat, feathering compound thin and wide, sanding progressively finer, and applying a skim coat across the full repair zone so there are no perceptible transitions. We specialize in smooth finish repair and can match existing smooth walls in premium homes, condos, and modern builds.",
+      "Smooth walls are the most demanding finish to repair because any imperfection is amplified under raking light — there's no texture to hide behind. A smooth wall repair requires skimming the patch area flat, feathering compound thin and wide, sanding progressively finer, and applying a skim coat across the full repair zone so there are no perceptible transitions. We specialize in Level 4 and Level 5 smooth finish repair for premium homes, condos, and modern builds.",
     process: [
       { step: 1, title: "Prime the Patch", description: "Bare drywall is sealed with PVA primer so compound doesn't shrink unevenly." },
       { step: 2, title: "Skim Coat — Round 1", description: "A thin skim coat is applied over the repair and feathered wide — dried completely before the next coat." },
@@ -785,9 +785,9 @@ export const subServices: SubService[] = [
       "One crew — no need to hire separate skim coat specialist",
     ],
     faqs: [
-      { question: "Why are smooth wall repairs harder than textured wall repairs?", answer: "With textured walls, minor imperfections are hidden by the texture. Smooth walls have no such camouflage — every slight ridge, lap mark, or uneven transition is visible, especially under raking light from windows or track lighting. Smooth finish repair requires more coats, more precise sanding, and wider feathering to achieve a truly invisible result." },
-      { question: "What is a Level 5 finish and do you do it?", answer: "A Level 5 finish is the highest quality drywall finish — a skim coat applied over the entire surface of the drywall, not just the joints and fasteners. This creates a completely uniform surface that shows no joint lines or texture variation under any lighting. We can apply Level 5 finish to individual panels or full rooms, and we can match an existing Level 5 finish on a repair." },
-      { question: "Can you match a smooth finish repair without repainting the whole wall?", answer: "Sometimes. If the existing paint is in good condition and the color is a close match, we can feather paint outward from the repaired area and avoid a visible transition. But smooth walls are particularly sensitive to sheen variation — if you're using a flat paint, a spot with slightly different sheen will be noticeable. For premium smooth finish rooms, full wall repainting often gives the cleanest result, and we'll be honest about that upfront." },
+      { question: "Why are smooth wall repairs harder than textured wall repairs?", answer: "With textured walls, minor imperfections are hidden by the texture. Smooth walls have no such camouflage — every slight ridge, lap mark, or uneven transition is visible especially under raking light from windows or track lighting. Smooth finish repair requires more coats, more precise sanding, and wider feathering." },
+      { question: "What is a Level 5 finish and do you do it?", answer: "A Level 5 finish is the highest quality drywall finish — a skim coat applied over the entire surface of the drywall, not just the joints and fasteners, creating a completely uniform surface that shows no joint lines or texture variation under any lighting. Yes, we apply Level 5 finish to individual panels or full rooms." },
+      { question: "Can you match a smooth finish repair without repainting the whole wall?", answer: "Sometimes. If the existing paint is in good condition and the color is a close match, we can feather paint outward and avoid a visible transition. But smooth walls are particularly sensitive to sheen variation, and for premium smooth finish rooms, full wall repainting often gives the cleanest result — we'll be honest about that upfront." },
     ],
   },
 
@@ -800,7 +800,7 @@ export const subServices: SubService[] = [
     metaTitle: "Full Room Drywall Installation Utah | Immaculate Drywall",
     metaDescription: "Full room drywall installation in Utah County and Salt Lake County. Hang, tape, mud, and finish for additions, room conversions, and new builds. Free estimates.",
     fullDescription:
-      "A full room drywall installation is a multi-day project that requires precise measurement, proper board layout, and careful taping and finishing to achieve a paint-ready result. We hang panels in the correct orientation, stagger seams to prevent cracking at joints, tape all seams and corners, and apply multiple coats of compound with sanding between coats. The finished room is ready for texture and paint — or we can handle those phases as well to deliver a completely finished space.",
+      "A full room drywall installation is a multi-day project requiring precise measurement, proper board layout, and careful taping and finishing to achieve a paint-ready result. We hang panels in the correct orientation, stagger seams, tape all seams and corners, and apply multiple coats of compound with sanding between coats — delivering a paint-ready room, or we can handle texture and paint to complete the space entirely.",
     process: [
       { step: 1, title: "Measurement & Layout", description: "We measure the room, plan the board layout to minimize seams, and calculate materials accurately." },
       { step: 2, title: "Hang Ceiling First", description: "Ceiling panels are hung first — correctly supported at all edges and field points." },
@@ -824,9 +824,9 @@ export const subServices: SubService[] = [
       "Optional texture and paint to deliver a complete room",
     ],
     faqs: [
-      { question: "How long does a full room drywall installation take?", answer: "A standard bedroom takes 2–3 days: one day to hang, and 1–2 days to tape and finish with proper drying time between coats. Larger rooms or rooms with high ceilings take longer. We give you a timeline before starting so you know exactly when the room will be ready." },
-      { question: "Do you supply the drywall or do I need to have it delivered?", answer: "We handle material procurement and delivery — you don't need to coordinate a separate drywall order. We calculate the correct quantity, select the right board type for the application (standard, moisture-resistant, or fire-rated), and include materials in our project quote." },
-      { question: "Can you match the texture in my existing rooms after installation?", answer: "Yes — texture matching from room to room is one of our strengths. After the drywall is finished and primed, we apply texture to match your existing rooms so the new space blends seamlessly with your home. We carry tools for all common Utah texture types: knockdown, orange peel, skip trowel, and smooth." },
+      { question: "How long does a full room drywall installation take?", answer: "A standard bedroom takes 2–3 days: one day to hang, and 1–2 days to tape and finish with proper drying time between coats. Larger rooms or rooms with high ceilings take longer, and we give you a timeline before starting so you know exactly when the room will be ready." },
+      { question: "Do you supply the drywall or do I need to have it delivered?", answer: "We handle material procurement and delivery — you don't need to coordinate a separate drywall order. We calculate the correct quantity, select the right board type for the application, and include materials in our project quote." },
+      { question: "Can you match the texture in my existing rooms after installation?", answer: "Yes — texture matching from room to room is one of our strengths. After the drywall is finished and primed, we apply texture to match your existing rooms so the new space blends seamlessly, carrying tools for all common Utah texture types: knockdown, orange peel, skip trowel, and smooth." },
     ],
   },
   {
@@ -837,9 +837,9 @@ export const subServices: SubService[] = [
     metaTitle: "Basement Drywall Installation Utah | Finishing | Immaculate Drywall",
     metaDescription: "Basement drywall installation in Utah County and Salt Lake County. Framed basement walls drywalled, taped, finished, and textured. Moisture-resistant board where needed.",
     fullDescription:
-      "Finishing a basement is one of the highest-value home improvement projects in Utah — and drywall is the phase that transforms a framed shell into livable space. We hang, tape, and finish basement drywall to the same standard as above-grade rooms, using moisture-resistant board on exterior walls and in utility areas as a precaution against Utah's occasional basement moisture events. Whether your basement is partially framed or fully framed and ready for board, we handle the drywall phase completely.",
+      "Finishing a basement is one of the highest-value home improvements in Utah, and drywall is the phase that transforms a framed shell into livable space. We hang, tape, and finish basement drywall to the same standard as above-grade rooms — using moisture-resistant board on exterior walls as a precaution against Utah's occasional basement moisture events — and handle ceiling, soffits, and stairwells as part of the scope.",
     process: [
-      { step: 1, title: "Assess the Framing", description: "We verify framing is complete, blocking is in place for accessories, and any plumbing or electrical rough-in is done and inspected." },
+      { step: 1, title: "Assess the Framing", description: "We verify framing is complete, blocking is in place for accessories, and rough-in inspections are done." },
       { step: 2, title: "Select Board Type", description: "Standard 1/2\" board for interior partitions; moisture-resistant board on exterior concrete-adjacent walls." },
       { step: 3, title: "Hang & Screw", description: "Panels hung on walls and ceiling — ceiling first, walls second, on correct framing spacing." },
       { step: 4, title: "Tape & Mud", description: "All seams and fasteners taped and finished in multiple coats — stairwells and soffits included." },
@@ -861,9 +861,9 @@ export const subServices: SubService[] = [
       "Licensed and insured — permit documentation available",
     ],
     faqs: [
-      { question: "What type of drywall should be used in a basement?", answer: "For interior basement partitions — walls between rooms and around utility areas — standard 1/2\" drywall is fine. For walls directly against the concrete foundation or within a few feet of exterior grade, we use moisture-resistant (green or purple board) as a precaution. Bathrooms in basements get cement board or purple board behind tile. We'll specify the right board for each location." },
-      { question: "Do you do the ceiling drywall in basements as well?", answer: "Yes — basement ceiling drywall is included in our installation. Basement ceilings often have mechanical systems running across them (HVAC ducts, plumbing, electrical), which requires precise cuts and may require soffits to conceal them. We handle all of these details as part of the basement drywall scope." },
-      { question: "Do I need permits for basement drywall installation?", answer: "In most Utah cities, finishing a basement requires a building permit, which is typically pulled before framing. The drywall phase usually requires a framing inspection sign-off before board is hung. We work within whatever permit process your city requires and can provide documentation of our work for inspection purposes." },
+      { question: "What type of drywall should be used in a basement?", answer: "For interior basement partitions between rooms and around utility areas, standard 1/2\" drywall is fine. For walls directly against the concrete foundation or within a few feet of exterior grade, we use moisture-resistant (green or purple board) as a precaution, and bathrooms in basements get cement board or purple board behind tile." },
+      { question: "Do you do the ceiling drywall in basements as well?", answer: "Yes — basement ceiling drywall is included in our installation. Basement ceilings often have mechanical systems running across them (HVAC ducts, plumbing, electrical), requiring precise cuts and soffits to conceal them, and we handle all of these details as part of the scope." },
+      { question: "Do I need permits for basement drywall installation?", answer: "In most Utah cities, finishing a basement requires a building permit. The drywall phase usually requires a framing inspection sign-off before board is hung, and we work within whatever permit process your city requires and can provide documentation of our work for inspection purposes." },
     ],
   },
   {
@@ -874,13 +874,13 @@ export const subServices: SubService[] = [
     metaTitle: "Garage Drywall Installation Utah | Fire-Rated Drywall | Immaculate Drywall",
     metaDescription: "Garage drywall installation in Utah County and Salt Lake County. Fire-rated 5/8\" Type X board on garage-to-house walls. Hang, tape, and finish. Call (720) 885-2838.",
     fullDescription:
-      "Garage drywall has one critical requirement that separates it from other installations: the wall and ceiling shared between the garage and the living space must be fire-rated. Utah building code requires 5/8\" Type X drywall on garage-to-house walls and ceilings — a heavier, fire-resistant board that provides a 1-hour fire separation. We install fire-rated board correctly on the code-required surfaces, standard board on other garage walls, tape and finish to a paint-ready result, and ensure the installation meets code for permit sign-off.",
+      "Garage drywall has one critical requirement that separates it from other installations: the wall and ceiling shared between the garage and living space must be fire-rated. Utah building code requires 5/8\" Type X drywall on garage-to-house walls and ceilings — a fire-resistant board that provides a 1-hour fire separation. We install fire-rated board correctly on the code-required surfaces, standard board on other garage walls, and tape and finish to a paint-ready result.",
     process: [
       { step: 1, title: "Identify Code Surfaces", description: "We identify which garage surfaces require fire-rated board — typically the wall and ceiling adjacent to living space." },
       { step: 2, title: "Hang Fire-Rated Board", description: "5/8\" Type X drywall is hung on code-required surfaces with correct screw spacing and edge support." },
       { step: 3, title: "Hang Standard Board", description: "Other garage walls receive standard 1/2\" board — finish-grade on insulated walls, utility-grade on uninsulated if specified." },
       { step: 4, title: "Tape & Finish", description: "All seams and fasteners taped and finished — utility-grade finish or paint-ready, depending on your goal." },
-      { step: 5, title: "Paint Ready or Primed", description: "Garage drywall is typically left primer-ready — we apply paint if requested." },
+      { step: 5, title: "Paint Ready or Primed", description: "Garage drywall is delivered primer-ready — we apply paint if requested." },
     ],
     features: [
       "5/8\" Type X fire-rated board on code surfaces",
@@ -898,9 +898,85 @@ export const subServices: SubService[] = [
       "One crew for hang, tape, and finish",
     ],
     faqs: [
-      { question: "What type of drywall is required in a garage?", answer: "Utah building code (based on IRC) requires 5/8\" Type X (fire-rated) drywall on all walls and ceilings shared between the garage and living space — this includes the door wall, any shared ceiling, and any wall adjacent to a bedroom. Type X board is heavier and contains glass fibers that resist fire for approximately one hour. Standard 1/2\" board is acceptable on exterior garage walls that don't adjoin living space." },
-      { question: "Does garage drywall need to be taped and finished?", answer: "Code doesn't require a finish-coat level of tape and mud in a garage — it just requires the board to be hung and the joints to be taped (no exposed paper tape edges). However, if you're planning to paint the garage, a finish-grade tape and mud job looks significantly better and holds paint more evenly. We'll discuss the finish level you want and price accordingly." },
-      { question: "Can garage drywall be installed with an epoxy or painted concrete floor already in place?", answer: "Yes. We set up proper floor protection and work carefully around finished floors and existing garage equipment. We also stage our board delivery to minimize any impact on your garage during the installation process." },
+      { question: "What type of drywall is required in a garage?", answer: "Utah building code requires 5/8\" Type X (fire-rated) drywall on all walls and ceilings shared between the garage and living space — including the door wall, any shared ceiling, and any wall adjacent to a bedroom. Standard 1/2\" board is acceptable on exterior garage walls that don't adjoin living space." },
+      { question: "Does garage drywall need to be taped and finished?", answer: "Code doesn't require a finish-coat level of tape and mud in a garage — it just requires the board to be hung and the joints taped. However, if you're planning to paint the garage, a finish-grade tape and mud job looks significantly better and holds paint more evenly, and we'll discuss the finish level you want and price accordingly." },
+      { question: "Can garage drywall be installed with an epoxy or painted concrete floor already in place?", answer: "Yes. We set up proper floor protection and work carefully around finished floors and existing garage equipment, and we stage our board delivery to minimize any impact on your garage during the installation process." },
+    ],
+  },
+
+  // ── drywall-patching ──────────────────────────────────────────────────────────
+  {
+    slug: "ceiling-patch-repair",
+    parentSlug: "drywall-patching",
+    categorySlug: "drywall-repair",
+    title: "Ceiling Patch Repair",
+    metaTitle: "Ceiling Patch Repair Utah | Immaculate Drywall Repair",
+    metaDescription: "Ceiling patch repair in Utah County and Salt Lake County. Access holes, plumbing cutouts, and damaged ceiling sections patched, textured, and painted. Call (720) 885-2838.",
+    fullDescription:
+      "Ceiling patches are required after plumber and electrician access cuts, HVAC damper installations, and any removal of ceiling fixtures that left drywall damage behind. We cut the damaged section to clean edges, fit and secure new drywall with proper backing from joists, tape and finish the seams, and match the ceiling texture and paint so the patch is invisible overhead. All ceiling work is done with safe, proper staging — never just a ladder.",
+    process: [
+      { step: 1, title: "Cut to Clean Edges", description: "The access hole or damaged area is cut to a clean rectangle, exposing joist edges for solid support." },
+      { step: 2, title: "Back & Hang", description: "New drywall is fitted with backing on unsupported edges and screwed flush to the existing ceiling." },
+      { step: 3, title: "Tape & Mud Seams", description: "All seams are taped and mudded in multiple overhead coats with proper drying time." },
+      { step: 4, title: "Sand & Prime", description: "New board is primed before texture to prevent absorption variations." },
+      { step: 5, title: "Texture & Paint", description: "Ceiling texture matched — smooth, orange peel, or knockdown — and painted to blend completely." },
+    ],
+    features: [
+      "Proper joist-backed installation — no flex or sag",
+      "Overhead-rated compound for ceiling seams",
+      "Primed new board before texture application",
+      "Ceiling texture matched precisely",
+      "Safe staging for all ceiling heights",
+      "Floor and furniture protection throughout",
+    ],
+    benefits: [
+      "Invisible result overhead — no visible patch outline",
+      "Structurally sound — properly backed to joists",
+      "Correct overhead compound — won't sag during curing",
+      "One visit for patch, texture, and paint",
+      "Handles any size access hole from small to large",
+    ],
+    faqs: [
+      { question: "Can ceiling patches from plumbing or electrical access be made invisible?", answer: "Yes — a ceiling patch done correctly is completely invisible. The key is cutting to clean edges so the new drywall has solid backing, taping the seams properly, and matching the ceiling texture and paint. The patch blends into the surrounding ceiling and you won't find it under normal lighting." },
+      { question: "How do you support new drywall in a ceiling patch when there's no joist at the edge?", answer: "We install backing boards — wood blocking screwed between the nearest joists on each unsupported edge. This gives the new drywall panel a solid screw point along all four sides, so it sits flush and doesn't flex. Backing is essential for any ceiling patch larger than about 4 inches." },
+      { question: "Do you work on popcorn and textured ceilings?", answer: "Yes. We match the existing ceiling texture — smooth, popcorn, orange peel, or knockdown — after installing the patch. Popcorn ceiling material requires testing density before application, and if the existing texture is an older asbestos-era popcorn, we'll discuss safe options before proceeding." },
+    ],
+  },
+  {
+    slug: "wall-section-patch",
+    parentSlug: "drywall-patching",
+    categorySlug: "drywall-repair",
+    title: "Wall Section Patch",
+    metaTitle: "Wall Section Patch Utah | Drywall Section Replacement | Immaculate Drywall",
+    metaDescription: "Wall section patch repair in Utah County and Salt Lake County. Replace damaged drywall sections from plumbing access, contractor cuts, or large impact damage. Call (720) 885-2838.",
+    fullDescription:
+      "Wall section patches are needed after plumbers open walls for pipe repair, electricians run new circuits, or contractors make access cuts that leave large open sections. We cut the damaged area to the nearest studs, frame any unsupported edges, hang new drywall, and tape and finish the seams to a flat, paint-ready surface that matches the surrounding wall texture and paint perfectly. The result is a structurally sound, invisible repair — not a temporary cover-up.",
+    process: [
+      { step: 1, title: "Cut to Studs", description: "The damaged section is cut to the nearest studs to create clean, supported edges for the new panel." },
+      { step: 2, title: "Frame Unsupported Edges", description: "Any horizontal cuts without stud support receive wood blocking between the studs." },
+      { step: 3, title: "Hang New Panel", description: "A new drywall panel is cut to fit, screwed to studs and blocking, and checked flush with the existing wall." },
+      { step: 4, title: "Tape & Mud", description: "All seams taped and mudded in multiple coats — sanded between each coat for a flat finish." },
+      { step: 5, title: "Texture & Paint", description: "Existing wall texture matched and paint feathered in — the section repair is invisible." },
+    ],
+    features: [
+      "Stud-to-stud cut for solid support",
+      "Wood blocking on all unsupported horizontal edges",
+      "Flush hang — no proud or recessed panel",
+      "Multi-coat tape and mud for flat, seam-free result",
+      "Texture matched to surrounding wall",
+      "Paint blended — no visible transition",
+    ],
+    benefits: [
+      "Structurally sound — screwed to framing throughout",
+      "Flat, professional result with no seam telegraphing",
+      "Invisible texture and paint match",
+      "Completed same-day for most wall section patches",
+      "Correct technique — won't crack at seams over time",
+    ],
+    faqs: [
+      { question: "How large of a wall section can you patch in one visit?", answer: "Most wall section patches — from a single stud bay up to 8–10 linear feet of wall — can be completed same-day including tape, texture, and paint. Larger multi-bay sections may require two visits to allow compound to fully dry between coats, and we'll tell you the timeline upfront." },
+      { question: "Will the patch seams crack over time?", answer: "Not if the installation is done correctly. The key is cutting to studs for a solid screw surface, framing any unsupported horizontal edges with blocking, and using fiberglass tape embedded in compound for the seams. This creates a durable joint that won't crack even as the house settles seasonally." },
+      { question: "Can you access the wall for plumbing or electrical work and then close it back up after?", answer: "Yes — and this is a common sequence we handle. The tradesperson opens the wall, does their work, gets it inspected, and then we close it up after sign-off. We ask that the wall cavity be dry and the rough-in inspected before we hang new drywall, so the finished work won't need to be opened again." },
     ],
   },
 
@@ -913,7 +989,7 @@ export const subServices: SubService[] = [
     metaTitle: "Interior Wall Painting Utah | Immaculate Drywall Repair",
     metaDescription: "Interior wall painting in Utah County and Salt Lake County. Full room painting, color matching, and post-repair painting. Clean edge work. Call (720) 885-2838.",
     fullDescription:
-      "Interior wall painting is often the final step in a complete drywall repair — and it's what determines whether the repair is truly invisible. We offer full room interior painting with precise color matching to your existing walls. Our crews mask meticulously, cut clean edges at ceilings and trim, and roll walls evenly for a consistent sheen. For post-repair painting where only a portion of the wall needs paint, we feather the application carefully to eliminate any visible boundary between old and new paint.",
+      "Interior wall painting is often the final step in a drywall repair, and it's what determines whether the repair is truly invisible. We offer full room interior painting with precise color matching to your existing walls — meticulous masking, clean edge cuts at ceilings and trim, and even rolling with feathered edges on partial-wall applications so no boundary between old and new paint is visible.",
     process: [
       { step: 1, title: "Color Match", description: "We match your existing wall color using paint chips, digital matching, or sampling the wall." },
       { step: 2, title: "Mask & Protect", description: "Trim, ceilings, floors, and fixtures are masked — furniture covered and moved if needed." },
@@ -937,9 +1013,9 @@ export const subServices: SubService[] = [
       "Consistent sheen across the full painted area",
     ],
     faqs: [
-      { question: "Can you match my existing wall paint color?", answer: "Most of the time, yes. If you have the original paint can or know the brand and color name, we can mix an exact match. If not, we can take a chip of paint from the wall to a paint store for digital matching. Very old paint that has faded significantly may not match perfectly on a partial-wall application — in that case, painting the full wall gives the best result." },
-      { question: "Do you need to paint the entire wall or just the patched area?", answer: "For most repairs with a good color match, we can paint just the patched area and feather outward — the transition is invisible. For walls with faded or aged paint, painting just the patch can leave a visible new-paint zone. We'll tell you honestly before starting whether a partial or full-wall repaint will give you the best result." },
-      { question: "Do you do full room painting jobs?", answer: "Yes — we offer full room interior painting, not just patch-and-touch-up. If you're refreshing a room after drywall repair, we can paint the entire space in the same visit for a consistent, fresh result. Full room pricing is available on request alongside any drywall repair estimate." },
+      { question: "Can you match my existing wall paint color?", answer: "Most of the time, yes. If you have the original paint can or know the brand and color name, we can mix an exact match. If not, we can take a chip of paint from the wall to a paint store for digital matching — very old paint that has faded significantly may not match perfectly on a partial-wall application, and in that case painting the full wall gives the best result." },
+      { question: "Do you need to paint the entire wall or just the patched area?", answer: "For most repairs with a good color match, we can paint just the patched area and feather outward — the transition is invisible. For walls with faded or aged paint, painting just the patch can leave a visible new-paint zone, and we'll tell you honestly before starting which approach will give you the best result." },
+      { question: "Do you do full room painting jobs?", answer: "Yes — we offer full room interior painting, not just patch-and-touch-up. If you're refreshing a room after drywall repair, we can paint the entire space in the same visit for a consistent, fresh result, and full room pricing is available on request alongside any drywall repair estimate." },
     ],
   },
   {
@@ -950,7 +1026,7 @@ export const subServices: SubService[] = [
     metaTitle: "Ceiling Painting Utah | Post-Repair Ceiling Paint | Immaculate Drywall",
     metaDescription: "Ceiling painting in Utah County and Salt Lake County. Flat white ceiling paint applied after repairs — consistent coverage with no roller marks. Call (720) 885-2838.",
     fullDescription:
-      "Painting a ceiling correctly requires different techniques than painting walls — the paint must be a flat sheen to avoid light reflection, applied with a specific roller nap to avoid marks, and feathered at the edges before it starts to dry. After ceiling drywall repairs, we apply stain-blocking primer first on the repair zone to prevent any residual tannins or texture differences from bleeding through, then apply flat white ceiling paint to the full repair area or the entire ceiling depending on the scope.",
+      "Painting a ceiling correctly requires different techniques than painting walls — flat sheen to avoid light reflection, a specific roller nap to prevent marks, and feathered edges before the paint starts to dry. After ceiling drywall repairs, we apply stain-blocking primer on the repair zone to prevent tannin bleed-through, then apply flat white ceiling paint with even coverage and clean edges at walls.",
     process: [
       { step: 1, title: "Stage for Ceiling Access", description: "Proper staging is set up for safe ceiling access — scaffolding or extension roller for high ceilings." },
       { step: 2, title: "Protect the Room", description: "Floors, furniture, and walls are protected from overspray and drips." },
@@ -974,9 +1050,9 @@ export const subServices: SubService[] = [
       "Same-day completion with drywall repair",
     ],
     faqs: [
-      { question: "What type of paint is used on ceilings?", answer: "Ceilings should always be painted with a flat-sheen paint. A flat finish doesn't reflect light, which is important on a ceiling where any sheen variation would be immediately obvious. Using eggshell or satin paint on a ceiling is a common mistake — it creates a reflective surface that shows every imperfection and roller mark under overhead or raking light." },
-      { question: "Can you match existing ceiling paint?", answer: "Standard ceiling paint is nearly always flat white — and most ceiling paints are close enough that adding a new coat blends in well. If your ceiling is a custom color or off-white, we'll take a sample for color matching. The bigger challenge on ceilings is texture and sheen consistency, not color." },
-      { question: "Can you paint popcorn or textured ceilings without damaging the texture?", answer: "Yes — with the right technique. Textured ceilings require a thicker nap roller (3/4\" or 1\") and lighter pressure to get into the texture valleys without pulling the texture off. Applying paint with too much pressure or using a thin nap roller on a popcorn ceiling damages the texture. Our ceiling painting technique preserves the texture while delivering even coverage." },
+      { question: "What type of paint is used on ceilings?", answer: "Ceilings should always be painted with a flat-sheen paint. A flat finish doesn't reflect light, which is important on a ceiling where any sheen variation would be immediately obvious — using eggshell or satin paint on a ceiling creates a reflective surface that shows every imperfection and roller mark under overhead or raking light." },
+      { question: "Can you match existing ceiling paint?", answer: "Standard ceiling paint is nearly always flat white and most ceiling paints are close enough that adding a new coat blends in well. If your ceiling is a custom color or off-white, we'll take a sample for color matching — the bigger challenge on ceilings is texture and sheen consistency, not color." },
+      { question: "Can you paint popcorn or textured ceilings without damaging the texture?", answer: "Yes — with the right technique. Textured ceilings require a thicker nap roller (3/4\" or 1\") and lighter pressure to get into the texture valleys without pulling the texture off. Our ceiling painting technique preserves the texture while delivering even coverage." },
     ],
   },
   {
@@ -987,7 +1063,7 @@ export const subServices: SubService[] = [
     metaTitle: "Paint Match Touch-Up Utah | Post-Repair Paint Blending | Immaculate Drywall",
     metaDescription: "Paint match and touch-up in Utah County and Salt Lake County. Post-repair paint blending so drywall patches are completely invisible. Call (720) 885-2838.",
     fullDescription:
-      "Paint touch-up after a drywall repair is where the repair either disappears or stays visible — and it's the step most people underestimate. Applying paint with the right sheen, correct dilution, and proper feathering technique is what makes a repair truly invisible versus obviously patched. We specialize in post-repair paint blending: matching your existing color, applying paint with a feathered edge, and checking the result under multiple lighting conditions before we leave.",
+      "Paint touch-up after a drywall repair is where the repair either disappears or stays visible — and it's the step most people underestimate. Applying paint with the right sheen, correct dilution, and proper feathering technique is what makes a repair truly invisible versus obviously patched. We specialize in post-repair paint blending: color matched, feathered at the edges, and inspected under raking light before we leave.",
     process: [
       { step: 1, title: "Match the Color", description: "We match your wall color from a paint chip, original can, or in-store digital sample." },
       { step: 2, title: "Prime if Needed", description: "Bare compound or new drywall areas are spot-primed before finish paint." },
@@ -1011,9 +1087,9 @@ export const subServices: SubService[] = [
       "Combined with drywall repair for one-visit completion",
     ],
     faqs: [
-      { question: "Why does paint touch-up sometimes look worse than the repair?", answer: "Several reasons: the touch-up sheen doesn't match the existing paint (common if using leftover paint that has thickened), the paint is applied too thick creating a visible edge, or the color has drifted from the original due to fading. Professional touch-up addresses all of these: fresh paint in the correct sheen, applied thin and feathered, with a color match that accounts for age." },
-      { question: "Will touch-up paint always match my existing walls?", answer: "Usually very closely, but not always perfectly — especially if the wall paint is more than 3–5 years old and has faded. Fresh paint from the original color will be slightly brighter than the aged paint around it. For high-visibility repairs, sometimes painting the entire wall gives a more consistent result. We'll tell you honestly what to expect for your specific situation." },
-      { question: "Can you just do paint touch-up without doing the drywall repair?", answer: "Yes — if the drywall repair has already been done and just needs paint, we offer paint-only touch-up service. We'll match the color, prime any bare areas, and feather the paint to blend. If you've done your own drywall repair and need professional paint to finish it, that's a service we offer as a standalone." },
+      { question: "Why does paint touch-up sometimes look worse than the repair?", answer: "Several reasons: the touch-up sheen doesn't match the existing paint, the paint is applied too thick creating a visible edge, or the color has drifted from the original due to fading. Professional touch-up addresses all of these — fresh paint in the correct sheen, applied thin and feathered, with a color match that accounts for age." },
+      { question: "Will touch-up paint always match my existing walls?", answer: "Usually very closely, but not always perfectly — especially if the wall paint is more than 3–5 years old and has faded. Fresh paint from the original color will be slightly brighter than the aged paint around it, and for high-visibility repairs, painting the entire wall gives a more consistent result. We'll tell you honestly what to expect." },
+      { question: "Can you just do paint touch-up without doing the drywall repair?", answer: "Yes — if the drywall repair has already been done and just needs paint, we offer paint-only touch-up service. We match the color, prime any bare areas, and feather the paint to blend — this is also useful if you've done your own drywall repair and just need professional paint to complete it." },
     ],
   },
 ];
