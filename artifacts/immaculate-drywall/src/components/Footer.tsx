@@ -7,8 +7,9 @@ export function Footer() {
   return (
     <footer className="bg-primary text-primary-foreground pt-16 pb-24 md:pb-8">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-5 gap-12 mb-12">
-          <div className="col-span-1 md:col-span-2">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-10 mb-12">
+          {/* Brand col — spans 2 */}
+          <div className="lg:col-span-2">
             <Link href="/" className="flex flex-col mb-6 inline-block" aria-label="Immaculate Drywall Repair — Home">
               <span className="font-display font-extrabold text-2xl text-white tracking-tight leading-none">
                 IMMACULATE
@@ -30,6 +31,7 @@ export function Footer() {
             </div>
           </div>
           
+          {/* Quick Links */}
           <nav aria-label="Quick links">
             <h3 className="font-display font-bold text-lg mb-6">Quick Links</h3>
             <ul className="space-y-4 text-white/80">
@@ -38,9 +40,26 @@ export function Footer() {
               <li><Link href="/gallery" className="hover:text-white transition-colors">Before & After Gallery</Link></li>
               <li><Link href="/about" className="hover:text-white transition-colors">About Us</Link></li>
               <li><Link href="/contact" className="hover:text-white transition-colors">Request an Estimate</Link></li>
+              <li><Link href="/faq" className="hover:text-white transition-colors">FAQ</Link></li>
+              <li><Link href="/what-to-expect" className="hover:text-white transition-colors">What to Expect</Link></li>
             </ul>
           </nav>
-          
+
+          {/* Our Services */}
+          <nav aria-label="Our services">
+            <h3 className="font-display font-bold text-lg mb-6">Our Services</h3>
+            <ul className="space-y-4 text-white/80">
+              <li><Link href="/services/drywall-repair/small-hole-repair" className="hover:text-white transition-colors">Hole Repair</Link></li>
+              <li><Link href="/services/drywall-repair/hairline-crack-repair" className="hover:text-white transition-colors">Crack Repair</Link></li>
+              <li><Link href="/services/drywall-repair/water-stain-repair" className="hover:text-white transition-colors">Water Damage Repair</Link></li>
+              <li><Link href="/services/texture-finishing/knockdown-texture" className="hover:text-white transition-colors">Texture Matching</Link></li>
+              <li><Link href="/services/texture-finishing/popcorn-ceiling-removal" className="hover:text-white transition-colors">Popcorn Ceiling Removal</Link></li>
+              <li><Link href="/services/painting/interior-wall-painting" className="hover:text-white transition-colors">Interior Painting</Link></li>
+              <li><Link href="/services" className="hover:text-white transition-colors font-semibold text-accent">View All Services →</Link></li>
+            </ul>
+          </nav>
+
+          {/* Resources */}
           <nav aria-label="Resources">
             <h3 className="font-display font-bold text-lg mb-6">Resources</h3>
             <ul className="space-y-4 text-white/80">
@@ -51,6 +70,7 @@ export function Footer() {
             </ul>
           </nav>
           
+          {/* Contact Info */}
           <div>
             <h3 className="font-display font-bold text-lg mb-6">Contact Info</h3>
             <ul className="space-y-4 text-white/80">
@@ -94,7 +114,7 @@ export function Footer() {
         
         <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-white/70">
           <div>
-            <p>&copy; {new Date().getFullYear()} Immaculate Drywall LLC. All rights reserved.</p>
+            <p>&copy; 2026 Immaculate Drywall LLC. All rights reserved.</p>
             <p className="text-white/50 text-xs mt-1">Immaculate Drywall Repair is a registered trade name of Immaculate Drywall LLC.</p>
           </div>
           <nav aria-label="Legal" className="flex flex-wrap gap-6 mt-4 md:mt-0">

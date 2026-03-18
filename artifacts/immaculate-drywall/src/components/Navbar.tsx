@@ -2,6 +2,52 @@ import { Link, useLocation } from "wouter";
 import { Phone, Mail, MapPin, Menu, X, ChevronDown } from "lucide-react";
 import { useState, useEffect, useRef, useCallback } from "react";
 import { navCities } from "@/data/navCities";
+import {
+  Accordion,
+  AccordionItem,
+  AccordionTrigger,
+  AccordionContent,
+} from "@/components/ui/accordion";
+
+const serviceDropdowns = [
+  {
+    label: "Drywall Repair",
+    href: "/services/drywall-repair",
+    items: [
+      { title: "Hole Repair", href: "/services/drywall-repair/small-hole-repair" },
+      { title: "Crack Repair", href: "/services/drywall-repair/hairline-crack-repair" },
+      { title: "Water Damage Repair", href: "/services/drywall-repair/water-stain-repair" },
+      { title: "Drywall Patching", href: "/services/drywall-repair/large-hole-repair" },
+    ],
+  },
+  {
+    label: "Texture & Finishing",
+    href: "/services/texture-finishing",
+    items: [
+      { title: "Texture Matching", href: "/services/texture-finishing/knockdown-texture" },
+      { title: "Smooth Wall Finish", href: "/services/texture-finishing/smooth-texture-match" },
+      { title: "Popcorn Ceiling Removal", href: "/services/texture-finishing/popcorn-ceiling-removal" },
+      { title: "Skim Coating", href: "/services/texture-finishing/full-room-skim-coat" },
+    ],
+  },
+  {
+    label: "Installation",
+    href: "/services/drywall-installation",
+    items: [
+      { title: "New Drywall Installation", href: "/services/drywall-installation/basement-drywall" },
+      { title: "Ceiling Drywall", href: "/services/drywall-installation/ceiling-drywall-replacement" },
+      { title: "Drywall Replacement", href: "/services/drywall-installation/full-room-drywall-replacement" },
+    ],
+  },
+  {
+    label: "Painting",
+    href: "/services/painting",
+    items: [
+      { title: "Interior Painting", href: "/services/painting/interior-wall-painting" },
+      { title: "Paint Touch-Up", href: "/services/painting/post-repair-paint-touch-up" },
+    ],
+  },
+];
 
 export function Navbar() {
   const [location] = useLocation();
@@ -101,13 +147,51 @@ export function Navbar() {
             </span>
           </Link>
 
-          <div className="hidden md:flex items-center space-x-8">
-            <Link href="/drywall-repair" className="text-sm font-semibold text-foreground/80 hover:text-accent transition-colors">Drywall Repair</Link>
+          <div className="hidden md:flex items-center space-x-6 lg:space-x-8">
+            {/* Service dropdowns */}
+            {serviceDropdowns.map((group) => (
+              <div key={group.label} className="relative group">
+                <Link
+                  href={group.href}
+                  aria-haspopup="true"
+                  aria-expanded="false"
+                  className="text-sm font-semibold text-foreground/80 hover:text-accent transition-colors flex items-center gap-1"
+                >
+                  {group.label}
+                  <ChevronDown className="w-3.5 h-3.5 transition-transform group-hover:rotate-180" aria-hidden="true" />
+                </Link>
+                <div className="hidden group-hover:block absolute top-full left-1/2 -translate-x-1/2 pt-2 w-56 z-50">
+                  <div className="bg-white rounded-xl shadow-xl border border-border/50 py-2">
+                    {group.items.map((item) => (
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        className="block px-4 py-2 text-sm text-foreground/80 hover:text-accent hover:bg-muted/50 transition-colors"
+                      >
+                        {item.title}
+                      </Link>
+                    ))}
+                    <div className="border-t border-border/50 mt-1 pt-1">
+                      <Link
+                        href={group.href}
+                        className="block px-4 py-2 text-sm font-semibold text-accent hover:bg-muted/50 transition-colors"
+                      >
+                        View All →
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ))}
+
+            {/* Gallery */}
             <Link href="/gallery" className="text-sm font-semibold text-foreground/80 hover:text-accent transition-colors">Gallery</Link>
+
+            {/* Service Areas */}
             <div className="relative group">
               <Link href="/service-areas" className="text-sm font-semibold text-foreground/80 hover:text-accent transition-colors flex items-center gap-1">
                 Service Areas
-                <ChevronDown className="w-3.5 h-3.5" aria-hidden="true" />
+                <ChevronDown className="w-3.5 h-3.5 transition-transform group-hover:rotate-180" aria-hidden="true" />
               </Link>
               <div className="hidden group-hover:block absolute top-full left-1/2 -translate-x-1/2 pt-2 w-56 z-50">
                 <div className="bg-white rounded-xl shadow-xl border border-border/50 py-2">
@@ -131,6 +215,7 @@ export function Navbar() {
                 </div>
               </div>
             </div>
+
             <Link href="/about" className="text-sm font-semibold text-foreground/80 hover:text-accent transition-colors">
               About Us
             </Link>
@@ -158,9 +243,42 @@ export function Navbar() {
         </div>
 
         {mobileMenuOpen && (
-          <div ref={mobileMenuRef} id="mobile-nav-menu" role="navigation" aria-label="Mobile navigation" className="absolute top-full left-0 right-0 bg-background border-b border-border shadow-xl p-6 flex flex-col gap-6 md:hidden animate-in slide-in-from-top-2">
-            <Link href="/drywall-repair" onClick={closeMobileMenu} className="text-sm font-semibold text-foreground/80">Drywall Repair</Link>
+          <div ref={mobileMenuRef} id="mobile-nav-menu" role="navigation" aria-label="Mobile navigation" className="absolute top-full left-0 right-0 bg-background border-b border-border shadow-xl p-6 flex flex-col gap-4 md:hidden animate-in slide-in-from-top-2 max-h-[80vh] overflow-y-auto">
+            {/* Service category accordions */}
+            <Accordion type="multiple" className="w-full">
+              {serviceDropdowns.map((group) => (
+                <AccordionItem key={group.label} value={group.label} className="border-border/50">
+                  <AccordionTrigger className="text-sm font-semibold text-foreground/80 hover:text-accent hover:no-underline py-3">
+                    {group.label}
+                  </AccordionTrigger>
+                  <AccordionContent>
+                    <div className="pl-2 flex flex-col gap-2 pb-2">
+                      {group.items.map((item) => (
+                        <Link
+                          key={item.href}
+                          href={item.href}
+                          onClick={closeMobileMenu}
+                          className="text-xs font-medium text-foreground/70 hover:text-accent transition-colors py-1"
+                        >
+                          {item.title}
+                        </Link>
+                      ))}
+                      <Link
+                        href={group.href}
+                        onClick={closeMobileMenu}
+                        className="text-xs font-semibold text-accent hover:text-primary transition-colors py-1"
+                      >
+                        View All {group.label} →
+                      </Link>
+                    </div>
+                  </AccordionContent>
+                </AccordionItem>
+              ))}
+            </Accordion>
+
             <Link href="/gallery" onClick={closeMobileMenu} className="text-sm font-semibold text-foreground/80">Gallery</Link>
+
+            {/* Service Areas accordion */}
             <Link href="/service-areas" onClick={closeMobileMenu} className="text-sm font-semibold text-foreground/80">Service Areas</Link>
             <div className="pl-4 flex flex-col gap-3">
               {navCities.map((city) => (
@@ -181,6 +299,7 @@ export function Navbar() {
                 View All Service Areas →
               </Link>
             </div>
+
             <Link href="/about" onClick={closeMobileMenu} className="text-sm font-semibold text-foreground/80">
               About Us
             </Link>
