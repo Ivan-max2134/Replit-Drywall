@@ -66,9 +66,12 @@ export default defineConfig({
     emptyOutDir: true,
     rollupOptions: {
       output: {
-        manualChunks: {
-          "vendor-react": ["react", "react-dom", "wouter"],
-          "vendor": ["framer-motion", "@radix-ui/react-accordion", "@radix-ui/react-slot", "react-helmet-async", "sonner", "clsx", "tailwind-merge", "class-variance-authority", "lucide-react"],
+        manualChunks(id) {
+          if (!id.includes("node_modules")) return;
+          if (id.includes("/react-dom/") || id.includes("/react/") || id.includes("/wouter/")) {
+            return "vendor-react";
+          }
+          return "vendor";
         },
       },
     },
