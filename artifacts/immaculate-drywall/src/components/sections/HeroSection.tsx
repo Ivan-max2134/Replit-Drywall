@@ -67,7 +67,9 @@ export function HeroSection() {
               style={{ "--hero-delay": "0.1s" } as React.CSSProperties}
             >
               <span className="block text-4xl sm:text-6xl lg:text-7xl">IMMACULATE</span>
-              <span className="block text-3xl sm:text-5xl lg:text-6xl text-accent">Drywall Repair</span>
+              <span className="block text-base sm:text-xl lg:text-2xl font-bold text-accent tracking-[0.2em] uppercase mt-1">
+                Drywall Repair
+              </span>
             </h1>
 
             <p

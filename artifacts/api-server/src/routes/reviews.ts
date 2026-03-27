@@ -2,8 +2,6 @@ import { Router, type IRouter, type Request, type Response } from "express";
 
 const router: IRouter = Router();
 
-const BUSINESS_SEARCH_QUERY = "Immaculate Contracting Lehi Utah";
-
 interface CachedReviewsData {
   rating: number;
   totalReviews: number;
@@ -18,8 +16,10 @@ interface CachedReviewsData {
 }
 
 let cache: CachedReviewsData | null = null;
-let cachedPlaceId: string | null = null;
 const CACHE_TTL_MS = 24 * 60 * 60 * 1000;
+
+let apiErrorSince: number | null = null;
+const API_ERROR_BACKOFF_MS = 60 * 60 * 1000;
 
 function formatRelativeTime(publishTime: string): string {
   try {
@@ -37,37 +37,6 @@ function formatRelativeTime(publishTime: string): string {
   }
 }
 
-async function searchPlaceId(apiKey: string): Promise<string | null> {
-  if (cachedPlaceId) return cachedPlaceId;
-
-  const url = "https://places.googleapis.com/v1/places:searchText";
-  const response = await fetch(url, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      "X-Goog-Api-Key": apiKey,
-      "X-Goog-FieldMask": "places.id,places.displayName",
-    },
-    body: JSON.stringify({ textQuery: BUSINESS_SEARCH_QUERY }),
-  });
-
-  if (!response.ok) {
-    console.error(`[Reviews] Text search returned ${response.status}`);
-    return null;
-  }
-
-  const data = (await response.json()) as { places?: { id?: string; displayName?: { text?: string } }[] };
-  const place = data.places?.[0];
-  if (!place?.id) {
-    console.error("[Reviews] No places found for query:", BUSINESS_SEARCH_QUERY);
-    return null;
-  }
-
-  console.log(`[Reviews] Found place: "${place.displayName?.text}" → ${place.id}`);
-  cachedPlaceId = place.id;
-  return place.id;
-}
-
 async function fetchGoogleReviews(): Promise<CachedReviewsData | null> {
   const apiKey = process.env["GOOGLE_PLACES_API_KEY"];
   if (!apiKey) {
@@ -81,6 +50,10 @@ async function fetchGoogleReviews(): Promise<CachedReviewsData | null> {
     return null;
   }
 
+  if (apiErrorSince !== null && Date.now() - apiErrorSince < API_ERROR_BACKOFF_MS) {
+    return null;
+  }
+
   const url = `https://places.googleapis.com/v1/places/${encodeURIComponent(placeId)}`;
   const response = await fetch(url, {
     headers: {
@@ -90,9 +63,26 @@ async function fetchGoogleReviews(): Promise<CachedReviewsData | null> {
   });
 
   if (!response.ok) {
-    console.error(`[Reviews] Place Details returned ${response.status}`);
+    if (response.status === 403) {
+      if (apiErrorSince === null) {
+        console.error(
+          `[Reviews] Place Details returned 403 Forbidden — the API key is likely restricted by HTTP referrer or IP address.\n` +
+          `  To fix: go to Google Cloud Console → Credentials → find your API key →\n` +
+          `  under "Application restrictions", ensure this server's IP or domain is allowed,\n` +
+          `  or temporarily set the restriction to "None" to confirm the key itself is valid.\n` +
+          `  Also verify the "Places API (New)" is enabled for this project.\n` +
+          `  Live reviews will not be fetched until the restriction is resolved. Falling back to static reviews.`
+        );
+      }
+      apiErrorSince = Date.now();
+    } else {
+      console.error(`[Reviews] Place Details returned ${response.status}`);
+      apiErrorSince = Date.now();
+    }
     return null;
   }
+
+  apiErrorSince = null;
 
   const data = (await response.json()) as { rating?: number; userRatingCount?: number; reviews?: Record<string, unknown>[] };
   const googleReviews = data.reviews || [];
@@ -149,14 +139,15 @@ router.get("/reviews", async (_req: Request, res: Response) => {
       return;
     }
 
-    res.json({ source: "none" });
+    const source = apiErrorSince !== null ? "fallback" : "none";
+    res.json({ source });
   } catch (err) {
     console.error("[Reviews] Fetch failed:", err);
     if (cache) {
       res.json({ source: "google", ...cache });
       return;
     }
-    res.json({ source: "none" });
+    res.json({ source: "fallback" });
   }
 });
 
