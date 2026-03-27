@@ -564,7 +564,7 @@ function ContactInner() {
                       </div>
                       <div>
                         <p className="font-bold text-primary mb-0.5">Text Us Your Photos</p>
-                        <p className="text-sm text-muted-foreground">Snap a photo and text it to <a href="tel:+17208852838" className="text-accent hover:underline">(720) 885-2838</a> for a faster estimate.</p>
+                        <p className="text-sm text-muted-foreground">Snap a photo and text it to <span className="text-accent font-medium">(720) 885-2838</span> for a faster estimate.</p>
                       </div>
                       <ArrowRight className="w-5 h-5 text-accent shrink-0 ml-auto" />
                     </a>
