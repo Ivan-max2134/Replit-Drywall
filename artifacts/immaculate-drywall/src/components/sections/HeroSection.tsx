@@ -144,16 +144,16 @@ export function HeroSection() {
                 priority
               />
             </div>
-            <div className="absolute -bottom-5 -right-5 bg-white rounded-2xl shadow-xl border border-border p-4 hidden lg:flex items-center gap-3">
-              <div className="w-12 h-12 bg-accent rounded-xl flex items-center justify-center shrink-0">
-                <Star className="w-6 h-6 text-white fill-white" />
+            <div className="absolute bottom-3 right-3 bg-white/90 backdrop-blur-sm rounded-xl shadow-md border border-border/50 px-3 py-2 hidden lg:flex items-center gap-2">
+              <div className="w-7 h-7 bg-accent rounded-lg flex items-center justify-center shrink-0">
+                <Star className="w-4 h-4 text-white fill-white" />
               </div>
               <div>
                 <div className="flex gap-0.5 mb-0.5">
-                  {[1,2,3,4,5].map(s => <Star key={s} className="w-3.5 h-3.5 fill-accent text-accent" />)}
+                  {[1,2,3,4,5].map(s => <Star key={s} className="w-2.5 h-2.5 fill-accent text-accent" />)}
                 </div>
-                <p className="text-xs font-bold text-primary leading-none">5-Star Rated</p>
-                <p className="text-[11px] text-muted-foreground">Utah Homeowners</p>
+                <p className="text-[10px] font-bold text-primary leading-none">5-Star Rated</p>
+                <p className="text-[9px] text-muted-foreground">Utah Homeowners</p>
               </div>
             </div>
           </div>
