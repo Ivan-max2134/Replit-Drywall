@@ -14,6 +14,7 @@ import {
 } from "@/components/ui/dialog";
 import {
   staticGalleryItems,
+  homepagePreviewItems,
   CATEGORY_FILTERS,
   CATEGORY_LABEL_MAP,
   mapApiItemsToDisplay,
@@ -218,7 +219,7 @@ export default function Gallery() {
       .catch(() => {});
   }, []);
 
-  const galleryItems = [...staticGalleryItems, ...apiItems];
+  const galleryItems = [...staticGalleryItems, ...homepagePreviewItems, ...apiItems];
 
   const showBeforeAfter = activeFilter !== "finished" && (activeFilter === "before-after" || galleryItems.some(item => item.before !== item.after));
   const showFinished = activeFilter !== "before-after";
