@@ -280,7 +280,7 @@ function ContactInner() {
             <div className="bg-primary p-8 rounded-2xl text-primary-foreground shadow-lg">
               <h3 className="font-display font-bold text-xl mb-3">Business Hours</h3>
               <ul className="space-y-2 text-white/80 text-sm">
-                <li className="flex justify-between gap-2"><span className="whitespace-nowrap">Mon – Sat</span><span className="whitespace-nowrap">8:00 AM – 8:00 PM</span></li>
+                <li className="flex justify-between gap-2"><span className="whitespace-nowrap">Monday – Saturday</span><span className="whitespace-nowrap">8:00 AM – 8:00 PM</span></li>
                 <li className="flex justify-between gap-2 text-white/50"><span className="whitespace-nowrap">Sunday</span><span className="whitespace-nowrap">Closed</span></li>
               </ul>
               <div className="mt-6 pt-4 border-t border-white/10">
