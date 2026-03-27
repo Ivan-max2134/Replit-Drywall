@@ -12,7 +12,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import { Phone, Mail, MapPin, MessageSquare, Loader2, CircleDollarSign, Camera, Clock, ArrowRight } from "lucide-react";
+import { Phone, Mail, MapPin, Globe, MessageSquare, Loader2, CircleDollarSign, Camera, Clock, ArrowRight } from "lucide-react";
 import { m, useReducedMotion } from "framer-motion";
 import { SeoHead } from "@/components/SeoHead";
 import { Label } from "@/components/ui/label";
@@ -202,38 +202,49 @@ function ContactInner() {
             className="lg:col-span-1 space-y-8"
           >
             <div className="bg-card border border-border p-8 rounded-2xl shadow-sm">
-              <h3 className="font-display text-2xl font-bold text-primary mb-8">Get In Touch</h3>
+              <h3 className="font-display text-2xl font-bold text-primary mb-6">Get In Touch</h3>
               
-              <div className="space-y-6">
-                <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 bg-accent/10 rounded-full flex items-center justify-center shrink-0">
-                    <Phone className="w-5 h-5 text-accent" />
+              <div className="grid grid-cols-2 gap-6">
+                <div className="flex items-start gap-3">
+                  <div className="w-10 h-10 bg-accent/10 rounded-full flex items-center justify-center shrink-0 mt-0.5">
+                    <Phone className="w-4 h-4 text-accent" />
                   </div>
-                  <div>
-                    <h4 className="font-bold text-foreground">Phone</h4>
-                    <p className="text-muted-foreground mt-1 mb-2"><a href="tel:+17208852838">(720) 885-2838</a></p>
-                    <a href="tel:+17208852838" className="text-accent font-medium text-sm hover:underline">Call us now</a>
-                  </div>
-                </div>
-                
-                <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 bg-accent/10 rounded-full flex items-center justify-center shrink-0">
-                    <Mail className="w-5 h-5 text-accent" />
-                  </div>
-                  <div>
-                    <h4 className="font-bold text-foreground">Email</h4>
-                    <p className="text-muted-foreground mt-1 mb-2 text-sm">immaculate.drywall.llc@gmail.com</p>
-                    <a href="mailto:immaculate.drywall.llc@gmail.com" className="text-accent font-medium text-sm hover:underline">Send an email</a>
+                  <div className="min-w-0">
+                    <h4 className="font-bold text-foreground text-sm">Phone</h4>
+                    <p className="text-muted-foreground mt-1 mb-1.5 text-sm"><a href="tel:+17208852838">(720) 885-2838</a></p>
+                    <a href="tel:+17208852838" className="text-accent font-medium text-xs hover:underline">Call us now</a>
                   </div>
                 </div>
-                
-                <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 bg-accent/10 rounded-full flex items-center justify-center shrink-0">
-                    <MapPin className="w-5 h-5 text-accent" />
+
+                <div className="flex items-start gap-3">
+                  <div className="w-10 h-10 bg-accent/10 rounded-full flex items-center justify-center shrink-0 mt-0.5">
+                    <MapPin className="w-4 h-4 text-accent" />
                   </div>
-                  <div>
-                    <h4 className="font-bold text-foreground">Service Areas</h4>
-                    <p className="text-muted-foreground mt-1">Based in Lehi, Utah<br/>Serving Utah County<br/>& Salt Lake County</p>
+                  <div className="min-w-0">
+                    <h4 className="font-bold text-foreground text-sm">Location</h4>
+                    <p className="text-muted-foreground mt-1 text-xs leading-relaxed">Based in Lehi, UT<br/>Utah &amp; Salt Lake County</p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3">
+                  <div className="w-10 h-10 bg-accent/10 rounded-full flex items-center justify-center shrink-0 mt-0.5">
+                    <Mail className="w-4 h-4 text-accent" />
+                  </div>
+                  <div className="min-w-0">
+                    <h4 className="font-bold text-foreground text-sm">Email</h4>
+                    <p className="text-muted-foreground mt-1 mb-1.5 text-xs break-all">immaculate.drywall.llc@gmail.com</p>
+                    <a href="mailto:immaculate.drywall.llc@gmail.com" className="text-accent font-medium text-xs hover:underline">Send an email</a>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3">
+                  <div className="w-10 h-10 bg-accent/10 rounded-full flex items-center justify-center shrink-0 mt-0.5">
+                    <Globe className="w-4 h-4 text-accent" />
+                  </div>
+                  <div className="min-w-0">
+                    <h4 className="font-bold text-foreground text-sm">Website</h4>
+                    <p className="text-muted-foreground mt-1 mb-1.5 text-xs break-all">immaculatedrywallrepair.com</p>
+                    <a href="https://immaculatedrywallrepair.com" className="text-accent font-medium text-xs hover:underline">Visit site</a>
                   </div>
                 </div>
               </div>
@@ -268,9 +279,9 @@ function ContactInner() {
             
             <div className="bg-primary p-8 rounded-2xl text-primary-foreground shadow-lg">
               <h3 className="font-display font-bold text-xl mb-3">Business Hours</h3>
-              <ul className="space-y-2 text-white/80">
-                <li className="flex justify-between"><span>Monday - Saturday</span> <span>8:00 AM - 8:00 PM</span></li>
-                <li className="flex justify-between text-white/50"><span>Sunday</span> <span>Closed</span></li>
+              <ul className="space-y-2 text-white/80 text-sm">
+                <li className="flex justify-between gap-2"><span className="whitespace-nowrap">Mon – Sat</span><span className="whitespace-nowrap">8:00 AM – 8:00 PM</span></li>
+                <li className="flex justify-between gap-2 text-white/50"><span className="whitespace-nowrap">Sunday</span><span className="whitespace-nowrap">Closed</span></li>
               </ul>
               <div className="mt-6 pt-4 border-t border-white/10">
                 <p className="text-sm text-white/60 mb-3">Prefer to call or text?</p>

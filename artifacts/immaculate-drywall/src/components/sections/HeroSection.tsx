@@ -46,7 +46,7 @@ export function HeroSection() {
   const heroSizes = "(max-width: 640px) 480px, 800px";
 
   return (
-    <section className="relative min-h-[90vh] flex items-center pt-10 pb-20 md:pt-16 md:pb-28 overflow-hidden">
+    <section className="relative min-h-[90vh] flex items-center pt-10 pb-10 md:pt-16 md:pb-14 overflow-hidden">
       <div className="absolute inset-0 -z-10">
         <div className="absolute top-0 right-0 w-[70vw] h-[70vw] max-w-[900px] max-h-[900px] bg-accent/6 rounded-full blur-[120px] translate-x-1/3 -translate-y-1/4" />
         <div className="absolute bottom-0 left-0 w-[40vw] h-[40vw] max-w-[500px] max-h-[500px] bg-primary/5 rounded-full blur-[80px] -translate-x-1/3 translate-y-1/4" />
