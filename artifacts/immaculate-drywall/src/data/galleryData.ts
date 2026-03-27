@@ -125,7 +125,7 @@ export const homepagePreviewItems: GalleryDisplayItem[] = [
     before: `${import.meta.env.BASE_URL}images/water-damage-wall-repair-before-utah.jpg`,
     after: `${import.meta.env.BASE_URL}images/water-damage-wall-repair-after-utah.jpg`,
     imageSizes: GALLERY_SIZES,
-    title: "Water Damage Wall Repair",
+    title: "Water Damage Drywall Repair",
     location: "Utah County, UT",
     category: "water-damage",
     beforeAlt: "water damage wall repair before — drywall removed exposing studs and insulation in Utah County",
